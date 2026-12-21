@@ -68,8 +68,8 @@ so fork pull requests run it unchanged. A newer push to a pull request cancels t
    appexes' `Generated/Info` (git-ignored; the tests read it), and `scripts/l10n-scan.py --check`: no user-visible
    literal outside the string tables.
 6. `swift build --build-tests --force-resolved-versions` in `Packages/DikizKit`.
-7. **Tests**: `swift test --skip-build` over every test target. The skip list (`SWIFT_TEST_SKIP`, a regular expression
-   for `swift test --skip`) is empty; see "Which Swift tests run". Then `dikiz-host-tool strings --check` and
+7. **Tests**: `swift test --skip-build` over every test target but a short skip list (`SWIFT_TEST_SKIP`, a regular
+   expression for `swift test --skip`: three time budgets); see "Which Swift tests run". Then `dikiz-host-tool strings --check` and
    `notices --check`: the committed English strings and third-party notices match their sources.
 8. `python3 -m py_compile scripts/release/appcast.py`; `swiftc -typecheck` on `scripts/release/*.swift` and
    `packaging/dmg/background.swift`.
@@ -90,7 +90,7 @@ scripts/prepub-scan.sh`, `py_compile`.
 
 #### Which Swift tests run
 
-All of them, every target, with nothing to list when a target is added. The suites that read the owner's corpora or
+All of them but the skip list below, every target, with nothing to list when a target is added. The suites that read the owner's corpora or
 write pictures (`DIKIZ_DIAGRAM_CORPUS`, `DIKIZ_P3D_CORPUS`, `DIKIZ_DUMP`, `DIKIZ_PERF`, `DIKIZ_SHOTS`) skip themselves
 unless their variable is set; CI sets none. Locally the whole run takes about 11 minutes on the M3 Max (1063 test cases
 on 2026-12-20); on the runner's 3 CPUs expect 20 to 40.
@@ -102,6 +102,19 @@ to `SWIFT_TEST_SKIP` with the reason next to it, in a reviewed pull request):
 - the chrome's look reads Reduce Transparency and Increase Contrast from NSWorkspace, and the runner has Reduce
   Transparency on;
 - `DikizHostTests` draw windows offscreen (`dikiz-host-tool shot`); the runner's screen is 1024×768 at 1x.
+
+The first hosted run (2026-12-21, `main` 7db6498) failed 21 of the XCTest cases; the 128 Swift Testing tests and the
+this-Mac tests passed. Two causes:
+
+- **Goldens, "image size differs from golden"** (RenderKit, PlainKit, Print3D, PackageKit, MediaKit, Highlight):
+  `Offscreen.png` took the bitmap from `bitmapImageRepForCachingDisplay(in:)`, which for a view without a window uses
+  the main screen's backing scale: 2 on a Retina Mac, 1 on the runner. Fixed in the code, not in the goldens:
+  `Offscreen` draws at a fixed 2x (`Offscreen.defaultScale`), whatever the screens are.
+- **Time budgets on 3 virtual CPUs**, now on the skip list with their reasons in `ci.yml`, unchanged and a local gate:
+  `PlainKitTests.PlainPerfTests` (50 and 150 ms; 71 and 191 ms on the runner), `HighlightTests.PerfTests` (150 ms;
+  164 and 182 ms) and `SecretSniffTests.TextMaskingTests/testEndlessLines` (1 s per format for a megabyte of a
+  repeated secret prefix; 1.02 and 1.14 s). The other tests with a time limit passed on the runner and run there.
+  Run the skipped ones before a release: `swift test --filter 'PerfTests|testEndlessLines'`.
 
 The window tests no longer read the machine: the settings models ask no `pluginkit` (`ExtensionInventory.noneInstalled`),
 the type predictions use a fixed type tree, the accent is `007AFF` and Increase Contrast and Reduce Transparency are off
