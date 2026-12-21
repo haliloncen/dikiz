@@ -101,6 +101,10 @@ else
   cp "$scratch/addresses" "$scratch/private"
   echo "info no --public-email: every address of the local history counts as private"
 fi
+# GitHub's own addresses are nobody's private address: the committer of merges and squashes made on github.com and of the
+# merge commit a pull request's checks run on, and the no-reply addresses of GitHub accounts.
+grep -v -i -E '^(noreply@github\.com|[^@]+@users\.noreply\.github\.com)$' "$scratch/private" > "$scratch/private.kept" || true
+mv "$scratch/private.kept" "$scratch/private"
 publicDomain=${public#*@}
 i=0
 while IFS= read -r address; do
