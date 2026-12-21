@@ -204,6 +204,8 @@ else
 fi
 commit=$(git -C "$root" rev-parse --short=12 HEAD 2>/dev/null || echo unknown)
 if ! git -C "$root" diff --quiet HEAD -- 2>/dev/null; then
+  # Which files: a build step that writes a committed file shows here, not only as a refusal.
+  git -C "$root" status --short --untracked-files=no 2>&1 | sed 's/^/   changed: /' >&2 || true
   if [[ $mode == real ]]; then echo "release: uncommitted changes in $root; commit first" >&2; exit 1; fi
   commit="$commit-dirty"
   echo "   note: built from uncommitted changes ($commit); a real release refuses that"

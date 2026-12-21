@@ -107,8 +107,13 @@ jobs:
       # Generated/ is git-ignored: the tests read the appexes' Info.plists gen-catalog writes there (PredictorTests:
       # without them three tests fail on a fresh checkout). After --check, so the committed tables are verified before
       # anything is written; the same run the App step makes later (scripts/gen-project.sh).
+      # The runner is another macOS than the one Catalog/system-types.yaml was scanned on: the run must leave every
+      # committed file as it is, or the release build (the same run, then release.sh) refuses the tree. The first
+      # 1.0.0 tag failed so: gen-catalog rewrote the record on macOS 27.0.1.
       - name: Generated Info.plists (gen-catalog)
-        run: scripts/gen-catalog
+        run: |
+          scripts/gen-catalog
+          git diff --exit-code --stat
 
       # Every user-visible literal is in the string tables (docs/i18n.md), as Zembil's "Language scan" asks.
       - name: Every user-visible string is in the tables (l10n-scan --check)

@@ -1,6 +1,8 @@
 #!/bin/zsh
 # Validates Catalog/*.yaml, regenerates the TypeCatalog Swift tables (committed) and the
 # Info.plists in Generated/Info (git-ignored). `scripts/gen-catalog --check` only verifies.
+# Catalog/system-types.yaml (which of the catalog's ids macOS declares) is rewritten only on the macOS it was
+# scanned on; on another macOS a warning, and `scripts/gen-catalog --record` replaces it with this Mac's scan.
 set -euo pipefail
 ROOT=${0:A:h:h}
 export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
