@@ -1,0 +1,4 @@
+kind=compressed format=LZMA depth=0
+files=1 total=1872 packed=123
+- text [file] size=1872 packed=123
+    text UTF-8 1872B «# Dikiz fixture⏎⏎Synthetic archi»

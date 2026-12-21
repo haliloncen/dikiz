@@ -1,0 +1,18 @@
+language: rust
+chips: Rust | 15 lines
+---
+storage.type«use» entity.name.namespace«std» entity.name.namespace«collections» entity.name.type«HashMap»
+
+comment.line.documentation«/// Counts words.»
+storage.type«fn» entity.name.function«count» entity.name.label«'a» entity.name.label«'a» support.type«str» entity.name.type«HashMap» entity.name.label«'a» support.type«str» support.type«usize»
+storage.type«let» storage.modifier«mut» entity.name.namespace«HashMap» support.function«new»
+keyword.control«for» keyword.control«in» support.function«split_whitespace»
+support.function«entry» support.function«or_insert» constant.numeric«0» constant.numeric«1»
+
+
+
+
+storage.type«fn» entity.name.function«main»
+storage.type«let» support.function«count» string«"a b a"»
+support.function«println!» string«"{:?}"» support.function«get» string«"a"»
+

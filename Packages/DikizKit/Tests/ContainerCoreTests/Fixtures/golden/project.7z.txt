@@ -1,0 +1,16 @@
+kind=sevenZip format=7-Zip depth=0
+files=5 total=791 packed=-
+- project/README.md [file] size=624 mode=644 date=2023-11-14 22:13
+    text UTF-8 624B «# Dikiz fixture⏎⏎Synthetic archi»
+- project/src/main.swift [file] size=43 mode=644 date=2023-11-14 22:13
+    text UTF-8 43B «import Foundation⏎⏎print("merhab»
+- project/src/Türkçe çıktı.txt [file] size=18 mode=644 date=2023-11-14 22:13
+    text UTF-8 18B «şeğer İstanbul⏎»
+- project/assets/logo.png [file] size=88 mode=644 date=2023-11-14 22:13
+    image 24x24
+- project/bin/run.sh [file] size=18 mode=644 date=2023-11-14 22:13
+    text UTF-8 18B «#!/bin/sh⏎echo hi⏎»
+- project/assets [directory] mode=755 date=2023-11-14 22:13
+- project/src [directory] mode=755 date=2023-11-14 22:13
+- project/bin [directory] mode=755 date=2023-11-14 22:13
+- project [directory] mode=755 date=2023-11-14 22:13

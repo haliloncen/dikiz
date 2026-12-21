@@ -1,0 +1,6 @@
+kind=zip format=ZIP depth=0
+files=2 total=2214 packed=45
+- a.txt [file] size=13 packed=13 method=stored mode=644 date=2026-12-19 04:54
+    text UTF-8 13B «hello stored⏎»
+- dir/b.txt [file] size=2201 packed=32 method=deflate mode=644 date=2026-12-19 04:54
+    text UTF-8 2201B «deflate me deflate me deflate me»

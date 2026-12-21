@@ -1,0 +1,34 @@
+/* MarkdownCore: vi. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"loading" = "Đang tải bản xem trước…";
+"imageUnavailable" = "Hình ảnh không có trong bản xem trước";
+"remoteImageBlocked" = "Ảnh từ xa (chưa tải)";
+"frontmatter" = "Front matter";
+"invalidFrontmatter" = "Không đọc được front matter";
+"truncated" = "Đang hiện %@ đầu tiên trên %@.";
+"diagramFailed" = "Không vẽ được sơ đồ; đang hiện mã nguồn.";
+"mathFailed" = "Không dàn trang được công thức";
+"notebook" = "Sổ tay";
+"cellsCount##other" = "%d ô";
+"outputOmitted" = "Bỏ qua đầu ra (quá lớn)";
+"htmlOutputSanitised" = "Đầu ra HTML (đã gỡ tập lệnh)";
+"widgetOutput" = "Widget tương tác (không hiển thị)";
+"feedItems##other" = "%d mục";
+"outlineItems##other" = "%d đề mục";
+"emptyDocument" = "Tài liệu trống";
+"manualPage" = "Trang hướng dẫn";
+"webArchive" = "Kho lưu trữ web";
+"scriptsRemoved" = "Tập lệnh và nội dung từ xa bị tắt.";
+"secretTitle" = "Tệp khóa bí mật";
+"secretSubtitle" = "Không hiển thị nội dung.";
+"tooLarge" = "Tệp quá lớn để xem trước (%@).";
+"notRoff" = "Không phải trang hướng dẫn roff; hiển thị dạng văn bản.";
+"attachment" = "Tệp đính kèm";
+"embed" = "Ghi chú nhúng";
+"untitled" = "Không tên";
+"mermaidDiagram" = "Sơ đồ Mermaid";
+"mermaidSource" = "Nguồn";
+"binaryFile" = "Tệp nhị phân: không hiển thị dạng văn bản.";
+"doccStep" = "Bước %d";
+"doccMinutes##other" = "%d phút";
+"doccAssessments" = "Kiểm tra hiểu biết";

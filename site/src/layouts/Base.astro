@@ -1,0 +1,90 @@
+---
+// The HTML shell of every page: <head> with its metadata and the first-paint script, the backlit <body>, and the skip
+// link. A page passes only what differs from the homepage; every prop left out takes the homepage's value.
+import '../styles/base.css';
+import '../styles/surfaces.css';
+import '../styles/chrome.css';
+import { defaultLocale, homeHref, localeCodes, localeOf } from '../i18n/locales.mjs';
+import { languageBegun } from '../i18n/t';
+import { product } from '../config.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Address of this page. */
+  path?: string;
+  /** Address of this page per language code, for the languages that actually have it. Omitted: every language whose
+   *  translation has started. */
+  versions?: Record<string, string>;
+  /** Whether search engines may index it. An English stand-in served under another language must not, or it would
+   *  compete with the English original. */
+  searchable?: boolean;
+}
+const { phrase, tag, lang } = Astro.locals.wording;
+const home = homeHref(lang);
+const { title = phrase('meta.title'), description = phrase('meta.description'), path = home, searchable = languageBegun(lang) } = Astro.props;
+
+const below = path.slice(home.length); // the address with the language prefix removed
+const versions: Record<string, string> = Astro.props.versions ?? Object.fromEntries(localeCodes.filter(languageBegun).map((code) => [code, homeHref(code) + below]));
+const languages = Object.entries(versions).map(([code, href]) => [localeOf(code).tag, href]);
+// x-default: where a visitor whose language is not on the list is sent
+if (languages.length) languages.push(['x-default', versions[defaultLocale] ?? homeHref(defaultLocale) + below]);
+
+const absolute = (href: string) => new URL(href, Astro.site).href;
+const shared = {
+  'og:site_name': product.name,
+  'og:type': path === home ? 'website' : 'article',
+  'og:url': absolute(path),
+  'og:locale': tag.replace('-', '_'),
+  'og:title': title,
+  'og:description': description,
+  'og:image': absolute('/img/og.png'),
+  'og:image:alt': phrase('meta.shareImage'),
+};
+---
+<!doctype html>
+<html lang={tag} data-look="auto" data-shade="dark" data-movement="full" data-storage={product.storage}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {/* Settles look and movement before the first paint, so no page flashes in the wrong colours. Precedence: an
+        address override (?look=dark|light, ?movement=still, and ?capture for screenshots), then the visitor's saved
+        choice, then the system setting. Overrides from the address are never saved. */}
+    <script is:inline>
+      {
+        const root = document.documentElement;
+        const query = new URLSearchParams(location.search);
+        const system = (feature) => matchMedia(`(${feature})`).matches;
+        const isLook = (value) => value === 'dark' || value === 'light';
+        let saved = null;
+        try { saved = localStorage.getItem(root.dataset.storage); } catch { /* storage can be blocked */ }
+        const wanted = { look: query.get('look'), still: query.get('movement') === 'still', capture: query.has('capture') };
+        const look = [wanted.look, saved].find(isLook) ?? 'auto';
+        Object.assign(root.dataset, {
+          look,
+          shade: look === 'auto' ? (system('prefers-color-scheme: light') ? 'light' : 'dark') : look,
+          movement: wanted.still || system('prefers-reduced-motion: reduce') ? 'still' : 'full',
+        });
+        if (wanted.capture) root.dataset.capture = '';
+        root.classList.add('js');
+      }
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!searchable && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={absolute(path)} />
+    {languages.map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={absolute(href)} />)}
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0b16" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f3ea" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/img/icon-180.png" />
+    {Object.entries(shared).map(([property, content]) => <meta property={property} content={content} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body class="backlit">
+    <a class="skip" href="#main">{phrase('bar.toContent')}</a>
+    <slot />
+  </body>
+</html>

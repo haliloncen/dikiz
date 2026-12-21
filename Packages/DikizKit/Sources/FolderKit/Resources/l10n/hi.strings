@@ -1,0 +1,32 @@
+/* FolderKit: hi. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@ फ़ाइल";
+"Folder" = "फ़ोल्डर";
+"Document" = "दस्तावेज़";
+"Symbolic link" = "सिंबॉलिक लिंक";
+"Special file" = "विशेष फ़ाइल";
+"Not a folder" = "फ़ोल्डर नहीं";
+"Not downloaded from iCloud" = "iCloud से डाउनलोड नहीं हुई";
+"This folder cannot be read" = "यह फ़ोल्डर पढ़ा नहीं जा सकता";
+"Name" = "नाम";
+"Size" = "आकार";
+"Kind" = "प्रकार";
+"Date Modified" = "बदलने की तारीख";
+"%d items##one" = "%d आइटम";
+"%d items##other" = "%d आइटम";
+"at least %d items##one" = "कम से कम %d आइटम";
+"at least %d items##other" = "कम से कम %d आइटम";
+"%d folders##one" = "%d फ़ोल्डर";
+"%d folders##other" = "%d फ़ोल्डर";
+"%d files##one" = "%d फ़ाइल";
+"%d files##other" = "%d फ़ाइलें";
+"at least %@" = "कम से कम %@";
+"Folder sizes are not counted here" = "फ़ोल्डर के आकार यहाँ नहीं गिने जाते";
+"calculating…" = "गिना जा रहा है…";
+"Showing %d of %d items" = "%2$d में से %1$d आइटम दिखाए जा रहे हैं";
+"Showing the first %d items" = "पहले %d आइटम दिखाए जा रहे हैं";
+"Show hidden files (%d)" = "छिपी फ़ाइलें दिखाएँ (%d)";
+"Empty folder" = "खाली फ़ोल्डर";
+"Only hidden files" = "सिर्फ़ छिपी फ़ाइलें";
+"%@ in %d files##one" = "%2$d फ़ाइल में %1$@";
+"%@ in %d files##other" = "%2$d फ़ाइलों में %1$@";

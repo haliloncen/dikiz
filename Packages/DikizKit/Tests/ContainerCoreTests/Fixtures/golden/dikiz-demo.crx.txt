@@ -1,0 +1,14 @@
+kind=zip format=CRX (ZIP) depth=0
+files=2 total=277 packed=220
+summary Chrome extension
+  Manifest: v3
+  Name: Dikiz Demo
+  Version: 1.0.4
+  Description: Demo add-on
+  Identifier: demo@dikiz.test
+  Permissions: storage, tabs
+  CRX version: 3
+- manifest.json [file] size=198 packed=141 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 198B «{"manifest_version": 3, "name": »
+- icon.png [file] size=79 packed=79 method=stored mode=644 date=2023-11-14 22:13
+    image 16x16

@@ -1,0 +1,32 @@
+---
+// Not-found page, built as 404.html, which static hosts return for any unknown address. English only, with links to the
+// homepage and the docs.
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import T from '../components/T.astro';
+import { wordingFor } from '../i18n/t';
+import { guideHref } from '../data/docs';
+
+Astro.locals.wording = wordingFor({ lang: 'en' });
+const { phrase } = Astro.locals.wording;
+---
+<Base title={phrase('notFound.title')} description={phrase('notFound.body')} path="/404/" searchable={false} versions={{}}>
+  <Header />
+  <main id="main" class="page wrap">
+    <header class="feat-head">
+      <img class="about-icon" src="/img/icon.svg" width="88" height="88" alt="" />
+      <h1 class="feat-title"><T path="notFound.title" /></h1>
+      <p class="intro"><T path="notFound.body" /></p>
+      <p class="band-more">
+        <a class="onward" href="/"><T path="notFound.home" /></a>
+        <a class="onward" href={guideHref('en')}><T path="notFound.docs" /></a>
+      </p>
+    </header>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/pages';
+  </script>
+</Base>

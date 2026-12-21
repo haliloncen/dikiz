@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "Türkçe",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Finder'ın gösteremediği her şey için Quick Look",
+    "description": "{app}, Quick Look'a ve Finder küçük resimlerine macOS'un kötü gösterdiği ya da hiç göstermediği dosyaları öğreten küçük, ücretsiz bir Mac uygulaması: Markdown, 60'tan fazla dilde kod, 3D baskı dosyaları, arşivler, veri, fontlar, e-kitaplar, diyagramlar ve daha fazlası. Sandbox içinde, açık kaynak.",
+    "shareImage": "Göz bebeği anahtar deliği olan {app} simgesi ve yanında bir Markdown notunu gösteren Quick Look penceresi."
+  },
+  "bar": {
+    "toContent": "İçeriğe geç",
+    "toHome": "{app} ana sayfası",
+    "families": "Özellikler",
+    "types": "Dosya türleri",
+    "docs": "Belgeler",
+    "questions": "SSS",
+    "get": "İndir",
+    "look": "Görünüm",
+    "lookSystem": "Sistemle aynı",
+    "lookNight": "Koyu",
+    "lookDay": "Açık",
+    "language": "Dil",
+    "readIn": "Siteyi şu dilde okuyun",
+    "inEnglish": "Bu sayfanın {language} sürümü henüz yok; bu yüzden İngilizcesi gösteriliyor."
+  },
+  "hero": {
+    "label": "macOS {macos} ve sonrası için Quick Look",
+    "title": "Finder'ın gösteremediği her şey için Quick Look",
+    "intro": "Finder'da bir dosya seçin ve Boşluk tuşuna basın. {app}, Markdown'ı tablolarıyla ve uyarı kutularıyla, kodu renkli, 3D baskıları tablalarıyla ve filamentleriyle, arşivleri de içindekilerle gösterir: başka bir uygulama açmadan {types} çeşit dosya ve {extensions} uzantı.",
+    "download": "Mac için indirin",
+    "docs": "Belgeleri okuyun",
+    "free": "Ücretsiz ve açık kaynak",
+    "private": "Sandbox'ta çalışır: dosyalarınız Mac'inizden çıkmaz",
+    "macos": "macOS {macos} veya sonrası",
+    "demoLabel": "Quick Look örnekleri",
+    "filesLabel": "Bir Finder penceresindeki dosyalar"
+  },
+  "film": {
+    "play": "Filmi izleyin",
+    "playLabel": "{app} filmini oynatın (YouTube'dan yüklenir)",
+    "note": "Film, çerez kullanmadan YouTube'dan oynatılır. Oynat'a basana kadar YouTube'dan hiçbir şey yüklenmez.",
+    "english": "Film İngilizcedir.",
+    "frameTitle": "Bir dakikada {app}"
+  },
+  "demo": {
+    "plate": "Tabla {n}",
+    "plateLabel": "Kömür grisi, turuncu ve turkuaz üç nesnenin durduğu bir baskı tablası",
+    "objects": "{n} nesne",
+    "toolpathLabel": "Bir takım yolunun tek katmanı: bir braketin ve deliğinin çevresinde duvarlar, aralarında çapraz dolgu",
+    "layer": "Katman {n} / {total}",
+    "items": "{n} dosya",
+    "masked": "gizli değer",
+    "show": "Değerleri göster",
+    "envNote": "Değerler siz isteyene kadar gizli kalır.",
+    "secretTitle": "Özel anahtar: içerik gösterilmiyor",
+    "secretBody": "{app}, anahtarları ve kimlik bilgilerini asla göstermez, küçük resimlerini de çizmez. Bu kapatılamaz."
+  },
+  "families": {
+    "label": "Dosya aileleri",
+    "title": "Dokuz dosya grubu, tek bir Boşluk tuşu",
+    "intro": "Arkalarında her dosya ailesi için bir tane olmak üzere on iki uzantı var. İstediğinizi Sistem Ayarları'ndan kapatıp gerisini kullanmaya devam edebilirsiniz.",
+    "kinds": "{count} çeşit dosya",
+    "markdown": {
+      "name": "Markdown ve belgeler",
+      "short": "Frontmatter, wikilink, uyarı kutuları, tablolar, Mermaid ve matematik; ayrıca not defterleri, LaTeX ve altyazılar."
+    },
+    "code": {
+      "name": "Kod ve config",
+      "short": "60'tan fazla dil, renkli ve satır numaralı: TSX'ten GDScript'e, YAML'dan Dockerfile'a."
+    },
+    "3d-printing": {
+      "name": "3D baskı ve CAD",
+      "short": "3MF tablaları ve filamentleri, G-code takım yolları, parçayı gerçekten gösteren açıdan STL."
+    },
+    "archives": {
+      "name": "Arşivler, uygulamalar ve paketler",
+      "short": "zip, tar, 7z, rar, pkg, dmg, ipa ve apk dosyalarının içinde ne olduğu, bir uygulamanın ya da ikili dosyanın ne olduğu."
+    },
+    "data": {
+      "name": "Veri ve tablolar",
+      "short": "Tablo olarak CSV, ağaç olarak property list, SQLite şemaları, HAR ve yerelleştirme dosyaları."
+    },
+    "media": {
+      "name": "Medya ve tasarım",
+      "short": "Web fontları, EXR, albüm kapakları, MIDI, WebM ve tasarım dosyalarının içine kaydedilmiş önizlemeler."
+    },
+    "books": {
+      "name": "E-kitaplar ve çizgi romanlar",
+      "short": "EPUB kapakları ve sayfaları, çizgi roman arşivleri ve OpenDocument dosyaları."
+    },
+    "diagrams": {
+      "name": "Diyagramlar",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie ve SVG, diyagram olarak çizilmiş hâlde."
+    },
+    "text": {
+      "name": "Metin, klasörler ve gerisi",
+      "short": "Loglar, diff'ler, dotfile'lar, uzantısız dosyalar, klasörler ve doğru okunan eski kodlamalar."
+    }
+  },
+  "highlights": {
+    "label": "Her önizlemede",
+    "title": "{app} her dosya için ne söz veriyor",
+    "space": {
+      "t": "Quick Look ve önizleme bölmesi",
+      "d": "Önizlemeler Boşluk tuşuna bastığınızda ve Finder'ın önizleme bölmesinde, Mac'inizin açık ya da koyu görünümüyle açılır."
+    },
+    "thumbs": {
+      "t": "Okunabilen küçük resimler",
+      "d": "Metin, kod ve Markdown dosyalarının Finder simgeleri ilk satırlarını renkli gösterir; dosyaları bir bakışta ayırt edersiniz."
+    },
+    "secrets": {
+      "t": "Gizli olan gizli kalır",
+      "d": "Özel anahtarlar, kubeconfig ve kimlik dosyaları {app}'in yaptığı önizleme ve simgelerde asla gösterilmez, çizilmez. .env dosyalarındaki ve Kubernetes Secret'larındaki değerler siz isteyene kadar gizli kalır."
+    },
+    "offline": {
+      "t": "Sandbox'ta çalışır, dosyalarınız Mac'inizde kalır",
+      "d": "Her uzantı Apple'ın sandbox'ında çalışır ve internetten hiçbir şey indirmez. Dosyaların içindekiler asla çalıştırılmaz; dosyalarınız Mac'inizde kalır."
+    },
+    "encodings": {
+      "t": "Eski kodlamalar doğru okunur",
+      "d": "Eski Windows ve Mac dosyalarındaki Türkçe, Batı Avrupa ve Mac Roman metinler soru işaretine dönmez, gerçek harfleriyle görünür."
+    },
+    "big": {
+      "t": "Büyük dosyalar da hızlı açılır",
+      "d": "Büyük loglar, JSON dosyaları ve arşivler ilk bölümlerini hemen gösterir ve ne kadarının gösterildiğini yazar."
+    }
+  },
+  "setup": {
+    "label": "Kurulum",
+    "title": "İlk önizlemeye üç adım",
+    "s1t": "Kurun",
+    "s1d": "{app} uygulamasını <b>Uygulamalar</b> klasörüne taşıyın.",
+    "s2t": "Bir kez açın",
+    "s2d": "macOS, uygulamanın uzantılarını uygulama ilk açıldığında tanır. Sonrasında uygulamayı yalnızca ayarları değiştirmek için açarsınız.",
+    "s3t": "Uzantıları açın",
+    "s3d": "Sistem Ayarları'nda önce <b>Genel</b>, sonra <b>Giriş Öğeleri ve Uzantılar</b>, sonra <b>Quick Look</b> bölümünü açın ve {app} öğelerini açık konuma getirin.",
+    "docs": "Adım adım nasıl açılır"
+  },
+  "download": {
+    "label": "İndirme",
+    "heading": "{app} uygulamasını edinin",
+    "lede": "{app} ücretsizdir. Disk görüntüsünü indirin ya da Homebrew ile kurun; iki yolda da kendini güncel tutar.",
+    "needs": "Apple çipli bir Mac ve macOS {macos} veya sonrası gerekir.",
+    "disk": {
+      "name": "Disk görüntüsü (DMG)",
+      "button": "{app} {version} sürümünü indirin",
+      "how": "Apple'ın notarization denetiminden geçti, Developer ID imzası da taşıyor. İmajı açıp {app} simgesini Uygulamalar klasörüne taşıyın.",
+      "all": "Bütün sürümler ve sağlama toplamları GitHub'da"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "{app} uygulamasını kendi tap'inden kurar. {app} kendini güncellediği için <code>brew upgrade</code>, <code>--greedy</code> eklemezseniz ona dokunmaz."
+    },
+    "copy": {
+      "button": "Kopyala",
+      "done": "Kopyalandı",
+      "label": "Homebrew komutunu kopyala"
+    },
+    "more": {
+      "guide": "Kurulum rehberi",
+      "updates": "Güncellemeler nasıl işler",
+      "changelog": "İlk sürümde neler var",
+      "source": "GitHub'da kaynak kodu"
+    }
+  },
+  "faq": {
+    "title": "Sorular",
+    "more": "Gerisi için belgelere göz atın",
+    "trouble": "Sorun giderme",
+    "free": {
+      "q": "Ücretli mi?",
+      "a": "Hayır. {app}, {licence} lisansıyla ücretsiz ve açık kaynaktır."
+    },
+    "macos": {
+      "q": "Hangi Mac'lerde çalışır?",
+      "a": "macOS {macos} veya sonrasının kurulu olduğu her Apple çipli Mac'te. macOS 15'ten beri eski Quick Look eklentileri yüklenmiyor; {app}, onların yerini alan yeni uzantılar üzerine kurulu."
+    },
+    "apple": {
+      "q": "Apple'ın kendi önizlemelerinin yerini mi alır?",
+      "a": "Yalnızca daha iyi gösterdiği yerlerde. Fotoğraflar, PDF'ler, Office belgeleri, videolar ve macOS'un zaten iyi gösterdiği diğer dosyalara dokunmaz. Markdown, JSON ve düz metin gibi birkaç türde macOS'un da kendi önizlemesi var; Finder'ın hangisini kullanacağına macOS karar verir, uygulamanın tanılama ekranı da hangisinin yanıt verdiğini gösterir."
+    },
+    "privacy": {
+      "q": "Dosyalarımı okuyor mu, bir yere bir şey gönderiyor mu?",
+      "a": "Bir dosyayı yalnızca önizlemesini çizmek için, Apple'ın sandbox'ı içinde okur; önizlemeler ağdan hiçbir şey yüklemez. Uygulamanın kendisi yalnızca güncellemeleri denetler. Hiçbir veri toplamaz, analitik kullanmaz, dosya yollarını ve içerikleri asla kaydetmez."
+    },
+    "enable": {
+      "q": "Uzantıları neden ben açmalıyım?",
+      "a": "macOS, bir uygulamanın Quick Look uzantılarını çalıştırmadan önce size sorar. Sistem Ayarları › Genel › Giriş Öğeleri ve Uzantılar › Quick Look bölümünden bir kez açmanız yeterli."
+    },
+    "others": {
+      "q": "Başka bir Quick Look uygulaması kullanıyorum. Çakışırlar mı?",
+      "a": "Çakışabilirler: iki uzantı aynı türü istediğinde macOS birini seçer. Sistem Ayarları'ndaki aynı Quick Look listesinde, {app} ile görmek istediğiniz türler için diğer uygulamanın uzantılarını kapatın."
+    },
+    "thumbs": {
+      "q": "Bir ayarı değiştirdim, küçük resim neden aynı kaldı?",
+      "a": "Küçük resimler ayarlara uymayan nötr bir karttır ve Finder çizdiği küçük resimleri saklar. Yeniden çizilmeleri için Terminal'de <code>qlmanage -r cache</code> komutunu çalıştırın."
+    },
+    "name": {
+      "q": "Adı ne anlama geliyor?",
+      "a": "<i>{app}</i>, bir aralıktan hızlıca bakmak demek; Quick Look da tam bunun için var."
+    }
+  },
+  "features": {
+    "label": "Özellikler",
+    "pageTitle": "{title} · {app}",
+    "trail": "Bu sayfanın yeri",
+    "count": "{types} çeşit dosya, {extensions} uzantı ve dosya adı",
+    "types": "Desteklenen dosyalar",
+    "wavesNote": "1.0, ilk sürümün gösterdiği türleri; Sonra, ondan sonraya planlananları gösterir.",
+    "allTypes": "Bütün dosya türleri tek sayfada",
+    "others": "Diğer aileler",
+    "markdown": {
+      "title": "Markdown ve belgeler",
+      "intro": "Notlar not gibi görünür. {app}, Markdown'ı düzenleyicinizin çizdiği gibi çizer; başka önizlemelerin ham bıraktığı kısımlar dahil.",
+      "p1t": "Tablo olarak frontmatter",
+      "p1d": "YAML frontmatter, tirelerden oluşan bir başlık yerine başlığı, etiketleri ve tarihleri gösteren düzgün bir tabloya dönüşür.",
+      "p2t": "Wikilink'ler ve uyarı kutuları",
+      "p2d": "[[Wikilink]]'ler etikete, [!NOTE] uyarıları da Obsidian'daki gibi renkli kutulara dönüşür.",
+      "p3t": "Tablolar, kod, matematik ve Mermaid",
+      "p3d": "Tablolar ızgaralarıyla, kod blokları renkleriyle görünür; matematik dizilir, Mermaid diyagramları çizilir, hepsi önizlemenin içinde.",
+      "p4t": ".md'den fazlası",
+      "p4d": "MDX, R Markdown, Quarto, Jupyter not defterleri, LaTeX, man sayfaları, altyazılar, RSS akışları ve kaydedilmiş web sayfaları (MHTML).",
+      "shot": "Quick Look'ta frontmatter tablosu, uyarı kutusu ve tablo içeren bir Markdown notu"
+    },
+    "code": {
+      "title": "Kod ve config",
+      "intro": "60'tan fazla dilde renkli ve satır numaralı kaynak kodu; macOS'un başka bir şey sandığı diller dahil.",
+      "p1t": "60'tan fazla dil",
+      "p1d": "Swift, Python ve Go'dan TSX, Vue, Svelte ve Astro'ya; ayrıca şaderler, Terraform, GraphQL ve şablon dilleri.",
+      "p2t": "Oyun geliştiricileri için de",
+      "p2d": "GDScript ve Godot sahneleri ile kaynakları (.tscn, .tres, .godot) renkli ve kolay okunur.",
+      "p3t": "Anlaşılır config dosyaları",
+      "p3d": "Kubernetes ve Compose için YAML, TOML, INI, Dockerfile, Makefile, Caddyfile, kilit dosyaları ve source map'ler.",
+      "p4t": "Video değil, TypeScript",
+      "p4d": "macOS, .ts dosyalarını video sanar. {app} içine bakar ve TypeScript'i kod olarak gösterir. .env dosyalarındaki değerler siz isteyene kadar gizli kalır.",
+      "shot": "Quick Look'ta satır numaralı ve renkli bir GDScript dosyası"
+    },
+    "3d-printing": {
+      "title": "3D baskı ve CAD",
+      "intro": "Basmak üzere olduğunuz şeyi görün: tablalar, filamentler, takım yolları ve modeller, doğrudan Finder'dan.",
+      "p1t": "Tablaları ve filamentleriyle 3MF",
+      "p1d": "Bambu Studio, OrcaSlicer ya da PrusaSlicer projesinin her tablası, filament renkleri ve baskı ayarlarıyla.",
+      "p2t": "G-code takım yolları",
+      "p2d": "G-code ve binary G-code, takım yollarını katman katman çizer; baskı süresi, filament ve dosyayı üreten dilimleyiciyle.",
+      "p3t": "Doğru açıdan görünen modeller",
+      "p3d": "STL, OBJ ve PLY yukarıdan ve yandan görünür; düz bir parça çizgi değil, parça gibi görünür. glTF ve GLB de öyle.",
+      "p4t": "Bir bakışta CAD",
+      "p4d": "STEP dosyalarının özeti, OpenSCAD kaynağı, SolidWorks, FreeCAD ve Blender dosyalarına kaydedilmiş önizlemeler, DXF ve HP-GL çizimleri.",
+      "shot": "Quick Look'ta baskı tablası ve filamentleriyle bir 3MF projesi"
+    },
+    "archives": {
+      "title": "Arşivler, uygulamalar ve paketler",
+      "intro": "Açmadan önce içine bakın. {app}, bir arşivin ya da paketin içinde ne olduğunu diske tek bayt yazmadan listeler.",
+      "p1t": "Bütün yaygın arşivler",
+      "p1d": "zip, tar ve sıkıştırılmış türleri, 7z, rar, tek başına gzip, xz ve zstd dosyaları, jar, wheel ve crate gibi geliştirici paketleri.",
+      "p2t": "Kurulum paketleri ve disk görüntüleri",
+      "p2d": "Bir pkg'nin ne kurduğu, bir dmg'de ya da ISO'da ne olduğu, deb ve rpm paketlerinin içindekiler.",
+      "p3t": "Uygulamalar ve ikili dosyalar",
+      "p3d": "Uygulamaların, ipa ve apk dosyalarının adı, sürümü, simgesi ve imzası; Mach-O ikili dosyalarının mimarileri ve kütüphaneleri.",
+      "p4t": "Baştan güvenli",
+      "p4d": "Hiçbir şey açılmaz, çalıştırılmaz. Tuhaf yollar ve zip bombaları işaretlenir; arşiv içindeki arşivler en çok iki düzey açılır.",
+      "shot": "Quick Look'ta klasörlerini ve dosyalarını listeleyen bir zip arşivi"
+    },
+    "data": {
+      "title": "Veri ve tablolar",
+      "intro": "Okunabilen veri: tablolar tablo, ağaçlar ağaç olarak.",
+      "p1t": "CSV ve TSV",
+      "p1d": "Ayraçlı dosyalar, ayraç ne olursa olsun başlık satırlı bir tabloya dönüşür.",
+      "p2t": "Property list'ler",
+      "p2d": "İkili ve XML property list'ler, entitlement'lar ve gizlilik bildirimleri okunabilir bir ağaç olarak.",
+      "p3t": "SQLite, HAR ve Terraform state",
+      "p3d": "Bir SQLite veritabanının tabloları, bir HAR dosyasındaki istekler ve bir Terraform state'indeki kaynaklar. Çerezler ve gizli değerler maskelenir.",
+      "p4t": "Yerelleştirme dosyaları",
+      "p4d": "Strings dosyaları, string catalog'lar, PO, XLIFF ve ARB dosyaları her anahtarı çevirileriyle gösterir.",
+      "shot": "Quick Look'ta tablo olarak gösterilen bir CSV dosyası"
+    },
+    "media": {
+      "title": "Medya ve tasarım",
+      "intro": "macOS'un boş simge olarak gösterdiği dosyalar: web fontları, sinema kalitesinde görseller, albüm kapakları ve tasarım belgeleri.",
+      "p1t": "Fontlar",
+      "p1d": "WOFF ve WOFF2 fontları, diğer fontlar gibi harflerini gösterir.",
+      "p2t": "macOS'un atladığı görseller",
+      "p2d": "DWA sıkıştırmalı ve katmanlı OpenEXR, QOI, APNG, PCX, EPS ve daha fazlası.",
+      "p3t": "Ses ve video",
+      "p3d": "FLAC, Ogg ve Opus dosyalarının kapakları ve etiketleri, MIDI dosyalarının notaları ve WebM videoları.",
+      "p4t": "Tasarım dosyaları",
+      "p4d": "Sketch, Krita, Procreate, Aseprite, XMind, Adobe XD ve InDesign dosyalarının içine kaydedilmiş önizleme.",
+      "shot": "Quick Look'ta harflerini gösteren bir WOFF2 fontu"
+    },
+    "books": {
+      "title": "E-kitaplar ve çizgi romanlar",
+      "intro": "Diskinizdeki kitapların ve çizgi romanların kapakları ve ilk sayfaları.",
+      "p1t": "EPUB",
+      "p1d": "Kapak, başlık ve yazar, bir de kitabın ilk sayfaları.",
+      "p2t": "Çizgi roman arşivleri",
+      "p2d": "CBZ, CBR ve CB7 dosyaları kapaklarını gösterir, sayfaları tek tek çevirmenize izin verir.",
+      "p3t": "OpenDocument",
+      "p3d": "LibreOffice ve diğer uygulamalardan metin belgeleri, tablolar, sunumlar ve çizimler.",
+      "p4t": "MOBI, AZW3 ve FB2",
+      "p4d": "Kindle ve FictionBook dosyaları sonraki bir sürümde geliyor.",
+      "shot": "Quick Look'ta kapağını gösteren bir EPUB kitabı"
+    },
+    "diagrams": {
+      "title": "Diyagramlar",
+      "intro": "Diyagramlar, arkalarındaki kod ya da XML olarak değil, diyagram olarak çizilir.",
+      "p1t": "draw.io ve Excalidraw",
+      "p1d": "Diyagramlarınız ve eskizleriniz, çizdiğiniz gibi, sayfa sayfa.",
+      "p2t": "Graphviz ve Mermaid",
+      "p2d": "DOT grafikleri ve Mermaid şemaları önizlemenin içinde, ağ olmadan yerleştirilir ve çizilir.",
+      "p3t": "Lottie ve Rive",
+      "p3d": "Animasyonlar doğrudan önizlemede oynar.",
+      "p4t": "SVG ve SVGZ",
+      "p4d": "Sıkıştırılmış ya da sıkıştırılmamış vektör çizimler; boyutlarıyla ve saydam kısımların arkasında dama deseniyle.",
+      "shot": "Quick Look'ta bir draw.io diyagramı"
+    },
+    "text": {
+      "title": "Metin, klasörler ve gerisi",
+      "intro": "Finder'ın boş sayfa gibi gösterdiği geri kalan her şey: loglar, diff'ler, dotfile'lar, uzantısız dosyalar ve klasörler.",
+      "p1t": "Loglar ve diff'ler",
+      "p1d": "Loglar, yeni satırların olduğu sonlarından açılır. Diff ve patch dosyaları eklenen ve silinen satırları renkli gösterir.",
+      "p2t": "Uzantısız dosyalar",
+      "p2d": "Dockerfile, LICENSE, .gitignore ve uzantısız betikler: {app} içine bakar, metni metin olarak, ikili dosyaları hex dökümü olarak gösterir.",
+      "p3t": "Eski kodlamalar",
+      "p3d": "Windows Türkçe, Batı Avrupa ya da Mac Roman olarak kaydedilmiş metinler doğru okunur; bayt sırası işareti olmayan UTF-16 da.",
+      "p4t": "Klasörler ve gizli dosyalar",
+      "p4d": "Bir klasör içindekileri ve toplam boyutunu gösterir. Özel anahtarlar ve kimlik dosyaları tanınır ve asla gösterilmez.",
+      "shot": "Quick Look'ta içindekileri ve boyutunu listeleyen bir klasör"
+    }
+  },
+  "types": {
+    "type": "Tür",
+    "extensions": "Uzantılar ve adlar",
+    "wave": "Sürüm",
+    "when": {
+      "first": "1.0",
+      "later": "Sonra"
+    },
+    "tokens": {
+      "binary": "uzantısız ikili dosyalar",
+      "text": "uzantısız metin dosyaları",
+      "folder": "her klasör",
+      "code": "macOS'un kaynak kod ya da betik saydığı diğer her dosya"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Mermaid diyagramları",
+      "markdown-variants": "MDX, R Markdown ve Quarto",
+      "jupyter": "Jupyter not defterleri",
+      "latex": "LaTeX ve BibTeX",
+      "man": "man sayfaları",
+      "subtitles": "Altyazılar",
+      "rss-opml": "RSS, Atom ve OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX ve JSX",
+      "code-python": "Python",
+      "code-shell": "Shell betikleri",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C ve Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy ve C#",
+      "code-systems": "Go, Rust, Zig ve Dart",
+      "code-scripting": "PHP, Ruby, Lua ve Perl",
+      "code-css": "CSS, SCSS, Sass ve Less",
+      "code-vue-astro": "Vue, Svelte ve Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Godot sahneleri ve kaynakları",
+      "shaders": "Godot ve GPU şaderleri",
+      "code-hcl": "Terraform ve HCL",
+      "code-templates": "Şablon dilleri (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma ve Protobuf",
+      "code-longtail": "Diğer diller (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell ve başkaları)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Source map'ler",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf ve properties",
+      "xml": "XML",
+      "plist": "Property list'ler ve entitlement'lar",
+      "lockfiles": "Kilit dosyaları",
+      "env": ".env dosyaları (değerler gizli)",
+      "logs": "Log dosyaları",
+      "diff": "Diff ve patch dosyaları",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle ve CMake",
+      "dotfiles": "Dotfile'lar ve uzantısız metin",
+      "plain-text": "Düz metin (kodlama tanınır)",
+      "catch-all": "Tanınmayan ve ikili dosyalar",
+      "csv-tsv": "CSV, TSV ve diğer ayraçlı tablolar",
+      "localisation": "Yerelleştirme dosyaları",
+      "sqlite": "SQLite veritabanları",
+      "har-tfstate": "HAR ve Terraform state",
+      "3mf": "3MF projeleri",
+      "gcode": "G-code",
+      "bgcode": "Binary G-code ve UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ ve PLY",
+      "gltf": "glTF ve GLB",
+      "step": "STEP (özet)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "HP-GL çizici dosyaları",
+      "zip": "ZIP",
+      "tar": "tar ve sıkıştırılmış tar",
+      "compressed-single": "Tek dosya sıkıştırma (gzip, bzip2, xz, zstd, Brotli ve başkaları)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Geliştirici paketleri (wheel, gem, crate, VSIX ve başkaları)",
+      "apple-archives": "Apple arşivleri ve yazılım görüntüleri",
+      "pkg": "macOS kurulum paketleri",
+      "dmg": "Disk görüntüleri (DMG)",
+      "iso": "ISO ve ham disk görüntüleri",
+      "deb-rpm": "deb ve rpm paketleri",
+      "ipa": "iOS uygulamaları (IPA)",
+      "apk": "Android paketleri",
+      "mac-bundles": "macOS paketleri (uygulamalar, framework'ler, eklentiler)",
+      "xcarchive": "Xcode arşivleri",
+      "xcodeproj": "Xcode projeleri",
+      "binaries": "Mach-O, dSYM ve diğer ikili dosyalar",
+      "torrent": "Torrent dosyaları",
+      "profiles-vpn": "Yapılandırma profilleri ve VPN dosyaları",
+      "vm-bundles": "Sanal makine paketleri ve aygıtları",
+      "wasm": "WebAssembly",
+      "pkpass": "Wallet kartları",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP ve PSB",
+      "exr": "OpenEXR (DWA ve çok katmanlı)",
+      "eps": "EPS ve PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate ve Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign ve OmniGraffle",
+      "woff": "WOFF ve WOFF2 fontları",
+      "flac-ogg": "FLAC, Ogg ve Opus",
+      "midi": "MIDI",
+      "tracker": "Tracker modülleri",
+      "webm": "WebM ve Matroska ses",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF ve RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3 ve FB2",
+      "comics": "Çizgi roman arşivleri",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie ve Rive",
+      "secrets": "Özel anahtarlar ve kimlik dosyaları (asla gösterilmez)",
+      "folder": "Klasörler",
+      "mhtml": "MHTML web arşivleri",
+      "apple-dev-text": "Xcode metin dosyaları (xcconfig, module map, dosya listeleri)",
+      "build-names": "Adıyla tanınan diğer derleme dosyaları (PKGBUILD, Pipfile, Fastlane dosyaları ve başkaları)",
+      "chess-pgn": "Satranç oyunları (PGN)",
+      "code-generic": "macOS'un tanıdığı diğer kaynak kodlar ve betikler",
+      "code-system-languages": "macOS'un tanıdığı diller (Pascal, Ada, Fortran, NASM, AppleScript ve başkaları)",
+      "diagnostic-reports": "macOS tanı raporları (crash, hang, spin, panic)",
+      "docc": "DocC öğreticileri ve rehberleri",
+      "go-module-files": "Go modül dosyaları (.mod, .sum, .work)",
+      "jar-class": "Java arşivleri ve class dosyaları",
+      "lex-yacc": "Lex ve Yacc",
+      "playlists": "M3U ve HLS çalma listeleri"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Sürüm notları · {app}",
+    "title": "Sürüm notları",
+    "intro": "{app} uygulamasının her sürümünde neyin değiştiği.",
+    "release": "Sürüm {version}",
+    "releaseBody": "İlk herkese açık sürüm: aşağıdaki dosya çeşitleri için Quick Look önizlemeleri ve Finder küçük resimleri, Tanılama ve Dosya Dene bölümleri olan bir ayar uygulaması ve kendiliğinden kurulan güncellemeler.",
+    "count": "{count} çeşit dosya",
+    "notes": "Sürüm notları ve indirmeler GitHub'da"
+  },
+  "about": {
+    "pageTitle": "Hakkında · {app}",
+    "title": "{app} hakkında",
+    "intro": "{app}, Quick Look'u ve Finder küçük resimlerini geliştiricilerin, üreticilerin ve yazarların sakladığı dosyalar için çalıştıran küçük bir Mac uygulaması.",
+    "what": {
+      "t": "Nedir",
+      "d": "İçinde her dosya ailesi için bir Quick Look önizleme ve küçük resim uzantısı taşıyan bir ayar uygulaması. Uygulamada aileleri açıp kapatır, tema ve kod yazı boyutu seçer, bir dosyayı dener ve hangi türe hangi uzantının yanıt verdiğini görürsünüz."
+    },
+    "name": {
+      "t": "Ad",
+      "d": "<i>{app}</i>, hızlıca bakmak demek."
+    },
+    "privacy": {
+      "t": "Dosyalarınız sizde kalır",
+      "d": "Önizlemeler ağdan hiçbir şey yüklemez; uygulamanın kendisi yalnızca güncellemeleri denetler. Analitik yok, dosya yollarının ve içeriklerin kaydı yok. Her uzantı Apple'ın sandbox'ında çalışır; bir dosyanın içindeki hiçbir şey asla çalıştırılmaz."
+    },
+    "made": {
+      "t": "Kim yapıyor",
+      "d": "Yazılım geliştirici Halil Öncen, önce kendi dosyaları için yaptı: Markdown notları, Godot projeleri, 3D baskılar ve Kubernetes yapılandırmaları."
+    },
+    "licence": {
+      "t": "Lisans",
+      "d": "Kaynak kodu, aynı geliştiricinin başka bir uygulaması olan Zembil'den gelen dosyalar dahil, {licence} lisanslıdır. Başkalarına ait parçalar kendi izin verici lisanslarını korur. Hepsinin listesi uygulamanın Hakkında bölümündedir. Ad ve simge lisansın kapsamında değildir."
+    },
+    "more": "Gizlilik ve güvenlik ayrıntılarıyla",
+    "source": "GitHub'da kaynak kodu",
+    "trademarks": "Ad ve simge: marka notları"
+  },
+  "closing": {
+    "pitch": "Finder'ın gösteremediği her şey için Quick Look.",
+    "links": {
+      "label": "Diğer",
+      "guide": "Belgeler",
+      "types": "Dosya türleri",
+      "changelog": "Sürüm notları",
+      "about": "Hakkında",
+      "source": "Kaynak kodu"
+    },
+    "terms": "{licence} lisansıyla ücretsiz ve açık kaynak. Ad ve simge lisansın kapsamında değildir.",
+    "byline": "Yapan",
+    "upward": "Başa dön"
+  },
+  "notFound": {
+    "title": "Burada bakılacak bir şey yok",
+    "body": "Bu sayfa yok ya da taşındı.",
+    "home": "Ana sayfaya git",
+    "docs": "Belgeleri okuyun"
+  },
+  "guide": {
+    "title": "{app} belgeleri",
+    "pageTitle": "{title} – {app} kılavuzu",
+    "home": "Belgeler",
+    "pages": "Belgeler",
+    "menu": "Menü",
+    "find": "Ara",
+    "findLabel": "Belgelerde sayfa bul",
+    "findHint": "Kısayol: / tuşu",
+    "nothing": "Hiçbir sayfada “{query}” geçmiyor.",
+    "listed": "Bulunan sayfa: {count}",
+    "outline": "Bu sayfada",
+    "trail": "Bu sayfanın yeri",
+    "earlier": "Önceki",
+    "later": "Sonraki",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copyCode": "Bu kodu kopyala",
+    "note": "Not",
+    "tip": "İpucu",
+    "warning": "Uyarı",
+    "draft": "Taslak: bu sayfa henüz tamamlanmadı.",
+    "sections": {
+      "start": "Başlarken",
+      "files": "Dosya türleri",
+      "app": "Uygulama",
+      "help": "Yardım"
+    }
+  }
+}

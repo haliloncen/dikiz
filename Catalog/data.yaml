@@ -1,0 +1,148 @@
+# Catalog for family "data". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Imports for thumbnails, Unfold aliases dropped, extra extensions.
+#
+# Thumbnail routing: text types (csv-tsv, localisation) go to TextThumbnail, binary/JSON summary
+# cards (har-tfstate) to MediaThumbnail. HAR/tfstate imports deliberately conform to public.data only, never
+# public.json: Apple's TextThumbnail claims public.json and would draw raw cookies/secrets.
+family: data
+owner: data
+types:
+  - id: plist
+    name: "Property list ve entitlement"
+    wave: M2
+    extensions: [plist, entitlements, xcprivacy, bplist]
+    utis: [com.apple.property-list, com.apple.xml-property-list, com.apple.binary-property-list, com.apple.xcode.entitlements-property-list, com.apple.xcode.app-privacy-property-list, com.apple.dt.document.ascii-property-list]
+    dyn: [dyn.ah62d4rv4ge81a5dmsr4a, dyn.ah62d4rv4ge80n5xyrf4g23prqz1hk62, dyn.ah62d4rv4ge81u25usmy1q2pdte, dyn.ah62d4rv4ge80e6dqrf31k]
+    preview: DataPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: com.apple.xcode.entitlements-property-list
+        description: "Entitlements"
+        conforms_to: [com.apple.xml-property-list]
+        extensions: [entitlements]
+      - id: com.apple.xcode.app-privacy-property-list
+        description: "Privacy manifest"
+        conforms_to: [com.apple.xml-property-list]
+        extensions: [xcprivacy]
+      - id: com.apple.dt.document.ascii-property-list
+        description: "ASCII property list"
+        conforms_to: [com.apple.property-list, public.plain-text]
+        extensions: []
+    notes: "Tree (XML, binary, OpenStep) + source tab. NSKeyedArchiver archives are walked as raw plist, never unarchived. Thumbnail: the XML text (binary and OpenStep lists converted) with the source tab's mask (TextMasking), because Apple's text thumbnail showed API_TOKEN and DB_PASSWORD of a LaunchAgent (build 5, 2026-12-19). Apple's TextExtension claims com.apple.property-list exactly, so .plist may stay with Apple; entitlements and privacy manifests are subtypes. The Xcode ids are imported (Xcode is not on every Mac; its own export wins where it is). com.apple.dt.document.ascii-property-list has no filename-extension tag (UTType, macOS 27.3): the claim is dormant, no file has been shown to reach it."
+  - id: csv-tsv
+    name: "TSV ve diğer ayraçlı tablolar"
+    wave: M2
+    extensions: [tsv, tab, psv, csv]
+    utis: [public.tab-separated-values-text, public.comma-separated-values-text, public.utf8-tab-separated-values-text]
+    dyn: [dyn.ah62d4rv4ge81k650, dyn.ah62d4rv4ge81k2pc, dyn.ah62d4rv4ge81a650, dyn.ah62d4rv4ge80g650]
+    preview: DataPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.tab
+        description: "Tab-separated values"
+        conforms_to: [public.tab-separated-values-text]
+        extensions: [tab]
+      - id: works.halil.dikiz.psv
+        description: "Pipe-separated values"
+        conforms_to: [public.delimited-values-text]
+        extensions: [psv]
+    notes: "Delimiter (, ; tab |) and encoding (UTF-8, CP1254, ...) detection, header row, column types, first 5,000 rows with a band. Apple answers the .csv preview itself (Office generator) and claims the csv thumbnail type too. public.utf8-tab-separated-values-text has no filename-extension tag (UTType, macOS 27.3): the claim is dormant, no file has been shown to reach it."
+  - id: localisation
+    name: "Yerelleştirme"
+    wave: M2
+    extensions: [strings, stringsdict, xcstrings, po, xliff, xlf, arb]
+    utis: [com.apple.xcode.strings-text, com.apple.xcode.strings-dictionary, com.apple.xcode.xcstrings, org.oasis-open.xliff]
+    dyn: [dyn.ah62d4rv4ge81g7dwrf1gs62, dyn.ah62d4rv4ge81g7dwrf1gs65erfv1k, dyn.ah62d4rv4ge81u25xsv3gw5xhsq, dyn.ah62d4rv4ge81a52, dyn.ah62d4rv4ge81u5dmq3xa, dyn.ah62d4rv4ge81u5dg, dyn.ah62d4rv4ge80c6xc]
+    preview: DataPreview
+    thumbnail: TextThumbnail
+    imports:
+      # Same declarations as Xcode 27 (identical conformance), so Macs without Xcode get them too.
+      - id: com.apple.xcode.strings-text
+        description: "Localizable Strings"
+        conforms_to: [public.text]
+        extensions: [strings]
+      - id: com.apple.xcode.strings-dictionary
+        description: "Localizable Strings Dictionary"
+        conforms_to: [com.apple.property-list]
+        extensions: [stringsdict]
+      - id: com.apple.xcode.xcstrings
+        description: "Xcode String Catalog"
+        conforms_to: [public.json]
+        extensions: [xcstrings]
+      - id: org.oasis-open.xliff
+        description: "XML Localization Interchange"
+        conforms_to: [public.xml]
+        extensions: [xliff, xlf]
+      - id: works.halil.dikiz.po
+        description: "Gettext translation"
+        conforms_to: [public.plain-text]
+        extensions: [po]
+      - id: works.halil.dikiz.arb
+        description: "Application Resource Bundle"
+        conforms_to: [public.json]
+        extensions: [arb]
+    notes: ".pot is not claimed: it resolves to PowerPoint template (com.microsoft.powerpoint.pot)."
+  - id: sqlite
+    name: "SQLite"
+    wave: M3
+    extensions: [sqlite, sqlite3, db, db3, s3db, sl3]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81g6pqrf4gn, dyn.ah62d4rv4ge81g6pqrf4gnq2, dyn.ah62d4rv4ge80k2u, dyn.ah62d4rv4ge80k2vx, dyn.ah62d4rv4ge81gq5eqk, dyn.ah62d4rv4ge81g5bx]
+    preview: DataPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.sqlite
+        description: "SQLite database"
+        conforms_to: [public.database, public.data]
+        extensions: [sqlite, sqlite3, db3, s3db, sl3]
+      - id: works.halil.dikiz.db
+        description: "Database"
+        conforms_to: [public.database, public.data]
+        extensions: [db]
+    # Both ids stop macOS 27.3's thumbnail agent: it ignores them and every later claim of the appex.
+    thumbnail_exclude: [works.halil.dikiz.sqlite, works.halil.dikiz.db]
+    notes: "Opened read-only with immutable=1 (sandbox cannot see -wal/-shm). .db is generic: the 'SQLite format 3' magic is sniffed; anything else gets a card (preview) or a decline (thumbnail)."
+  - id: har-tfstate
+    name: "HAR ve Terraform state"
+    wave: M3
+    extensions: [har, tfstate]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80u2pw, dyn.ah62d4rv4ge81k3xxsvu1k3k]
+    preview: DataPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.har
+        description: "HTTP Archive"
+        conforms_to: [public.data]
+        extensions: [har]
+      - id: works.halil.dikiz.tfstate
+        description: "Terraform state"
+        conforms_to: [public.data]
+        extensions: [tfstate]
+    notes: "Cookies, auth headers, sensitive outputs and secret-looking values are masked."
+  - id: torrent
+    name: "Torrent"
+    wave: M3
+    extensions: [torrent]
+    utis: [org.bittorrent.torrent]
+    dyn: [dyn.ah62d4rv4ge81k55wsmw067a]
+    preview: DataPreview
+    thumbnail: null
+    imports:
+      - id: org.bittorrent.torrent
+        description: "BitTorrent file"
+        conforms_to: [public.data]
+        extensions: [torrent]
+        mime_types: [application/x-bittorrent]
+    notes: "Own bencode parser; v1, v2 and hybrid info hashes and magnet link; no network. org.bittorrent.torrent = id torrent clients export."
+  - id: profiles-vpn
+    name: "Yapılandırma profili ve VPN"
+    wave: M3
+    extensions: [mobileconfig, ovpn]
+    utis: [com.apple.mobileconfig]
+    dyn: [dyn.ah62d4rv4ge80455crf0gn25tr3xgw32, dyn.ah62d4rv4ge8087xur2]
+    preview: DataPreview
+    thumbnail: null
+    notes: "Signed profiles unwrapped with CMSDecoder (no trust evaluation, no network). Passwords, PSKs, PKCS#12 and VPN keys masked. WireGuard .conf belongs to the code catalog (conf); DataKit offers VPNPreview for it."

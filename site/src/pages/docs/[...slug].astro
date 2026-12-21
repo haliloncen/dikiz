@@ -1,0 +1,11 @@
+---
+// English docs at /docs/; src/pages/[lang]/docs/ is the same route for the other languages.
+import DocsPage from '../../components/docs/DocsPage.astro';
+import { docsRoutes } from '../../data/docs';
+import { wordingFor } from '../../i18n/t';
+import { defaultLocale } from '../../i18n/locales.mjs';
+
+export const getStaticPaths = () => docsRoutes([defaultLocale]);
+Astro.locals.wording = wordingFor({ lang: defaultLocale, kind: 'docs' });
+---
+<DocsPage {...Astro.props} />

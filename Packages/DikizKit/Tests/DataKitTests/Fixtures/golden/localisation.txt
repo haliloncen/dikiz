@@ -1,0 +1,56 @@
+## en.lproj/Localizable.strings
+format=strings source=- languages=en keys=5
+  en 80%
+window.title | - | en=Dikiz[translated] # Title of the main window
+greeting | - | en=Hello, %@![translated] # Single-line comment
+escapes | - | en=Tab	Quote" Newline
+ Unicode ç[translated]
+unquoted_key | - | en=Unquoted keys work[translated]
+empty | - | en=[untranslated]
+## tr.lproj/Localizable.strings
+format=strings source=- languages=tr keys=3
+  tr 66%
+window.title | - | tr=Dikiz[translated]
+greeting | - | tr=Merhaba, %@![translated]
+empty | - | tr=[untranslated]
+## Localizable.stringsdict
+format=stringsdict source=- languages=value keys=3
+  value 100%
+files.count | - | value=%#@files@[translated]
+files.count · files · one | - | value=%d file[translated]
+files.count · files · other | - | value=%d files[translated]
+## Localizable.xcstrings
+format=xcstrings source=en languages=de,tr keys=5
+  de 0%
+  tr 75%
+%lld items | one: %lld item · other: %lld items | de=-[-] | tr=other: %lld öğe[translated]
+Dikiz | Dikiz | de=-[-] | tr=-[-] (no-translate)
+Old key | Old key | de=-[-] | tr=Eski[stale]
+Settings | Settings | de=-[-] | tr=Ayarlar[translated]
+Welcome | Welcome | de=Willkommen[needs review] | tr=Hoş geldiniz[translated] # Greeting on the first screen
+## tr.po
+format=po source=- languages=tr keys=5
+  tr 60%
+Open file | Open file | tr=Dosya aç[translated] # Window title
+Save | Save | tr=Kaydet[needs review]
+menu · Quit | Quit | tr=[untranslated]
+One file | One file / %d files | tr=[0] %d dosya · [1] %d dosya[translated]
+multi line | multi line | tr=çok satırlı[translated]
+## Localizable.xliff
+format=xliff source=en languages=tr keys=4
+  tr 50%
+Localizable.strings · greeting | Hello, %@! | tr=Merhaba, %@![translated] # Shown on launch
+Localizable.strings · farewell | Goodbye | tr=Hoşça kal[needs review]
+Localizable.strings · untranslated | Not yet | tr=[untranslated]
+InfoPlist.strings · CFBundleDisplayName | Dikiz | tr=Dikiz[translated]
+## v2.xlf
+format=xliff source=en languages=de keys=2
+  de 50%
+title | Title | de=Titel[translated]
+body | Body  text | de=[untranslated]
+## app_tr.arb
+format=arb source=- languages=tr keys=3
+  tr 66%
+appTitle | - | tr=Dikiz[translated] # Application title
+empty | - | tr=[untranslated]
+itemCount | - | tr={count, plural, =0{öğe yok} other{{count} öğe}}[translated] # Number of items

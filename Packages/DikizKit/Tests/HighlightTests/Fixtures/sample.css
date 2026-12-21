@@ -1,0 +1,15 @@
+:root {
+  --accent: #0969da;
+  --danger: rgb(207, 34, 46);
+}
+
+.card:hover > .title {
+  color: var(--accent);
+  background: hsl(210, 60%, 95%);
+  border: 1px solid #d0d7de;
+  transition: transform 150ms ease-in;
+}
+
+@media (max-width: 600px) {
+  .card { padding: 4px; }
+}

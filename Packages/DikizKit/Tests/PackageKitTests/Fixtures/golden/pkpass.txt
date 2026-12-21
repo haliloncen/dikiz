@@ -1,0 +1,31 @@
+# Synthetic boarding pass
+Wallet pass · Dikiz Air · Boarding pass
+
+== Summary ==
+Style: Boarding pass
+Organisation: Dikiz Air
+Pass type: pass.works.halil.dikiz.demo
+Serial number: DKZ-0001
+Team: TESTTEAM01
+Relevant date: 2027-01-15T08:30+03:00
+Barcode: QR · DKZ-0001
+
+== Fields ==
+GATE: B12
+ISTANBUL: IST
+IZMIR: ADB
+PASSENGER: Test Traveller
+SEAT: 14C
+BOARDS: 08:05
+
+== Back of pass ==
+TERMS: Synthetic test data.
+
+== Images ==
+- icon.png
+- logo.png
+- strip.png
+
+== Signature ==
+Signed by: Dikiz Fixture Signer (TESTTEAM01)
+Signature check: signer as stated in the file, not verified

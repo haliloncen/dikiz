@@ -1,0 +1,4 @@
+/* RenderKit: zh-Hans. A missing key shows in English. */
+
+"Previewed by %@" = "预览由 %@ 提供";
+"%@ file" = "%@ 文件";

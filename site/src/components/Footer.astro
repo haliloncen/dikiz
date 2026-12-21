@@ -1,0 +1,39 @@
+---
+// Closes every page: the app and its one-line pitch, links to the secondary pages and to the source code on GitHub, the
+// licence terms and the author, and a button back up to the content.
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { guideHref } from '../data/docs';
+import { pageHref } from '../data/pages';
+import { licenceSlot, product } from '../config.mjs';
+
+const { phrase, lang } = Astro.locals.wording;
+const linkTargets = {
+  guide: guideHref(lang),
+  types: guideHref(lang, 'file-types'),
+  changelog: pageHref(lang, 'changelog/'),
+  about: pageHref(lang, 'about/'),
+  source: product.repo,
+};
+---
+<footer class="foot" aria-labelledby="foot-name">
+  <div class="wrap foot-slab card">
+    <div class="foot-app">
+      <img src="/img/icon.svg" width="44" height="44" alt="" loading="lazy" />
+      <div>
+        <p class="foot-name" id="foot-name">{product.name}</p>
+        <p class="foot-tagline"><T path="closing.pitch" /></p>
+      </div>
+    </div>
+    <div class="foot-side">
+      <nav class="foot-places" aria-label={phrase('closing.links.label')}>
+        {Object.entries(linkTargets).map(([name, href]) => <a href={href}><T path={`closing.links.${name}`} /></a>)}
+      </nav>
+      <a class="foot-up btn small ghost" href="#main"><Icon name="up" size={16} /><span><T path="closing.upward" /></span></a>
+    </div>
+    <div class="foot-small">
+      <p><T path="closing.terms" fill={licenceSlot} markup /></p>
+      <p><T path="closing.byline" /> <a href={product.authorSite} rel="author">{product.author}</a></p>
+    </div>
+  </div>
+</footer>

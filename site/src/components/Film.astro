@@ -1,0 +1,30 @@
+---
+// The product film, once there is one (src/data/video.ts), in the hero under the calls to action. A facade: our own
+// poster and a Play button, and not one request to YouTube until the click, which puts a youtube-nocookie.com player
+// in the poster's place (src/scripts/film.ts). Without scripts the button is a link to the film's page on YouTube.
+// Renders nothing while the film's id is ''.
+import { existsSync } from 'node:fs';
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { film, filmId, playerSrc, watchHref } from '../data/video';
+import { webpSize } from '../data/webp';
+
+const { phrase, lang, tag } = Astro.locals.wording;
+const id = filmId();
+// builds run in site/, so public/ is found from the working directory
+const posterFile = `${process.cwd()}/public${film.poster}`;
+if (id && !existsSync(posterFile)) throw new Error(`src/data/video.ts: the poster ${film.poster} is not in public/`);
+const [wide, high] = id ? webpSize(posterFile) : [0, 0];
+---
+{id && (
+  <figure class="film rise" data-film>
+    <div class="film-frame" data-player={playerSrc(id, tag)} data-title={phrase('film.frameTitle')}>
+      <img class="film-poster" src={film.poster} width={wide} height={high} alt="" loading="lazy" decoding="async" />
+      <a class="film-play" href={watchHref(id)} aria-label={phrase('film.playLabel')}>
+        <span class="film-button" aria-hidden="true"><Icon name="play" size={30} /></span>
+        <span class="film-label"><T path="film.play" />{film.length && <span class="film-length"> · {film.length}</span>}</span>
+      </a>
+    </div>
+    <figcaption class="film-note"><T path="film.note" />{lang !== film.spoken && <Fragment> <T path="film.english" /></Fragment>}</figcaption>
+  </figure>
+)}

@@ -1,0 +1,219 @@
+Dikiz
+Copyright 2026 Halil Öncen
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The files ported from Zembil (listed below) are under the same licence, as they are in
+Zembil; its text is also in LICENSES/Apache-2.0.txt.
+
+The name "Dikiz", the app icon and the artwork of Dikiz are not licensed under the Apache
+License; the source code that draws the icon is. See TRADEMARKS.md.
+
+Third-party software that Dikiz includes or links is listed below. The app carries the
+full licence texts in App/Sources/Resources/ThirdPartyNotices.json (made by
+`swift run dikiz-host-tool notices` in Packages/DikizKit, checked by its tests) and shows
+them in About.
+
+------------------------------------------------------------------------------------------
+Code ported from Zembil
+------------------------------------------------------------------------------------------
+
+Dikiz's settings window (its glass controls, window, sidebar and their tests), the glass
+rim and lens of the preview extensions' floating controls and the updater's interface are
+ported from Zembil:
+
+  Zembil 1.0.0, https://github.com/haliloncen/zembil (tag v1.0.0, commit 49c2fe8)
+  Copyright 2026 Halil Öncen
+  Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+
+The ported files below stay under the Apache License, Version 2.0. Each one names its
+Zembil source in its header and says that it was changed for Dikiz. The name "Zembil", its
+app icon and its mascot characters are not part of this port (Zembil's TRADEMARKS.md).
+
+Zembil's NOTICE, in the part that applies to these files:
+
+  Copyright 2026 Halil Öncen
+  This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Ported files (Dikiz path  <-  Zembil path, both from the repository root):
+
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/Look.swift
+      <- preview/Sources/SettingsKit/Look.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/Contrast.swift
+      <- preview/Sources/SettingsKit/Model/Contrast.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/SurfaceState.swift
+      <- preview/Sources/SettingsKit/SurfaceState.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/Animated.swift
+      <- preview/Sources/SettingsKit/Controls/Animated.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/GlassButton.swift
+      <- preview/Sources/SettingsKit/Controls/ChoiceSurface.swift (GlassButton, DisclosureCapsule)
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/GlassPopUp.swift
+      <- preview/Sources/SettingsKit/Controls/GlassPopUp.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/GlassSlider.swift
+      <- preview/Sources/SettingsKit/Controls/GlassSlider.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/StackedSliderRow.swift
+      <- preview/Sources/SettingsKit/Window/WideSections.swift (StackedSliderRow)
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/GlassToggle.swift
+      <- preview/Sources/SettingsKit/Controls/GlassToggle.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/LensSegments.swift
+      <- preview/Sources/SettingsKit/Controls/LensSegments.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/PointerSurface.swift
+      <- preview/Sources/SettingsKit/Controls/PointerSurface.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/ValueField.swift
+      <- preview/Sources/SettingsKit/Controls/ValueField.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/SliderScale.swift
+      <- preview/Sources/SettingsKit/Model/SliderScale.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/NumberEntry.swift
+      <- preview/Sources/SettingsKit/Model/NumberEntry.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/FirstControl.swift
+      <- preview/Sources/SettingsKit/Window/WideGeneralSection.swift (VerticalAlignment.firstControl)
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/KeyOrder.swift
+      <- preview/Sources/SettingsKit/Window/AccountCardsSlot.swift (SettingsKeyBlock),
+         preview/Sources/AccountViewKit/Controls.swift (KeyboardFocus)
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/NumberRow.swift
+      <- preview/Sources/PanelKit/NumberRow.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Kit/DropRim.swift
+      <- preview/Sources/SettingsKit/Transfer/TransferFoot.swift (DropRim)
+  Packages/DikizKit/Sources/DikizHost/Chrome/Window/SettingsWindowSection.swift
+      <- preview/Sources/SettingsKit/Window/SettingsWindowSection.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Window/SettingsWindowController.swift
+      <- preview/Sources/SettingsKit/Window/SettingsWindowController.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Window/SettingsWindowView.swift
+      <- preview/Sources/SettingsKit/Window/SettingsWindowView.swift
+  Packages/DikizKit/Sources/DikizHost/Chrome/Window/SettingsWindowRoot.swift
+      <- preview/Sources/SettingsKit/Window/SettingsWindowRoot.swift
+  Packages/DikizKit/Sources/RenderKit/Chrome/GlassRim.swift
+      <- preview/Sources/SettingsKit/Look.swift (Rim),
+         preview/Sources/SettingsKit/Controls/Animated.swift (GlassDrop)
+  Packages/DikizKit/Sources/dikiz-host-tool/WindowShot.swift
+      <- preview/Sources/settings-demo/WindowDemo.swift (the picture composition)
+  Packages/DikizKit/Sources/DikizHost/Updates/Updater.swift
+      <- preview/Sources/UpdateKit/Updater.swift (the protocol, DisabledUpdater, FakeUpdater),
+         preview/Sources/UpdateKit/UpdateConfiguration.swift (UpdateMode)
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsWindowTests.swift
+      <- preview/Tests/SettingsKitTests/SettingsWindowTests.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsWindowLayoutTests.swift
+      <- preview/Tests/SettingsKitTests/SettingsWindowSectionsTests.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsPopUpTests.swift
+      <- preview/Tests/SettingsKitTests/SettingsPopUpTests.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsEscapeTests.swift
+      <- preview/Tests/SettingsKitTests/SettingsEscapeTests.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsSegmentTests.swift
+      <- preview/Tests/SettingsKitTests/SettingsSegmentTests.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsMathTests.swift
+      <- preview/Tests/SettingsKitTests/SettingsMathTests.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsWindowScrollers.swift
+      <- preview/Tests/SettingsKitTests/SettingsWindowScrollers.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/SettingsLanguageTrait.swift
+      <- preview/Tests/SettingsKitTests/SettingsLanguageTrait.swift
+  Packages/DikizKit/Tests/DikizHostTests/Window/WindowTestSupport.swift
+      <- preview/Tests/SettingsKitTests/SettingsWindowTests.swift (window, key),
+         preview/Tests/SettingsKitTests/SettingsWindowSectionsTests.swift (settle, measure),
+         preview/Tests/SettingsKitTests/SettingsWindowSectionsBTests.swift (paneControls)
+
+This list is kept exact by DikizHostTests (noticeListsEveryPortedFile): a file with the
+"Ported from Zembil" header that is missing here, or a file named here without that header,
+fails the test.
+
+Outside the package, with the same header:
+
+  scripts/l10n-scan.py
+      <- preview/scripts/l10n-scan.py
+
+Ideas taken from Zembil's tests and written anew for Dikiz, under the same licence: the
+twenty-language fit sweep (Tests/DikizHostTests/Window/SettingsLanguageFitTests.swift in
+the package, after Zembil's "<section>FitsTheFirstSize(language:)" tests).
+
+------------------------------------------------------------------------------------------
+Third-party software
+------------------------------------------------------------------------------------------
+
+Versions are those pinned in Packages/DikizKit/Package.resolved, or named next to the
+vendored files. The full licence texts are in ThirdPartyNotices.json (above) and next to the
+vendored files named here.
+
+swift-cmark (cmark-gfm), Markdown parsing
+    https://github.com/swiftlang/swift-cmark, 0.9.0
+    Copyright (c) 2014, John MacFarlane, and others
+    BSD 2-Clause License, with parts under the MIT License
+
+SwiftHighlight, syntax colours of code previews
+    https://github.com/CreatureSurvive/SwiftHighlight, 1.0.0
+    Copyright (c) 2026 CreatureSurvive
+    MIT License
+
+Yams, YAML parsing (the catalog tools and YAML front matter)
+    https://github.com/jpsim/Yams, 6.4.1
+    Copyright (c) 2016 JP Simard
+    MIT License
+  libyaml, inside Yams, 0.2.7
+    Copyright (c) 2017-2020 Ingy döt Net, Copyright (c) 2006-2016 Kirill Simonov
+    MIT License (Packages/DikizKit/Sources/dikiz-host-tool/ThirdParty/libyaml.txt)
+
+zstd, Zstandard archives and binary G-code
+    https://github.com/facebook/zstd, 1.6.0
+    Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+    BSD 3-Clause License (zstd is dual-licensed BSD or GPLv2; Dikiz uses it under the BSD
+    licence)
+  libdivsufsort-lite, inside zstd
+    Copyright (c) 2003-2008 Yuta Mori. All rights reserved.
+    MIT License (Packages/DikizKit/Sources/dikiz-host-tool/ThirdParty/divsufsort.txt)
+
+Lottie, Lottie animation previews
+    https://github.com/airbnb/lottie-ios, 4.6.1
+    Copyright 2018 Airbnb, Inc.
+    Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+  EpoxyCore, inside lottie-ios, 0.11.0
+    Copyright 2016-2023 Airbnb, Inc.
+    Apache License, Version 2.0
+    (Packages/DikizKit/Sources/dikiz-host-tool/ThirdParty/EpoxyCore.txt)
+  LRUCache, inside lottie-ios, 1.0.4
+    Copyright (c) 2021 Nick Lockwood
+    MIT License (Packages/DikizKit/Sources/dikiz-host-tool/ThirdParty/LRUCache.txt)
+  ZIPFoundation, inside lottie-ios, 0.9.20
+    Copyright (c) 2017-2025 Thomas Zoechling and the ZIP Foundation project authors
+    MIT License (Packages/DikizKit/Sources/dikiz-host-tool/ThirdParty/ZIPFoundation.txt)
+
+OpenEXRCore (COpenEXR), OpenEXR images
+    https://github.com/AcademySoftwareFoundation/openexr, v3.3.17, vendored C sources
+    Copyright (c) Contributors to the OpenEXR Project. All rights reserved.
+    BSD 3-Clause License (Packages/DikizKit/Sources/COpenEXR/LICENSE.md; what was added
+    for Dikiz: Packages/DikizKit/Sources/COpenEXR/README.md)
+
+libarchive, 7-Zip and RAR archives
+    https://www.libarchive.org
+    Copyright Tim Kientzle and the libarchive contributors
+    BSD 2-Clause License, some files CC0 1.0
+    (Packages/DikizKit/Sources/ContainerCoreC/LICENSE-libarchive.txt). Dikiz carries only
+    its two public headers and links the libarchive that macOS provides.
+
+KaTeX, maths in Markdown previews
+    https://katex.org, 0.19.1, vendored as katex.min.js
+    Copyright (c) 2013-2020 Khan Academy and other contributors
+    MIT License (Packages/DikizKit/Sources/MarkdownCore/Resources/katex.LICENSE.txt)
+
+Mermaid, diagrams in Markdown previews
+    https://mermaid.js.org, 13.0.0, vendored as mermaid.min.js
+    Copyright (c) 2014 - 2026 Knut Sveidqvist
+    MIT License (Packages/DikizKit/Sources/MarkdownCore/Resources/mermaid.LICENSE.txt);
+    the code it bundles is under the BSD 3-Clause, ISC and MIT licences
+    (Packages/DikizKit/Sources/MarkdownCore/Resources/mermaid.THIRD_PARTY_NOTICES.txt)
+
+Sparkle, the updater (Sparkle.framework is embedded in the app)
+    https://github.com/sparkle-project/Sparkle, 2.11.0 (pinned exactly in project.yml)
+    Copyright (c) 2006-2013 Andy Matuschak, (c) 2009-2013 Elgato Systems GmbH,
+    (c) 2011-2014 Kornel Lesiński, (c) 2015-2017 Mayur Pawashe, (c) 2014 C.W. Betts,
+    (c) 2014 Petroules Corporation, (c) 2014 Big Nerd Ranch
+    MIT License, with the external licences of the code Sparkle includes: bsdiff 4.3
+    (Colin Percival, BSD 2-Clause), sais-lite (Yuta Mori, MIT), ed25519 (Orson Peters,
+    zlib) and SUSignatureVerifier (Mark Hamlin, BSD 2-Clause); together
+    BSD-2-Clause AND MIT AND Zlib
+    (Packages/DikizKit/Sources/dikiz-host-tool/ThirdParty/Sparkle.txt)
+
+------------------------------------------------------------------------------------------
+The website (site/)
+------------------------------------------------------------------------------------------
+
+The website is built with Astro (MIT License) and the npm packages in
+site/package-lock.json; they run only during the build. The published site (site/dist)
+holds only this project's own HTML, CSS, TypeScript-built JavaScript and pictures, and
+loads nothing from another server. See site/README.md.

@@ -1,0 +1,13 @@
+language: haskell
+chips: Haskell | 10 lines
+---
+storage.type«module» entity.name.type«Main» keyword.control«where»
+
+storage.type«import» storage.type«qualified» entity.name.type«Data» entity.name.type«Map» storage.type«as» entity.name.type«M»
+
+comment.line«-- | Word count.»
+keyword.operator«::» entity.name.type«String» keyword.operator«->» entity.name.type«M» entity.name.type«Map» entity.name.type«String» entity.name.type«Int»
+support.function«foldr» keyword.operator«\» keyword.operator«->» entity.name.type«M» support.function«insertWith» constant.numeric«1» entity.name.type«M» variable.other.property«empty»
+
+keyword.operator«::» support.function«IO»
+support.function«print» string«"a"» string«"b"» string«"a"»

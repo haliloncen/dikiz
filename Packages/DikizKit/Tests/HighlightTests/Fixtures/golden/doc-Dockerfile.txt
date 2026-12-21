@@ -1,0 +1,11 @@
+language: dockerfile
+chips: Dockerfile | 8 lines
+---
+comment.line«# Synthetic image»
+keyword«FROM» constant.numeric«22» keyword«AS»
+keyword«WORKDIR»
+keyword«COPY»
+keyword«RUN» entity.other.attribute-name«--omit»
+keyword«COPY»
+keyword«EXPOSE» constant.numeric«3000»
+keyword«CMD» string«"node"» string«"server.js"»

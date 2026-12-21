@@ -1,0 +1,12 @@
+# dikiz.o
+Mach-O binary · object · arm64 · 512 B
+
+== Summary ==
+File type: object
+Architectures: arm64
+Platform: macOS
+Minimum OS: 27.3 (SDK 27.3)
+Load commands: 4
+
+== Segments ==
+- (unnamed) 40 B

@@ -1,0 +1,21 @@
+kind=zip format=ZIP depth=0
+files=7 total=814 packed=292
+comment=Dikiz test archive
+- project [directory] method=stored mode=644 date=2023-11-14 22:13
+- project/README.md [file] size=624 packed=92 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 624B «# Dikiz fixture⏎⏎Synthetic archi»
+- project/src [directory] method=stored mode=644 date=2023-11-14 22:13
+- project/src/main.swift [file] size=43 packed=45 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 43B «import Foundation⏎⏎print("merhab»
+- project/src/Türkçe çıktı.txt [file] size=18 packed=20 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 18B «şeğer İstanbul⏎»
+- project/assets [directory] method=stored mode=644 date=2023-11-14 22:13
+- project/assets/logo.png [file] size=88 packed=88 method=stored mode=644 date=2023-11-14 22:13
+    image 24x24
+- project/bin/run.sh [file] size=18 packed=20 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 18B «#!/bin/sh⏎echo hi⏎»
+- __MACOSX [directory] method=stored mode=644 date=2023-11-14 22:13
+- __MACOSX/project/._README.md [file] size=15 packed=17 method=deflate mode=644 date=2023-11-14 22:13
+    binary 15B 00000000  00 05 16 07 61 70 70 6c 65 64 6f 75 62 6c 65   
+- project/.DS_Store [file] size=8 packed=10 method=deflate mode=644 date=2023-11-14 22:13
+    binary 8B 00000000  00 00 00 01 42 75 64 31                        

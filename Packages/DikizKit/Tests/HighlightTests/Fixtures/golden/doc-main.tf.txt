@@ -1,0 +1,21 @@
+language: hcl
+chips: HCL | 18 lines
+---
+comment.line«# Synthetic Terraform.»
+storage.type«variable» string«"region"»
+support.type.property-name«type» keyword.operator«=»
+support.type.property-name«default» keyword.operator«=» string«"eu-west-1"»
+
+
+storage.type«resource» string«"aws_instance"» string«"web"»
+support.type.property-name«count» keyword.operator«=» constant.numeric«2»
+support.type.property-name«ami» keyword.operator«=» string«"ami-synthetic"»
+support.type.property-name«instance_type» keyword.operator«=» string«"t3.micro"»
+support.type.property-name«tags» keyword.operator«=»
+support.type.property-name«Name» keyword.operator«=» string«"web-» punctuation.section.embedded«${» variable.language«count» variable.other.property«index» punctuation.section.embedded«}» string«"»
+
+
+
+storage.type«output» string«"ids"»
+support.type.property-name«value» keyword.operator«=» keyword.control«for» keyword.control«in» variable.other.property«web» keyword.operator«:» variable.other.property«id»
+

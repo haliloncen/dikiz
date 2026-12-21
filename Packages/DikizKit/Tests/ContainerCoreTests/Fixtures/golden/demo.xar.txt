@@ -1,0 +1,13 @@
+kind=xar format=xar depth=0
+files=2 total=29 packed=45
+summary xar archive
+  Signature: Not signed
+  Created: 2023-11-14T22:13:20
+  Checksum: sha1
+  Files: 2
+- Demo [directory] mode=755 date=2023-11-14 22:13
+- Demo/Sub [directory] mode=755 date=2023-11-14 22:13
+- Demo/Sub/data.json [file] size=9 packed=17 method=gzip mode=644 date=2023-11-14 22:13
+    text UTF-8 9B «{"a": 1}⏎»
+- Demo/hello.txt [file] size=20 packed=28 method=gzip mode=644 date=2023-11-14 22:13
+    text UTF-8 20B «hello apple archive⏎»

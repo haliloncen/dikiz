@@ -1,0 +1,15 @@
+sample
+InDesign markup (IDML)
+Size: 2 KB
+Spreads: 1
+Pages: 2
+Stories: 2
+Fonts: 2
+[Fonts]
+Minion Pro
+Myriad Pro
+---
+## Spring catalogue
+Fresh designs for the season & more.
+Second story text.
+Photo: synthetic

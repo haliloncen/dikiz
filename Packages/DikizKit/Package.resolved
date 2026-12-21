@@ -1,0 +1,51 @@
+{
+  "originHash" : "9ab91536db6be19b77a11a399e9971594ffec976edb628feb28c454c87f526b2",
+  "pins" : [
+    {
+      "identity" : "lottie-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/airbnb/lottie-ios.git",
+      "state" : {
+        "revision" : "f4db77d7feacba0c2360b84a40c38a6ce8ff399d",
+        "version" : "4.6.1"
+      }
+    },
+    {
+      "identity" : "swift-cmark",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-cmark.git",
+      "state" : {
+        "revision" : "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "version" : "0.9.0"
+      }
+    },
+    {
+      "identity" : "swifthighlight",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/CreatureSurvive/SwiftHighlight.git",
+      "state" : {
+        "revision" : "6e405acc136ab9ee0f6584d28d73cb62a30ee246",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "yams",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpsim/Yams.git",
+      "state" : {
+        "revision" : "ec58c1dfc0eed69642d2a68458449e72edcdcabf",
+        "version" : "6.4.1"
+      }
+    },
+    {
+      "identity" : "zstd",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/facebook/zstd.git",
+      "state" : {
+        "revision" : "916e8e70b33317d469a41ee837e47317807815c8",
+        "version" : "1.6.0"
+      }
+    }
+  ],
+  "version" : 3
+}

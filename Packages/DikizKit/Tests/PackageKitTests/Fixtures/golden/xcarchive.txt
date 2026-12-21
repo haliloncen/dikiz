@@ -1,0 +1,41 @@
+# Demo
+Xcode archive · 1.4.2 (142) · works.halil.dikiz.demo
+
+== Summary ==
+Scheme: Demo
+Created: 2026-12-19 10:30 UTC
+Bundle ID: works.halil.dikiz.demo
+Version: 1.4.2 (142)
+Architectures: arm64, x86_64
+Signing identity: Apple Development: Fixture Person (TESTTEAM01)
+Team: TESTTEAM01
+Format: ArchiveVersion 2
+Comment: Synthetic archive for tests
+
+== Application: Signature ==
+Identifier: works.halil.dikiz.demo
+Signed by: Ad-hoc signature
+Hardened runtime: yes
+Format: app bundle with Mach-O universal (x86_64 arm64)
+Notarization ticket: not stapled
+Signature check: seal valid (contents not re-hashed)
+
+== Application: Entitlements ==
+- com.apple.security.app-sandbox = true
+- com.apple.security.files.user-selected.read-only = true
+- com.apple.security.network.client = true
+
+== Application: Embedded extensions ==
+- DemoWidget.appex
+
+== Application: Embedded frameworks ==
+- DikizCore.framework
+
+== Application: Privacy usage strings ==
+- Camera: Synthetic usage string.
+
+== Application: Linked libraries ==
+- /usr/lib/libSystem.B.dylib
+
+== Debug symbols ==
+- Demo.app.dSYM  x86_64 A6312C7E-15FF-3BF1-BB79-343ADBEF04D3, arm64 10F96722-B9DE-31DF-8845-102858DC2BF0

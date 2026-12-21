@@ -1,0 +1,1256 @@
+# Literals reviewed and kept in English on purpose (scripts/l10n-scan.py): technical detail, names, ids.
+# file<TAB>literal ({…} stands for an interpolation). Regenerate with --write-reviewed after reading the list.
+Packages/DikizKit/Sources/AppexSupport/DikizThumbnailProvider.swift	not handled
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	Apple Archive
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	CBZ (ZIP)
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	CRX (ZIP)
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	Cr24
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	Debian
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	Debian ({…})
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	IPSW (ZIP)
+Packages/DikizKit/Sources/ContainerCore/ArchiveDocument.swift	nested Apple Archive
+Packages/DikizKit/Sources/ContainerCore/ArchiveModel.swift	⟨U+%04X⟩
+Packages/DikizKit/Sources/ContainerCore/ArchiveThumbnails.swift	Helvetica
+Packages/DikizKit/Sources/ContainerCore/ArchiveThumbnails.swift	Helvetica-Bold
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	7-Zip
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	Apple Archive
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	Apple Archive compression
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	Apple Archive header
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	cannot open Apple Archive
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	local header
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	open failed
+Packages/DikizKit/Sources/ContainerCore/Backends.swift	zip method {…}
+Packages/DikizKit/Sources/ContainerCore/ByteSource.swift	budget exceeded
+Packages/DikizKit/Sources/ContainerCore/ByteSource.swift	cannot open file (errno {…})
+Packages/DikizKit/Sources/ContainerCore/ByteSource.swift	not a regular file
+Packages/DikizKit/Sources/ContainerCore/ByteSource.swift	too large ({…} bytes)
+Packages/DikizKit/Sources/ContainerCore/ByteSource.swift	truncated data
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	Brotli
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	Zstandard
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	bzip2 data
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	bzip2 init
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	compress (.Z)
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	compressed data
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	decoder init
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	deflate data
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	gzip checksum
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	gzip header
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 block size
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 block too big
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 frame version
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 legacy block
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 literal length
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 literals
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 magic
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 match length
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 match offset
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 offset
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	lz4 output too big
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	open failed
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	raw header
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	zlib init
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	zstd data
+Packages/DikizKit/Sources/ContainerCore/Codecs.swift	zstd init
+Packages/DikizKit/Sources/ContainerCore/ComicBook.swift	Year
+Packages/DikizKit/Sources/ContainerCore/L10n.swift	yyyy-MM-dd HH:mm
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	BuildManifest.plist
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Bundle-SymbolicName
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Classes
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Created-By
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Home-page
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Id
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Identity
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Implementation-Title
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Implementation-Vendor
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Implementation-Version
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Main-Class
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Requires-Python
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	Restore.plist
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	VS Code 
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	WEB-INF/web.xml
+Packages/DikizKit/Sources/ContainerCore/Manifests.swift	android:versionName
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	GNU.sparse.major
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	GNU.sparse.realsize
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	ar header
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	ar size
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	cpio header
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	cpio name
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	not a cpio archive
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	not a tar archive
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	not an ar archive
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	sparse file
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	sparse map
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	tar header
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	tar long name
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	tar pax header
+Packages/DikizKit/Sources/ContainerCore/StreamFormats.swift	tar size
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	Installed-Size
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	not a deb
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	not a xar archive
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	not an RPM
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	rpm header magic
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	rpm header size
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	rpm payload {…}
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	xar header
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	xar toc
+Packages/DikizKit/Sources/ContainerCore/XarRpmDeb.swift	xar toc xml
+Packages/DikizKit/Sources/ContainerCore/ZipArchive.swift	central directory
+Packages/DikizKit/Sources/ContainerCore/ZipArchive.swift	local header
+Packages/DikizKit/Sources/ContainerCore/ZipArchive.swift	stored size
+Packages/DikizKit/Sources/ContainerCore/ZipArchive.swift	zip lzma header
+Packages/DikizKit/Sources/ContainerCore/ZipArchive.swift	zip64 eocd
+Packages/DikizKit/Sources/Core/Appex.swift	Preview
+Packages/DikizKit/Sources/Core/Appex.swift	Print3DPreview
+Packages/DikizKit/Sources/Core/Appex.swift	Print3DThumbnail
+Packages/DikizKit/Sources/Core/Appex.swift	Thumbnails
+Packages/DikizKit/Sources/Core/Brand.swift	3XSUL2TZW6.works.halil.dikiz
+Packages/DikizKit/Sources/Core/Brand.swift	Dikiz
+Packages/DikizKit/Sources/Core/DikizError.swift	{…} is disabled in settings
+Packages/DikizKit/Sources/Core/FileReading.swift	file too large ({…} bytes)
+Packages/DikizKit/Sources/Core/FileReading.swift	not a regular file
+Packages/DikizKit/Sources/Core/Localization.swift	0123456789$.-+ #'lhqLztj
+Packages/DikizKit/Sources/Core/Localization.swift	@dDiuUxXoOfFeEgGcCsSpaA
+Packages/DikizKit/Sources/Core/Localization.swift	pt-BR
+Packages/DikizKit/Sources/Core/Localization.swift	zh-Hans
+Packages/DikizKit/Sources/Core/Localization.swift	zh-Hant
+Packages/DikizKit/Sources/DataKit/DataPreview.swift	SQLite format 3
+Packages/DikizKit/Sources/DataKit/DataPreview.swift	property list
+Packages/DikizKit/Sources/DataKit/DataThumbnails.swift	Helvetica
+Packages/DikizKit/Sources/DataKit/DataThumbnails.swift	Helvetica-Bold
+Packages/DikizKit/Sources/DataKit/DataThumbnails.swift	Menlo-Bold
+Packages/DikizKit/Sources/DataKit/DataThumbnails.swift	Menlo-Regular
+Packages/DikizKit/Sources/DataKit/DataThumbnails.swift	Terraform {…}
+Packages/DikizKit/Sources/DataKit/Parsers/ConfigProfile.swift	Endpoint
+Packages/DikizKit/Sources/DataKit/Parsers/ConfigProfile.swift	IKEv2
+Packages/DikizKit/Sources/DataKit/Parsers/ConfigProfile.swift	no content
+Packages/DikizKit/Sources/DataKit/Parsers/ConfigProfile.swift	signed profile could not be decoded: {…}
+Packages/DikizKit/Sources/DataKit/Parsers/ConfigProfile.swift	top level is not a dictionary
+Packages/DikizKit/Sources/DataKit/Parsers/Delimited.swift	binary content
+Packages/DikizKit/Sources/DataKit/Parsers/Delimited.swift	empty file
+Packages/DikizKit/Sources/DataKit/Parsers/HARReader.swift	not a HAR file (no \"log\" object)
+Packages/DikizKit/Sources/DataKit/Parsers/HARReader.swift	not a JSON object
+Packages/DikizKit/Sources/DataKit/Parsers/HARReader.swift	not a Terraform state (no version/resources)
+Packages/DikizKit/Sources/DataKit/Parsers/HARReader.swift	not valid JSON
+Packages/DikizKit/Sources/DataKit/Parsers/HARReader.swift	too large ({…} bytes)
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	 (no-translate)
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	XML error
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	XML error: {…}
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	binary content
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	binary strings file is not a dictionary
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	expected ';' on line {…}
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	not a JSON object
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	not a property-list dictionary
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	unexpected character on line {…}
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	unexpected end
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	unknown format
+Packages/DikizKit/Sources/DataKit/Parsers/Localisation.swift	unterminated string
+Packages/DikizKit/Sources/DataKit/Parsers/PlistTree.swift	Binary
+Packages/DikizKit/Sources/DataKit/Parsers/PlistTree.swift	binary plist · 
+Packages/DikizKit/Sources/DataKit/Parsers/PlistTree.swift	no dictionary or array
+Packages/DikizKit/Sources/DataKit/Parsers/PlistTree.swift	not a property list: {…}
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	0x%08X
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	Fossil
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	GeoPackage 1.0
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	PRAGMA table_info({…})
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	PRAGMA trusted_schema=OFF; PRAGMA query_only=ON; PRAGMA cell_size_check=ON;
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	SELECT * FROM {…} LIMIT {…}
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	SELECT count(*) FROM {…}
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	SELECT tbl, stat FROM sqlite_stat1
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	SELECT type, name, tbl_name, sql FROM sqlite_schema ORDER BY type, name
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	SQLite format 3
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	not an SQLite database
+Packages/DikizKit/Sources/DataKit/Parsers/SQLiteReader.swift	statement is not read-only
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	created by
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	creation date
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	dictionary key
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	file tree
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	integer (overflow)
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	invalid {…} at byte {…}
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	meta version
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	nesting too deep
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	no info dictionary
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	not a torrent: {…}
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	piece length
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	string length
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	too many values
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	unexpected end of data
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	v1 + v2 (hybrid)
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	xt=urn:btih:{…}
+Packages/DikizKit/Sources/DataKit/Parsers/Torrent.swift	xt=urn:btmh:1220{…}
+Packages/DikizKit/Sources/DataKit/Support/Format.swift	%.0f ms
+Packages/DikizKit/Sources/DataKit/Support/Format.swift	yyyy-MM-dd HH:mm:ss 'UTC'
+Packages/DikizKit/Sources/DataKit/Support/Masking.swift	PuTTY-User-Key-File
+Packages/DikizKit/Sources/DataKit/Support/SafeJSON.swift	nested deeper than {…} levels
+Packages/DikizKit/Sources/DataKit/Support/SafeJSON.swift	unreadable text encoding
+Packages/DikizKit/Sources/DataKit/Views/DataViews.swift	Terraform {…}
+Packages/DikizKit/Sources/DesignKit/Formats/AdobeFormats.swift	Data.plist
+Packages/DikizKit/Sources/DesignKit/Formats/AdobeFormats.swift	META-INF/metadata.xml
+Packages/DikizKit/Sources/DesignKit/Formats/AdobeFormats.swift	QuickLook/Preview.pdf
+Packages/DikizKit/Sources/DesignKit/Formats/AdobeFormats.swift	QuickLook/Thumbnail.tiff
+Packages/DikizKit/Sources/DesignKit/Formats/AdobeFormats.swift	Resources/Fonts.xml
+Packages/DikizKit/Sources/DesignKit/Formats/Aseprite.swift	#%02X%02X%02X
+Packages/DikizKit/Sources/DesignKit/Formats/Aseprite.swift	Grayscale
+Packages/DikizKit/Sources/DesignKit/Formats/Aseprite.swift	Indexed
+Packages/DikizKit/Sources/DesignKit/Formats/DesignDocument.swift	%.1f s
+Packages/DikizKit/Sources/DesignKit/Formats/DesignDocument.swift	\n[image {…}x{…}{…}{…}]
+Packages/DikizKit/Sources/DesignKit/Formats/DesignDocument.swift	\n[pages {…}: 
+Packages/DikizKit/Sources/DesignKit/Formats/DesignReader.swift	META-INF/metadata.xml
+Packages/DikizKit/Sources/DesignKit/Formats/ZipDesignFormats.swift	Document.archive
+Packages/DikizKit/Sources/DesignKit/Formats/ZipDesignFormats.swift	QuickLook/Thumbnail.jpg
+Packages/DikizKit/Sources/DesignKit/Formats/ZipDesignFormats.swift	Sketch {…}
+Packages/DikizKit/Sources/DesignKit/Formats/ZipDesignFormats.swift	Thumbnails/thumbnail.jpg
+Packages/DikizKit/Sources/DesignKit/Support/BinaryPlist.swift	NS.objects
+Packages/DikizKit/Sources/DesignKit/Support/BinaryPlist.swift	NS.string
+Packages/DikizKit/Sources/DesignKit/Support/DocBlocks.swift	[image unavailable{…}]
+Packages/DikizKit/Sources/DesignKit/Support/DocBlocks.swift	[image {…}x{…}{…}]
+Packages/DikizKit/Sources/DesignKit/Support/HTMLEntities.swift	Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lambda Mu Nu Xi Omicron Pi Rho
+Packages/DikizKit/Sources/DesignKit/Support/HTMLEntities.swift	Sigma Tau Upsilon Phi Chi Psi Omega
+Packages/DikizKit/Sources/DesignKit/Support/HTMLEntities.swift	alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigmaf sigma tau upsilon phi chi psi omega
+Packages/DikizKit/Sources/DesignKit/Support/L10n.swift	yyyy-MM-dd HH:mm
+Packages/DikizKit/Sources/DesignKit/Support/PackageReader.swift	cannot read {…}
+Packages/DikizKit/Sources/DesignKit/Support/PackageReader.swift	entry {…} too large ({…} bytes)
+Packages/DikizKit/Sources/DesignKit/Support/PackageReader.swift	missing entry {…}
+Packages/DikizKit/Sources/DesignKit/Support/PackageReader.swift	not a ZIP container
+Packages/DikizKit/Sources/DiagramKit/DiagramFormat.swift	Excalidraw
+Packages/DikizKit/Sources/DiagramKit/DiagramFormat.swift	Graphviz
+Packages/DikizKit/Sources/DiagramKit/DiagramFormat.swift	Lottie
+Packages/DikizKit/Sources/DiagramKit/DiagramFormat.swift	Rive
+Packages/DikizKit/Sources/DiagramKit/DiagramThumbnails.swift	Rive {…}.{…}
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTLayout.swift	graph too large to lay out ({…} nodes)
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTLayout.swift	layout took too long
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	DOT syntax error on line {…}: {…}
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	\u{1}html:
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	expected attribute name
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	expected attribute value
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	expected node id
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	expected value
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	graph too large
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	nesting too deep
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	unexpected character '{…}'
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	unterminated HTML label
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	unterminated attribute list
+Packages/DikizKit/Sources/DiagramKit/Formats/DOTParser.swift	unterminated string
+Packages/DikizKit/Sources/DiagramKit/Formats/DrawIO.swift	Array
+Packages/DikizKit/Sources/DiagramKit/Formats/DrawIO.swift	Dx
+Packages/DikizKit/Sources/DiagramKit/Formats/DrawIO.swift	Dy
+Packages/DikizKit/Sources/DiagramKit/Formats/DrawIO.swift	compressed page could not be decoded
+Packages/DikizKit/Sources/DiagramKit/Formats/DrawIO.swift	no pages
+Packages/DikizKit/Sources/DiagramKit/Formats/Excalidraw.swift	not an Excalidraw file
+Packages/DikizKit/Sources/DiagramKit/Formats/RiveFile.swift	truncated Rive file
+Packages/DikizKit/Sources/DiagramKit/Scene/SceneRenderer.swift	Chalkboard SE
+Packages/DikizKit/Sources/DiagramKit/Scene/SceneRenderer.swift	Helvetica
+Packages/DikizKit/Sources/DiagramKit/Scene/SceneRenderer.swift	Menlo
+Packages/DikizKit/Sources/DiagramKit/Scene/SceneRenderer.swift	Times New Roman
+Packages/DikizKit/Sources/DiagramKit/Support/MiniXML.swift	XML nesting too deep
+Packages/DikizKit/Sources/DiagramKit/Support/MiniXML.swift	\u{00A0}
+Packages/DikizKit/Sources/DiagramKit/Support/MiniXML.swift	malformed XML: {…}
+Packages/DikizKit/Sources/DiagramKit/Support/MiniXML.swift	no root
+Packages/DikizKit/Sources/DiagramKit/Support/MiniXML.swift	reading the file took too long
+Packages/DikizKit/Sources/DiagramKit/Support/MiniXML.swift	too many XML elements
+Packages/DikizKit/Sources/DiagramKit/Views/SVGPreviewView.swift	try { await document.images[0].decode(); return true } catch (e) { return false }
+Packages/DikizKit/Sources/DikizHost/AppleQuickLookLists.swift	Hydra
+Packages/DikizKit/Sources/DikizHost/AppleQuickLookLists.swift	com.apple.HydraQLPreviewExtension
+Packages/DikizKit/Sources/DikizHost/AppleQuickLookLists.swift	com.apple.HydraQLThumbnailExtension
+Packages/DikizKit/Sources/DikizHost/AppleQuickLookLists.swift	macOS 27.3 (read 2026-12-19)
+Packages/DikizKit/Sources/DikizHost/Chrome/Window/SettingsWindowController.swift	settingsWindow.frame
+Packages/DikizKit/Sources/DikizHost/Chrome/Window/SettingsWindowController.swift	settingsWindow.section
+Packages/DikizKit/Sources/DikizHost/Chrome/Window/SettingsWindowView.swift	no updater given
+Packages/DikizKit/Sources/DikizHost/ExtensionInventory.swift	-mAv
+Packages/DikizKit/Sources/DikizHost/ExtensionInventory.swift	cannot launch {…}: {…}
+Packages/DikizKit/Sources/DikizHost/ExtensionInventory.swift	exit code {…}
+Packages/DikizKit/Sources/DikizHost/ExtensionInventory.swift	timed out
+Packages/DikizKit/Sources/DikizHost/ExtensionInventory.swift	{…} timed out
+Packages/DikizKit/Sources/DikizHost/Notices.swift	(?:licen[sc]es?|copying|copyright|notices?|unlicense|third[-_ ]?party[-_ ]?(?:notices?|licen[sc]es?))
+Packages/DikizKit/Sources/DikizHost/Notices.swift	(?:mit|apache|0?bsd|isc|zlib|[al]?gpl|lesser|mpl|cc0|epl|bsl|boost|unlicense)(?:[^a-z].*|v[0-9].*)?
+Packages/DikizKit/Sources/DikizHost/Notices.swift	Apache-2.0
+Packages/DikizKit/Sources/DikizHost/Notices.swift	BSD-2-Clause
+Packages/DikizKit/Sources/DikizHost/Notices.swift	BSD-3-Clause
+Packages/DikizKit/Sources/DikizHost/Notices.swift	Packages/DikizKit/Sources/{…}
+Packages/DikizKit/Sources/DikizHost/Notices.swift	Sources/dikiz-host-tool/ThirdParty
+Packages/DikizKit/Sources/DikizHost/Notices.swift	Unlicense
+Packages/DikizKit/Sources/DikizHost/Notices.swift	Zlib
+Packages/DikizKit/Sources/DikizHost/Notices.swift	\"?[ \\t]*(?:\\n|$)
+Packages/DikizKit/Sources/DikizHost/Notices.swift	\"?[ \\t]*\\n[ \\t]+exactVersion:[ \\t]*\"?
+Packages/DikizKit/Sources/DikizHost/Notices.swift	cannot read {…}
+Packages/DikizKit/Sources/DikizHost/Notices.swift	gnu {…}general public {…}
+Packages/DikizKit/Sources/DikizHost/Notices.swift	no checkout for {…}: run `swift package resolve` first
+Packages/DikizKit/Sources/DikizHost/Notices.swift	swift run dikiz-host-tool notices
+Packages/DikizKit/Sources/DikizHost/Notices.swift	url:[ \\t]*\"?
+Packages/DikizKit/Sources/DikizHost/Notices.swift	{…} is listed as {…}, but {…} says {…}
+Packages/DikizKit/Sources/DikizHost/Notices.swift	{…}: cannot read {…}
+Packages/DikizKit/Sources/DikizHost/Notices.swift	{…}: no paths
+Packages/DikizKit/Sources/DikizHost/Notices.swift	{…}: no {…} any more
+Packages/DikizKit/Sources/DikizHost/Notices.swift	{…}: no {…} in {…} {…} any more
+Packages/DikizKit/Sources/DikizHost/Notices.swift	{…}: {…} does not pin {…} at exactVersion {…}
+Packages/DikizKit/Sources/DikizHost/Panes/TryFileSection.swift	tryFile.stage
+Packages/DikizKit/Sources/DikizHost/Panes/TryFileSection.swift	tryFile.thumbnails
+Packages/DikizKit/Sources/DikizHost/QuickLookMaintenance.swift	HydraTakeover.appliedByDikiz
+Packages/DikizKit/Sources/DikizHost/QuickLookMaintenance.swift	HydraTakeover.choice
+Packages/DikizKit/Sources/DikizHost/QuickLookMaintenance.swift	QuickLookRefresh.automaticFailures
+Packages/DikizKit/Sources/DikizHost/QuickLookMaintenance.swift	QuickLookRefresh.version
+Packages/DikizKit/Sources/DikizHost/QuickLookMaintenance.swift	com.apple.quicklook.ThumbnailsAgent
+Packages/DikizKit/Sources/DikizHost/QuickLookMaintenance.swift	did not finish
+Packages/DikizKit/Sources/DikizHost/QuickLookMaintenance.swift	pluginkit -e {…}: no change
+Packages/DikizKit/Sources/DikizHost/RenderRouter.swift	unknown appex {…}
+Packages/DikizKit/Sources/DikizHost/TryFile.swift	drawing failed
+Packages/DikizKit/Sources/DikizHost/TypeFacts.swift	c\u{1}
+Packages/DikizKit/Sources/DikizHost/TypeFacts.swift	d\u{1}
+Packages/DikizKit/Sources/DikizHost/TypeFacts.swift	x\u{1}
+Packages/DikizKit/Sources/DikizHost/Updates/Updater.swift	Awti9INe1Gvije4u5DICl7hPMh7ldSKQMHo2SMJFYqg=
+Packages/DikizKit/Sources/DikizHost/Updates/Updater.swift	debug build
+Packages/DikizKit/Sources/DikizHost/Updates/Updater.swift	no Info.plist
+Packages/DikizKit/Sources/DikizHost/Updates/Updater.swift	no https feed in this build
+Packages/DikizKit/Sources/DikizHost/Updates/Updater.swift	no public key in this build
+Packages/DikizKit/Sources/DikizHost/Updates/Updater.swift	test run
+Packages/DikizKit/Sources/EbookKit/Formats/EPUB.swift	META-INF/container.xml
+Packages/DikizKit/Sources/EbookKit/Formats/EPUB.swift	META-INF/encryption.xml
+Packages/DikizKit/Sources/EbookKit/Formats/EPUB.swift	\n[cover {…}x{…}]
+Packages/DikizKit/Sources/EbookKit/Formats/EPUB.swift	application/oebps-package+xml
+Packages/DikizKit/Sources/EbookKit/Formats/ODF.swift	META-INF/manifest.xml
+Packages/DikizKit/Sources/EbookKit/Formats/ODF.swift	Thumbnails/thumbnail.jpg
+Packages/DikizKit/Sources/EbookKit/Formats/ODF.swift	\n[thumbnail {…}x{…}]
+Packages/DikizKit/Sources/FolderKit/FolderListing.swift	Library
+Packages/DikizKit/Sources/FolderKit/FolderListing.swift	Library/Containers
+Packages/DikizKit/Sources/FolderKit/FolderListing.swift	Library/Group Containers
+Packages/DikizKit/Sources/FolderKit/FolderListing.swift	Library/Mobile Documents
+Packages/DikizKit/Sources/Highlight/CodeLanguages.swift	Gymfile
+Packages/DikizKit/Sources/Highlight/CodeLanguages.swift	Plain Text
+Packages/DikizKit/Sources/Highlight/Grammars/ConfigGrammars.swift	Caddyfile
+Packages/DikizKit/Sources/Highlight/Grammars/ConfigGrammars.swift	Config
+Packages/DikizKit/Sources/Highlight/Grammars/ConfigGrammars.swift	Environment
+Packages/DikizKit/Sources/Highlight/Grammars/ConfigGrammars.swift	Go Module
+Packages/DikizKit/Sources/Highlight/Grammars/ConfigGrammars.swift	Ignore List
+Packages/DikizKit/Sources/Highlight/Grammars/ConfigGrammars.swift	Justfile
+Packages/DikizKit/Sources/Highlight/Grammars/ConfigGrammars.swift	Log
+Packages/DikizKit/Sources/Highlight/Grammars/DataGrammars.swift	Gemfile Lock
+Packages/DikizKit/Sources/Highlight/Grammars/DataGrammars.swift	Yarn Lock
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Basis
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Callable
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Color
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Dictionary
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Godot Resource
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Object
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	PackedFloat32Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	PackedFloat64Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	PackedInt32Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	PackedInt64Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	PackedVector2Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	PackedVector3Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	PackedVector4Array
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Plane
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Projection
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Quaternion
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Rect2
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Rect2i
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Signal
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	String
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Transform2D
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Transform3D
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Variant
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Vector2
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Vector2i
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Vector3
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Vector3i
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Vector4
+Packages/DikizKit/Sources/Highlight/Grammars/GodotGrammars.swift	Vector4i
+Packages/DikizKit/Sources/Highlight/Grammars/GrammarHelpers.swift	Braces
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	(?i)\\brem\\b
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	.Rprofile
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Assembly
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Batch
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Clojure
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Elixir
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Erlang
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Error
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	False
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Fortran
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Groovy
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Haskell
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Inf
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Jenkinsfile
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Julia
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Just
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Left
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	List
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Map
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	NA_character_
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	NA_integer_
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	NA_real_
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Nil
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Nix
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	None
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Nothing
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Object
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Ok
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Perl
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Right
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Scala
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Some
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	String
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	True
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Unit
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Visual Basic
+Packages/DikizKit/Sources/Highlight/Grammars/LongTailGrammars.swift	Zig
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Buffer
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Godot Shader
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Metal
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	RWTexture2D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	RWTexture3D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Texture1D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Texture2D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Texture2DArray
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Texture2DMS
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	Texture3D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	image1D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	image2D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	image2DArray
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	image3D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	mat{…}x{…}f
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	mat{…}x{…}h
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler1D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler1DArray
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler1DShadow
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler2D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler2DArray
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler2DArrayShadow
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler2DMS
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler2DMSArray
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler2DRect
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler2DShadow
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	sampler3D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	texture2D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	texture2DArray
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	texture3D
+Packages/DikizKit/Sources/Highlight/Grammars/ShaderGrammars.swift	{…}mat{…}x{…}
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Ada
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Any
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Boolean
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Collection
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Duration
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Dylan
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Dynamic
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Float
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Go Checksums
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Infinity
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Int
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Int16
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Int32
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Int8
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	List
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Listing
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	M3U Playlist
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Map
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Mapping
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Module Map
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Null
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Number
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	PGN (chess)
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Pair
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Pascal
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Pkl
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Plug
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Regex
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Set
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	String
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Symbol List
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Typed
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	UInt16
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	UInt32
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	UInt8
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Vim Script
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Xcode Config
+Packages/DikizKit/Sources/Highlight/Grammars/SystemGrammars.swift	Xcode File List
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Astro
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Boolean
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Bytes
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Decimal
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	False
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Float
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Go template
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Handlebars
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Int
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Jinja
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Json
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	None
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Prisma
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	String
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Svelte
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	True
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Unsupported
+Packages/DikizKit/Sources/Highlight/Grammars/WebGrammars.swift	Vue
+Packages/DikizKit/Sources/Highlight/L10n.swift	Highlight
+Packages/DikizKit/Sources/MarkdownCore/CSSRewriter.swift	\u{FFFD}
+Packages/DikizKit/Sources/MarkdownCore/CodeColoring.swift	#%02x%02x%02x
+Packages/DikizKit/Sources/MarkdownCore/CodeColoring.swift	Dockerfile
+Packages/DikizKit/Sources/MarkdownCore/CodeColoring.swift	Makefile
+Packages/DikizKit/Sources/MarkdownCore/CodeColoring.swift	font-style:italic;
+Packages/DikizKit/Sources/MarkdownCore/CodeColoring.swift	font-weight:600;
+Packages/DikizKit/Sources/MarkdownCore/HTMLSanitizer.swift	\u{A0}
+Packages/DikizKit/Sources/MarkdownCore/HTMLText.swift	\u{FFFD}
+Packages/DikizKit/Sources/MarkdownCore/MHTML.swift	.dikiz-mhtml-banner{font:12px -apple-system,sans-serif;color:#1f2328;background:#e0efff;border:.5px solid #b3daff;border-radius:8px;padding:4px 10px;margin:8px 8px 4px}
+Packages/DikizKit/Sources/MarkdownCore/MHTML.swift	data:{…};base64,{…}
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	.Dd
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	.Dt 
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	.Os
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	.Sh 
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	AT&T UNIX
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ac
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ad
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	An
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ao
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ap
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Aq
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ar
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	At
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Bc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Bo
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Bq
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Brc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Bro
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Brq
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Bsx
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Bx
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Cd
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Cm
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Dc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Do
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Dq
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Dv
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Dx
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Em
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Er
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ev
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ex
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Fa
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Fc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Fd
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	File Formats Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Fl
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Fn
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Fo
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ft
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Fx
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Games Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	General Commands Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	IEEE Std 1003.1 (“POSIX.1”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	IEEE Std 1003.1-2008 (“POSIX.1”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	IEEE Std 1003.2 (“POSIX.2”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	ISO/IEC 9899:1990 (“ISO C90”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	ISO/IEC 9899:1999 (“ISO C99”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ic
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	In
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Kernel Developer’s Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Kernel Interfaces Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Lb
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Li
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Library Functions Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Lk
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Miscellaneous Information Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ms
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Mt
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Nm
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	No
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ns
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Nx
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Oc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Oo
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Op
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ot
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ox
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Pa
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Pc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Pf
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Po
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Pq
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Qc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ql
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Qo
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Qq
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Rv
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Sc
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	So
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Sq
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	St
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Sx
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Sy
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	System Calls Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	System Manager’s Manual
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ta
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	The function returns the value 0 if successful; otherwise the value -1 is returned and errno is set.
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	The utility exits 0 on success, and >0 if an error occurs.
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Tn
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Ux
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Va
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Version 2 of the Single UNIX Specification (“SUSv2”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Version 3 of the Single UNIX Specification (“SUSv3”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	X/Open Portability Guide Issue 4, Version 2 (“XPG4.2”)
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	Xr
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	[<b>{…}</b>{…}]
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	\\f(CW
+Packages/DikizKit/Sources/MarkdownCore/ManPage.swift	\u{00A0}
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	 data-lang=\"{…}\"
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	 style=\"text-align:center\"
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	 style=\"text-align:left\"
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	 style=\"text-align:right\"
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	\u{201D}
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	\u{24D8}
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	\u{26A0}\u{FE0E}
+Packages/DikizKit/Sources/MarkdownCore/MarkdownHTML.swift	\u{2716}\u{FE0E}
+Packages/DikizKit/Sources/MarkdownCore/MarkdownPage.swift	#%02X%02X%02X
+Packages/DikizKit/Sources/MarkdownCore/MarkdownPage.swift	:root{--dk-accent:{…};--dk-chip-bg:color-mix(in srgb,var(--dk-accent) 14%,transparent);
+Packages/DikizKit/Sources/MarkdownCore/MarkdownPage.swift	Mermaid · 
+Packages/DikizKit/Sources/MarkdownCore/MarkdownPage.swift	default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'
+Packages/DikizKit/Sources/MarkdownCore/MarkdownThumbnails.swift	Helvetica
+Packages/DikizKit/Sources/MarkdownCore/MarkdownThumbnails.swift	Jupyter
+Packages/DikizKit/Sources/MarkdownCore/MarkdownThumbnails.swift	Menlo-Regular
+Packages/DikizKit/Sources/MarkdownCore/MarkdownThumbnails.swift	Mermaid · {…}
+Packages/DikizKit/Sources/MarkdownCore/MarkdownThumbnails.swift	\u{2009}{…}\u{2009}
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Article
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Assessments
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Available
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	C4Component
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	C4Container
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	C4Context
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	C4Deployment
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	C4Dynamic
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Chapter
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Choice
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Code
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Column
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Comment
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Documentation
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Downloads
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Forums
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Image
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Intro
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Justification
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Link
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Links
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Metadata
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Options
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Redirected
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Resources
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Row
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Section
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Small
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Snippet
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Stack
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Step
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Steps
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Tab
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Tutorial
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Tutorials
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Video
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Videos
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	Volume
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	classDiagram-v2
+Packages/DikizKit/Sources/MarkdownCore/MarkdownVariants.swift	stateDiagram-v2
+Packages/DikizKit/Sources/MarkdownCore/MathProtect.swift	\u{E000}
+Packages/DikizKit/Sources/MarkdownCore/MathProtect.swift	\u{E001}
+Packages/DikizKit/Sources/MarkdownCore/Notebook.swift	Out[{…}]:
+Packages/DikizKit/Sources/MarkdownCore/Notebook.swift	data:{…};base64,{…}
+Packages/DikizKit/Sources/MarkdownCore/Notebook.swift	image/svg+xml
+Packages/DikizKit/Sources/MarkdownCore/Notebook.swift	output stderr
+Packages/DikizKit/Sources/MarkdownCore/Notebook.swift	output stream
+Packages/DikizKit/Sources/MarkdownCore/Strings.swift	%.0f KB
+Packages/DikizKit/Sources/MarkdownCore/Strings.swift	%.1f MB
+Packages/DikizKit/Sources/MarkdownCore/ThumbBlocks.swift	\u{1F5BC}\u{FE0E} 
+Packages/DikizKit/Sources/MediaKit/Audio/AudioRender.swift	 · %.0f kbit/s
+Packages/DikizKit/Sources/MediaKit/Audio/XiphMetadata.swift	FLAC without STREAMINFO
+Packages/DikizKit/Sources/MediaKit/Audio/XiphMetadata.swift	FLAC/Ogg
+Packages/DikizKit/Sources/MediaKit/Audio/XiphMetadata.swift	Ogg
+Packages/DikizKit/Sources/MediaKit/Audio/XiphMetadata.swift	Opus
+Packages/DikizKit/Sources/MediaKit/Audio/XiphMetadata.swift	Speex
+Packages/DikizKit/Sources/MediaKit/Audio/XiphMetadata.swift	Speex   
+Packages/DikizKit/Sources/MediaKit/Audio/XiphMetadata.swift	Vorbis
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%BeginPreview:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%CreationDate:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%Creator:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%DocumentData:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%EndPreview
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%For:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%LanguageLevel:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%Pages:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%%Title:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%BeginPhotoshop:
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%EndPhotoshop
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	%g × %g pt (%.1f × %.1f mm)
+Packages/DikizKit/Sources/MediaKit/EPS/EPSFile.swift	Photoshop
+Packages/DikizKit/Sources/MediaKit/EXR/EXRFile.swift	%g, %g
+Packages/DikizKit/Sources/MediaKit/EXR/EXRFile.swift	OpenEXR: {…}
+Packages/DikizKit/Sources/MediaKit/EXR/EXRFile.swift	data window
+Packages/DikizKit/Sources/MediaKit/EXR/EXRFile.swift	deep scanline
+Packages/DikizKit/Sources/MediaKit/EXR/EXRFile.swift	deep tiled
+Packages/DikizKit/Sources/MediaKit/EXR/EXRFile.swift	layer has no colour channels
+Packages/DikizKit/Sources/MediaKit/EXR/EXRFile.swift	no parts
+Packages/DikizKit/Sources/MediaKit/EXR/EXRRender.swift	%+.1f EV
+Packages/DikizKit/Sources/MediaKit/Font/FontRender.swift	%@ %g–%g
+Packages/DikizKit/Sources/MediaKit/Font/FontRender.swift	ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz
+Packages/DikizKit/Sources/MediaKit/Font/FontRender.swift	Aa
+Packages/DikizKit/Sources/MediaKit/Font/FontRender.swift	The quick brown fox jumps over the lazy dog
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	0x%08X
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	Feat
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	Glat
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	Gloc
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	OpenType (CFF)
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	Silf
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	Sill
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	TrueType (Apple)
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	UIntBase128 leading zero
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	UIntBase128 overflow
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	UIntBase128 too long
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	Zapf
+Packages/DikizKit/Sources/MediaKit/Font/WebFont.swift	table count
+Packages/DikizKit/Sources/MediaKit/Images/NicheImages.swift	ImageIO could not decode
+Packages/DikizKit/Sources/MediaKit/Images/RasterDecoders.swift	PCX {…}x{…}
+Packages/DikizKit/Sources/MediaKit/Images/RasterDecoders.swift	WBMP type {…}
+Packages/DikizKit/Sources/MediaKit/Images/RasterDecoders.swift	bytes per line
+Packages/DikizKit/Sources/MediaKit/Images/RasterDecoders.swift	multi-byte integer
+Packages/DikizKit/Sources/MediaKit/Images/RasterDecoders.swift	values line
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Accordion
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Acoustic Bass
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Acoustic Grand Piano
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Acoustic Guitar (nylon)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Acoustic Guitar (steel)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Agogo
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Alto Sax
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Applause
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Bagpipe
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Banjo
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Baritone Sax
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Bassoon
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Bird Tweet
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Blown Bottle
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Brass Section
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Breath Noise
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Bright Acoustic Piano
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Celesta
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Cello
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Choir Aahs
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Church Organ
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Clarinet
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Clavinet
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Contrabass
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Distortion Guitar
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Drawbar Organ
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Dulcimer
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Bass (finger)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Bass (pick)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Grand Piano
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Guitar (clean)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Guitar (jazz)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Guitar (muted)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Piano 1
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Electric Piano 2
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	English Horn
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 1 (rain)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 2 (soundtrack)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 3 (crystal)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 4 (atmosphere)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 5 (brightness)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 6 (goblins)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 7 (echoes)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	FX 8 (sci-fi)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Fiddle
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Flute
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	French Horn
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Fretless Bass
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Glockenspiel
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Guitar Fret Noise
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Guitar Harmonics
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Gunshot
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Harmonica
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Harpsichord
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Helicopter
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Honky-tonk Piano
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Kalimba
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Koto
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 1 (square)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 2 (sawtooth)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 3 (calliope)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 4 (chiff)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 5 (charang)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 6 (voice)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 7 (fifths)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Lead 8 (bass + lead)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Marimba
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Melodic Tom
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Music Box
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Muted Trumpet
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Oboe
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Ocarina
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Orchestra Hit
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Orchestral Harp
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Overdriven Guitar
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 1 (new age)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 2 (warm)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 3 (polysynth)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 4 (choir)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 5 (bowed)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 6 (metallic)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 7 (halo)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pad 8 (sweep)
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pan Flute
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Percussive Organ
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Piccolo
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Pizzicato Strings
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Recorder
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Reed Organ
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Reverse Cymbal
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Rock Organ
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Seashore
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Shakuhachi
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Shamisen
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Shanai
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Sitar
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Slap Bass 1
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Slap Bass 2
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Soprano Sax
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Steel Drums
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	String Ensemble 1
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	String Ensemble 2
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Bass 1
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Bass 2
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Brass 1
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Brass 2
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Drum
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Strings 1
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Strings 2
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Synth Voice
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Taiko Drum
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Tango Accordion
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Telephone Ring
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Tenor Sax
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Timpani
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Tinkle Bell
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Tremolo Strings
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Trombone
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Trumpet
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Tuba
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Tubular Bells
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Vibraphone
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Viola
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Violin
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Voice Oohs
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Whistle
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Woodblock
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	Xylophone
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	header length
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIFile.swift	variable-length quantity
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIRender.swift	%.0f bpm
+Packages/DikizKit/Sources/MediaKit/MIDI/MIDIRender.swift	SMPTE {…} ticks/s
+Packages/DikizKit/Sources/MediaKit/Matroska/MatroskaInfo.swift	EBML doctype {…}
+Packages/DikizKit/Sources/MediaKit/Matroska/MatroskaInfo.swift	Matroska
+Packages/DikizKit/Sources/MediaKit/Matroska/MatroskaInfo.swift	no Segment
+Packages/DikizKit/Sources/MediaKit/Matroska/MatroskaRender.swift	; media-src blob:
+Packages/DikizKit/Sources/MediaKit/Matroska/MatroskaRender.swift	Matroska
+Packages/DikizKit/Sources/MediaKit/Matroska/MatroskaRender.swift	Opus
+Packages/DikizKit/Sources/MediaKit/Matroska/MatroskaRender.swift	Vorbis
+Packages/DikizKit/Sources/MediaKit/MediaKind.swift	Matroska
+Packages/DikizKit/Sources/MediaKit/MediaPreview.swift	Media
+Packages/DikizKit/Sources/MediaKit/Subtitles/SubtitleView.swift	binary content
+Packages/DikizKit/Sources/MediaKit/Subtitles/Subtitles.swift	Advanced SubStation Alpha
+Packages/DikizKit/Sources/MediaKit/Subtitles/Subtitles.swift	SubStation Alpha
+Packages/DikizKit/Sources/MediaKit/Support/BinaryReader.swift	%.0f Hz
+Packages/DikizKit/Sources/MediaKit/Support/BinaryReader.swift	%.1f kHz
+Packages/DikizKit/Sources/MediaKit/Support/BinaryReader.swift	%@%02d:%02d:%02d.%03d
+Packages/DikizKit/Sources/MediaKit/Support/BinaryReader.swift	%d.%03d s
+Packages/DikizKit/Sources/MediaKit/Support/BinaryReader.swift	%d:%02d
+Packages/DikizKit/Sources/MediaKit/Support/BinaryReader.swift	%d:%02d:%02d
+Packages/DikizKit/Sources/MediaKit/Support/RGBAImage.swift	empty image
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	0x%08x
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	@0x%08x
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	arsc type
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	axml type
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	axml without elements
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	proto xml without element
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	protobuf wire type
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	string pool size
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	string pool type
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	type %d 0x%08x
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	AArch64
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	ARMv7 Thumb-2
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Authenticode
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	EFI application
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	EFI boot service driver
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	EFI byte code
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	EFI runtime driver
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Itanium
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Java 1.1
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Java 1.2
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Java 1.3
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Java 1.4
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Java {…}
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Linux
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	OS/2 console
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	POSIX console
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	PowerPC64
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Solaris
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	System V
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Windows CE GUI
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Windows GUI
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Windows boot application
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Windows console
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	Xbox
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	ar magic
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	ar size
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	class magic
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	constant pool
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	constant pool tag {…}
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	core dump
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	elf class
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	elf magic
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	not a PE image (DOS program)
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	shared object
+Packages/DikizKit/Sources/PackageKit/Formats/Binaries.swift	{…} · {…}-bit · {…} endian
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	 (FairPlay)
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	 (re-export)
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	Mac Catalyst
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	core dump
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	debug symbols (dSYM)
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	dylib stub
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	dynamic library
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	dynamic linker
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	fat arch count
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	file set
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	fixed VM library
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	iOS Simulator
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	kext bundle
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	load commands
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	mach-o magic
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	no slices
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	static library
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	tvOS Simulator
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	visionOS Simulator
+Packages/DikizKit/Sources/PackageKit/Formats/MachO.swift	watchOS Simulator
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	canonical function
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	core instance
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	core module
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	core type
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	extern kind {…}
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	import kind {…}
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	wasm magic
+Packages/DikizKit/Sources/PackageKit/Formats/Wasm.swift	{…} core module
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	X509Certificate
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	bom block count
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	bom block index
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	bom magic
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	bom tree
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	bom tree depth
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	bom without Paths
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	cpio magic
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	cpio number
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	no data
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	pbzx magic
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	xar magic
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	xar toc
+Packages/DikizKit/Sources/PackageKit/Formats/Xar.swift	xar toc xml
+Packages/DikizKit/Sources/PackageKit/Inspectors/AndroidInspector.swift	OpenGL ES {…}
+Packages/DikizKit/Sources/PackageKit/Inspectors/AndroidInspector.swift	aab without base manifest
+Packages/DikizKit/Sources/PackageKit/Inspectors/AndroidInspector.swift	apk without manifest
+Packages/DikizKit/Sources/PackageKit/Inspectors/AndroidInspector.swift	v1 (JAR)
+Packages/DikizKit/Sources/PackageKit/Inspectors/AndroidInspector.swift	{…} (Android {…})
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	 (FairPlay)
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	 · Xcode {…}
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Apple TV
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Apple Vision
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Apple Watch
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	CFBundleIcons~ipad
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	CMS (unreadable)
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Extensions
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Frameworks
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Frameworks/
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Info.plist
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Library/LoginItems
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Library/SystemExtensions
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Mac
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Resources/Info.plist
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Versions/Current/Resources/Info.plist
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	Watch
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	ipa without Payload/*.app/Info.plist
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	xcarchive without Info.plist
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	zip local header
+Packages/DikizKit/Sources/PackageKit/Inspectors/AppleInspector.swift	zip method {…}
+Packages/DikizKit/Sources/PackageKit/Inspectors/DevInspector.swift	JAR (v1)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	 (El Torito)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple APFS
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple Boot
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple HFS
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple HFS+
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple UFS
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple_APFS
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple_HFS
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple_HFSX
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Apple_UFS
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	BIOS boot
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Data
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	EFI System
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Extended
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Extended (LBA)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	FAT16 (LBA)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	FAT32 (LBA)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	GPT protective
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Linux
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Linux LVM
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Linux filesystem
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Linux root (ARM64)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Linux root (x86-64)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Linux swap
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Microsoft basic data
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Microsoft reserved
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	NTFS/exFAT
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	UDBZ (bzip2)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	UDCO (ADC)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	UDRO / UDRW (uncompressed)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	UDSP (sparse) v{…}
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	UDZO (zlib)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	ULFO (LZFSE)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	ULMO (LZMA)
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Windows recovery
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Windows_FAT_32
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	Windows_NTFS
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	gpt entry size
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	iso block size
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	iso without volume descriptor
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	sparse bundle without Info.plist
+Packages/DikizKit/Sources/PackageKit/Inspectors/DiskImageInspector.swift	zero fill
+Packages/DikizKit/Sources/PackageKit/Inspectors/PassInspector.swift	CICode128BarcodeGenerator
+Packages/DikizKit/Sources/PackageKit/Inspectors/PassInspector.swift	CIPDF417BarcodeGenerator
+Packages/DikizKit/Sources/PackageKit/Inspectors/PassInspector.swift	yyyy-MM-dd
+Packages/DikizKit/Sources/PackageKit/Inspectors/PassInspector.swift	yyyy-MM-dd'T'HH:mm:ss.SSSXXXXX
+Packages/DikizKit/Sources/PackageKit/Inspectors/PassInspector.swift	yyyy-MM-dd'T'HH:mm:ssXXXXX
+Packages/DikizKit/Sources/PackageKit/Inspectors/PassInspector.swift	yyyy-MM-dd'T'HH:mmXXXXX
+Packages/DikizKit/Sources/PackageKit/Inspectors/PkgInspector.swift	Bom
+Packages/DikizKit/Sources/PackageKit/Inspectors/PkgInspector.swift	Distribution
+Packages/DikizKit/Sources/PackageKit/Inspectors/PkgInspector.swift	Payload
+Packages/DikizKit/Sources/PackageKit/Inspectors/PkgInspector.swift	Script: {…}
+Packages/DikizKit/Sources/PackageKit/Inspectors/PkgInspector.swift	Script: {…}/{…}
+Packages/DikizKit/Sources/PackageKit/Inspectors/PkgInspector.swift	Scripts
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Apple Virtualization
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Boot
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Disk
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Drive
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Hdd
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Icon
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Information
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Interface
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Item
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Mode
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	Target
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	config v{…}
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	not an OVF envelope
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	ova without .ovf
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	tar entries
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	tar size
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	utm without config.plist
+Packages/DikizKit/Sources/PackageKit/Inspectors/VMInspector.swift	vmwarevm without .vmx
+Packages/DikizKit/Sources/PackageKit/PackageInspector.swift	Magic
+Packages/DikizKit/Sources/PackageKit/PackageInspector.swift	content of .{…}
+Packages/DikizKit/Sources/PackageKit/PackageInspector.swift	zip content
+Packages/DikizKit/Sources/PackageKit/Support/Bytes.swift	leb128 too long
+Packages/DikizKit/Sources/PackageKit/Support/Bytes.swift	not a regular file
+Packages/DikizKit/Sources/PackageKit/Support/Bytes.swift	too large: {…}
+Packages/DikizKit/Sources/PackageKit/Support/Decompress.swift	corrupt compressed data
+Packages/DikizKit/Sources/PackageKit/Support/Decompress.swift	decoder init
+Packages/DikizKit/Sources/PackageKit/Support/Decompress.swift	decompression time
+Packages/DikizKit/Sources/PackageKit/Support/Decompress.swift	not bzip2
+Packages/DikizKit/Sources/PackageKit/Support/Decompress.swift	not gzip
+Packages/DikizKit/Sources/PackageKit/Support/Report.swift	yyyy-MM-dd HH:mm 'UTC'
+Packages/DikizKit/Sources/PackageKit/Support/Signing.swift	SHA-256 (truncated)
+Packages/DikizKit/Sources/PackageKit/Support/Signing.swift	superblob magic
+Packages/DikizKit/Sources/PackageKit/Support/Signing.swift	too many blobs
+Packages/DikizKit/Sources/PackageKit/Support/Signing.swift	xml entities
+Packages/DikizKit/Sources/PackageKit/Support/XMLTree.swift	xml entities
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	0x%X
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	AArch64
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	ARMv7 (Thumb-2)
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	EFI application
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	EFI boot driver
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	EFI runtime driver
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	GIF87a
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	GIF89a
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	PowerPC64
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	SQLite format 3\u{0}
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	Windows CE
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	Windows GUI
+Packages/DikizKit/Sources/PlainKit/BinaryInspector.swift	Windows console
+Packages/DikizKit/Sources/PlainKit/MachO.swift	Java 1.{…}
+Packages/DikizKit/Sources/PlainKit/MachO.swift	Java {…}
+Packages/DikizKit/Sources/PlainKit/MachO.swift	Mac Catalyst
+Packages/DikizKit/Sources/PlainKit/MachO.swift	cpu 0x%X
+Packages/DikizKit/Sources/PlainKit/MachO.swift	iOS Simulator
+Packages/DikizKit/Sources/PlainKit/MachO.swift	tvOS Simulator
+Packages/DikizKit/Sources/PlainKit/MachO.swift	visionOS Simulator
+Packages/DikizKit/Sources/PlainKit/MachO.swift	watchOS Simulator
+Packages/DikizKit/Sources/PlainKit/TextSniffer.swift	DOS (CP437)
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	bgcode block
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	bgcode block header
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	bgcode block type {…}
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	bgcode compression {…}
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	bgcode header
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	bgcode magic
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	bgcode version {…}
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	heatshrink params
+Packages/DikizKit/Sources/Print3D/Formats/BGCode.swift	thumbnail {…}x{…} {…}
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Blender
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Blender header
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Blender {…}.{…}
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	CFB header
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	CFB sector size
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Document
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	FreeCAD (FCStd)
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	FreeCAD without Document.xml
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	FreeCAD zip: {…}
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Object
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Pointer
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Preview (DIB)
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	Property
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	SolidWorks assembly
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	SolidWorks drawing
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	SolidWorks part
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	SolidWorks sections
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	String
+Packages/DikizKit/Sources/Print3D/Formats/CADEmbedded.swift	TEST block
+Packages/DikizKit/Sources/Print3D/Formats/DXF.swift	AutoCAD Binary DXF
+Packages/DikizKit/Sources/Print3D/Formats/DXF.swift	AutoCAD {…} ({…})
+Packages/DikizKit/Sources/Print3D/Formats/DXF.swift	DXF structure
+Packages/DikizKit/Sources/Print3D/Formats/DXF.swift	empty DXF
+Packages/DikizKit/Sources/Print3D/Formats/GCode.swift	g-code generated by 
+Packages/DikizKit/Sources/Print3D/Formats/GCode.swift	generated by 
+Packages/DikizKit/Sources/Print3D/Formats/GCode.swift	generated with 
+Packages/DikizKit/Sources/Print3D/Formats/GCode.swift	sliced by 
+Packages/DikizKit/Sources/Print3D/Formats/GCode.swift	thumbnail {…}x{…} {…}
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	EXT_texture_webp
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	GLB (glTF binary)
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	GLB chunk
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	GLB header
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	GLB without JSON
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	KHR_draco_mesh_compression
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	Mesh {…}
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	glTF (JSON)
+Packages/DikizKit/Sources/Print3D/Formats/GLTF.swift	glTF JSON
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	OBJ without faces
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY element
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY face list
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY header
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY magic
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY property
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY vertices
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY with too many properties
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY without usable faces
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY without vertices
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	PLY without x/y/z
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	STL (ASCII)
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	STL header
+Packages/DikizKit/Sources/Print3D/Formats/MeshFormats.swift	STL without triangles
+Packages/DikizKit/Sources/Print3D/Formats/STEP.swift	AP203e2
+Packages/DikizKit/Sources/Print3D/Formats/STEP.swift	STEP header
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	3D/3dmodel.model
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	3MF (Zip64)
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	3MF model part
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	3MF part
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	3MF part: {…}
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	3MF without a model part
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	3MF zip: {…}
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Metadata/PrusaSlicer.config
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Metadata/Slic3r_PE.config
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Metadata/model_settings.config
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Metadata/project_settings.config
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Metadata/slice_info.config
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Object {…}
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Relationship
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Target
+Packages/DikizKit/Sources/Print3D/Formats/ThreeMF.swift	Type
+Packages/DikizKit/Sources/Print3D/Formats/Vector2D.swift	Helvetica
+Packages/DikizKit/Sources/Print3D/Model/Mesh.swift	#%02X%02X%02X
+Packages/DikizKit/Sources/Print3D/Model/Mesh.swift	{…}d {…}h {…}m
+Packages/DikizKit/Sources/Print3D/Model/Mesh.swift	{…}h {…}m
+Packages/DikizKit/Sources/Print3D/Model/Mesh.swift	{…}m {…}s
+Packages/DikizKit/Sources/Print3D/Print3DKind.swift	Binary G-code
+Packages/DikizKit/Sources/Print3D/Print3DKind.swift	Blender
+Packages/DikizKit/Sources/Print3D/Print3DKind.swift	G-code
+Packages/DikizKit/Sources/Print3D/Print3DKind.swift	UFP without G-code or thumbnail
+Packages/DikizKit/Sources/Print3D/Print3DKind.swift	UFP zip: {…}
+Packages/DikizKit/Sources/Print3D/Print3DKind.swift	not a mesh format
+Packages/DikizKit/Sources/Print3D/Print3DPreview.swift	3MF without geometry
+Packages/DikizKit/Sources/Print3D/Print3DPreview.swift	Binary G-code (bgcode)
+Packages/DikizKit/Sources/Print3D/Print3DPreview.swift	G-code
+Packages/DikizKit/Sources/Print3D/Print3DPreview.swift	G-code ({…})
+Packages/DikizKit/Sources/Print3D/Print3DPreview.swift	UFP G-code
+Packages/DikizKit/Sources/Print3D/Print3DPreview.swift	Ultimaker Format Package (UFP)
+Packages/DikizKit/Sources/Print3D/Print3DPreview.swift	not a regular file
+Packages/DikizKit/Sources/Print3D/Print3DThumbnails.swift	Helvetica
+Packages/DikizKit/Sources/Print3D/Print3DThumbnails.swift	Helvetica-Bold
+Packages/DikizKit/Sources/Print3D/Support/Bytes.swift	no geometry: {…}
+Packages/DikizKit/Sources/Print3D/Support/Bytes.swift	not recognized: {…}
+Packages/DikizKit/Sources/Print3D/Support/Bytes.swift	timed out: {…}
+Packages/DikizKit/Sources/Print3D/Support/Bytes.swift	too large: {…}
+Packages/DikizKit/Sources/Print3D/Support/Inflate.swift	inflate init
+Packages/DikizKit/Sources/Print3D/Support/L10n.swift	Print3D
+Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	encrypted zip entry
+Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	inflate init
+Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	item without an end
+Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	zip entry
+Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	zip local header
+Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	zip method {…}
+Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	zip ratio
+Packages/DikizKit/Sources/Print3D/Support/Zstd.swift	zstd context
+Packages/DikizKit/Sources/RenderKit/Chrome/ChromeMode.swift	debug.chromeMode
+Packages/DikizKit/Sources/RenderKit/Thumbnails.swift	Helvetica-Bold
+Packages/DikizKit/Sources/RenderKit/Thumbnails.swift	Menlo
+Packages/DikizKit/Sources/RenderKit/WebPage.swift	default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'unsafe-inline'
+Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Basic 
+Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Bearer 
+Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Digest 
+Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Token 
+Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	\"Secret\"
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	;Password=
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	;Pwd=
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	AccountKey=
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	SharedAccessKey=
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	security add-
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sshpass -p 
+Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Basic
+Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Bearer
+Packages/DikizKit/Sources/SecretSniff/MarkdownMasking.swift	 \t\r
+Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	Config
+Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	DATA+OMITTED
+Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	PuTTY-User-Key-File-
+Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	_authToken
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	M!K!
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	M&K!
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	MPEG-4 / QuickTime
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	Mach-O
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	SQLite format 3
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	Zstandard
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	def __init__(self
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	gl_FragColor
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	gl_FragCoord
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	if __name__
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	stream type 0x%02X
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	void main
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	{{ else if 
+Packages/DikizKit/Sources/TextCore/ContentSniff.swift	{{- else if 
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Bun
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Bundler
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Cargo
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Composer
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Dart pub
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Dart pubspec
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Deno
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Docker Compose
+Packages/DikizKit/Sources/TextCore/Summaries.swift	GitHub Actions
+Packages/DikizKit/Sources/TextCore/Summaries.swift	GitLab CI
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Helm chart
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Kubernetes
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Mix
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Nix flake
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Pipenv
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Poetry
+Packages/DikizKit/Sources/TextCore/Summaries.swift	Yarn
+Packages/DikizKit/Sources/TextCore/TextDecoding.swift	UTF-8 (BOM)
+Packages/DikizKit/Sources/TextCore/TextDecoding.swift	UTF-8 (lossy)
+Packages/DikizKit/Sources/TextCore/TextDecoding.swift	Windows-1252
+Packages/DikizKit/Sources/TextCore/TextDecoding.swift	Windows-1254
+Packages/DikizKit/Sources/TextCore/TextDecoding.swift	com.apple.TextEncoding

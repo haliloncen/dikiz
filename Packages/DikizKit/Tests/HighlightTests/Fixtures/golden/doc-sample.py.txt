@@ -1,0 +1,21 @@
+language: python
+chips: Python | 18 lines
+---
+string«"""Synthetic Python module."""»
+keyword.control«from» keyword.control«import»
+
+
+storage.modifier.attribute«@dataclass»
+storage.type«class» entity.name.type«Item»
+
+constant.numeric«0.0»
+support.function«field»
+
+
+storage.type«def» entity.name.function«total» entity.name.type«Item» constant.numeric«0.18»
+comment.line«# Sum with tax.»
+keyword.control«return» support.function.builtin«sum» variable.other.property«price» keyword.control«for» keyword.operator«in» constant.numeric«1»
+
+
+keyword.control«if» variable.language«__name__» string«"__main__"»
+support.function.builtin«print» string«f"» punctuation.section.embedded«{» support.function«total» support.function«Item» string«'a'» constant.numeric«1.5» punctuation.section.embedded«}» string«"»

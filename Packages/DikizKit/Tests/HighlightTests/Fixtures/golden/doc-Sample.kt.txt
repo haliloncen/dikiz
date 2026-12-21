@@ -1,0 +1,13 @@
+language: kotlin
+chips: Kotlin | 10 lines
+---
+storage.type«package» variable.other.property«example»
+
+storage.type«data» storage.type«class» entity.name.type«Point» storage.type«val» entity.name.type«Int» storage.type«val» entity.name.type«Int»
+storage.modifier«operator» storage.type«fun» entity.name.function«plus» entity.name.type«Point» support.function«Point» variable.other.property«x» variable.other.property«y»
+
+
+storage.type«fun» entity.name.function«main»
+storage.type«val» support.function«Point» constant.numeric«1» constant.numeric«2» support.function«Point» constant.numeric«3» constant.numeric«4»
+support.function«println» string«"p = » variable«$p» string«"»
+

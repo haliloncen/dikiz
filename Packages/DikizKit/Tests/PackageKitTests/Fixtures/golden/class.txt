@@ -1,0 +1,12 @@
+# works.halil.dikiz.Main
+Java class · Java 11
+
+== Summary ==
+Name: works.halil.dikiz.Main
+Java version: Java 11 (55.0)
+Superclass: java.lang.Object
+Interfaces: java.io.Serializable, java.lang.Runnable
+Fields: 2
+Methods: 4
+Access: public final
+File size: 620 B

@@ -1,0 +1,31 @@
+# dikiz.exe
+Windows executable · PE32+ EXE · x86-64
+
+== Summary ==
+Machine: x86-64
+Subsystem: Windows console
+File size: 3.5 KB (3,584 B)
+Linked: 2026-12-19 10:30 UTC
+Version: 2.5.0.7
+Signature: Not signed
+
+== Version information ==
+CompanyName: Dikiz Fixtures
+FileDescription: Synthetic test binary
+FileVersion: 2.5.0.7
+InternalName: dikiz
+LegalCopyright: Public domain test data
+OriginalFilename: dikiz.exe
+ProductName: Dikiz Fixture
+ProductVersion: 2.5
+
+== Imports ==
+Functions: 2
+- kernel32.dll
+- dikiz.dll
+
+== Sections ==
+- .text
+- .rdata
+- .pdata
+- .rsrc

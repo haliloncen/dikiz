@@ -1,0 +1,14 @@
+language: scss
+chips: SCSS | 11 lines
+---
+variable«$brand»
+
+keyword«@mixin» entity.name.tag«focus» variable«$color» variable«$brand»
+support.type.property-name«outline» constant.numeric«2px» variable«$color»
+
+
+entity.other.attribute-name«.button»
+support.type.property-name«background» support.function«lighten» variable«$brand» constant.numeric«10%»
+keyword«&:focus» keyword«@include»
+entity.other.attribute-name«.icon» support.type.property-name«width» support.function«calc» constant.numeric«100%» constant.numeric«8px»
+

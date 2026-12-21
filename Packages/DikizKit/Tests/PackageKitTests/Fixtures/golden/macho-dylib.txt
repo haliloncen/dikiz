@@ -1,0 +1,32 @@
+# libdikiz.dylib
+Universal binary · dynamic library · x86_64, arm64 · 48 KB
+
+== Summary ==
+File type: dynamic library
+Architectures: x86_64, arm64
+Platform: macOS
+Minimum OS: 13.0 (SDK 27.3)
+Install name: @rpath/libdikiz.dylib · 2.5
+Load commands: 16
+Flags: NOUNDEFS DYLDLINK TWOLEVEL
+
+== UUID ==
+- x86_64  C0B7A9AA-D445-3CFC-904D-B4EA5C71909A  4.4 KB
+- arm64  B9666F01-F443-3DE6-8C90-8481B9A5044D  16 KB
+
+== Linked libraries ==
+- /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+- /usr/lib/libSystem.B.dylib
+
+== Run paths ==
+- @loader_path/../Frameworks
+
+== Segments ==
+- __TEXT 16 KB
+- __LINKEDIT 16 KB
+
+== Code signature ==
+Identifier: works.halil.dikiz.libdikiz
+Signed by: Ad-hoc signature
+Hardened runtime: no
+CodeDirectory: v20400 · SHA-256 · adhoc

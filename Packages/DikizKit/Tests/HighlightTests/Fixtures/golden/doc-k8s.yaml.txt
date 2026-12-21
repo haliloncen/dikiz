@@ -1,0 +1,17 @@
+language: yaml
+chips: YAML | 14 lines | Kubernetes | Service, Deployment | 2 documents
+---
+support.type.property-name«apiVersion» punctuation«:»
+support.type.property-name«kind» punctuation«:»
+support.type.property-name«metadata» punctuation«:»
+support.type.property-name«name» punctuation«:»
+support.type.property-name«spec» punctuation«:»
+support.type.property-name«ports» punctuation«:»
+punctuation.definition.list«- » support.type.property-name«port» punctuation«:» constant.numeric«80»
+punctuation«---»
+support.type.property-name«apiVersion» punctuation«:»
+support.type.property-name«kind» punctuation«:»
+support.type.property-name«metadata» punctuation«:»
+support.type.property-name«name» punctuation«:»
+support.type.property-name«spec» punctuation«:»
+support.type.property-name«replicas» punctuation«:» constant.numeric«2»

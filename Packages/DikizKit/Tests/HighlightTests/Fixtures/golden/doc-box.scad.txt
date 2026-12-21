@@ -1,0 +1,25 @@
+language: openscad
+chips: OpenSCAD | 17 lines | 3 parameters
+## Customizer parameters
+width = 40  [10:1:200]  — Outer width in mm
+[Lid]
+with_lid = true
+label = "BOX"  [BOX, LID, NONE]
+---
+comment.line«// Parametric box»
+comment.line«// Outer width in mm»
+constant.numeric«40» comment.line«// [10:1:200]»
+comment.block«/* [Lid] */»
+constant.language«true»
+string«"BOX"» comment.line«// [BOX, LID, NONE]»
+
+variable.language«$fn» constant.numeric«64»
+
+storage.type«module» entity.name.function«box» constant.numeric«20»
+support.function.builtin«difference»
+support.function.builtin«cube» constant.language«true»
+support.function.builtin«translate» constant.numeric«0» constant.numeric«0» constant.numeric«2» support.function.builtin«cube» constant.numeric«4» constant.numeric«4» constant.language«true»
+
+
+
+support.function«box»

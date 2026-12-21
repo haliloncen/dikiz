@@ -1,0 +1,7 @@
+# Demo.xcworkspace
+Xcode workspace · 3 projects
+
+== Projects ==
+- Demo.xcodeproj
+- Libraries / Libraries/Core.xcodeproj
+- Pods/Pods.xcodeproj

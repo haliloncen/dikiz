@@ -1,0 +1,61 @@
+---
+// Install section with the two ways to get the app: the disk image of the latest GitHub release, and the Homebrew cask
+// of the owner's tap. The download address comes from src/config.mjs (`downloadHref`, the Latest release's page); the
+// disk image's name follows `product.version` there. Texts: download.*.
+import T from '../T.astro';
+import Icon from '../Icon.astro';
+import { guideHref } from '../../data/docs';
+import { pageHref } from '../../data/pages';
+import { product, diskImage, downloadHref, releasesHref } from '../../config.mjs';
+
+const { phrase, lang } = Astro.locals.wording;
+const command = `brew install --cask ${product.tap}`;
+// split after each space and slash; the pieces become the only places the command is allowed to wrap on small screens
+const pieces = command.match(/[^ /]+[ /]?/g)!;
+const onward = [
+  { path: 'download.more.guide', href: guideHref(lang, 'install') },
+  { path: 'download.more.updates', href: guideHref(lang, 'updates') },
+  { path: 'download.more.changelog', href: pageHref(lang, 'changelog/') },
+];
+---
+<section id="install" class="band" aria-labelledby="install-title">
+  <div class="wrap">
+    <div class="install card rise" data-glow>
+      <div class="install-app">
+        <img src="/img/icon.svg" width="96" height="96" alt="" loading="lazy" decoding="async" />
+        <p class="kicker"><T path="download.label" caps /></p>
+        <h2 class="section-title" id="install-title"><T path="download.heading" /></h2>
+        <p class="intro"><T path="download.lede" /></p>
+        <p class="install-needs"><T path="download.needs" /></p>
+      </div>
+      <div class="install-ways">
+        <div class="install-way" data-way="disk">
+          <h3><T path="download.disk.name" /></h3>
+          <p class="install-get">
+            <a class="btn primary" href={downloadHref} data-download>
+              <Icon name="download" size={18} />
+              <span><T path="download.disk.button" /></span>
+            </a>
+            <span class="install-file"><code>{diskImage}</code></span>
+          </p>
+          <p><T path="download.disk.how" /></p>
+          <p class="install-all"><a href={releasesHref}><T path="download.disk.all" /></a></p>
+        </div>
+        <div class="install-way" data-way="brew">
+          <h3><T path="download.brew.name" /></h3>
+          <div class="command">
+            <code>{pieces.map((piece, i) => <Fragment>{i > 0 && <wbr />}<span>{piece}</span></Fragment>)}</code>
+            <button type="button" class="btn small ghost" data-clip={command} aria-label={phrase('download.copy.label')}>
+              <span data-when="before"><T path="download.copy.button" /></span><span data-when="after" hidden><T path="download.copy.done" /></span>
+            </button>
+          </div>
+          <p><T path="download.brew.how" markup /></p>
+        </div>
+        <p class="install-further">
+          {onward.map(({ path, href }) => <a class="onward" href={href}><T path={path} /></a>)}
+          <a class="onward" href={product.repo}><T path="download.more.source" /></a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+container: FLAC
+codec: FLAC
+rate: 22050
+channels: 1
+bits: 16
+duration: 0.500
+vendor: Lavf63.16.100
+tag title=Dikiz Sınaması
+tag artist=Synthetic
+tag encoder=Lavf63.16.100

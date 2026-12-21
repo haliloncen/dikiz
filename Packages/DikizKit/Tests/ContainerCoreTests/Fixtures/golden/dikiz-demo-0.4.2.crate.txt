@@ -1,0 +1,12 @@
+kind=tar format=tar + gzip depth=0
+files=2 total=164 packed=-
+summary Rust crate
+  Package: dikiz-demo
+  Version: 0.4.2
+  Description: Demo crate
+  License: MIT OR Apache-2.0
+  Edition: 2021
+- dikiz-demo-0.4.2/Cargo.toml [file] size=150 mode=644 date=2023-11-14 22:13
+    text UTF-8 150B «[package]⏎name = "dikiz-demo"⏎ve»
+- dikiz-demo-0.4.2/src/lib.rs [file] size=14 mode=644 date=2023-11-14 22:13
+    text UTF-8 14B «pub fn x() {}⏎»

@@ -1,0 +1,11 @@
+---
+// English feature pages: /features/<family>/.
+import type { GetStaticPaths } from 'astro';
+import FeaturePage from '../../components/FeaturePage.astro';
+import { families } from '../../data/families.mjs';
+import { wordingFor } from '../../i18n/t';
+
+export const getStaticPaths = (() => families.map((family) => ({ params: { family } }))) satisfies GetStaticPaths;
+Astro.locals.wording = wordingFor({ lang: 'en' });
+---
+<FeaturePage family={Astro.params.family!} />

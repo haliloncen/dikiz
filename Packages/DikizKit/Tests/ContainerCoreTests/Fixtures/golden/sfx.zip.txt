@@ -1,0 +1,4 @@
+kind=zip format=ZIP depth=0
+files=1 total=13 packed=15
+- payload.txt [file] size=13 packed=15 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 13B «after a stub⏎»

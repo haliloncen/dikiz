@@ -1,0 +1,15 @@
+language: wgsl
+chips: WGSL | 12 lines
+---
+storage.type«struct» entity.name.type«VSOut»
+storage.modifier.attribute«@builtin» support.type«vec4» support.type«f32»
+storage.modifier.attribute«@location» constant.numeric«0» support.type«vec2» support.type«f32»
+
+
+storage.modifier.attribute«@group» constant.numeric«0» storage.modifier.attribute«@binding» constant.numeric«0» storage.type«var» support.type«texture_2d» support.type«f32»
+storage.modifier.attribute«@group» constant.numeric«0» storage.modifier.attribute«@binding» constant.numeric«1» storage.type«var» support.type«sampler»
+
+storage.modifier.attribute«@fragment»
+storage.type«fn» entity.name.function«fs_main» entity.name.type«VSOut» keyword.operator«->» storage.modifier.attribute«@location» constant.numeric«0» support.type«vec4» support.type«f32»
+keyword.control«return» support.function«textureSample» variable.other.property«uv»
+

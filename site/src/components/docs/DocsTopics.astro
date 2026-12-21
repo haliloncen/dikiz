@@ -1,0 +1,25 @@
+---
+// Section overview on the docs landing page: one card per section listing its pages with their descriptions. Docs
+// breadcrumbs link to these cards by anchor.
+import T from '../T.astro';
+import { bySection, type GuidePage } from '../../data/docs';
+import { localeOf } from '../../i18n/locales.mjs';
+
+interface Props { pages: GuidePage[] }
+const { lang } = Astro.locals.wording;
+---
+<div class="topics">
+  {bySection(Astro.props.pages).map(({ id, pages }) => (
+    <section class="topic card" id={id} aria-labelledby={`topic-${id}`}>
+      <h2 id={`topic-${id}`}><T path={`guide.sections.${id}`} /></h2>
+      <dl>
+        {pages.map(({ href, title, summary, bodyLang }) => (
+          <div lang={bodyLang === lang ? undefined : localeOf(bodyLang).tag}>
+            <dt><a href={href}>{title}</a></dt>
+            <dd>{summary}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+</div>

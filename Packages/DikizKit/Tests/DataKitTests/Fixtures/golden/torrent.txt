@@ -1,0 +1,25 @@
+## single.torrent
+name=dikiz-sample.iso version=v1 files=1+0pad total=787432 piece=262144 pieces=4 private=true
+btih=a4cf80e7a73f129591bb22c787dc7fce590dce81 btmh=-
+created_by=SyntheticTorrent 1.0 date=2025-12-19 05:00:00 UTC comment=synthetic fixture
+tier 0: udp://tracker.example.org:1337/announce
+file dikiz-sample.iso 787432
+magnet=magnet:?xt=urn:btih:a4cf80e7a73f129591bb22c787dc7fce590dce81&dn=dikiz-sample.iso&tr=udp://tracker.example.org:1337/announce
+## multi.torrent
+name=Dikiz Pack version=v1 files=2+1pad total=35000 piece=16384 pieces=3 private=false
+btih=7a58891620a89ea8ab1a7eecf8f339fb6cd236d1 btmh=-
+created_by=- date=- comment=-
+tier 0: https://tracker.example.org/announce
+tier 1: udp://backup.example.net:6969, udp://backup2.example.net:6969
+webseed https://mirror.example.org/files/
+file docs/readme.txt 20000
+file .pad/12768 12768 pad
+file data/çay.csv 15000
+magnet=magnet:?xt=urn:btih:7a58891620a89ea8ab1a7eecf8f339fb6cd236d1&dn=Dikiz%20Pack&tr=https://tracker.example.org/announce&tr=udp://backup.example.net:6969&tr=udp://backup2.example.net:6969
+## hybrid.torrent
+name=hybrid version=v1 + v2 (hybrid) files=1+0pad total=1000 piece=16384 pieces=1 private=false
+btih=6994e2ffae6ecb4d60c1d0d33a0c40389759abb9 btmh=abe668ef4536bf8e96fe2459488464fa28c636a12971d4c3ec8f10415144df56
+created_by=- date=- comment=-
+tier 0: udp://tracker.example.org:1337/announce
+file hybrid 1000
+magnet=magnet:?xt=urn:btih:6994e2ffae6ecb4d60c1d0d33a0c40389759abb9&xt=urn:btmh:1220abe668ef4536bf8e96fe2459488464fa28c636a12971d4c3ec8f10415144df56&dn=hybrid&tr=udp://tracker.example.org:1337/announce

@@ -1,0 +1,5 @@
+
+OpenDocument text
+! Password-protected document: only the file information is shown.
+---
+

@@ -1,0 +1,30 @@
+// Shared build settings for the app and every extension.
+
+// Product display name: the ONLY project-level place it lives (Swift: Core/Brand.swift).
+DIKIZ_DISPLAY_NAME = Dikiz
+
+// Version: MARKETING_VERSION is CFBundleShortVersionString: 1.0.0, then 1.0.1, 1.1.0 and so on.
+// CURRENT_PROJECT_VERSION is CFBundleVersion, which Sparkle compares as a number. A release passes it on xcodebuild's
+// command line from scripts/release/build-number.sh: the UTC minute, YYYYMMDDHHMM (202612201230), never smaller than or
+// equal to the build before it. The value below is only the fallback of local builds (scripts/build.sh): the owner's
+// build count, far below any release number, so Sparkle always offers a release to a local build and never the reverse.
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 7
+// macOS 26 and Apple silicon only: Liquid Glass is the floor, no Intel slice.
+MACOSX_DEPLOYMENT_TARGET = 26.0
+ARCHS = arm64
+SWIFT_VERSION = 5.0
+
+// Signing: Developer ID Application, hardened runtime, per-target entitlements, no profiles
+// (TEAMID-prefixed App Group needs none). No get-task-allow injection.
+DEVELOPMENT_TEAM = 3XSUL2TZW6
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = Developer ID Application
+PROVISIONING_PROFILE_SPECIFIER =
+ENABLE_HARDENED_RUNTIME = YES
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO
+OTHER_CODE_SIGN_FLAGS = --timestamp=none
+
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+DEAD_CODE_STRIPPING = YES
+GENERATE_INFOPLIST_FILE = NO

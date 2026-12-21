@@ -1,0 +1,13 @@
+language: swift
+chips: Swift | 10 lines
+---
+storage.type«import» entity.name.type«Foundation»
+
+comment.line.documentation«/// A tiny synthetic sample for thumbnail tests.»
+storage.type«struct» entity.name.type«Sample»
+storage.type«let» entity.name.type«String»
+storage.type«func» entity.name.function«greet» entity.name.type«String» string«"Merhaba, » punctuation.section.embedded«\(» punctuation.section.embedded«)» string«!"»
+
+
+storage.type«let» entity.name.type«Sample» string«"Dikiz"»
+support.function«print» support.function«greet»

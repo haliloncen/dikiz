@@ -1,0 +1,5 @@
+format: SubRip
+cues: 1
+skipped: 0
+duration: 00:00:02.000
+#1 00:00:01.000 --> 00:00:02.000 | Şişli'de ığdır çığlığı

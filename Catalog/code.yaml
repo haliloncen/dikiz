@@ -1,0 +1,730 @@
+# Catalog for family "code". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Seeded 2026-12-19 from the plan's type matrix.
+family: code
+owner: code
+types:
+  - id: code-js
+    name: "JavaScript"
+    wave: M1
+    extensions: [js, mjs, cjs]
+    utis: [com.netscape.javascript-source]
+    dyn: [dyn.ah62d4rv4ge80y62, dyn.ah62d4rv4ge8044xx, dyn.ah62d4rv4ge80g4xx]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.cjs
+        description: "CommonJS module"
+        conforms_to: [public.source-code]
+        extensions: [cjs]
+  - id: code-ts
+    name: "TypeScript (.ts, .mts, .cts)"
+    wave: M1
+    extensions: [ts, mts, cts]
+    utis: [public.mpeg-2-transport-stream, public.avchd-mpeg-2-transport-stream]
+    dyn: [dyn.ah62d4rv4ge81k62, dyn.ah62d4rv4ge8047dx, dyn.ah62d4rv4ge80g7dx]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    thumbnail_exclude: [public.mpeg-2-transport-stream, public.avchd-mpeg-2-transport-stream]
+    imports:
+      - id: works.halil.dikiz.cts
+        description: "TypeScript CommonJS module"
+        conforms_to: [public.source-code]
+        extensions: [cts]
+    notes: "Video ids are claimed by the preview only (thumbnail_exclude); text is told from MPEG-TS by content (0x47 every 188/192 bytes) and video gets an info card."
+  - id: code-tsx
+    name: "TSX ve JSX"
+    wave: M1
+    extensions: [tsx, jsx]
+    utis: [com.microsoft.typescript]
+    dyn: [dyn.ah62d4rv4ge81k652, dyn.ah62d4rv4ge80y652]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: com.microsoft.typescript
+        description: "TypeScript source"
+        conforms_to: [public.source-code]
+        extensions: [tsx]
+      - id: works.halil.dikiz.jsx
+        description: "JSX source"
+        conforms_to: [public.source-code]
+        extensions: [jsx]
+  - id: code-python
+    name: "Python"
+    wave: M1
+    extensions: [py, pyi, pyw]
+    utis: [public.python-script]
+    dyn: [dyn.ah62d4rv4ge81a8k, dyn.ah62d4rv4ge81a8pm, dyn.ah62d4rv4ge81a8p1]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.pyi
+        description: "Python stub"
+        conforms_to: [public.source-code]
+        extensions: [pyi, pyw]
+  - id: code-shell
+    name: "Shell betikleri"
+    wave: M1
+    extensions: [sh, bash, zsh, fish, command, csh, tcsh]
+    filenames: [".zshrc", ".zshenv", ".zprofile", ".zlogin", ".bashrc", ".bash_profile", ".bash_aliases", ".profile", ".cshrc", ".tcshrc"]
+    utis: [public.shell-script, public.bash-script, public.zsh-script, public.ksh-script, com.apple.terminal.shell-script, public.csh-script, public.tcsh-script]
+    dyn: [dyn.ah62d4rv4ge81g4a, dyn.ah62d4rv4ge80e2pxra, dyn.ah62d4rv4ge81y65k, dyn.ah62d4rv4ge80q4pxra, dyn.ah62d4rv4ge80g55rrzu063a, dyn.ah62d4rv4ge80g65k, dyn.ah62d4rv4ge81k25xra]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.fish
+        description: "Fish script"
+        conforms_to: [public.source-code]
+        extensions: [fish]
+  - id: code-sql
+    name: "SQL"
+    wave: M1
+    extensions: [sql]
+    utis: [org.iso.sql]
+    dyn: [dyn.ah62d4rv4ge81g6pq]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.iso.sql
+        description: "SQL source"
+        conforms_to: [public.source-code]
+        extensions: [sql]
+  - id: code-swift
+    name: "Swift"
+    wave: M1
+    extensions: [swift, swiftinterface]
+    utis: [public.swift-source, public.swift-interface]
+    dyn: [dyn.ah62d4rv4ge81g75mq34a, dyn.ah62d4rv4ge81g75mq34gw5xyqz3gq2pdqy]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+  - id: code-c-family
+    name: "C, C++, Objective-C, Arduino, OpenCL, MIG"
+    wave: M1
+    extensions: [c, h, cpp, hpp, cc, m, mm, ino, cxx, hxx, hh, inl, i, ii, mi, mii, pch, pch++, iig, cl, defs, mig, tightbeam]
+    utis: [public.c-source, public.c-header, public.c-plus-plus-source, public.c-plus-plus-header, public.objective-c-source, public.objective-c-plus-plus-source, org.arduino.ino-source, public.c-plus-plus-inline-header, public.c-source.preprocessed, public.c-plus-plus-source.preprocessed, public.objective-c-source.preprocessed, public.objective-c-plus-plus-source.preprocessed, public.precompiled-c-header, public.precompiled-c-plus-plus-header, com.apple.iig-source, public.opencl-source, public.mig-source, com.apple.tightbeam-source]
+    dyn: [dyn.ah62d4rv4ge80g, dyn.ah62d4rv4ge80u, dyn.ah62d4rv4ge80g6du, dyn.ah62d4rv4ge80u6du, dyn.ah62d4rv4ge80g22, dyn.ah62d4rv4ge804, dyn.ah62d4rv4ge8045k, dyn.ah62d4rv4ge80w5xt, dyn.ah62d4rv4ge80g8d2, dyn.ah62d4rv4ge80u8d2, dyn.ah62d4rv4ge80u4a, dyn.ah62d4rv4ge80w5xq, dyn.ah62d4rv4ge80w, dyn.ah62d4rv4ge80w4k, dyn.ah62d4rv4ge8044k, dyn.ah62d4rv4ge8044pm, dyn.ah62d4rv4ge81a25k, dyn.ah62d4rv4ge81a25kfqzu, dyn.ah62d4rv4ge80w4ph, dyn.ah62d4rv4ge80g5a, dyn.ah62d4rv4ge80k3pgsq, dyn.ah62d4rv4ge8044ph, dyn.ah62d4rv4ge81k4phrb4ge3pbry]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.arduino.ino-source
+        description: "Arduino sketch"
+        conforms_to: [public.source-code]
+        extensions: [ino]
+      - id: public.opencl-source
+        description: "OpenCL source"
+        conforms_to: [public.source-code]
+        extensions: [cl]
+      - id: com.apple.tightbeam-source
+        description: "Tightbeam source"
+        conforms_to: [public.source-code]
+        extensions: [tightbeam]
+  - id: code-jvm
+    name: "Java, Kotlin, Scala, Groovy, C#"
+    wave: M1
+    extensions: [java, kt, kts, scala, groovy, cs, sbt]
+    utis: [com.sun.java-source]
+    dyn: [dyn.ah62d4rv4ge80y2p0qe, dyn.ah62d4rv4ge8007a, dyn.ah62d4rv4ge8007dx, dyn.ah62d4rv4ge81g25brvuu, dyn.ah62d4rv4ge80s6xtr75hw, dyn.ah62d4rv4ge80g62, dyn.ah62d4rv4ge81g2xy]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.kotlin
+        description: "Kotlin source"
+        conforms_to: [public.source-code]
+        extensions: [kt, kts]
+      - id: works.halil.dikiz.scala
+        description: "Scala source"
+        conforms_to: [public.source-code]
+        extensions: [scala, sbt]
+      - id: works.halil.dikiz.groovy
+        description: "Groovy source"
+        conforms_to: [public.source-code]
+        extensions: [groovy]
+      - id: works.halil.dikiz.csharp
+        description: "C# source"
+        conforms_to: [public.source-code]
+        extensions: [cs]
+  - id: code-systems
+    name: "Go, Rust, Zig, Dart"
+    wave: M1
+    extensions: [go, rs, zig, dart]
+    utis: [org.golang.golang, org.rust-lang.rust]
+    dyn: [dyn.ah62d4rv4ge80s52, dyn.ah62d4rv4ge81e62, dyn.ah62d4rv4ge81y4ph, dyn.ah62d4rv4ge80k2pwsu]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.golang.golang
+        description: "Go source"
+        conforms_to: [public.source-code]
+        extensions: [go]
+      - id: org.rust-lang.rust
+        description: "Rust source"
+        conforms_to: [public.source-code]
+        extensions: [rs]
+      - id: works.halil.dikiz.zig
+        description: "Zig source"
+        conforms_to: [public.source-code]
+        extensions: [zig]
+      - id: works.halil.dikiz.dart
+        description: "Dart source"
+        conforms_to: [public.source-code]
+        extensions: [dart]
+  - id: code-scripting
+    name: "PHP, Ruby, Lua, Perl"
+    wave: M1
+    extensions: [php, rb, lua, pl, pm]
+    utis: [public.php-script, public.ruby-script, public.perl-script]
+    dyn: [dyn.ah62d4rv4ge81a4du, dyn.ah62d4rv4ge81e2u, dyn.ah62d4rv4ge8027pb, dyn.ah62d4rv4ge81a5a, dyn.ah62d4rv4ge81a5k]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.lua
+        description: "Lua source"
+        conforms_to: [public.source-code]
+        extensions: [lua]
+  - id: code-css
+    name: "CSS, SCSS, Sass, Less"
+    wave: M1
+    extensions: [css, scss, sass, less]
+    utis: [public.css]
+    dyn: [dyn.ah62d4rv4ge80g65x, dyn.ah62d4rv4ge81g25xsq, dyn.ah62d4rv4ge81g2pxsq, dyn.ah62d4rv4ge8023pxsq]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.scss
+        description: "Sass or Less stylesheet"
+        conforms_to: [public.source-code]
+        extensions: [scss, sass, less]
+  - id: code-vue-astro
+    name: "Vue, Svelte, Astro"
+    wave: M1
+    extensions: [vue, svelte, astro]
+    utis: [org.vuejs.vue, dev.svelte.source, build.astro.files]
+    dyn: [dyn.ah62d4rv4ge81q7pf, dyn.ah62d4rv4ge81g7xfrv4gn, dyn.ah62d4rv4ge80c65ysm1u]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.vuejs.vue
+        description: "Vue component"
+        conforms_to: [public.source-code]
+        extensions: [vue]
+      - id: dev.svelte.source
+        description: "Svelte component"
+        conforms_to: [public.source-code]
+        extensions: [svelte]
+      - id: build.astro.files
+        description: "Astro component"
+        conforms_to: [public.source-code]
+        extensions: [astro]
+  - id: code-gdscript
+    name: "GDScript"
+    wave: M1
+    extensions: [gd]
+    utis: [public.gd]
+    dyn: [dyn.ah62d4rv4ge80s3a]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: public.gd
+        description: "GDScript source"
+        conforms_to: [public.source-code]
+        extensions: [gd]
+  - id: godot-resources
+    name: "Godot sahne ve kaynakları"
+    wave: M1
+    extensions: [tscn, tres, import, uid, godot, gdextension]
+    utis: [public.tscn, public.res, public.godot]
+    dyn: [dyn.ah62d4rv4ge81k65dr2, dyn.ah62d4rv4ge81k6xfsq, dyn.ah62d4rv4ge80w5pur73hk, dyn.ah62d4rv4ge81n4pe, dyn.ah62d4rv4ge80s55er74a, dyn.ah62d4rv4ge80s3dftb4gn5xxrf106]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: public.tscn
+        description: "Godot scene"
+        conforms_to: [public.plain-text]
+        extensions: [tscn]
+      - id: public.res
+        description: "Godot resource"
+        conforms_to: [public.plain-text]
+        extensions: [tres]
+      - id: public.godot
+        description: "Godot project"
+        conforms_to: [public.plain-text]
+        extensions: [godot]
+      - id: works.halil.dikiz.godot-sidecar
+        description: "Godot import metadata"
+        conforms_to: [public.data]
+        extensions: [import, uid, gdextension]
+  - id: shaders
+    name: "Godot ve GPU şaderleri"
+    wave: M2
+    extensions: [gdshader, gdshaderinc, glsl, frag, vert, hlsl, metal, wgsl, gs, geom, gsh, geometry, ctrl, eval, tesc, tese]
+    utis: [public.gdshader, com.apple.metal, org.khronos.glsl-source, org.khronos.glsl.fragment-shader, org.khronos.glsl.vertex-shader, com.microsoft.hlsl, org.khronos.glsl.geometry-shader, org.khronos.glsl.tess-control-shader, org.khronos.glsl.tess-evaluation-shader]
+    dyn: [dyn.ah62d4rv4ge80s3dxrbu0k3pw, dyn.ah62d4rv4ge80s3dxrbu0k3pwrf1gg, dyn.ah62d4rv4ge80s5dxru, dyn.ah62d4rv4ge80q6xbq6, dyn.ah62d4rv4ge81q3pwsu, dyn.ah62d4rv4ge80u5dxru, dyn.ah62d4rv4ge8043pyqf0a, dyn.ah62d4rv4ge81s35xru, dyn.ah62d4rv4ge80s62, dyn.ah62d4rv4ge80s3ptry, dyn.ah62d4rv4ge80s65k, dyn.ah62d4rv4ge80s3ptrzw1k6x3, dyn.ah62d4rv4ge80g7dwru, dyn.ah62d4rv4ge80n7xbru, dyn.ah62d4rv4ge81k3pxqq, dyn.ah62d4rv4ge81k3pxqy]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: public.gdshader
+        description: "Godot shader"
+        conforms_to: [public.source-code]
+        extensions: [gdshader]
+      - id: works.halil.dikiz.gdshaderinc
+        description: "Godot shader include"
+        conforms_to: [public.source-code]
+        extensions: [gdshaderinc]
+      - id: org.khronos.glsl-source
+        description: "GLSL source"
+        conforms_to: [public.source-code]
+        extensions: [glsl]
+      - id: org.khronos.glsl.fragment-shader
+        description: "GLSL fragment shader"
+        conforms_to: [public.source-code]
+        extensions: [frag]
+      - id: org.khronos.glsl.vertex-shader
+        description: "GLSL vertex shader"
+        conforms_to: [public.source-code]
+        extensions: [vert]
+      - id: com.microsoft.hlsl
+        description: "HLSL source"
+        conforms_to: [public.source-code]
+        extensions: [hlsl]
+      - id: com.apple.metal
+        description: "Metal source"
+        conforms_to: [public.source-code]
+        extensions: [metal]
+      - id: works.halil.dikiz.wgsl
+        description: "WGSL shader"
+        conforms_to: [public.source-code]
+        extensions: [wgsl]
+      - id: works.halil.dikiz.glsl-tessellation
+        description: "GLSL tessellation shader"
+        conforms_to: [public.source-code]
+        extensions: [tesc, tese]
+      - id: org.khronos.glsl.geometry-shader
+        description: "GLSL geometry shader"
+        conforms_to: [org.khronos.glsl-source]
+        extensions: [gs, geom, gsh, geometry]
+      - id: org.khronos.glsl.tess-control-shader
+        description: "GLSL tessellation control shader"
+        conforms_to: [org.khronos.glsl-source]
+        extensions: [ctrl]
+      - id: org.khronos.glsl.tess-evaluation-shader
+        description: "GLSL tessellation evaluation shader"
+        conforms_to: [org.khronos.glsl-source]
+        extensions: [eval]
+  - id: code-hcl
+    name: "Terraform ve HCL"
+    wave: M2
+    extensions: [tf, tfvars, hcl, nomad]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81k3u, dyn.ah62d4rv4ge81k3x0qf3hg, dyn.ah62d4rv4ge80u25q, dyn.ah62d4rv4ge80655rqfwa]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.hcl
+        description: "Terraform or HCL configuration"
+        conforms_to: [public.source-code]
+        extensions: [tf, tfvars, hcl, nomad]
+  - id: code-templates
+    name: "Şablon dilleri (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)"
+    wave: M2
+    extensions: [tpl, gotmpl, j2, jinja, jinja2, hbs, handlebars, erb, ejs, twig, mustache, liquid, njk, tmpl]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81k6dq, dyn.ah62d4rv4ge80s55yrz2g2, dyn.ah62d4rv4ge80yqu, dyn.ah62d4rv4ge80y4psrmuu, dyn.ah62d4rv4ge80y4psrmuxe, dyn.ah62d4rv4ge80u2xx, dyn.ah62d4rv4ge80u2psqv0gn2xbsm3u, dyn.ah62d4rv4ge80n6xc, dyn.ah62d4rv4ge80n4xx, dyn.ah62d4rv4ge81k75mq6, dyn.ah62d4rv4ge8047pxsvu0g4df, dyn.ah62d4rv4ge8024pvszy0k, dyn.ah62d4rv4ge8064xp, dyn.ah62d4rv4ge81k5puru]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.template
+        description: "Text template"
+        conforms_to: [public.source-code]
+        extensions: [tpl, gotmpl, j2, jinja, jinja2, hbs, handlebars, erb, ejs, twig, mustache, liquid, njk, tmpl]
+  - id: code-schema
+    name: "GraphQL, Prisma, Protobuf"
+    wave: M2
+    extensions: [graphql, gql, prisma, proto]
+    utis: [public.protobuf-source]
+    dyn: [dyn.ah62d4rv4ge80s6xbsbyhc5a, dyn.ah62d4rv4ge80s6pq, dyn.ah62d4rv4ge81a6xmsr00c, dyn.ah62d4rv4ge81a6xtsv1u]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.graphql
+        description: "GraphQL document"
+        conforms_to: [public.source-code]
+        extensions: [graphql, gql]
+      - id: works.halil.dikiz.prisma
+        description: "Prisma schema"
+        conforms_to: [public.source-code]
+        extensions: [prisma]
+      - id: public.protobuf-source
+        description: "Protocol Buffers definition"
+        conforms_to: [public.source-code]
+        extensions: [proto]
+  - id: code-longtail
+    name: "Uzun kuyruk diller (F# ve R dahil)"
+    wave: M4
+    extensions: [hs, ex, exs, erl, ml, clj, jl, r, fs, fsx, nix, ps1, bat, asm, f90, vb, mli, cljs, cljc, fsi, psm1, psd1, cmd, s, hrl]
+    utis: [com.apple.rez-source, org.khronos.glsl.fragment-shader, public.fortran-90-source, public.assembly-source]
+    dyn: [dyn.ah62d4rv4ge80u62, dyn.ah62d4rv4ge80n8a, dyn.ah62d4rv4ge80n8dx, dyn.ah62d4rv4ge80n6xq, dyn.ah62d4rv4ge8045a, dyn.ah62d4rv4ge80g5dn, dyn.ah62d4rv4ge80y5a, dyn.ah62d4rv4ge81e, dyn.ah62d4rv4ge80q62, dyn.ah62d4rv4ge80q652, dyn.ah62d4rv4ge8064p2, dyn.ah62d4rv4ge81a63v, dyn.ah62d4rv4ge80e2py, dyn.ah62d4rv4ge80c65r, dyn.ah62d4rv4ge80qsmu, dyn.ah62d4rv4ge81q2u, dyn.ah62d4rv4ge8045dm, dyn.ah62d4rv4ge80g5dnsq, dyn.ah62d4rv4ge80g5dnqq, dyn.ah62d4rv4ge80q65m, dyn.ah62d4rv4ge81a65rge, dyn.ah62d4rv4ge81a65ege, dyn.ah62d4rv4ge80g5pe, dyn.ah62d4rv4ge81g, dyn.ah62d4rv4ge80u6xq]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.haskell
+        description: "Haskell source"
+        conforms_to: [public.source-code]
+        extensions: [hs]
+      - id: works.halil.dikiz.elixir
+        description: "Elixir source"
+        conforms_to: [public.source-code]
+        extensions: [ex, exs]
+      - id: works.halil.dikiz.erlang
+        description: "Erlang source"
+        conforms_to: [public.source-code]
+        extensions: [erl, hrl]
+      - id: works.halil.dikiz.ocaml
+        description: "OCaml source"
+        conforms_to: [public.source-code]
+        extensions: [ml, mli]
+      - id: works.halil.dikiz.clojure
+        description: "Clojure source"
+        conforms_to: [public.source-code]
+        extensions: [clj, cljs, cljc]
+      - id: works.halil.dikiz.julia
+        description: "Julia source"
+        conforms_to: [public.source-code]
+        extensions: [jl]
+      - id: works.halil.dikiz.fsharp
+        description: "F# source"
+        conforms_to: [public.source-code]
+        extensions: [fsx, fsi]
+      - id: works.halil.dikiz.nix
+        description: "Nix expression"
+        conforms_to: [public.source-code]
+        extensions: [nix]
+      - id: works.halil.dikiz.powershell
+        description: "PowerShell script"
+        conforms_to: [public.source-code]
+        extensions: [ps1, psm1, psd1]
+      - id: works.halil.dikiz.batch
+        description: "Batch file"
+        conforms_to: [public.source-code]
+        extensions: [bat, cmd]
+      - id: works.halil.dikiz.asm
+        description: "Assembly source"
+        conforms_to: [public.source-code]
+        extensions: [asm]
+      - id: works.halil.dikiz.vb
+        description: "Visual Basic source"
+        conforms_to: [public.source-code]
+        extensions: [vb]
+  - id: json
+    name: "JSON"
+    wave: M1
+    extensions: [json, jsonc, json5, geojson, webmanifest, uproject, canvas, storekit, uplugin]
+    filenames: [".babelrc", ".eslintrc", ".prettierrc", ".swcrc"]
+    utis: [public.json, public.geojson, org.json.jsonc, org.json5.json5, com.epicgames.uproject, org.jsoncanvas.canvas, com.apple.dt.storekit]
+    dyn: [dyn.ah62d4rv4ge80y65tr2, dyn.ah62d4rv4ge80y65tr3vu, dyn.ah62d4rv4ge80y65tr24u, dyn.ah62d4rv4ge80s3ptrm3085u, dyn.ah62d4rv4ge81s3pcrzu064pgqz31k, dyn.ah62d4rv4ge81n6dwr7zgn25y, dyn.ah62d4rv4ge80g2pss3u1g, dyn.ah62d4rv4ge81g7dtsmw004py, dyn.ah62d4rv4ge81n6dqszx0w5u]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.json.jsonc
+        description: "JSON with comments"
+        conforms_to: [public.plain-text]
+        extensions: [jsonc]
+      - id: org.json5.json5
+        description: "JSON5"
+        conforms_to: [public.plain-text]
+        extensions: [json5]
+      - id: works.halil.dikiz.webmanifest
+        description: "Web app manifest"
+        conforms_to: [public.plain-text]
+        extensions: [webmanifest]
+      - id: works.halil.dikiz.uplugin
+        description: "Unreal plugin descriptor"
+        conforms_to: [public.plain-text]
+        extensions: [uplugin]
+      - id: com.epicgames.uproject
+        description: "Unreal Engine project"
+        conforms_to: [public.json]
+        extensions: [uproject]
+      - id: org.jsoncanvas.canvas
+        description: "JSON Canvas"
+        conforms_to: [public.json]
+        extensions: [canvas]
+      - id: com.apple.dt.storekit
+        description: "StoreKit configuration"
+        conforms_to: [com.apple.xcode.configsettings]
+        extensions: [storekit]
+  - id: jsonl
+    name: "JSON Lines"
+    wave: M1
+    extensions: [jsonl, ndjson]
+    utis: [public.ndjson, org.jsonlines.jsonl]
+    dyn: [dyn.ah62d4rv4ge80y65tr30a, dyn.ah62d4rv4ge8063dnsr106]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.jsonlines.jsonl
+        description: "JSON Lines"
+        conforms_to: [public.plain-text]
+        extensions: [jsonl]
+  - id: sourcemap
+    name: "Source map"
+    wave: M1
+    extensions: [map]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge8042pu]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.sourcemap
+        description: "Source map"
+        conforms_to: [public.data]
+        extensions: [map]
+  - id: yaml
+    name: "YAML"
+    wave: M1
+    extensions: [yml, yaml]
+    utis: [public.yaml]
+    dyn: [dyn.ah62d4rv4ge81w5pq, dyn.ah62d4rv4ge81w2prru]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+  - id: config-ini
+    name: "TOML, INI, conf, properties"
+    wave: M1
+    extensions: [toml, ini, conf, cfg, properties]
+    filenames: [".editorconfig", ".gitconfig", ".gitmodules", ".flake8", ".pylintrc"]
+    utis: [public.toml, com.microsoft.ini]
+    dyn: [dyn.ah62d4rv4ge81k55rru, dyn.ah62d4rv4ge80w5xm, dyn.ah62d4rv4ge80g55sq2, dyn.ah62d4rv4ge80g3xh, dyn.ah62d4rv4ge81a6xtsbw1e7dmqz3u]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: public.toml
+        description: "TOML document"
+        conforms_to: [public.plain-text]
+        extensions: [toml]
+      - id: com.microsoft.ini
+        description: "INI file"
+        conforms_to: [public.plain-text]
+        extensions: [ini]
+      - id: works.halil.dikiz.conf
+        description: "Configuration file"
+        conforms_to: [public.plain-text]
+        extensions: [conf, properties]
+  - id: xml
+    name: "XML"
+    wave: M1
+    extensions: [xml, xsd, xsl, storyboard, xib, xslt]
+    utis: [public.xml, com.apple.dt.interfacebuilder.document.storyboard, com.apple.interfacebuilder.document.cocoa]
+    dyn: [dyn.ah62d4rv4ge81u5pq, dyn.ah62d4rv4ge81u65e, dyn.ah62d4rv4ge81u65q, dyn.ah62d4rv4ge81g7dtsm60e55bsmwa, dyn.ah62d4rv4ge81u4pc, dyn.ah62d4rv4ge81u65qsu]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.xsd
+        description: "XML schema or stylesheet"
+        conforms_to: [public.xml]
+        extensions: [xsd, xsl, xslt]
+      - id: com.apple.dt.interfacebuilder.document.storyboard
+        description: "Interface Builder storyboard"
+        conforms_to: [public.xml]
+        extensions: [storyboard]
+      - id: com.apple.interfacebuilder.document.cocoa
+        description: "Interface Builder document"
+        conforms_to: [public.xml]
+        extensions: [xib]
+  - id: lockfiles
+    name: "Kilit dosyaları"
+    wave: M1
+    extensions: [lock]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80255drq]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.lock
+        description: "Lock file"
+        conforms_to: [public.data]
+        extensions: [lock]
+  - id: env
+    name: ".env dosyaları"
+    wave: M1
+    extensions: [env, local, example, sample, development, production, staging, test, dev, prod, ci, qa, stage, uat, e2e, defaults, docker, preview, vault, keys]
+    filenames: [".env", ".envrc"]
+    filename_patterns: [".env.*"]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80n5x0, dyn.ah62d4rv4ge80255dqf0a, dyn.ah62d4rv4ge80n8dbrz2g23k, dyn.ah62d4rv4ge81g2prsb0gn, dyn.ah62d4rv4ge80k3p0qz0g86drqz1hk, dyn.ah62d4rv4ge81a6xtqv40g7dmr71a, dyn.ah62d4rv4ge81g7dbq7y0632, dyn.ah62d4rv4ge81k3pxsu, dyn.ah62d4rv4ge80k3p0, dyn.ah62d4rv4ge81a6xtqu, dyn.ah62d4rv4ge80g4k, dyn.ah62d4rv4ge81c2k, dyn.ah62d4rv4ge81g7dbq7wu, dyn.ah62d4rv4ge81n2py, dyn.ah62d4rv4ge80nqxf, dyn.ah62d4rv4ge80k3pgqf4027dx, dyn.ah62d4rv4ge80k55drrw1e, dyn.ah62d4rv4ge81a6xfs3y0n72, dyn.ah62d4rv4ge81q2pzrv4a, dyn.ah62d4rv4ge8003p3sq]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.env
+        description: "Environment file"
+        conforms_to: [public.data]
+        extensions: [env]
+    notes: ".env.local resolves to the type of \"local\"; only names starting with .env (or *.env) are env files, the rest show as plain text. Suffix extensions get no import and stay dyn: a dyn claim takes EVERY file with that suffix (foo.test, Go test binaries from go test -c, x.keys), so CodePreview decides by content: binary card for Mach-O and other binaries (named from the first 64 KB, before the 2 MB secret scan), masked values for .env.*, and for other names (app.prod, config.ci) values hidden until Show values: mostly KEY=value lines are masked like .env (fails closed), other plain text or shell like .envrc (assignments and long tokens). Files that a name or their content makes a structured language (Dockerfile.dev, JSON, YAML) follow that language's masking. *.keys other than .env.keys is a secret name (SecretSniff): card, no content. dyn ids are preview-only (CatalogGenerator leaves them out of thumbnail lists). The import conforms to public.data so Spotlight does not index secrets. .env.template (Pages template) and .env.dist (installer distribution) are not claimed."
+  - id: logs
+    name: "Log dosyaları"
+    wave: M1
+    extensions: [log, out, err]
+    utis: [com.apple.log, gg.flew.unfold.plain-output-log, gg.flew.unfold.plain-error-log]
+    dyn: [dyn.ah62d4rv4ge80255h, dyn.ah62d4rv4ge8087py, dyn.ah62d4rv4ge80n6xw]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.output-log
+        description: "Output log"
+        conforms_to: [public.data]
+        extensions: [out, err]
+      - id: gg.flew.unfold.plain-output-log
+        description: "Output log"
+        conforms_to: [public.data]
+        extensions: [out]
+      - id: gg.flew.unfold.plain-error-log
+        description: "Error log"
+        conforms_to: [public.data]
+        extensions: [err]
+  - id: diff
+    name: "Diff ve patch"
+    wave: M1
+    extensions: [diff, patch]
+    utis: [public.patch-file]
+    dyn: [dyn.ah62d4rv4ge80k4pgq2, dyn.ah62d4rv4ge81a2pyqrya]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+  - id: build-files
+    name: "Dockerfile, Makefile, Caddyfile, Gradle, CMake"
+    wave: M1
+    extensions: [gradle, cmake, just]
+    filenames: [Dockerfile, Makefile, Caddyfile, Podfile, sdkconfig, Containerfile, GNUmakefile, Justfile, Jenkinsfile, Vagrantfile, Gemfile, Rakefile, Brewfile, Fastfile, Procfile, Tiltfile, go.mod, go.sum, go.work]
+    utis: [public.make-source, com.docker.dockerfile]
+    dyn: [dyn.ah62d4rv4ge80s6xbqv0gn, dyn.ah62d4rv4ge80g5pbrrwu, dyn.ah62d4rv4ge80y7pxsu]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.gradle
+        description: "Gradle script"
+        conforms_to: [public.source-code]
+        extensions: [gradle]
+      - id: works.halil.dikiz.cmake
+        description: "CMake script"
+        conforms_to: [public.source-code]
+        extensions: [cmake]
+      - id: works.halil.dikiz.just
+        description: "Just recipes"
+        conforms_to: [public.source-code]
+        extensions: [just]
+      - id: com.docker.dockerfile
+        description: "Dockerfile"
+        conforms_to: [public.source-code]
+        extensions: []
+  - id: go-module-files
+    name: "go.mod, go.sum, go.work uzantıları (yalnız önizleme)"
+    wave: M1
+    extensions: [mod, sum, work]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80455e, dyn.ah62d4rv4ge81g7pr, dyn.ah62d4rv4ge81s55wrq]
+    preview: CodePreview
+    thumbnail: null
+    notes: "go.mod, go.sum and go.work resolve to the dyn ids of .mod/.sum/.work, so the claim takes every file with these extensions: tracker music (.mod), checksum lists, Fortran/Modula modules. CodePreview colours go.* by name (gomod, gosum grammars), other text by content, and shows a binary card for binaries (ProTracker modules and MPEG program streams such as camcorder .MOD/.TOD video are named; the card comes from the first 64 KB, before the 2 MB secret scan). No import and no thumbnail: an import would retype every .mod file on the Mac. .mod moved here from media.yaml tracker (one owner per extension); when MediaKit reads tracker modules, CodePreview has to hand binary .mod files to it (Quick Look has no fallback between extensions)."
+  - id: lex-yacc
+    name: "Lex ve Yacc"
+    wave: M4
+    extensions: [l, lm, lmm, lpp, lxx, ll, y, ym, ymm, ypp, yxx, yy]
+    utis: [public.lex-source, public.yacc-source]
+    dyn: [dyn.ah62d4rv4ge802, dyn.ah62d4rv4ge8025k, dyn.ah62d4rv4ge8025pr, dyn.ah62d4rv4ge8026du, dyn.ah62d4rv4ge8028d2, dyn.ah62d4rv4ge8025a, dyn.ah62d4rv4ge81w, dyn.ah62d4rv4ge81w5k, dyn.ah62d4rv4ge81w5pr, dyn.ah62d4rv4ge81w6du, dyn.ah62d4rv4ge81w8d2, dyn.ah62d4rv4ge81w8k]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    notes: "C/C++/Objective-C colouring by extension; .ll that is LLVM IR (; ModuleID, target triple) gets assembly colours."
+  - id: code-system-languages
+    name: "macOS'un tanıdığı diğer diller (Pascal, Ada, Fortran, NASM, AppleScript, Pkl, Dylan, CLIPS)"
+    wave: M4
+    extensions: [pas, ada, adb, ads, f, for, f77, f95, nasm, applescript, scpt, pkl, pcf, dlyan, lid, clp, dylan]
+    utis: [public.pascal-source, public.ada-source, public.fortran-source, public.fortran-77-source, public.fortran-95-source, public.nasm-assembly-source, com.apple.applescript.text, com.apple.applescript.script, public.pkl-source, public.dylan-source, com.apple.clips-source]
+    dyn: [dyn.ah62d4rv4ge81a2px, dyn.ah62d4rv4ge80c3db, dyn.ah62d4rv4ge80c3dc, dyn.ah62d4rv4ge80c3dx, dyn.ah62d4rv4ge80q, dyn.ah62d4rv4ge80q55w, dyn.ah62d4rv4ge80qr31, dyn.ah62d4rv4ge80qsmz, dyn.ah62d4rv4ge8062pxry, dyn.ah62d4rv4ge80c6durvw1g25wrf2hk, dyn.ah62d4rv4ge81g25usu, dyn.ah62d4rv4ge81a45q, dyn.ah62d4rv4ge81a25g, dyn.ah62d4rv4ge80k5d3qf1a, dyn.ah62d4rv4ge8024pe, dyn.ah62d4rv4ge80g5du, dyn.ah62d4rv4ge80k8pqqf1a]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.dylan
+        description: "Dylan source"
+        conforms_to: [public.source-code]
+        extensions: [dylan]
+      - id: public.nasm-assembly-source
+        description: "NASM assembly source"
+        conforms_to: [public.source-code]
+        extensions: [nasm]
+      - id: public.pkl-source
+        description: "Pkl source"
+        conforms_to: [public.source-code]
+        extensions: [pkl, pcf]
+      - id: com.apple.clips-source
+        description: "CLIPS source"
+        conforms_to: [public.source-code]
+        extensions: [clp]
+    notes: "macOS declares these types; Quick Look gives a third-party extension only the exact identifier (parent claims public.source-code/public.script are ignored), so each is listed. .scpt is compiled AppleScript (binary card 'Compiled AppleScript'), .pkl is also a Python pickle and .pcf an X11 font: CodePreview names the binary and the thumbnail declines. macOS tags public.dylan-source with the misspelled .dlyan (and .lid), so .dylan files resolve to a dyn id: imported as works.halil.dikiz.dylan."
+  - id: apple-dev-text
+    name: "Xcode metin dosyaları (xcconfig, module map, dosya ve sembol listeleri)"
+    wave: M2
+    extensions: [xcconfig, xcfilelist, modulemap, exp]
+    utis: [com.apple.xcode.configsettings, com.apple.xcode.xcfilelist, public.module-map, com.apple.symbol-export]
+    dyn: [dyn.ah62d4rv4ge81u25dr71gq4ph, dyn.ah62d4rv4ge81u25grf0gn5dmsr4a, dyn.ah62d4rv4ge80455esz0gn5pbsa, dyn.ah62d4rv4ge80n8du]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: com.apple.xcode.configsettings
+        description: "Xcode build configuration"
+        conforms_to: [public.plain-text]
+        extensions: [xcconfig]
+      - id: com.apple.xcode.xcfilelist
+        description: "Xcode file list"
+        conforms_to: [public.source-code]
+        extensions: [xcfilelist]
+      - id: public.module-map
+        description: "Clang module map"
+        conforms_to: [public.source-code]
+        extensions: [modulemap]
+  - id: diagnostic-reports
+    name: "macOS tanı raporları (crash, hang, spin, panic, ips)"
+    wave: M2
+    extensions: [crash, hang, spin, panic, gpurestart, shutdownstall, ips, synced]
+    utis: [com.apple.crashreport, com.apple.hangreport, com.apple.spinreport, com.apple.panicreport, com.apple.gpurestart, com.apple.shutdownstall, com.apple.ips, com.apple.crashlog.synced]
+    dyn: [dyn.ah62d4rv4ge80g6xbsrya, dyn.ah62d4rv4ge80u2psq6, dyn.ah62d4rv4ge81g6dmr2, dyn.ah62d4rv4ge81a2psrfvu, dyn.ah62d4rv4ge80s6dzsmw1g7dbsm4a, dyn.ah62d4rv4ge81g4dzsvwg875ssr4gc5dq, dyn.ah62d4rv4ge80w6dx, dyn.ah62d4rv4ge81g8psqrw0k]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    notes: "Log colouring for the text reports, JSON for .ips; .synced is sniffed (JSON or a text report). Not in the logs entry: logs show the tail of big files, a report's header is at the top."
+  - id: chess-pgn
+    name: "Satranç oyunları (PGN)"
+    wave: M4
+    extensions: [pgn, game]
+    utis: [com.apple.chess.pgn, com.apple.chess.game]
+    dyn: [dyn.ah62d4rv4ge81a35s, dyn.ah62d4rv4ge80s2prqy]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+  - id: playlists
+    name: "M3U ve HLS çalma listeleri"
+    wave: M4
+    extensions: [m3u, m3u8]
+    utis: [public.m3u-playlist]
+    dyn: [dyn.ah62d4rv4ge804q5z, dyn.ah62d4rv4ge804q5zha]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    notes: "Text playlists: #EXT directives, attributes and links coloured; nothing is fetched."
+  - id: latex
+    name: "LaTeX ve BibTeX"
+    wave: M4
+    extensions: [tex, bib, sty, cls]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81k3p2, dyn.ah62d4rv4ge80e4pc, dyn.ah62d4rv4ge81g7d3, dyn.ah62d4rv4ge80g5dx]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.latex
+        description: "LaTeX or BibTeX source"
+        conforms_to: [public.plain-text]
+        extensions: [tex, bib, sty, cls]
+    notes: "Coloured source with an outline (sections, bibliography entries); no compiler."
+  - id: code-generic
+    name: "Any declared source code or script"
+    wave: M1
+    extensions: []
+    utis: [public.source-code, public.script]
+    dyn: []
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    notes: "Broad claims so declared source types we do not list still reach Code (Unfold does the same)."

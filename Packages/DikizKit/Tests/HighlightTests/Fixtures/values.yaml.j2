@@ -1,0 +1,10 @@
+# Rendered by Ansible.
+replicas: {{ replicas | default(2) }}
+{% if enable_tls %}
+tls:
+  secretName: {{ tls_name }}
+{% endif %}
+hosts:
+{% for h in hosts %}
+  - {{ h }}
+{% endfor %}

@@ -1,0 +1,4 @@
+kind=compressed format=Zstandard depth=0
+files=1 total=1872 packed=105
+- log.txt [file] size=1872 packed=105
+    text UTF-8 1872B «# Dikiz fixture⏎⏎Synthetic archi»

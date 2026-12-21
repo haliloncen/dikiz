@@ -1,0 +1,71 @@
+## Info.plist format=XML keyed=false nodes=20
+Root [Dictionary] 11 items
+  Blob [Data] 20 bytes · 00 01 02 03 04 05 06 07 08 09 0a 0b …
+  Built [Date] 2026-12-19 05:00:00 UTC
+  CFBundleIdentifier [String] works.halil.example
+  CFBundleShortVersionString [String] 1.2.3
+  CFBundleVersion [String] 45
+  Enabled [Boolean] YES
+  LSMinimumSystemVersion [String] 15.0
+  NSHumanReadableCopyright [String] Synthetic fixture
+  Nested [Dictionary] 1 item
+    Level2 [Dictionary] 1 item
+      Level3 [Array] 3 items
+        0 [String] a
+        1 [String] b
+        2 [Dictionary] 1 item
+          deep [Boolean] NO
+  Ratio [Number] 0.75
+  UIDeviceFamily [Array] 2 items
+    0 [Number] 1
+    1 [Number] 2
+## binary.plist format=Binary keyed=false nodes=20
+Root [Dictionary] 11 items
+  Blob [Data] 20 bytes · 00 01 02 03 04 05 06 07 08 09 0a 0b …
+  Built [Date] 2026-12-19 05:00:00 UTC
+  CFBundleIdentifier [String] works.halil.example
+  CFBundleShortVersionString [String] 1.2.3
+  CFBundleVersion [String] 45
+  Enabled [Boolean] YES
+  LSMinimumSystemVersion [String] 15.0
+  NSHumanReadableCopyright [String] Synthetic fixture
+  Nested [Dictionary] 1 item
+    Level2 [Dictionary] 1 item
+      Level3 [Array] 3 items
+        0 [String] a
+        1 [String] b
+        2 [Dictionary] 1 item
+          deep [Boolean] NO
+  Ratio [Number] 0.75
+  UIDeviceFamily [Array] 2 items
+    0 [Number] 1
+    1 [Number] 2
+## keyed.plist format=Binary keyed=true nodes=16
+Root [Dictionary] 4 items
+  $archiver [String] NSKeyedArchiver
+  $objects [Array] 4 items
+    0 [String] $null
+    1 [Dictionary] 2 items
+      $class [UID] UID 2
+      name [UID] UID 3
+    2 [Dictionary] 2 items
+      $classes [Array] 2 items
+        0 [String] Person
+        1 [String] NSObject
+      $classname [String] Person
+    3 [String] Ada
+  $top [Dictionary] 1 item
+    root [UID] UID 1
+  $version [Number] 100000
+## openstep.plist format=OpenStep keyed=false nodes=6
+Root [Dictionary] 3 items
+  name [String] Dikiz
+  tags [Array] 2 items
+    0 [String] data
+    1 [String] quick look
+  version [String] 3
+## App.entitlements format=XML keyed=false nodes=4
+Root [Dictionary] 2 items
+  com.apple.security.app-sandbox [Boolean] YES
+  com.apple.security.application-groups [Array] 1 item
+    0 [String] 3XSUL2TZW6.example

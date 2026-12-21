@@ -1,0 +1,4 @@
+kind=compressed format=bzip2 depth=0
+files=1 total=1872 packed=172
+- notes.txt [file] size=1872 packed=172
+    text UTF-8 1872B «# Dikiz fixture⏎⏎Synthetic archi»

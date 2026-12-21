@@ -1,0 +1,13 @@
+/* SecretSniff: every key the module shows, with its English text (source; scripts/l10n-export.py reads it). A plural key has "##one" and "##other" forms. */
+
+"Secret key file" = "Secret key file";
+"Content is not shown." = "Content is not shown.";
+"File name" = "File name";
+"Location" = "Location";
+"Private key block" = "Private key block";
+"PuTTY key file" = "PuTTY key file";
+"kubeconfig credentials" = "kubeconfig credentials";
+"AWS credentials" = "AWS credentials";
+"npm auth token" = "npm auth token";
+"Binary key file" = "Binary key file";
+"Credentials in the content" = "Credentials in the content";

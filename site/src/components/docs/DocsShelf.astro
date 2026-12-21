@@ -1,0 +1,49 @@
+---
+// Docs sidebar with the search box and the full page list. Small screens collapse the list behind a toggle; search and
+// toggle are JavaScript features, so without scripts the list is just always expanded.
+import T from '../T.astro';
+import Icon from '../Icon.astro';
+import { bySection, guideHref, type GuidePage } from '../../data/docs';
+import { SEARCH_FILE } from '../../data/docs-search';
+import { localeOf } from '../../i18n/locales.mjs';
+
+interface Props { page: GuidePage; pages: GuidePage[] }
+const { page: open, pages } = Astro.props;
+const { phrase, lang } = Astro.locals.wording;
+const link = (page: GuidePage) => ({
+  href: page.href,
+  'aria-current': page.slug === open.slug ? ('page' as const) : undefined,
+});
+---
+<aside class="shelf">
+  <div class="shelf-panel chrome-glass">
+    <div class="lookup" role="search" data-search-file={guideHref(lang) + SEARCH_FILE} data-nothing={phrase('guide.nothing')} data-listed={phrase('guide.listed')}>
+      <label class="spoken-only" for="lookup"><T path="guide.findLabel" /></label>
+      <Icon name="lookup" size={17} />
+      <input id="lookup" type="search" role="combobox" aria-autocomplete="list" aria-controls="lookup-hits" aria-expanded="false"
+        aria-describedby="lookup-key" placeholder={phrase('guide.find')} autocomplete="off" spellcheck="false" enterkeyhint="go" />
+      <kbd id="lookup-key" aria-label={phrase('guide.findHint')}>/</kbd>
+      <div class="lookup-panel" hidden>
+        <div id="lookup-hits" role="listbox" aria-label={phrase('guide.findLabel')}></div>
+        <p class="lookup-nothing" hidden></p>
+      </div>
+      <p class="spoken-only lookup-spoken" role="status"></p>
+    </div>
+    <div class="contents">
+      <button type="button" class="contents-button" aria-expanded="false" aria-controls="docs-contents">
+        <Icon name="list" /><T path="guide.menu" /><Icon name="unfold" size={16} />
+      </button>
+      <nav id="docs-contents" aria-label={phrase('guide.pages')}>
+        <a {...link(pages[0])}><T path="guide.home" /></a>
+        {bySection(pages).map(({ id, pages: part }) => (
+          <Fragment>
+            <p class="contents-section" id={`contents-${id}`}><T path={`guide.sections.${id}`} caps /></p>
+            <ul aria-labelledby={`contents-${id}`}>
+              {part.map((page) => <li><a {...link(page)} lang={page.bodyLang === lang ? undefined : localeOf(page.bodyLang).tag}>{page.title}</a></li>)}
+            </ul>
+          </Fragment>
+        ))}
+      </nav>
+    </div>
+  </div>
+</aside>

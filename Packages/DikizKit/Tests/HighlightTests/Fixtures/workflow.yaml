@@ -1,0 +1,35 @@
+name: Synthetic workflow
+description: Don't run this twice, it's "slow"
+on:
+  push:
+    branches: [main, 'release/**', it's-fine]
+  workflow_dispatch: {}
+env:
+  NODE: 22
+  VERSION: 1.2.3
+  DEBUG: yes
+  NOTE: yes, but don't rely on it # a comment, isn't it
+  SAME#hash: a#b
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Say "hi"
+        run: |
+          echo "it's
+
+          'open
+        shell: bash
+      - run: >-
+          don't: fold
+        if: "github.ref == 'refs/heads/main'"
+      - 'quoted item'
+      - - nested: "two
+            lines"
+          after: 1.5e3
+anchors:
+  base: &base { a: 1, "b": [true, 'x'], c: !!str 12 }
+  copy: *base
+  text: !custom 'tagged'
+last: null

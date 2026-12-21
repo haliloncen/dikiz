@@ -1,0 +1,11 @@
+language: metal
+chips: Metal | 8 lines
+---
+meta.preprocessor«#include» string«<metal_stdlib>»
+storage.type«using» storage.type«namespace»
+
+storage.type«kernel» support.type«void» support.function«scale» storage.modifier«device» support.type«float» storage.modifier.attribute«[[buffer(0)]]»
+storage.modifier«constant» support.type«float» storage.modifier.attribute«[[buffer(1)]]»
+support.type«uint» storage.modifier.attribute«[[thread_position_in_grid]]»
+
+

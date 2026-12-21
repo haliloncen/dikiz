@@ -1,0 +1,26 @@
+# Add package products/frameworks here only.
+targets:
+  FolderPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: FolderPreview
+        PRODUCT_MODULE_NAME: FolderPreviewAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.folder.preview
+        INFOPLIST_FILE: Generated/Info/FolderPreview.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/FolderPreview/FolderPreview.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: FolderKit

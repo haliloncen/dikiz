@@ -1,0 +1,32 @@
+/* FolderKit: de. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@-Datei";
+"Folder" = "Ordner";
+"Document" = "Dokument";
+"Symbolic link" = "Symbolischer Link";
+"Special file" = "Spezialdatei";
+"Not a folder" = "Kein Ordner";
+"Not downloaded from iCloud" = "Nicht aus iCloud geladen";
+"This folder cannot be read" = "Dieser Ordner kann nicht gelesen werden";
+"Name" = "Name";
+"Size" = "Größe";
+"Kind" = "Art";
+"Date Modified" = "Änderungsdatum";
+"%d items##one" = "%d Objekt";
+"%d items##other" = "%d Objekte";
+"at least %d items##one" = "mindestens %d Objekt";
+"at least %d items##other" = "mindestens %d Objekte";
+"%d folders##one" = "%d Ordner";
+"%d folders##other" = "%d Ordner";
+"%d files##one" = "%d Datei";
+"%d files##other" = "%d Dateien";
+"at least %@" = "mindestens %@";
+"Folder sizes are not counted here" = "Ordnergrößen werden hier nicht gezählt";
+"calculating…" = "Berechnen …";
+"Showing %d of %d items" = "%d von %d Objekten werden gezeigt";
+"Showing the first %d items" = "Die ersten %d Objekte werden gezeigt";
+"Show hidden files (%d)" = "Unsichtbare Dateien zeigen (%d)";
+"Empty folder" = "Leerer Ordner";
+"Only hidden files" = "Nur unsichtbare Dateien";
+"%@ in %d files##one" = "%@ in %d Datei";
+"%@ in %d files##other" = "%@ in %d Dateien";

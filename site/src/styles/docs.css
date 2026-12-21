@@ -1,0 +1,258 @@
+/* Docs pages: the shelf (search box and page list), the reading column with its outline, and the pager at the end.
+   Measurements come from the base.css tokens. Layouts by width:
+   - above 1200 px: three columns, shelf | article | outline, with shelf and outline sticky.
+   - 1200 px and below: shelf | article; the outline collapses into a toggle above the article.
+   - 880 px and below: a single column; search and the page-list toggle share a row and the list opens beneath.
+   With scripting off nothing collapses and the search box is not shown. */
+.handbook {
+  --shelf-w: calc(var(--s16) * 4 - var(--s2));
+  --outline-w: calc(var(--s16) * 3 + var(--s2));
+  --measure: 70ch;
+  display: grid; grid-template-columns: var(--shelf-w) minmax(0, 1fr); align-items: start; gap: var(--s10);
+  padding-block: calc(var(--below-strip) + var(--s6)) var(--s16);
+}
+
+/* The shelf is glass and so forms its own stacking context; the search dropdown inside it can only cover the article if
+   the shelf itself is raised above it, hence the z-index. */
+.shelf { position: sticky; top: var(--below-strip); z-index: var(--z-shelf); display: flex; max-height: calc(100dvh - var(--below-strip) - var(--s5)); }
+.shelf-panel { display: flex; flex-direction: column; gap: var(--s3); width: 100%; min-height: 0; padding: var(--s3); border-radius: var(--r-lg); }
+.contents { display: flex; flex-direction: column; min-height: 0; }
+#docs-contents { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; margin-inline: calc(-1 * var(--s1)); padding: 2px var(--s1); }
+#docs-contents a {
+  display: block; padding: 6px var(--s3); border-radius: var(--r-sm);
+  color: var(--text-soft); font-size: .9rem; line-height: 1.35; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+#docs-contents a:hover { color: var(--text); background: color-mix(in oklab, var(--text) 8%, transparent); }
+#docs-contents a[aria-current] { color: var(--text); font-weight: 650; background: color-mix(in oklab, var(--amber) 18%, transparent); }
+#docs-contents ul { margin: 0; padding: 0; list-style: none; }
+.contents-section { margin: var(--s4) var(--s3) var(--s1); color: var(--text-faint); font: 650 .72rem/1.3 var(--font); text-transform: var(--caps); letter-spacing: var(--caps-air); }
+
+/* the page-list toggle and the outline toggle are hidden until a media query below collapses their lists */
+.contents-button, .outline button { display: none; }
+.contents-button {
+  align-items: center; gap: var(--s2); min-height: 40px; padding-inline: var(--s3);
+  border: 0; border-radius: var(--r-sm); cursor: pointer;
+  background: color-mix(in oklab, var(--text) 8%, transparent); font-weight: 600;
+}
+.contents-button .icon:last-child { margin-inline-start: auto; }
+[aria-expanded='true'] > .icon:last-child { rotate: .5turn; }
+[data-movement='full'] :is(.contents-button, .outline button) .icon:last-child { transition: rotate .4s var(--settle); }
+
+/* Search box with a results dropdown positioned over the page. */
+.lookup { position: relative; display: none; }
+.js .lookup { display: block; }
+.lookup > .icon { position: absolute; inset: 0 auto 0 var(--s3); margin-block: auto; color: var(--text-faint); pointer-events: none; }
+.lookup input {
+  width: 100%; height: 40px; padding-inline: calc(var(--s3) + 17px + var(--s2)) var(--s10);
+  border: 0; border-radius: var(--r-sm); outline: 0;
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  box-shadow: inset 0 0 0 1px var(--seam);
+  font-size: .95rem;
+  -webkit-appearance: none; appearance: none;
+  transition: box-shadow .2s;
+}
+.lookup input::placeholder { color: var(--text-faint); }
+.lookup input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.lookup input:focus-visible { box-shadow: inset 0 0 0 2px var(--amber); }
+.lookup kbd { position: absolute; inset: 0 var(--s2) 0 auto; height: fit-content; margin-block: auto; color: var(--text-faint); pointer-events: none; }
+.lookup input:is(:focus, :not(:placeholder-shown)) + kbd { visibility: hidden; }
+/* The dropdown sits on glass, where a second blur would only blur that glass, so it gets the dense fill over an opaque
+   base and the text behind it cannot bleed through. */
+.lookup-panel {
+  position: absolute; inset: calc(100% + var(--s2)) auto auto 0; z-index: 1;
+  width: max(100%, min(28rem, 100vw - 2 * var(--gutter))); max-height: min(70vh, 36rem);
+  padding: var(--s1); overflow-y: auto; overscroll-behavior: contain;
+  border-radius: var(--r-md);
+  background: var(--glass-sheen), linear-gradient(var(--glass-dense) 0 0), var(--opaque);
+  box-shadow: var(--edge-light), inset 0 0 0 1px var(--glass-edge), var(--shadow);
+}
+.lookup-panel[hidden] { display: none; }
+/* One result (scripts/docs-lookup.ts builds it): three stacked lines, the title, "section › heading" and a quote cut
+   after two lines. The quote's size is the option's own; the option under the keyboard or the pointer has .is-active. */
+.hit { display: block; padding: var(--s2) var(--s3); border-radius: var(--r-sm); font-size: .84rem; color: var(--text-soft); text-decoration: none; }
+.hit > span { display: block; }
+.hit > span + span { margin-top: 2px; }
+.hit.is-active { color: var(--text); background: color-mix(in oklab, var(--amber) 16%, transparent); }
+.hit-title { font-size: .95rem; font-weight: 620; color: var(--text); }
+.hit-place { font-size: .78rem; color: var(--text-faint); }
+.hit-section + .hit-heading::before { content: '›'; margin-inline: .3em; }
+.hit > .hit-quote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.hit mark { padding: 0 1px; border-radius: .2em; background: color-mix(in oklab, var(--amber) 34%, transparent); color: inherit; }
+@media (forced-colors: active) { .hit.is-active { outline: 2px solid Highlight; outline-offset: -2px; } }
+.lookup-nothing { padding: var(--s3); color: var(--text-faint); font-size: .875rem; }
+
+/* Reading column */
+.reading { min-width: 0; }
+.reading > .english-note { max-width: var(--measure); margin: 0 0 var(--s5); text-align: start; }
+.reading-page { display: grid; grid-template-columns: minmax(0, 1fr) var(--outline-w); align-items: start; column-gap: var(--s10); }
+.reading-page > :not(.outline) { grid-column: 1; min-width: 0; }
+.reading-head { margin-bottom: var(--s6); }
+.reading-head .kicker { margin-bottom: var(--s3); }
+.reading-head h1 { font-size: clamp(2rem, 1.3rem + 2.4vw, 2.9rem); font-weight: 720; line-height: 1.1; letter-spacing: -.024em; overflow-wrap: anywhere; }
+.reading-head p:last-child { max-width: 60ch; margin-top: var(--s3); color: var(--text-soft); font-size: clamp(1.0625rem, 1rem + .3vw, 1.2rem); }
+
+/* Outline of the page: its own sticky column beside the article on wide screens. */
+.outline {
+  grid-column: 2; grid-row: 1 / span 8; position: sticky; top: var(--below-strip);
+  max-height: calc(100dvh - var(--below-strip) - var(--s5)); overflow-y: auto; font-size: .875rem;
+}
+.outline-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.outline-top p { margin-bottom: var(--s2); color: var(--text-faint); font: 650 .72rem/1.3 var(--font); text-transform: var(--caps); letter-spacing: var(--caps-air); }
+.outline ol { margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--seam); }
+.outline a {
+  display: block; margin-inline-start: -1px; padding: var(--s1) 0 var(--s1) var(--s3);
+  border-inline-start: 2px solid transparent;
+  color: var(--text-faint); line-height: 1.35; text-decoration: none;
+  transition: color .2s, border-color .2s;
+}
+.outline [data-level='3'] a { padding-inline-start: var(--s6); font-size: .84rem; }
+.outline a:hover { color: var(--text); }
+.outline a[aria-current] { color: var(--text); border-color: var(--amber); }
+
+/* Article body */
+.writing { max-width: var(--measure); font-size: 1.0625rem; line-height: 1.68; overflow-wrap: break-word; }
+.writing > * { margin-block: 0; }
+.writing > * + * { margin-top: var(--s4); }
+.writing h2, .writing h3 { scroll-margin-top: var(--below-strip); }
+.writing h2 { margin-top: var(--s12); font-size: clamp(1.45rem, 1.2rem + .9vw, 1.8rem); line-height: 1.22; letter-spacing: -.014em; }
+.writing h3 { margin-top: var(--s8); font-size: 1.25rem; line-height: 1.3; }
+.writing h4 { margin-top: var(--s6); font-size: 1.0625rem; }
+.writing :is(h2, h3) + * { margin-top: var(--s3); }
+:lang(hi) .writing :is(h2, h3), :lang(hi) .reading-head h1 { letter-spacing: normal; }
+/* The "#" after a heading links to that heading. It is a pointer convenience (out of the tab order and hidden from
+   screen readers in src/data/docs-html.ts) and keeps its place in the line, so revealing it never reflows the heading.
+   It shows while the heading is hovered, and on the heading the address points at (#id) so a shared link marks it. */
+.heading-hash { padding-inline-start: .35em; font-weight: normal; color: var(--text-faint); text-decoration: none; opacity: 0; }
+:is(h2, h3):is(:hover, :target) > .heading-hash { opacity: 1; }
+[data-movement='full'] .heading-hash { transition: opacity .15s ease-out; }
+.writing a:not(.heading-hash) { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.writing a:not(.heading-hash):hover { text-decoration-thickness: 2px; }
+.writing :is(ul, ol) { padding-inline-start: 1.35em; }
+.writing li + li, .writing li > :is(ul, ol) { margin-top: var(--s2); }
+.writing li > p + p { margin-top: var(--s2); }
+.writing strong { color: var(--text); font-weight: 650; }
+.writing hr { height: 1px; margin-block: var(--s10); border: 0; background: var(--seam); }
+.writing blockquote { margin-inline: 0; padding-inline-start: var(--s4); border-inline-start: 3px solid var(--seam); color: var(--text-soft); }
+.writing :not(pre) > code { padding: .08em .35em; border-radius: 6px; background: color-mix(in oklab, var(--text) 10%, transparent); font-size: .86em; overflow-wrap: anywhere; }
+.chord { white-space: nowrap; }
+.writing kbd { font-size: .74em; }
+[data-shade='light'] kbd { background: #fffdf8; box-shadow: inset 0 -1.5px 0 var(--seam), inset 0 0 0 1px var(--seam), 0 1px 1px rgba(60, 40, 10, .08); }
+
+/* Code blocks scroll on their own. The copy button in the corner appears on hover or focus within the block, and stays
+   visible on touch screens where there is no hover. */
+.codebox { position: relative; }
+.codebox pre {
+  margin: 0; padding: var(--s4) var(--s5); overflow: auto; tab-size: 2;
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--bg) 70%, #000); box-shadow: inset 0 0 0 1px var(--seam);
+  font: .85rem/1.65 var(--mono);
+}
+[data-shade='light'] .codebox pre { background: color-mix(in oklab, var(--surface) 70%, transparent); }
+.codebox pre code { font: inherit; }
+.codebox-copy {
+  position: absolute; inset: var(--s2) var(--s2) auto auto;
+  display: none; align-items: center; gap: 6px; min-height: 30px; padding-inline: var(--s3);
+  border: 0; border-radius: var(--r-xs); cursor: pointer;
+  color: var(--text-soft); background: color-mix(in oklab, var(--opaque) 85%, transparent); box-shadow: inset 0 0 0 1px var(--seam);
+  font: 600 .78rem/1 var(--font);
+  opacity: 0; transition: opacity .2s, color .2s;
+}
+.js .codebox-copy { display: inline-flex; }
+.codebox:is(:hover, :focus-within) .codebox-copy, .codebox-copy.copied { opacity: 1; }
+@media (hover: none) { .codebox-copy { opacity: 1; } }
+.codebox-copy:hover { color: var(--text); }
+.codebox-copy.copied { color: var(--teal); }
+
+/* A table wider than the reading column gets a sideways scrollbar on its wrapper; the page itself never grows. */
+.scroller { overflow-x: auto; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--seam); }
+.writing table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
+.writing :is(th, td) { padding: var(--s2) var(--s3); text-align: start; vertical-align: top; border-bottom: 1px solid var(--seam); }
+.writing tr:last-child > td { border-bottom: 0; }
+.writing th { color: var(--text-soft); font-weight: 600; background: color-mix(in oklab, var(--text) 5%, transparent); }
+.writing .scroller:not(.types) td:first-child { white-space: nowrap; }
+
+/* Callouts: note (amber), tip (teal), warning (rose); the draft banner uses the note style. */
+.notice {
+  --tone: var(--link);
+  padding: var(--s3) var(--s4); border-radius: var(--r-md); font-size: 1rem;
+  background: color-mix(in oklab, var(--tone) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 26%, transparent);
+  border-inline-start: 4px solid var(--tone);
+}
+.notice.tip { --tone: var(--teal); }
+.notice.warning { --tone: var(--rose); }
+.notice > * + * { margin-top: var(--s2); }
+.notice-name { color: var(--tone); font-size: .875rem; font-weight: 700; }
+.notice.draft { margin-bottom: var(--s6); }
+
+/* Screenshot figures inside an article get extra vertical room; their sizing is in base.css. */
+.writing .shot { margin-block: var(--s8); }
+.writing p img { vertical-align: middle; }
+
+/* Pager: links to the previous and next page. */
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); max-width: var(--measure); margin-top: var(--s16); }
+.pager-link { display: grid; align-content: start; gap: var(--s1); padding: var(--s4) var(--s5); text-decoration: none; transition: translate .45s var(--settle); }
+.pager-link[data-side='later'] { grid-column: 2; text-align: end; }
+.pager-link:hover { translate: 0 -2px; --card-edge: color-mix(in oklab, var(--amber) 45%, transparent); }
+.pager-link small { color: var(--text-faint); font-size: .8rem; }
+.pager-link[data-side='earlier'] small::before { content: '← '; }
+.pager-link[data-side='later'] small::after { content: ' →'; }
+.pager-link b { font-weight: 620; overflow-wrap: anywhere; }
+
+/* Docs home: one card per section. */
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--s4); margin-top: var(--s8); }
+.topic { padding: var(--s5); scroll-margin-top: var(--below-strip); }
+.topic h2 { margin-bottom: var(--s3); font-size: 1.15rem; }
+.topic dl { display: grid; gap: var(--s3); margin: 0; }
+.topic dd { margin: 0; color: var(--text-soft); font-size: .875rem; line-height: 1.45; }
+.topic a { color: var(--text); font-weight: 620; text-decoration: none; }
+.topic a:hover { color: var(--link); }
+
+/* 1200 px and below: the outline collapses into a toggle above the article. */
+@media (max-width: 1200px) {
+  .reading-page { display: block; }
+  .outline { position: static; max-width: var(--measure); max-height: none; margin-bottom: var(--s8); overflow: visible; }
+  .outline ol { padding-block: var(--s1); border: 0; }
+  .outline a { border: 0; }
+  .js .outline-top { min-height: 40px; padding-inline: var(--s3); border-radius: var(--r-sm); background: color-mix(in oklab, var(--text) 7%, transparent); }
+  .js .outline-top p { margin: 0; color: var(--text); font-size: .9rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .js .outline button { display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+  /* stretch the button's hit area over the whole header row */
+  .js .outline button::after { content: ''; position: absolute; inset: 0; }
+  .js .outline:not(:has([aria-expanded='true'])) ol { display: none; }
+}
+
+/* 880 px and below: one column. */
+@media (max-width: 880px) {
+  .handbook { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  /* not sticky any more; as a grid item it keeps its z-index even without positioning */
+  .shelf { position: static; max-height: none; }
+  .shelf-panel { flex-flow: row wrap; align-items: start; }
+  .lookup { flex: 1 1 11rem; min-width: 0; }
+  .contents { flex: none; }
+  .js .contents-button { display: flex; }
+  .js .contents-button[aria-expanded='false'] + nav { display: none; }
+  .contents:has([aria-expanded='true']), html:not(.js) .contents { flex-basis: 100%; }
+  #docs-contents { margin-top: var(--s2); overflow: visible; }
+  .pager { grid-template-columns: minmax(0, 1fr); }
+  .pager-link[data-side='later'] { grid-column: 1; }
+}
+@media (max-width: 680px) {
+  .shelf-panel { padding: var(--s2); }
+  .writing { font-size: 1rem; }
+  .codebox pre { padding: var(--s3); font-size: .82rem; }
+  .writing :is(th, td) { padding: 6px var(--s2); }
+  .writing .scroller:not(.types) td:first-child { white-space: normal; }
+}
+
+/* still movement: pager cards and toggle chevrons stop animating */
+[data-movement='still'] :is(.pager-link, .contents-button .icon, .outline button .icon) { transition: none; }
+[data-movement='still'] .pager-link:hover { translate: none; }
+
+/* Print only the article. */
+@media print {
+  .masthead, .shelf, .outline, .pager, .foot, .codebox-copy, .english-note, .heading-hash, .backlit::before, .backlit::after { display: none !important; }
+  .handbook { display: block; padding: 0; }
+  .reading-page { display: block; }
+}

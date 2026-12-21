@@ -1,0 +1,9 @@
+language: log
+chips: Log | 6 lines
+---
+markup.log.time«2026-12-19 10:00:00,101» markup.log.info«INFO» constant.numeric«8080»
+markup.log.time«2026-12-19 10:00:01,250» markup.log.debug«DEBUG» constant.numeric«1» constant.numeric«17»
+markup.log.time«2026-12-19 10:00:02,003» markup.log.warning«WARN» constant.numeric«1» constant.numeric«812ms»
+markup.log.time«2026-12-19 10:00:03,900» markup.log.error«ERROR» constant.numeric«502» markup.underline.link«http://127.0.0.1:3000/api»
+comment.line«    at com.example.Handler.run(Handler.java:42)»
+markup.log.time«2026-12-19 10:00:04,000» markup.log.info«INFO»

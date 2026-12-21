@@ -1,0 +1,4 @@
+kind=compressed format=compress (.Z) depth=0
+files=1 total=1872 packed=489
+- text [file] size=1872 packed=489
+    text UTF-8 1872B «# Dikiz fixture⏎⏎Synthetic archi»

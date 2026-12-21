@@ -1,0 +1,24 @@
+---
+// <T path="bar.docs" /> prints one message in the page language. `fill` supplies values for its {slots}; `markup` lets
+// its inline tags (<b>, <code>) render as HTML instead of being escaped. A message that falls back to English is wrapped
+// in lang="en" so screen readers switch pronunciation. `caps`: the message is set in capitals by CSS (.kicker); the
+// product names in it keep their English capitals (see `englishNames`).
+import { escapeHtml } from '../data/html';
+import { englishNames } from '../data/caps';
+
+interface Props {
+  /** Dotted key path into the message files, e.g. "section.name". */
+  path: string;
+  /** Slot values to substitute. */
+  fill?: Record<string, string | number>;
+  /** Render the message's inline tags as HTML. */
+  markup?: boolean;
+  /** The text is shown in capitals (text-transform: uppercase). */
+  caps?: boolean;
+}
+const { path, fill, markup = false, caps = false } = Astro.props;
+const { phrase, borrowed, lang } = Astro.locals.wording;
+const escaped = markup ? phrase(path, fill) : escapeHtml(phrase(path, fill));
+const said = caps && !borrowed(path) ? englishNames(escaped, lang) : escaped;
+---
+<Fragment set:html={borrowed(path) ? `<span lang="en">${said}</span>` : said} />

@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;
+background:conic-gradient(#fff 25%,#f0f0f0 0 50%,#fff 0 75%,#f0f0f0 0) 0 0/16px 16px}
+img{width:calc(100vw - 32px);height:calc(100vh - 32px);object-fit:contain}
+</style></head><body><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4="></body></html>

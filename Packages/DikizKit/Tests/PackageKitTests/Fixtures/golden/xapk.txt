@@ -1,0 +1,17 @@
+# Dikiz Demo
+Android app (XAPK) · 4.2.0 (42) · works.halil.dikiz.demo
+
+== Summary ==
+Package: works.halil.dikiz.demo
+Version: 4.2.0
+Version code: 42
+Min SDK: 24 (Android 7.0)
+Target SDK: 35 (Android 15)
+File: demo.xapk
+
+== Permissions ==
+- android.permission.INTERNET
+- android.permission.CAMERA
+
+== Split APKs ==
+- works.halil.dikiz.demo.apk  (base)

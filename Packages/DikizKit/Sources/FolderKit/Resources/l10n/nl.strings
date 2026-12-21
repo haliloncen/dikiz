@@ -1,0 +1,32 @@
+/* FolderKit: nl. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@-bestand";
+"Folder" = "Map";
+"Document" = "Document";
+"Symbolic link" = "Symbolische link";
+"Special file" = "Speciaal bestand";
+"Not a folder" = "Geen map";
+"Not downloaded from iCloud" = "Niet gedownload uit iCloud";
+"This folder cannot be read" = "Deze map kan niet worden gelezen";
+"Name" = "Naam";
+"Size" = "Grootte";
+"Kind" = "Soort";
+"Date Modified" = "Wijzigingsdatum";
+"%d items##one" = "%d onderdeel";
+"%d items##other" = "%d onderdelen";
+"at least %d items##one" = "minstens %d onderdeel";
+"at least %d items##other" = "minstens %d onderdelen";
+"%d folders##one" = "%d map";
+"%d folders##other" = "%d mappen";
+"%d files##one" = "%d bestand";
+"%d files##other" = "%d bestanden";
+"at least %@" = "minstens %@";
+"Folder sizes are not counted here" = "Mapgroottes worden hier niet berekend";
+"calculating…" = "berekenen…";
+"Showing %d of %d items" = "%d van %d onderdelen getoond";
+"Showing the first %d items" = "De eerste %d onderdelen worden getoond";
+"Show hidden files (%d)" = "Toon verborgen bestanden (%d)";
+"Empty folder" = "Lege map";
+"Only hidden files" = "Alleen verborgen bestanden";
+"%@ in %d files##one" = "%@ in %d bestand";
+"%@ in %d files##other" = "%@ in %d bestanden";

@@ -1,0 +1,7 @@
+format: WebVTT
+cues: 2
+skipped: 0
+duration: 00:00:05.000
+title: Dikiz test
+#1 00:00:01.000 --> 00:00:02.500 [Ayşe] | Selam Ali
+#2 00:00:03.000 --> 00:00:05.000 | İki / satır

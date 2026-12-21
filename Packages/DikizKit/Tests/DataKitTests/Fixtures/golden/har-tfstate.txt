@@ -1,0 +1,37 @@
+## sample.har
+version=1.2 creator=SyntheticBrowser 1.0 pages=1 entries=4 span=410
+GET 200 example.com /index.html?lang=tr&access_token=•••••• text/html size=5120 time=120 start=0
+  > Host: example.com
+  > Authorization: •••••• (21)
+  > Cookie: •••••• (24)
+  > Accept: text/html
+  < Content-Type: text/html; charset=utf-8
+  < Set-Cookie: •••••• (34)
+  cookie session=•••••• (16)
+  ? lang=tr
+  ? access_token=•••••• (28)
+GET 304 cdn.example.com /app.js application/javascript size=0 time=30 start=150
+  > X-Api-Key: •••••• (16)
+POST 500 api.example.com /v1/login application/json size=64 time=45 start=200
+  > Content-Type: application/json
+  cookie csrf=•••••• (8)
+  post application/json · 27 bytes
+GET 404 example.com /missing.png text/html size=128 time=10 start=400
+## terraform.tfstate
+version=4 terraform=1.9.5 serial=12 lineage=00000000-1111-2222-3333-444444444444 resources=5 outputs=6
+aws_instance.web mode=managed provider=hashicorp/aws instances=2 id=i-0123456789abcdef0
+aws_s3_bucket.assets mode=managed provider=hashicorp/aws instances=1 id=example-assets
+data.aws_caller_identity.current mode=data provider=hashicorp/aws instances=1 id=123456789012
+module.network.aws_vpc.main mode=managed provider=hashicorp/aws instances=1 id=vpc-0abc
+random_password.db mode=managed provider=hashicorp/random instances=1 id=none
+output api_token [string] = •••••• (26)
+output conn [object] = •••••• (46)
+output db_password [string] sensitive = •••••• (22)
+output generated [string] = •••••• (32)
+output ports [list(number)] = [80,443]
+output url [string] = https://example.com
+## v3.tfstate
+version=3 terraform=0.11.14 serial=3 lineage=legacy resources=2 outputs=1
+aws_instance.app mode=managed provider=aws instances=1 id=i-legacy
+module.db.aws_db_instance.main mode=managed provider= instances=1 id=db-legacy
+output ip [string] = 10.0.0.1

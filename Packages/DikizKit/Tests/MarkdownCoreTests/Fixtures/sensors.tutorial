@@ -1,0 +1,67 @@
+@Tutorial(time: 20) {
+    @Intro(title: "Setting Up Sensors") {
+        Connect a temperature sensor, read values and show them in a chart.
+
+        @Image(source: "sensors-intro.png", alt: "A temperature sensor on a breadboard.")
+    }
+
+    @Section(title: "Create the reading model") {
+        @ContentAndMedia {
+            Start with a small value type that stores one reading.
+
+            @Image(source: "section-1.png", alt: "Xcode with the new file open.")
+        }
+
+        @Steps {
+            @Step {
+                Create a new Swift file named `Reading.swift`.
+
+                @Code(name: "Reading.swift", file: "reading-01.swift")
+            }
+
+            @Step {
+                Add a `timestamp` and a `celsius` property.
+
+                @Code(name: "Reading.swift", file: "reading-02.swift")
+            }
+        }
+    }
+
+    @Section(title: "Show the readings") {
+        @ContentAndMedia {
+            Use Swift Charts to draw a line for the last hour.
+        }
+
+        @Steps {
+            @Step {
+                Add a `Chart` to the content view.
+
+                @Code(name: "ContentView.swift", file: "content-01.swift") {
+                    @Image(source: "preview-01.png", alt: "A line chart of temperatures.")
+                }
+            }
+        }
+    }
+
+    @Assessments {
+        @MultipleChoice {
+            Which property stores the time of a reading?
+
+            @Choice(isCorrect: true) {
+                `timestamp`
+
+                @Justification(reaction: "That's right!") {
+                    Each reading records when it was taken.
+                }
+            }
+
+            @Choice(isCorrect: false) {
+                `celsius`
+
+                @Justification(reaction: "Try again.") {
+                    `celsius` stores the value, not the time.
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. Window title
+#: main.c:12
+msgid "Open file"
+msgstr "Dosya aç"
+
+#, fuzzy
+msgid "Save"
+msgstr "Kaydet"
+
+msgctxt "menu"
+msgid "Quit"
+msgstr ""
+
+msgid "One file"
+msgid_plural "%d files"
+msgstr[0] "%d dosya"
+msgstr[1] "%d dosya"
+
+msgid ""
+"multi "
+"line"
+msgstr ""
+"çok "
+"satırlı"
+
+#~ msgid "Obsolete"
+#~ msgstr "Eskimiş"

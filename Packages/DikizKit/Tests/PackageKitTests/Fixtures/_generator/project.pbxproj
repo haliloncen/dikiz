@@ -1,0 +1,64 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* main.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Demo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000003 /* DemoWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DemoWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000004 /* DemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		A30000000000000000000001 = {isa = PBXGroup; children = (A20000000000000000000001 /* main.swift */, A30000000000000000000002 /* Products */, ); sourceTree = "<group>"; };
+		A30000000000000000000002 /* Products */ = {isa = PBXGroup; children = (A20000000000000000000002, A20000000000000000000003, A20000000000000000000004, ); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A40000000000000000000001 /* Demo */ = {isa = PBXNativeTarget; buildConfigurationList = A60000000000000000000002; buildPhases = (); buildRules = (); dependencies = (); name = Demo; packageProductDependencies = (A80000000000000000000001 /* Yams */, ); productName = Demo; productReference = A20000000000000000000002 /* Demo.app */; productType = "com.apple.product-type.application"; };
+		A40000000000000000000002 /* DemoWidget */ = {isa = PBXNativeTarget; buildConfigurationList = A60000000000000000000003; buildPhases = (); buildRules = (); dependencies = (); name = DemoWidget; productName = DemoWidget; productReference = A20000000000000000000003 /* DemoWidget.appex */; productType = "com.apple.product-type.app-extension"; };
+		A40000000000000000000003 /* DemoTests */ = {isa = PBXNativeTarget; buildConfigurationList = A60000000000000000000004; buildPhases = (); buildRules = (); dependencies = (); name = DemoTests; productName = DemoTests; productReference = A20000000000000000000004 /* DemoTests.xctest */; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A50000000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700; }; buildConfigurationList = A60000000000000000000001; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, tr, Base, ); mainGroup = A30000000000000000000001; packageReferences = (A70000000000000000000001 /* XCRemoteSwiftPackageReference "Yams" */, A70000000000000000000002 /* XCLocalSwiftPackageReference "Packages/DikizKit" */, ); productRefGroup = A30000000000000000000002 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (A40000000000000000000001 /* Demo */, A40000000000000000000002 /* DemoWidget */, A40000000000000000000003 /* DemoTests */, ); };
+/* End PBXProject section */
+
+/* Begin XCBuildConfiguration section */
+		A61000000000000000000001 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 15.0; SDKROOT = macosx; SWIFT_VERSION = 6.0; }; name = Debug; };
+		A61000000000000000000002 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 15.0; SDKROOT = macosx; SWIFT_VERSION = 6.0; }; name = Release; };
+		A61000000000000000000003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = works.halil.dikiz.demo; PRODUCT_NAME = "$(TARGET_NAME)"; }; name = Debug; };
+		A61000000000000000000004 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = works.halil.dikiz.demo; PRODUCT_NAME = "$(TARGET_NAME)"; }; name = Release; };
+		A61000000000000000000005 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = works.halil.dikiz.demo.widget; IPHONEOS_DEPLOYMENT_TARGET = 17.0; }; name = Debug; };
+		A61000000000000000000006 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = works.halil.dikiz.demo.tests; }; name = Debug; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A60000000000000000000001 = {isa = XCConfigurationList; buildConfigurations = (A61000000000000000000001, A61000000000000000000002, ); defaultConfigurationName = Release; };
+		A60000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (A61000000000000000000003, A61000000000000000000004, ); defaultConfigurationName = Release; };
+		A60000000000000000000003 = {isa = XCConfigurationList; buildConfigurations = (A61000000000000000000005, ); defaultConfigurationName = Release; };
+		A60000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (A61000000000000000000006, ); defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A70000000000000000000001 /* XCRemoteSwiftPackageReference "Yams" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/jpsim/Yams.git"; requirement = {kind = exactVersion; version = 6.4.1; }; };
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A70000000000000000000002 /* XCLocalSwiftPackageReference "Packages/DikizKit" */ = {isa = XCLocalSwiftPackageReference; relativePath = Packages/DikizKit; };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A80000000000000000000001 /* Yams */ = {isa = XCSwiftPackageProductDependency; package = A70000000000000000000001; productName = Yams; };
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A50000000000000000000001 /* Project object */;
+}

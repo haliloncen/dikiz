@@ -1,0 +1,39 @@
+# Dikiz Demo
+macOS app · 1.4.2 (142) · works.halil.dikiz.demo
+
+== Summary ==
+Bundle ID: works.halil.dikiz.demo
+Version: 1.4.2 (142)
+Minimum OS: 13.0
+Type: APPL
+Category: developer-tools
+Copyright: Synthetic test data, public domain.
+Update feed: https://example.invalid/appcast.xml
+Architectures: x86_64, arm64
+Platform: macOS 13.0+
+Size: 61 KB · 14 files
+
+== Signature ==
+Identifier: works.halil.dikiz.demo
+Signed by: Ad-hoc signature
+Hardened runtime: yes
+Format: app bundle with Mach-O universal (x86_64 arm64)
+Notarization ticket: not stapled
+Signature check: seal valid (contents not re-hashed)
+
+== Entitlements ==
+- com.apple.security.app-sandbox = true
+- com.apple.security.files.user-selected.read-only = true
+- com.apple.security.network.client = true
+
+== Embedded extensions ==
+- DemoWidget.appex
+
+== Embedded frameworks ==
+- DikizCore.framework
+
+== Privacy usage strings ==
+- Camera: Synthetic usage string.
+
+== Linked libraries ==
+- /usr/lib/libSystem.B.dylib

@@ -1,0 +1,27 @@
+/* FolderKit: ko. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@ 파일";
+"Folder" = "폴더";
+"Document" = "문서";
+"Symbolic link" = "심볼릭 링크";
+"Special file" = "특수 파일";
+"Not a folder" = "폴더가 아님";
+"Not downloaded from iCloud" = "iCloud에서 다운로드되지 않음";
+"This folder cannot be read" = "이 폴더를 읽을 수 없음";
+"Name" = "이름";
+"Size" = "크기";
+"Kind" = "종류";
+"Date Modified" = "수정일";
+"%d items##other" = "항목 %d개";
+"at least %d items##other" = "최소 %d개 항목";
+"%d folders##other" = "폴더 %d개";
+"%d files##other" = "파일 %d개";
+"at least %@" = "최소 %@";
+"Folder sizes are not counted here" = "여기서는 폴더 크기를 계산하지 않음";
+"calculating…" = "계산 중…";
+"Showing %d of %d items" = "항목 %2$d개 중 %1$d개 표시";
+"Showing the first %d items" = "처음 %d개 항목 표시";
+"Show hidden files (%d)" = "숨김 파일 보기(%d)";
+"Empty folder" = "빈 폴더";
+"Only hidden files" = "숨김 파일만 있음";
+"%@ in %d files##other" = "파일 %2$d개에 %1$@";

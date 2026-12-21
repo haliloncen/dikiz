@@ -1,0 +1,34 @@
+# Add package products/frameworks here only.
+targets:
+  TextThumbnail:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: TextThumbnail
+        PRODUCT_MODULE_NAME: TextThumbnailAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.text.thumbnail
+        INFOPLIST_FILE: Generated/Info/TextThumbnail.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/TextThumbnail/TextThumbnail.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: Highlight
+      - package: DikizKit
+        product: MarkdownCore
+      - package: DikizKit
+        product: TextCore
+      - package: DikizKit
+        product: SecretSniff
+      - package: DikizKit
+        product: DataKit

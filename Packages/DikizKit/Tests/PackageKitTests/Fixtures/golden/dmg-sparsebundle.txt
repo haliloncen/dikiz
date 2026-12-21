@@ -1,0 +1,11 @@
+# Demo.sparsebundle
+Sparse bundle disk image · 3.0 MB
+i Not mounted: Dikiz reads the image metadata only.
+
+== Summary ==
+Capacity: 3.0 MB
+Band size: 8.0 MB
+Bands: 1
+Type: com.apple.diskimage.sparsebundle
+Version: 1
+Encrypted: no

@@ -1,0 +1,13 @@
+language: elixir
+chips: Elixir | 10 lines
+---
+storage.type«defmodule» entity.name.type«Demo» keyword.control«do»
+storage.modifier.attribute«@moduledoc» string«"Synthetic"»
+
+storage.type«def» support.function«hello» keyword.operator«\\» string«"world"» keyword.control«do»
+keyword.control«case» keyword.control«do»
+string«""» keyword.operator«->» constant.other«:error»
+keyword.operator«->» constant.other«:ok» string«"Hello » punctuation.section.embedded«#{» punctuation.section.embedded«}» string«"»
+keyword.control«end»
+keyword.control«end»
+keyword.control«end»

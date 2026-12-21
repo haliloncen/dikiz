@@ -1,0 +1,29 @@
+# libdikiz.so
+ELF binary · AArch64 · shared object
+
+== Summary ==
+File type: shared object
+Machine: AArch64 · 64-bit · little endian
+ABI: System V
+File size: 9.3 KB (9,568 B)
+SONAME: libdikiz.so.1
+
+== Needed libraries ==
+- libc.so.6
+- libm.so.6
+
+== Run paths ==
+- $ORIGIN
+
+== Sections ==
+- .dynsym
+- .gnu.hash
+- .hash
+- .dynstr
+- .eh_frame
+- .text
+- .dynamic
+- .comment
+- .symtab
+- .shstrtab
+- .strtab

@@ -1,0 +1,10 @@
+# floppy.img
+Raw disk image · FAT12 · 64 KB
+i Not mounted: Dikiz reads the image metadata only.
+
+== Summary ==
+Partition scheme: none
+Filesystem: FAT12
+Volume label: DIKIZ TEST
+Capacity: 64 KB
+File size: 64 KB (65,536 B)

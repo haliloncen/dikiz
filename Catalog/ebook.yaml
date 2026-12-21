@@ -1,0 +1,33 @@
+# Catalog for family "ebook". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Seeded 2026-12-19 from the plan's type matrix.
+family: ebook
+owner: design-ebook
+types:
+  - id: odf
+    name: "OpenDocument"
+    wave: M4
+    extensions: [odt, ods, odp, odg]
+    utis: [org.oasis-open.opendocument.text, org.oasis-open.opendocument.spreadsheet, org.oasis-open.opendocument.presentation, org.oasis-open.opendocument.graphics]
+    dyn: [dyn.ah62d4rv4ge8083dy, dyn.ah62d4rv4ge8083dx, dyn.ah62d4rv4ge8083du, dyn.ah62d4rv4ge8083dh]
+    preview: EbookPreview
+    thumbnail: MediaThumbnail
+    notes: "System-declared types, no import needed. Thumbnail = embedded Thumbnails/thumbnail.png (text page fallback), only after the text was checked for key material; Apple's TextThumbnailExtension still claims .odt and is expected to win there (measured on macOS 27.3), ods/odp/odg have no system thumbnail. Preview = thumbnail + meta.xml facts + content.xml text, tables (first 200 rows x 26 columns per sheet, a cut is stated) and slide text."
+  - id: epub
+    name: "EPUB"
+    wave: M4
+    extensions: [epub]
+    utis: [org.idpf.epub-container, org.idpf.epub-folder]
+    dyn: [dyn.ah62d4rv4ge80n6dzqk]
+    preview: EbookPreview
+    thumbnail: null
+    notes: "Thumbnails stay with Books (BooksThumbnail). Preview = cover, metadata, contents (nav or NCX) and the first chapter as native text: EbookPreview has no network.client, so WKWebView cannot run there; no WebKit means no document scripts at all. epub-folder is the system type of an unzipped EPUB (a package directory); macOS picks it by the directory, so no extension resolves to it."
+  - id: kindle-fb2
+    name: "MOBI, AZW3, FB2"
+    wave: M5
+    extensions: [mobi, azw3, azw, fb2]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80455cre, dyn.ah62d4rv4ge80c8x1gq, dyn.ah62d4rv4ge80c8x1, dyn.ah62d4rv4ge80q2vw]
+    preview: null
+    thumbnail: null

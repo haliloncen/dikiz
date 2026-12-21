@@ -1,0 +1,18 @@
+kind=tar format=tar depth=0
+files=3 total=327 packed=-
+summary Ruby gem
+  Package: dikiz-demo
+  Version: 0.9.1
+  Summary: Demo gem
+  Authors: Dikiz Tests
+  License: MIT
+  Homepage: https://example.invalid/dikiz
+- metadata.gz [file] size=176 mode=644 date=2023-11-14 22:13
+    text UTF-8 202B «--- !ruby/object:Gem::Specificat»
+- data.tar.gz [file] size=127 mode=644 date=2023-11-14 22:13
+    nested: kind=tar format=tar + gzip depth=1
+      files=1 total=7 packed=-
+      - lib/demo.rb [file] size=7 mode=644 date=2023-11-14 22:13
+          text UTF-8 7B «puts 1⏎»
+- checksums.yaml.gz [file] size=24 mode=644 date=2023-11-14 22:13
+    text UTF-8 4B «---⏎»

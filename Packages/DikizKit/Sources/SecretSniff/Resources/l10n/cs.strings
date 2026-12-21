@@ -1,0 +1,13 @@
+/* SecretSniff: cs. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"Secret key file" = "Soubor tajného klíče";
+"Content is not shown." = "Obsah se nezobrazuje.";
+"File name" = "Název souboru";
+"Location" = "Umístění";
+"Private key block" = "Blok soukromého klíče";
+"PuTTY key file" = "Soubor klíče PuTTY";
+"kubeconfig credentials" = "Přihlašovací údaje kubeconfig";
+"AWS credentials" = "Přihlašovací údaje AWS";
+"npm auth token" = "Token npm";
+"Binary key file" = "Binární soubor klíče";
+"Credentials in the content" = "Přihlašovací údaje v obsahu";

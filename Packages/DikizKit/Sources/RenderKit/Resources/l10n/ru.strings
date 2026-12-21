@@ -1,0 +1,4 @@
+/* RenderKit: ru. A missing key shows in English. */
+
+"Previewed by %@" = "Просмотр в %@";
+"%@ file" = "Файл %@";

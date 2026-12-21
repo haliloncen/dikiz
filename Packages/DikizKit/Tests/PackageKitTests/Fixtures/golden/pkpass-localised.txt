@@ -1,0 +1,26 @@
+# Flight to Istanbul
+Wallet pass · Dikiz Air · Boarding pass
+
+== Summary ==
+Style: Boarding pass
+Organisation: Dikiz Air
+Pass type: pass.works.halil.dikiz.demo
+Serial number: DKZ-0002
+Team: TESTTEAM01
+
+== Fields ==
+GATE: B12
+SAN FRANCISCO: SFO
+ISTANBUL: IST
+DEPARTS: 12/24/26, 10:00 AM
+CLASS: Economy
+FARE: $1,249.50
+KILOMETRES: 10,812
+
+== Images ==
+- en.lproj/logo.png
+- icon.png
+- tr.lproj/logo.png
+
+== Signature ==
+Signed by: Not signed

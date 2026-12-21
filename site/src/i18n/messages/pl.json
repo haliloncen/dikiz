@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "Polski",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Quick Look dla wszystkiego, czego Finder nie potrafi pokazać",
+    "description": "{app} to mała, darmowa aplikacja na Maca, która uczy Quick Look i miniaturki w Finderze plików, które macOS pokazuje źle albo wcale: Markdown, kod w ponad 60 językach, pliki do druku 3D, archiwa, dane, czcionki, e-booki, diagramy i więcej. W piaskownicy, z otwartym kodem.",
+    "shareImage": "Ikona {app}, oko ze źrenicą w kształcie dziurki od klucza, obok okna Quick Look z notatką w Markdownie."
+  },
+  "bar": {
+    "toContent": "Przejdź do treści",
+    "toHome": "Strona główna {app}",
+    "families": "Funkcje",
+    "types": "Typy plików",
+    "docs": "Dokumentacja",
+    "questions": "FAQ",
+    "get": "Pobierz",
+    "look": "Wygląd",
+    "lookSystem": "Jak w systemie",
+    "lookNight": "Ciemny",
+    "lookDay": "Jasny",
+    "language": "Język",
+    "readIn": "Czytaj tę stronę w języku",
+    "inEnglish": "Ta strona nie ma jeszcze wersji w języku: {language}, więc wyświetla się po angielsku."
+  },
+  "hero": {
+    "label": "Quick Look dla macOS {macos} i nowszych",
+    "title": "Quick Look dla wszystkiego, czego Finder nie potrafi pokazać",
+    "intro": "Zaznacz plik w Finderze i naciśnij spację. {app} pokazuje Markdown z tabelami i ramkami, kod w kolorze, wydruki 3D z płytami i filamentami, a archiwa z tym, co jest w środku: {types} rodzajów plików i {extensions} rozszerzeń, bez otwierania innej aplikacji.",
+    "download": "Pobierz na Maca",
+    "docs": "Przeczytaj dokumentację",
+    "free": "Darmowa i z otwartym kodem",
+    "private": "W piaskownicy: Twoje pliki nigdy nie opuszczają Maca",
+    "macos": "macOS {macos} lub nowszy",
+    "demoLabel": "Przykłady Quick Look",
+    "filesLabel": "Pliki w oknie Findera"
+  },
+  "film": {
+    "play": "Obejrzyj film",
+    "playLabel": "Odtwórz film o {app} (wczytuje się z YouTube)",
+    "note": "Film odtwarza się z YouTube bez plików cookie. Nic nie jest wczytywane z YouTube, dopóki nie naciśniesz Odtwórz.",
+    "english": "Jest po angielsku.",
+    "frameTitle": "{app} w minutę"
+  },
+  "demo": {
+    "plate": "Płyta {n}",
+    "plateLabel": "Płyta robocza z trzema obiektami w kolorze grafitowym, pomarańczowym i morskim",
+    "objects": "Obiekty: {n}",
+    "toolpathLabel": "Jedna warstwa ścieżki narzędzia: ścianki wokół wspornika i jego otworu, z ukośnym wypełnieniem między nimi",
+    "layer": "Warstwa {n} z {total}",
+    "items": "Pliki: {n}",
+    "masked": "ukryta wartość",
+    "show": "Pokaż wartości",
+    "envNote": "Wartości pozostają ukryte, dopóki o nie nie poprosisz.",
+    "secretTitle": "Klucz prywatny: zawartość nie jest pokazywana",
+    "secretBody": "{app} nigdy nie pokazuje ani nie rysuje kluczy i danych logowania. Tego nie da się wyłączyć."
+  },
+  "families": {
+    "label": "Rodziny plików",
+    "title": "Dziewięć grup plików, jedno naciśnięcie spacji",
+    "intro": "Stoi za nimi dwanaście rozszerzeń, po jednym na każdą rodzinę plików, więc możesz wyłączyć dowolne z nich w Ustawieniach systemowych i zachować resztę.",
+    "kinds": "Rodzaje plików: {count}",
+    "markdown": {
+      "name": "Markdown i dokumenty",
+      "short": "Frontmatter, wikilinki, ramki, tabele, Mermaid i wzory matematyczne, a także notatniki, LaTeX i napisy."
+    },
+    "code": {
+      "name": "Kod i konfiguracja",
+      "short": "Ponad 60 języków w kolorze z numerami wierszy, od TSX po GDScript i od YAML po Dockerfile."
+    },
+    "3d-printing": {
+      "name": "Druk 3D i CAD",
+      "short": "Płyty i filamenty z 3MF, ścieżki narzędzia z G-code oraz STL widziane pod kątem, który pokazuje część."
+    },
+    "archives": {
+      "name": "Archiwa, aplikacje i pakiety",
+      "short": "Co jest w plikach zip, tar, 7z, rar, pkg, dmg, ipa i apk, oraz czym jest aplikacja albo plik binarny."
+    },
+    "data": {
+      "name": "Dane i tabele",
+      "short": "CSV jako tabela, listy właściwości jako drzewo, schematy SQLite, pliki HAR i pliki lokalizacji."
+    },
+    "media": {
+      "name": "Multimedia i projekty",
+      "short": "Czcionki webowe, EXR, okładki albumów, MIDI, WebM i podglądy zapisane w plikach projektowych."
+    },
+    "books": {
+      "name": "E-booki i komiksy",
+      "short": "Okładki i strony EPUB, archiwa komiksów i pliki OpenDocument."
+    },
+    "diagrams": {
+      "name": "Diagramy",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie i SVG, narysowane jako diagramy."
+    },
+    "text": {
+      "name": "Tekst, foldery i cała reszta",
+      "short": "Logi, diffy, dotfiles, pliki bez rozszerzenia, foldery i stare kodowania odczytane poprawnie."
+    }
+  },
+  "highlights": {
+    "label": "W każdym podglądzie",
+    "title": "Co {app} obiecuje dla każdego pliku",
+    "space": {
+      "t": "Quick Look i panel podglądu",
+      "d": "Podglądy otwierają się po naciśnięciu spacji i w panelu podglądu Findera, w jasnym lub ciemnym wyglądzie Twojego Maca."
+    },
+    "thumbs": {
+      "t": "Miniaturki, które da się przeczytać",
+      "d": "Ikony tekstu, kodu i Markdownu w Finderze pokazują pierwsze wiersze w kolorze, więc od razu odróżnisz jeden plik od drugiego."
+    },
+    "secrets": {
+      "t": "Sekrety pozostają sekretami",
+      "d": "Klucze prywatne, kubeconfig i pliki z danymi logowania nigdy nie są pokazywane ani rysowane w podglądach i ikonach {app}. Wartości w plikach .env i w Secretach Kubernetes pozostają ukryte, dopóki o nie nie poprosisz."
+    },
+    "offline": {
+      "t": "W piaskownicy, Twoje pliki zostają na Twoim Macu",
+      "d": "Każde rozszerzenie działa w piaskownicy Apple i nigdy niczego nie pobiera z internetu. Nic z pliku nie jest nigdy uruchamiane a Twoje pliki nigdy nie opuszczają Maca."
+    },
+    "encodings": {
+      "t": "Stare kodowania odczytane poprawnie",
+      "d": "Tekst turecki, zachodnioeuropejski i Mac Roman ze starych plików z Windowsa i Maca pokazuje prawdziwe litery, a nie znaki zapytania."
+    },
+    "big": {
+      "t": "Duże pliki pozostają szybkie",
+      "d": "Duże logi, pliki JSON i archiwa od razu pokazują swoją pierwszą część, z informacją, ile z nich widać."
+    }
+  },
+  "setup": {
+    "label": "Konfiguracja",
+    "title": "Trzy kroki do pierwszego podglądu",
+    "s1t": "Zainstaluj",
+    "s1d": "Przenieś {app} do folderu <b>Aplikacje</b>.",
+    "s2t": "Otwórz raz",
+    "s2d": "macOS znajduje rozszerzenia aplikacji przy jej pierwszym otwarciu. Potem aplikacja jest potrzebna tylko do zmiany ustawień.",
+    "s3t": "Włącz rozszerzenia",
+    "s3d": "W Ustawieniach systemowych otwórz <b>Ogólne</b>, potem <b>Rzeczy otwierane podczas logowania i rozszerzenia</b>, a następnie <b>Quick Look</b> i włącz pozycje {app}.",
+    "docs": "Jak je włączyć, krok po kroku"
+  },
+  "download": {
+    "label": "Pobierz",
+    "heading": "Pobierz {app}",
+    "lede": "{app} jest bezpłatny. Pobierz obraz dysku albo zainstaluj go przez Homebrew; tak czy inaczej sam dba o swoje uaktualnienia.",
+    "needs": "Wymaga Maca z czipem Apple i macOS {macos} lub nowszego.",
+    "disk": {
+      "name": "Obraz dysku (DMG)",
+      "button": "Pobierz {app} {version}",
+      "how": "Apple przeprowadziło notaryzację, a obraz ma podpis Developer ID. Otwórz go i przenieś {app} do folderu Aplikacje.",
+      "all": "Wszystkie wersje i ich sumy kontrolne na GitHubie"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "Instaluje {app} z jego własnego tapa. {app} uaktualnia się sam, więc <code>brew upgrade</code> go pomija, chyba że dodasz <code>--greedy</code>."
+    },
+    "copy": {
+      "button": "Kopiuj",
+      "done": "Skopiowano",
+      "label": "Skopiuj polecenie Homebrew"
+    },
+    "more": {
+      "guide": "Instrukcja instalacji",
+      "updates": "Jak działają uaktualnienia",
+      "changelog": "Co przyniesie pierwsza wersja",
+      "source": "Kod źródłowy na GitHubie"
+    }
+  },
+  "faq": {
+    "title": "Pytania",
+    "more": "Resztę znajdziesz w dokumentacji",
+    "trouble": "Rozwiązywanie problemów",
+    "free": {
+      "q": "Czy to coś kosztuje?",
+      "a": "Nie. {app} to darmowa aplikacja z otwartym kodem na licencji {licence}."
+    },
+    "macos": {
+      "q": "Na jakich Macach działa?",
+      "a": "Na każdym Macu z czipem Apple i macOS {macos} lub nowszym. Od macOS 15 stare wtyczki Quick Look nie są już wczytywane; {app} korzysta z nowszych rozszerzeń, które je zastąpiły."
+    },
+    "apple": {
+      "q": "Czy zastępuje podglądy Apple?",
+      "a": "Tylko tam, gdzie robi to lepiej. Zdjęcia, pliki PDF, dokumenty Office, wideo i inne pliki, które macOS już dobrze pokazuje, pozostają bez zmian. Dla kilku typów macOS ma też własny podgląd, na przykład dla Markdownu, JSON i zwykłego tekstu; to macOS decyduje, którego używa Finder, a diagnostyka aplikacji pokazuje, który odpowiedział."
+    },
+    "privacy": {
+      "q": "Czy czyta moje pliki albo coś wysyła?",
+      "a": "Czyta plik tylko po to, by narysować jego podgląd, w piaskownicy Apple, a podglądy nigdy niczego nie wczytują z sieci. Sama aplikacja tylko sprawdza uaktualnienia. Niczego nie zbiera, nie ma analityki i nigdy nie zapisuje ścieżek ani treści."
+    },
+    "enable": {
+      "q": "Dlaczego muszę włączyć rozszerzenia?",
+      "a": "macOS pyta Cię, zanim uruchomi rozszerzenia Quick Look danej aplikacji. Włącz je raz w Ustawieniach systemowych › Ogólne › Rzeczy otwierane podczas logowania i rozszerzenia › Quick Look."
+    },
+    "others": {
+      "q": "Używam innej aplikacji do Quick Look. Czy będą się gryzły?",
+      "a": "Mogą: gdy dwa rozszerzenia chcą obsługiwać ten sam typ, macOS wybiera jedno. Na tej samej liście Quick Look w Ustawieniach systemowych wyłącz rozszerzenia drugiej aplikacji dla typów, które ma pokazywać {app}."
+    },
+    "thumbs": {
+      "q": "Dlaczego miniaturka się nie zmienia, gdy zmienię ustawienie?",
+      "a": "Miniaturki to neutralna karta, która nie zależy od ustawień, a Finder zachowuje te, które już narysował. Aby narysować je ponownie, uruchom <code>qlmanage -r cache</code> w Terminalu."
+    },
+    "name": {
+      "q": "Co znaczy nazwa?",
+      "a": "<i>{app}</i> to po turecku szybkie zerknięcie przez szparę, a do tego właśnie służy Quick Look."
+    }
+  },
+  "features": {
+    "label": "Funkcje",
+    "pageTitle": "{title} · {app}",
+    "trail": "Położenie tej strony",
+    "count": "Rodzaje plików: {types}, rozszerzenia i nazwy plików: {extensions}",
+    "types": "Obsługiwane pliki",
+    "wavesNote": "1.0 oznacza typy, które pokazuje pierwsza wersja; Później te, które są zaplanowane po niej.",
+    "allTypes": "Wszystkie typy plików na jednej stronie",
+    "others": "Inne rodziny",
+    "markdown": {
+      "title": "Markdown i dokumenty",
+      "intro": "Notatki wyglądają jak notatki. {app} rysuje Markdown tak jak Twój edytor, łącznie z elementami, które inne podglądy zostawiają w surowej postaci.",
+      "p1t": "Frontmatter jako tabela",
+      "p1d": "Frontmatter w YAML staje się schludną tabelą z tytułem, tagami i datami zamiast nagłówka z myślników.",
+      "p2t": "Wikilinki i ramki",
+      "p2d": "[[Wikilinki]] stają się etykietami, a ramki [!NOTE] kolorowymi polami, jak w Obsidianie.",
+      "p3t": "Tabele, kod, wzory i Mermaid",
+      "p3d": "Tabele dostają siatkę, bloki kodu kolory, wzory są składane, a diagramy Mermaid rysowane, wszystko w podglądzie.",
+      "p4t": "Więcej niż .md",
+      "p4d": "MDX, R Markdown, Quarto, notatniki Jupyter, LaTeX, strony man, napisy, kanały RSS i zapisane strony internetowe (MHTML).",
+      "shot": "Notatka w Markdownie w Quick Look z tabelą frontmatter, ramką i tabelą"
+    },
+    "code": {
+      "title": "Kod i konfiguracja",
+      "intro": "Kod źródłowy w kolorze i z numerami wierszy, w ponad 60 językach, także w tych, które macOS bierze za coś innego.",
+      "p1t": "Ponad 60 języków",
+      "p1d": "Od Swifta, Pythona i Go po TSX, Vue, Svelte i Astro, a do tego shadery, Terraform, GraphQL i języki szablonów.",
+      "p2t": "Także dla twórców gier",
+      "p2d": "GDScript oraz sceny i zasoby Godota (.tscn, .tres, .godot) są pokolorowane i łatwe do czytania.",
+      "p3t": "Konfiguracja, która ma sens",
+      "p3d": "YAML dla Kubernetesa i Compose, TOML, INI, Dockerfile, Makefile, Caddyfile, pliki blokad i mapy źródeł.",
+      "p4t": "TypeScript, nie wideo",
+      "p4d": "macOS uważa pliki .ts za wideo. {app} zagląda do środka i pokazuje TypeScript jako kod. Wartości w plikach .env pozostają ukryte, dopóki o nie nie poprosisz.",
+      "shot": "Plik GDScript w Quick Look z numerami wierszy i kolorami"
+    },
+    "3d-printing": {
+      "title": "Druk 3D i CAD",
+      "intro": "Zobacz, co zaraz wydrukujesz: płyty, filamenty, ścieżki narzędzia i modele, prosto z Findera.",
+      "p1t": "3MF z płytami i filamentami",
+      "p1d": "Każda płyta projektu z Bambu Studio, OrcaSlicer lub PrusaSlicer, z kolorami filamentów i ustawieniami druku.",
+      "p2t": "Ścieżki narzędzia z G-code",
+      "p2d": "G-code i binarny G-code rysują ścieżki narzędzia warstwa po warstwie, z czasem druku, filamentem i slicerem, który je wygenerował.",
+      "p3t": "Modele pod właściwym kątem",
+      "p3d": "STL, OBJ i PLY są widoczne z góry i z boku, więc płaska część wygląda jak część, a nie jak kreska. Także glTF i GLB.",
+      "p4t": "CAD w mgnieniu oka",
+      "p4d": "Podsumowanie plików STEP, kod źródłowy OpenSCAD, podglądy zapisane w plikach SolidWorks, FreeCAD i Blendera oraz rysunki DXF i HP-GL.",
+      "shot": "Projekt 3MF w Quick Look z płytą roboczą i jej filamentami"
+    },
+    "archives": {
+      "title": "Archiwa, aplikacje i pakiety",
+      "intro": "Zajrzyj do środka, zanim rozpakujesz. {app} pokazuje, co zawiera archiwum lub pakiet, nie zapisując na dysku ani jednego bajtu.",
+      "p1t": "Wszystkie popularne archiwa",
+      "p1d": "zip, tar i jego skompresowane odmiany, 7z, rar, pojedyncze pliki gzip, xz i zstd oraz pakiety deweloperskie, takie jak jar, wheel i crate.",
+      "p2t": "Instalatory i obrazy dysków",
+      "p2d": "Co instaluje pkg, co jest na dmg lub ISO i co zawierają pakiety deb i rpm.",
+      "p3t": "Aplikacje i pliki binarne",
+      "p3d": "Nazwa, wersja, ikona i podpis aplikacji oraz plików ipa i apk; architektury i biblioteki plików binarnych Mach-O.",
+      "p4t": "Bezpieczne z założenia",
+      "p4d": "Nic nie jest rozpakowywane ani uruchamiane. Dziwne ścieżki i bomby zip są oznaczane, a archiwa w archiwach są otwierane najwyżej na dwa poziomy.",
+      "shot": "Archiwum zip w Quick Look z listą folderów i plików"
+    },
+    "data": {
+      "title": "Dane i tabele",
+      "intro": "Dane, które da się przeczytać: tabele jako tabele, drzewa jako drzewa.",
+      "p1t": "CSV i TSV",
+      "p1d": "Pliki z separatorami stają się tabelą z wierszem nagłówka, niezależnie od separatora.",
+      "p2t": "Listy właściwości",
+      "p2d": "Binarne i XML-owe listy właściwości, uprawnienia (entitlements) i manifesty prywatności jako czytelne drzewo.",
+      "p3t": "SQLite, HAR i stan Terraform",
+      "p3d": "Tabele bazy SQLite, żądania w pliku HAR i zasoby w stanie Terraform. Ciasteczka i sekrety są maskowane.",
+      "p4t": "Pliki lokalizacji",
+      "p4d": "Pliki strings, katalogi ciągów, pliki PO, XLIFF i ARB pokazują każdy klucz z jego tłumaczeniami.",
+      "shot": "Plik CSV w Quick Look pokazany jako tabela"
+    },
+    "media": {
+      "title": "Multimedia i projekty",
+      "intro": "Pliki, które macOS pokazuje jako pustą ikonę: czcionki webowe, obrazy filmowej jakości, okładki albumów i dokumenty projektowe.",
+      "p1t": "Czcionki",
+      "p1d": "Czcionki WOFF i WOFF2 pokazują swoje litery, jak każda inna czcionka.",
+      "p2t": "Obrazy, które macOS pomija",
+      "p2d": "OpenEXR z kompresją DWA i warstwami, QOI, APNG, PCX, EPS i inne.",
+      "p3t": "Dźwięk i wideo",
+      "p3d": "Okładki i tagi plików FLAC, Ogg i Opus, nuty z plików MIDI oraz wideo WebM.",
+      "p4t": "Pliki projektowe",
+      "p4d": "Podgląd zapisany w plikach Sketch, Krita, Procreate, Aseprite, XMind, Adobe XD i InDesign.",
+      "shot": "Czcionka WOFF2 w Quick Look pokazująca swoje litery"
+    },
+    "books": {
+      "title": "E-booki i komiksy",
+      "intro": "Okładki i pierwsze strony książek i komiksów na Twoim dysku.",
+      "p1t": "EPUB",
+      "p1d": "Okładka, tytuł i autor oraz pierwsze strony książki.",
+      "p2t": "Archiwa komiksów",
+      "p2d": "Pliki CBZ, CBR i CB7 pokazują okładkę i pozwalają przewracać strony.",
+      "p3t": "OpenDocument",
+      "p3d": "Dokumenty tekstowe, arkusze kalkulacyjne, prezentacje i rysunki z LibreOffice i innych aplikacji.",
+      "p4t": "MOBI, AZW3 i FB2",
+      "p4d": "Pliki Kindle i FictionBook pojawią się w późniejszej wersji.",
+      "shot": "Książka EPUB w Quick Look pokazująca okładkę"
+    },
+    "diagrams": {
+      "title": "Diagramy",
+      "intro": "Diagramy narysowane jako diagramy, a nie jako kod czy XML, który za nimi stoi.",
+      "p1t": "draw.io i Excalidraw",
+      "p1d": "Twoje diagramy i szkice tak, jak je narysowałeś, strona po stronie.",
+      "p2t": "Graphviz i Mermaid",
+      "p2d": "Grafy DOT i diagramy Mermaid są rozkładane i rysowane w podglądzie, bez sieci.",
+      "p3t": "Lottie i Rive",
+      "p3d": "Animacje odtwarzają się bezpośrednio w podglądzie.",
+      "p4t": "SVG i SVGZ",
+      "p4d": "Rysunki wektorowe, skompresowane lub nie, z rozmiarem i szachownicą za przezroczystymi fragmentami.",
+      "shot": "Diagram draw.io w Quick Look"
+    },
+    "text": {
+      "title": "Tekst, foldery i cała reszta",
+      "intro": "Wszystko inne, co Finder pokazuje jako pustą stronę: logi, diffy, dotfiles, pliki bez rozszerzenia i foldery.",
+      "p1t": "Logi i diffy",
+      "p1d": "Logi otwierają się na końcu, tam gdzie są nowości. Diffy i łatki pokazują dodane i usunięte wiersze w kolorze.",
+      "p2t": "Pliki bez rozszerzenia",
+      "p2d": "Dockerfile, LICENSE, .gitignore i skrypty bez rozszerzenia: {app} zagląda do środka, pokazuje tekst jako tekst, a pliki binarne jako zrzut szesnastkowy.",
+      "p3t": "Stare kodowania",
+      "p3d": "Tekst zapisany w kodowaniu Windows Turkish, zachodnioeuropejskim lub Mac Roman wyświetla się poprawnie, podobnie jak UTF-16 bez znacznika kolejności bajtów.",
+      "p4t": "Foldery i sekrety",
+      "p4d": "Folder pokazuje swoją zawartość i łączny rozmiar. Klucze prywatne i dane logowania są rozpoznawane i nigdy nie są pokazywane.",
+      "shot": "Folder w Quick Look z listą zawartości i rozmiarem"
+    }
+  },
+  "types": {
+    "type": "Typ",
+    "extensions": "Rozszerzenia i nazwy",
+    "wave": "Wersja",
+    "when": {
+      "first": "1.0",
+      "later": "Później"
+    },
+    "tokens": {
+      "binary": "pliki binarne bez rozszerzenia",
+      "text": "pliki tekstowe bez rozszerzenia",
+      "folder": "każdy folder",
+      "code": "każdy inny plik, który macOS uznaje za kod źródłowy lub skrypt"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Diagramy Mermaid",
+      "markdown-variants": "MDX, R Markdown i Quarto",
+      "jupyter": "Notatniki Jupyter",
+      "latex": "LaTeX i BibTeX",
+      "man": "Strony man",
+      "subtitles": "Napisy",
+      "rss-opml": "RSS, Atom i OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX i JSX",
+      "code-python": "Python",
+      "code-shell": "Skrypty powłoki",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C i Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy i C#",
+      "code-systems": "Go, Rust, Zig i Dart",
+      "code-scripting": "PHP, Ruby, Lua i Perl",
+      "code-css": "CSS, SCSS, Sass i Less",
+      "code-vue-astro": "Vue, Svelte i Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Sceny i zasoby Godota",
+      "shaders": "Shadery Godota i GPU",
+      "code-hcl": "Terraform i HCL",
+      "code-templates": "Języki szablonów (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma i Protobuf",
+      "code-longtail": "Więcej języków (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell i inne)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Mapy źródeł",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf i properties",
+      "xml": "XML",
+      "plist": "Listy właściwości i uprawnienia",
+      "lockfiles": "Pliki blokad",
+      "env": "Pliki .env (ukryte wartości)",
+      "logs": "Pliki logów",
+      "diff": "Diffy i łatki",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle i CMake",
+      "dotfiles": "Dotfiles i tekst bez rozszerzenia",
+      "plain-text": "Zwykły tekst (z wykrywaniem kodowania)",
+      "catch-all": "Nieznane pliki i pliki binarne",
+      "csv-tsv": "CSV, TSV i inne tabele z separatorami",
+      "localisation": "Pliki lokalizacji",
+      "sqlite": "Bazy danych SQLite",
+      "har-tfstate": "HAR i stan Terraform",
+      "3mf": "Projekty 3MF",
+      "gcode": "G-code",
+      "bgcode": "Binarny G-code i UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ i PLY",
+      "gltf": "glTF i GLB",
+      "step": "STEP (podsumowanie)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "Pliki ploterów HP-GL",
+      "zip": "ZIP",
+      "tar": "tar i skompresowany tar",
+      "compressed-single": "Pojedyncze skompresowane pliki (gzip, bzip2, xz, zstd, Brotli i inne)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Pakiety deweloperskie (wheel, gem, crate, VSIX i inne)",
+      "apple-archives": "Archiwa Apple i obrazy oprogramowania",
+      "pkg": "Pakiety instalacyjne macOS",
+      "dmg": "Obrazy dysków (DMG)",
+      "iso": "ISO i surowe obrazy dysków",
+      "deb-rpm": "Pakiety deb i rpm",
+      "ipa": "Aplikacje iOS (IPA)",
+      "apk": "Pakiety Androida",
+      "mac-bundles": "Pakiety macOS (aplikacje, frameworki, wtyczki)",
+      "xcarchive": "Archiwa Xcode",
+      "xcodeproj": "Projekty Xcode",
+      "binaries": "Mach-O, dSYM i inne pliki binarne",
+      "torrent": "Pliki torrent",
+      "profiles-vpn": "Profile konfiguracyjne i pliki VPN",
+      "vm-bundles": "Pakiety i obrazy maszyn wirtualnych",
+      "wasm": "WebAssembly",
+      "pkpass": "Karty Portfela",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP i PSB",
+      "exr": "OpenEXR (DWA i wiele warstw)",
+      "eps": "EPS i PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate i Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign i OmniGraffle",
+      "woff": "Czcionki WOFF i WOFF2",
+      "flac-ogg": "FLAC, Ogg i Opus",
+      "midi": "MIDI",
+      "tracker": "Moduły trackerowe",
+      "webm": "Dźwięk WebM i Matroska",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF i RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3 i FB2",
+      "comics": "Archiwa komiksów",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie i Rive",
+      "secrets": "Klucze prywatne i dane logowania (nigdy nie są pokazywane)",
+      "folder": "Foldery",
+      "mhtml": "Archiwa stron MHTML",
+      "apple-dev-text": "Pliki tekstowe Xcode (xcconfig, mapy modułów, listy plików)",
+      "build-names": "Więcej plików budowania rozpoznawanych po nazwie (PKGBUILD, Pipfile, pliki Fastlane i inne)",
+      "chess-pgn": "Partie szachowe (PGN)",
+      "code-generic": "Inny kod źródłowy i skrypty znane macOS",
+      "code-system-languages": "Języki znane macOS (Pascal, Ada, Fortran, NASM, AppleScript i inne)",
+      "diagnostic-reports": "Raporty diagnostyczne macOS (crash, hang, spin, panic)",
+      "docc": "Samouczki i przewodniki DocC",
+      "go-module-files": "Pliki modułów Go (.mod, .sum, .work)",
+      "jar-class": "Archiwa Java i pliki class",
+      "lex-yacc": "Lex i Yacc",
+      "playlists": "Playlisty M3U i HLS"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Lista zmian · {app}",
+    "title": "Lista zmian",
+    "intro": "Co się zmieniło w każdej wersji {app}.",
+    "release": "Wersja {version}",
+    "releaseBody": "Pierwsza publiczna wersja: podglądy Quick Look i miniatury Findera dla rodzajów plików poniżej, aplikacja ustawień z Diagnostyką i Wypróbuj plik, a także uaktualnienia, które instalują się same.",
+    "count": "Rodzaje plików: {count}",
+    "notes": "Informacje o wersji i pliki do pobrania na GitHubie"
+  },
+  "about": {
+    "pageTitle": "O aplikacji · {app}",
+    "title": "O aplikacji {app}",
+    "intro": "{app} to mała aplikacja na Maca, dzięki której Quick Look i miniaturki w Finderze działają z plikami programistów, twórców i autorów.",
+    "what": {
+      "t": "Co to jest",
+      "d": "Aplikacja ustawień z rozszerzeniami Quick Look do podglądów i miniatur, po jednym na rodzinę plików. W aplikacji włączasz i wyłączasz rodziny, wybierasz motyw i rozmiar czcionki kodu, wypróbowujesz plik i sprawdzasz, które rozszerzenie odpowiada za który typ."
+    },
+    "name": {
+      "t": "Nazwa",
+      "d": "<i>{app}</i> to po turecku szybkie zerknięcie."
+    },
+    "privacy": {
+      "t": "Twoje pliki pozostają Twoje",
+      "d": "Podglądy niczego nie wczytują z sieci; sama aplikacja tylko sprawdza uaktualnienia. Bez analityki, bez dzienników ścieżek ani treści. Każde rozszerzenie działa w piaskownicy Apple i nic z zawartości pliku nigdy nie jest uruchamiane."
+    },
+    "made": {
+      "t": "Kto ją tworzy",
+      "d": "Halil Öncen, programista, zrobił ją najpierw dla własnych plików: notatek w Markdownie, projektów Godota, wydruków 3D i konfiguracji Kubernetesa."
+    },
+    "licence": {
+      "t": "Licencja",
+      "d": "Kod źródłowy, łącznie z plikami pochodzącymi z Zembil, innej aplikacji tego samego autora, jest na licencji {licence}. Części innych autorów zachowują własne liberalne licencje; aplikacja wymienia je wszystkie w sekcji Informacje. Nazwa i ikona nie są objęte licencją."
+    },
+    "more": "Prywatność i bezpieczeństwo w szczegółach",
+    "source": "Kod źródłowy na GitHubie",
+    "trademarks": "Nazwa i ikona: uwagi o znaku towarowym"
+  },
+  "closing": {
+    "pitch": "Quick Look dla wszystkiego, czego Finder nie potrafi pokazać.",
+    "links": {
+      "label": "Więcej",
+      "guide": "Dokumentacja",
+      "types": "Typy plików",
+      "changelog": "Lista zmian",
+      "about": "O aplikacji",
+      "source": "Kod źródłowy"
+    },
+    "terms": "Darmowa i z otwartym kodem na licencji {licence}. Nazwa i ikona nie są objęte licencją.",
+    "byline": "Autor",
+    "upward": "Na górę"
+  },
+  "notFound": {
+    "title": "Tu nie ma na co zerkać",
+    "body": "Ta strona nie istnieje albo została przeniesiona.",
+    "home": "Przejdź do strony głównej",
+    "docs": "Przeczytaj dokumentację"
+  },
+  "guide": {
+    "title": "Dokumentacja {app}",
+    "pageTitle": "{title} – Przewodnik po {app}",
+    "home": "Dokumentacja",
+    "pages": "Dokumentacja",
+    "menu": "Menu",
+    "find": "Szukaj",
+    "findLabel": "Znajdź stronę w dokumentacji",
+    "findHint": "Skrót: klawisz /",
+    "nothing": "Żadna strona nie wspomina o „{query}”.",
+    "listed": "Znalezione strony: {count}",
+    "outline": "Na tej stronie",
+    "trail": "Położenie tej strony",
+    "earlier": "Poprzednia",
+    "later": "Następna",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "copyCode": "Kopiuj ten kod",
+    "note": "Uwaga",
+    "tip": "Wskazówka",
+    "warning": "Ostrzeżenie",
+    "draft": "Szkic: ta strona nie jest jeszcze gotowa.",
+    "sections": {
+      "start": "Pierwsze kroki",
+      "files": "Typy plików",
+      "app": "Aplikacja",
+      "help": "Pomoc"
+    }
+  }
+}

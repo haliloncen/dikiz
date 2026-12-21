@@ -1,0 +1,6 @@
+id,name,city,joined,score,active,note
+1,Ada Lovelace,London,1843-07-10,98.5,true,"Analyst, poet"
+2,"Grace ""Amazing"" Hopper",New York,1952-05-01,97,true,"Line one
+line two"
+3,Alan Turing,Wilmslow,1936-11-12,99.25,false,
+4,Halide Edib,İstanbul,1912-01-01,91,yes,Türkçe karakterler: ğüşıöç

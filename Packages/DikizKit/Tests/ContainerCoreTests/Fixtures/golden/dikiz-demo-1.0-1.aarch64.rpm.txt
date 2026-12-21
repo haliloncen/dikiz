@@ -1,0 +1,18 @@
+kind=rpm format=RPM depth=0
+files=2 total=648 packed=-
+summary RPM
+  Package: dikiz-demo
+  Version: 1.0-1
+  Architecture: aarch64
+  Summary: Demo RPM for Dikiz
+  License: MIT
+  URL: https://example.invalid/dikiz
+  Built: 2023-11-14 22:13
+  Installed size: 648 B
+  Requires: /bin/sh
+  Scripts (not run): post
+  Payload: cpio · gzip
+- usr/bin/dikiz-demo [file] size=24 mode=755 date=2023-11-14 22:13
+    text UTF-8 24B «#!/bin/sh⏎echo rpm demo⏎»
+- usr/share/doc/dikiz-demo/README [file] size=624 mode=644 date=2023-11-14 22:13
+    text UTF-8 624B «# Dikiz fixture⏎⏎Synthetic archi»

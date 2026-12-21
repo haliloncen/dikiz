@@ -1,0 +1,6 @@
+2026-12-19 10:00:00,101 INFO  [main] Starting server on port 8080
+2026-12-19 10:00:01,250 DEBUG [pool-1] Connection opened id=17
+2026-12-19 10:00:02,003 WARN  [pool-1] Slow query took 812ms
+[31m2026-12-19 10:00:03,900 ERROR [main] Request failed: HTTP 502 from http://127.0.0.1:3000/api[0m
+    at com.example.Handler.run(Handler.java:42)
+[32m2026-12-19 10:00:04,000 INFO  [main] Recovered[0m

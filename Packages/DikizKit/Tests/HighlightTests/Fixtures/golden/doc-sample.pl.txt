@@ -1,0 +1,13 @@
+language: perl
+chips: Perl | 10 lines
+---
+comment.line«#!/usr/bin/perl»
+storage.type«use»
+storage.type«use»
+
+storage.type«my» variable«%seen»
+keyword.control«while» storage.type«my» variable«$line»
+support.function.builtin«chomp» variable«$line»
+variable«$seen» variable«$line» keyword.control«if» variable«$line» string.regexp«/^\w+$/»
+
+support.function.builtin«print» string«"$_: $seen{$_}» constant.character.escape«\n» string«"» keyword.control«for» support.function.builtin«sort» support.function.builtin«keys» variable«%seen»

@@ -1,0 +1,8 @@
+kind=zip format=ZIP depth=0
+files=3 total=15 packed=15
+- über.txt [file] size=5 packed=5 method=stored date=2025-11-14 00:00
+    text UTF-8 5B «uber⏎»
+- plain.txt [file] size=2 packed=2 method=stored date=2025-11-14 00:00
+    text UTF-8 2B «x⏎»
+- ünicode-ş.txt [file] size=8 packed=8 method=stored date=2025-11-14 00:00
+    text UTF-8 8B «unicode⏎»

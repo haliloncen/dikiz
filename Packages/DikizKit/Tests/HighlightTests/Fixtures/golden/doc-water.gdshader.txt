@@ -1,0 +1,12 @@
+language: gdshader
+chips: Godot Shader | 9 lines
+---
+storage.type«shader_type»
+
+storage.type«uniform» support.type«float» storage.modifier.attribute«hint_range» constant.numeric«0.0» constant.numeric«5.0» constant.numeric«1.0»
+storage.type«uniform» support.type«vec4» storage.modifier.attribute«source_color» support.type«vec4» constant.numeric«0.2» constant.numeric«0.5» constant.numeric«1.0» constant.numeric«1.0»
+
+support.type«void» entity.name.function«fragment»
+support.type«vec2» variable.language«UV» support.type«vec2» support.function«sin» variable.language«TIME» variable.language«UV» variable.other.property«y» constant.numeric«10.0» constant.numeric«0.01» constant.numeric«0.0»
+variable.language«COLOR» support.function«texture» variable.language«TEXTURE»
+

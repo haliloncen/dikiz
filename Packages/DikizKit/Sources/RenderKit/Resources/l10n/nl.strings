@@ -1,0 +1,4 @@
+/* RenderKit: nl. A missing key shows in English. */
+
+"Previewed by %@" = "Voorvertoning door %@";
+"%@ file" = "%@-bestand";

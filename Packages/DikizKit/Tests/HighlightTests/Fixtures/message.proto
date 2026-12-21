@@ -1,0 +1,12 @@
+syntax = "proto3";
+package demo.v1;
+
+message Person {
+  string name = 1;
+  int32 id = 2;
+  repeated string emails = 3;
+}
+
+service People {
+  rpc Get (Person) returns (Person);
+}

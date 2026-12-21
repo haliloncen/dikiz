@@ -1,0 +1,17 @@
+## sample.sqlite
+page_size=4096 pages=7 encoding=UTF-8 wal=false user_version=7
+table orders rows=4 columns=id:INTEGER*,user_id:INTEGER,total:REAL,note:TEXT
+table users rows=3 columns=id:INTEGER*,name:TEXT,email:TEXT,created:TEXT,avatar:BLOB
+table weird "name" rows=1 columns=k:TEXT,v:TEXT
+table sqlite_sequence rows=1 columns=name:,seq:
+view big_orders
+index idx_orders_user on orders
+trigger orders_ai on orders
+  orders: 1,1,99.5,first / 2,1,250.0,NULL / 3,2,12.0,çay / 4,3,1000.25,big
+  users: 1,Ada,ada@example.com,2026-01-01,PNG 32 bytes · 89 50 4e 47 0d 0a 1a 0a … / 2,Gülşen,NULL,2026-02-02,NULL / 3,Leaky,•••••• (49),2026-03-03,BLOB 2 bytes · 00 01
+  weird "name": a,b
+  sqlite_sequence: users,3
+## wal.db
+page_size=4096 pages=2 encoding=UTF-8 wal=true user_version=0
+table t rows=10 columns=x:INTEGER
+  t: 0 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9

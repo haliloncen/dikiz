@@ -1,0 +1,10 @@
+sample
+OmniGraffle document
+Size: 807 bytes
+Application: OmniGraffle7 202.12.0.0
+Sheets: 2
+Objects: 3
+[Sheets]
+Overview — 2
+Details — 1
+[image 64x48 Embedded preview]

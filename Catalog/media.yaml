@@ -1,0 +1,159 @@
+# Catalog for family "media". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Imports so thumbnails reach us; Unfold aliases dropped.
+family: media
+owner: media
+types:
+  - id: subtitles
+    name: "Altyazı"
+    wave: M4
+    extensions: [srt, vtt, ass, ssa, sbv]
+    utis: [org.w3.webvtt]
+    dyn: [dyn.ah62d4rv4ge81g6xy, dyn.ah62d4rv4ge81q7dy, dyn.ah62d4rv4ge80c65x, dyn.ah62d4rv4ge81g65b, dyn.ah62d4rv4ge81g2x0]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.srt
+        description: "SubRip subtitles"
+        conforms_to: [public.plain-text]
+        extensions: [srt]
+      - id: works.halil.dikiz.ass
+        description: "SubStation Alpha subtitles"
+        conforms_to: [public.plain-text]
+        extensions: [ass, ssa]
+      - id: works.halil.dikiz.sbv
+        description: "SubViewer subtitles"
+        conforms_to: [public.plain-text]
+        extensions: [sbv]
+    notes: "Cue table preview and a first-cues thumbnail card (MediaThumbnail). vtt is system-declared (public.text, not plain-text)."
+  - id: images-niche
+    name: "QOI, APNG, PCX, XBM/XPM, WBMP, PSB"
+    wave: M4
+    extensions: [qoi, apng, pcx, xbm, xpm, wbmp, psb]
+    utis: [public.xbitmap-image, com.adobe.photoshop-large-image]
+    dyn: [dyn.ah62d4rv4ge81c55m, dyn.ah62d4rv4ge80c6dsq6, dyn.ah62d4rv4ge81a252, dyn.ah62d4rv4ge81u2xr, dyn.ah62d4rv4ge81u6dr, dyn.ah62d4rv4ge81s2xrsa, dyn.ah62d4rv4ge81a65c]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.qoi
+        description: "QOI image"
+        conforms_to: [public.image]
+        extensions: [qoi]
+      - id: works.halil.dikiz.apng
+        description: "Animated PNG image"
+        conforms_to: [public.png]
+        extensions: [apng]
+      - id: works.halil.dikiz.pcx
+        description: "PCX image"
+        conforms_to: [public.image]
+        extensions: [pcx]
+      - id: works.halil.dikiz.xpm
+        description: "X PixMap image"
+        conforms_to: [public.image]
+        extensions: [xpm]
+      - id: works.halil.dikiz.wbmp
+        description: "Wireless bitmap image"
+        conforms_to: [public.image]
+        extensions: [wbmp]
+    notes: "Own decoders for QOI, PCX, XBM, XPM, WBMP; ImageIO for APNG (animated) and PSB. xbm and psb are system-declared public.image subtypes: their thumbnails are ours only once the thumbnail agent has forgotten earlier choices (docs/architecture.md)."
+  - id: exr
+    name: "OpenEXR (DWA ve çok katmanlı)"
+    wave: M4
+    extensions: [exr]
+    utis: [com.ilm.openexr-image]
+    dyn: [dyn.ah62d4rv4ge80n8dw]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    notes: "Decoded with the vendored OpenEXRCore 3.3.17 (BSD-3, all compressions incl. DWAA/DWAB/PIZ/B44), layer/part picker and exposure. System-declared: Apple's ImageThumbnail may keep the thumbnail (not measured)."
+  - id: eps
+    name: "EPS ve PostScript"
+    wave: M4
+    extensions: [eps, epsf, epsi, ps]
+    utis: [com.adobe.encapsulated-postscript, com.adobe.postscript]
+    dyn: [dyn.ah62d4rv4ge80n6dx, dyn.ah62d4rv4ge80n6dxq2, dyn.ah62d4rv4ge80n6dxre, dyn.ah62d4rv4ge81a62]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.epsf
+        description: "Encapsulated PostScript"
+        conforms_to: [com.adobe.encapsulated-postscript]
+        extensions: [epsf]
+      - id: works.halil.dikiz.epsi
+        description: "Encapsulated PostScript Interchange"
+        conforms_to: [com.adobe.encapsulated-postscript]
+        extensions: [epsi]
+    notes: "Embedded previews only (DOS EPS TIFF, EPSI bitmap, Photoshop JPEG thumbnail); otherwise a DSC card. No PostScript interpreter (Ghostscript is AGPL)."
+  - id: woff
+    name: "WOFF ve WOFF2"
+    wave: M4
+    extensions: [woff, woff2]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81s55gq2, dyn.ah62d4rv4ge81s55gq23a]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.woff
+        description: "WOFF web font"
+        conforms_to: [public.font]
+        extensions: [woff]
+      - id: works.halil.dikiz.woff2
+        description: "WOFF2 web font"
+        conforms_to: [public.font]
+        extensions: [woff2]
+    notes: "Specimen with CoreText; own WOFF/WOFF2 table reader (zlib / brotli via Compression) for the name table."
+  - id: flac-ogg
+    name: "FLAC, Ogg, Opus"
+    wave: M4
+    extensions: [flac, ogg, opus, oga]
+    utis: [org.xiph.flac, org.xiph.ogg-audio]
+    dyn: [dyn.ah62d4rv4ge80q5dbqq, dyn.ah62d4rv4ge80835h, dyn.ah62d4rv4ge8086dzsq, dyn.ah62d4rv4ge80835b]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    notes: "Cover (PICTURE / METADATA_BLOCK_PICTURE), Vorbis comments, waveform, AVPlayer playback. Thumbnail = embedded cover, else the title over a waveform of the first 30 s; decline only when no audio decodes. System-declared audio: Apple's audiovisual thumbnail may win (not measured)."
+  - id: midi
+    name: "MIDI"
+    wave: M4
+    extensions: [mid, midi, kar, rmi]
+    utis: [public.midi-audio]
+    dyn: [dyn.ah62d4rv4ge8044pe, dyn.ah62d4rv4ge8044pere, dyn.ah62d4rv4ge8002pw, dyn.ah62d4rv4ge81e5pm]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.rmi
+        description: "RIFF MIDI"
+        conforms_to: [public.midi-audio]
+        extensions: [rmi]
+    notes: "Own SMF parser, piano roll, AVMIDIPlayer with the system sound bank (play button, no autoplay)."
+  - id: tracker
+    name: "Tracker modülleri"
+    wave: M5
+    extensions: [xm, it, s3m]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81u5k, dyn.ah62d4rv4ge80w7a, dyn.ah62d4rv4ge81gq5r]
+    preview: null
+    thumbnail: null
+    notes: ".mod lives in code.yaml go-module-files: its dyn id is also go.mod's type, and CodePreview tells a ProTracker module from go.mod by content (binary card). A MediaKit tracker reader would have to be reached from there."
+  - id: webm
+    name: "WebM ve Matroska ses"
+    wave: M4
+    extensions: [webm, mka]
+    utis: [org.webmproject.webm, org.matroska.mka]
+    dyn: [dyn.ah62d4rv4ge81s3pcry, dyn.ah62d4rv4ge80445b]
+    preview: MediaPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: org.matroska.mka
+        description: "Matroska audio"
+        conforms_to: [public.audio]
+        extensions: [mka]
+        mime_types: [audio/matroska, audio/x-matroska]
+    notes: "Info card from our own EBML reader plus a WebKit <video>/<audio> player (bytes handed to the page as a Blob, no loads). The player needs network.client on MediaPreview (request for integration). Thumbnail (.webm and .mka): attached cover art, else a facts card (codec, size, frame rate, sample rate, duration) until first-frame thumbnails (M5b); decline only without a video or audio track. Apple draws no WebM thumbnail (m2, 2026-12-19: QLThumbnailErrorDomain 0 on both runs)."
+  - id: video-other
+    name: "MKV, AVI, WMV, FLV, OGV, MXF, RealMedia"
+    wave: M5
+    extensions: [mkv, avi, wmv, asf, flv, ogv, mxf, rm, rmvb, divx]
+    utis: [public.avi, com.microsoft.windows-media-wmv, com.adobe.flash.video, org.smpte.mxf, com.real.realmedia, org.matroska.mkv, com.microsoft.advanced-systems-format, org.xiph.ogv, com.real.realmedia-vbr]
+    dyn: [dyn.ah62d4rv4ge804450, dyn.ah62d4rv4ge80c7xm, dyn.ah62d4rv4ge81s5p0, dyn.ah62d4rv4ge80c65g, dyn.ah62d4rv4ge80q5d0, dyn.ah62d4rv4ge808350, dyn.ah62d4rv4ge8048dg, dyn.ah62d4rv4ge81e5k, dyn.ah62d4rv4ge81e5p0qk, dyn.ah62d4rv4ge80k4p0ta]
+    preview: null
+    thumbnail: null

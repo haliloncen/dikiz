@@ -1,0 +1,27 @@
+/* FolderKit: ja. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@ ファイル";
+"Folder" = "フォルダ";
+"Document" = "書類";
+"Symbolic link" = "シンボリックリンク";
+"Special file" = "特殊ファイル";
+"Not a folder" = "フォルダではありません";
+"Not downloaded from iCloud" = "iCloud からダウンロードされていません";
+"This folder cannot be read" = "このフォルダは読み込めません";
+"Name" = "名前";
+"Size" = "サイズ";
+"Kind" = "種類";
+"Date Modified" = "変更日";
+"%d items##other" = "%d 項目";
+"at least %d items##other" = "%d 項目以上";
+"%d folders##other" = "%d 個のフォルダ";
+"%d files##other" = "%d 個のファイル";
+"at least %@" = "%@ 以上";
+"Folder sizes are not counted here" = "フォルダのサイズはここでは計算しません";
+"calculating…" = "計算中…";
+"Showing %d of %d items" = "%2$d 項目中 %1$d 項目を表示";
+"Showing the first %d items" = "最初の %d 項目を表示";
+"Show hidden files (%d)" = "非表示ファイルを表示（%d）";
+"Empty folder" = "空のフォルダ";
+"Only hidden files" = "非表示ファイルのみ";
+"%@ in %d files##other" = "%2$d 個のファイルに %1$@";

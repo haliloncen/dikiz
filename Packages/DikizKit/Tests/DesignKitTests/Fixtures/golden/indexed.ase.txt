@@ -1,0 +1,11 @@
+indexed
+Aseprite sprite
+Size: 241 bytes
+Canvas: 8 × 8 px
+Color mode: Indexed
+Frames: 1
+Layers: 1
+Palette: 3
+[Layers]
+Pixels
+[image 8x8 pixel-art First frame]

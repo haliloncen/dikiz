@@ -1,0 +1,11 @@
+family: code
+types:
+  - id: a
+    name: A
+    extensions: [foo]
+    dyn: []
+    preview: NoSuchPreview
+  - id: b
+    name: B
+    extensions: [foo]
+    dyn: [dyn.ah62d4rv4ge80n6xx]

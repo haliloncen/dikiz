@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "Tiếng Việt",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Xem nhanh cho mọi tệp mà Finder không hiển thị được",
+    "description": "{app} là một ứng dụng Mac nhỏ, miễn phí, giúp Xem nhanh (Quick Look) và hình thu nhỏ trong Finder hiển thị những tệp mà macOS hiển thị kém hoặc không hiển thị: Markdown, mã nguồn của hơn 60 ngôn ngữ, tệp in 3D, tệp nén, dữ liệu, phông chữ, sách điện tử, sơ đồ và nhiều hơn nữa. Chạy trong sandbox, mã nguồn mở.",
+    "shareImage": "Biểu tượng {app}, một con mắt có con ngươi là lỗ khóa, bên cạnh cửa sổ Xem nhanh đang hiển thị một ghi chú Markdown."
+  },
+  "bar": {
+    "toContent": "Chuyển đến nội dung",
+    "toHome": "Trang chủ {app}",
+    "families": "Tính năng",
+    "types": "Loại tệp",
+    "docs": "Tài liệu",
+    "questions": "Hỏi đáp",
+    "get": "Tải về",
+    "look": "Giao diện",
+    "lookSystem": "Giống hệ thống",
+    "lookNight": "Tối",
+    "lookDay": "Sáng",
+    "language": "Ngôn ngữ",
+    "readIn": "Đọc trang bằng",
+    "inEnglish": "Trang này chưa có bản {language} nên đang hiển thị bằng tiếng Anh."
+  },
+  "hero": {
+    "label": "Xem nhanh cho macOS {macos} trở lên",
+    "title": "Xem nhanh cho mọi tệp mà Finder không hiển thị được",
+    "intro": "Chọn một tệp trong Finder rồi nhấn phím cách. {app} hiển thị Markdown cùng bảng và khối chú thích, mã nguồn có màu, bản in 3D cùng bàn in và sợi nhựa, và tệp nén cùng những gì bên trong: {types} loại tệp và {extensions} phần mở rộng, không cần mở ứng dụng khác.",
+    "download": "Tải về cho Mac",
+    "docs": "Đọc tài liệu",
+    "free": "Miễn phí và mã nguồn mở",
+    "private": "Chạy trong sandbox: tệp của bạn không bao giờ rời khỏi máy Mac",
+    "macos": "macOS {macos} trở lên",
+    "demoLabel": "Ví dụ về Xem nhanh",
+    "filesLabel": "Các tệp trong một cửa sổ Finder"
+  },
+  "film": {
+    "play": "Xem video",
+    "playLabel": "Phát video về {app} (tải từ YouTube)",
+    "note": "Video phát từ YouTube mà không dùng cookie. Không có gì được tải từ YouTube cho đến khi bạn bấm Phát.",
+    "english": "Video bằng tiếng Anh.",
+    "frameTitle": "{app} trong một phút"
+  },
+  "demo": {
+    "plate": "Bàn in {n}",
+    "plateLabel": "Một bàn in có ba vật thể màu than chì, cam và xanh mòng két",
+    "objects": "{n} vật thể",
+    "toolpathLabel": "Một lớp của đường chạy dao: các thành bao quanh một giá đỡ và lỗ của nó, với phần điền chéo ở giữa",
+    "layer": "Lớp {n}/{total}",
+    "items": "{n} tệp",
+    "masked": "giá trị bị ẩn",
+    "show": "Hiện giá trị",
+    "envNote": "Giá trị luôn bị ẩn cho đến khi bạn yêu cầu.",
+    "secretTitle": "Khóa riêng tư: không hiển thị nội dung",
+    "secretBody": "{app} không bao giờ hiển thị hay vẽ khóa và thông tin xác thực. Không thể tắt điều này."
+  },
+  "families": {
+    "label": "Nhóm tệp",
+    "title": "Chín nhóm tệp, một lần nhấn phím cách",
+    "intro": "Phía sau chúng là mười hai tiện ích mở rộng, mỗi tiện ích cho một loại tệp, nên bạn có thể tắt bất kỳ tiện ích nào trong Cài đặt hệ thống và giữ lại phần còn lại.",
+    "kinds": "{count} loại tệp",
+    "markdown": {
+      "name": "Markdown và tài liệu",
+      "short": "Frontmatter, wikilink, khối chú thích, bảng, Mermaid và công thức toán, cùng notebook, LaTeX và phụ đề."
+    },
+    "code": {
+      "name": "Mã nguồn và cấu hình",
+      "short": "Hơn 60 ngôn ngữ có màu và số dòng, từ TSX đến GDScript, từ YAML đến Dockerfile."
+    },
+    "3d-printing": {
+      "name": "In 3D và CAD",
+      "short": "Bàn in và sợi nhựa của 3MF, đường chạy dao của G-code, và STL nhìn từ góc thấy rõ chi tiết."
+    },
+    "archives": {
+      "name": "Tệp nén, ứng dụng và gói",
+      "short": "Bên trong các tệp zip, tar, 7z, rar, pkg, dmg, ipa và apk có gì, và một ứng dụng hay tệp nhị phân là gì."
+    },
+    "data": {
+      "name": "Dữ liệu và bảng",
+      "short": "CSV dưới dạng bảng, danh sách thuộc tính dưới dạng cây, lược đồ SQLite, tệp HAR và tệp bản địa hóa."
+    },
+    "media": {
+      "name": "Đa phương tiện và thiết kế",
+      "short": "Phông chữ web, EXR, ảnh bìa âm thanh, MIDI, WebM, và bản xem trước lưu trong tệp thiết kế."
+    },
+    "books": {
+      "name": "Sách điện tử và truyện tranh",
+      "short": "Bìa và trang EPUB, tệp nén truyện tranh và tệp OpenDocument."
+    },
+    "diagrams": {
+      "name": "Sơ đồ",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie và SVG, được vẽ ra thành sơ đồ."
+    },
+    "text": {
+      "name": "Văn bản, thư mục và phần còn lại",
+      "short": "Nhật ký, diff, dotfile, tệp không có phần mở rộng, thư mục, và bảng mã cũ được đọc đúng."
+    }
+  },
+  "highlights": {
+    "label": "Trong mọi bản xem trước",
+    "title": "Điều {app} cam kết với mọi tệp",
+    "space": {
+      "t": "Xem nhanh và khung xem trước",
+      "d": "Bản xem trước mở ra khi bạn nhấn phím cách và trong khung xem trước của Finder, theo giao diện sáng hoặc tối của máy Mac."
+    },
+    "thumbs": {
+      "t": "Hình thu nhỏ đọc được",
+      "d": "Biểu tượng Finder của tệp văn bản, mã nguồn và Markdown hiển thị vài dòng đầu có màu, để bạn phân biệt tệp chỉ trong nháy mắt."
+    },
+    "secrets": {
+      "t": "Bí mật vẫn là bí mật",
+      "d": "Khóa riêng tư, kubeconfig và tệp thông tin xác thực không bao giờ được hiển thị hay vẽ ra trong bản xem trước và biểu tượng của {app}. Giá trị trong tệp .env và Kubernetes Secret luôn bị ẩn cho đến khi bạn yêu cầu."
+    },
+    "offline": {
+      "t": "Chạy trong sandbox, tệp của bạn ở lại trên máy Mac",
+      "d": "Mọi tiện ích mở rộng đều chạy trong sandbox của Apple và không bao giờ tải gì từ internet. Không gì trong tệp từng được chạy, và tệp của bạn không bao giờ rời khỏi máy Mac."
+    },
+    "encodings": {
+      "t": "Bảng mã cũ được đọc đúng",
+      "d": "Văn bản tiếng Thổ Nhĩ Kỳ, Tây Âu và Mac Roman từ các tệp Windows và Mac cũ hiển thị đúng chữ, không phải dấu chấm hỏi."
+    },
+    "big": {
+      "t": "Tệp lớn vẫn nhanh",
+      "d": "Nhật ký, tệp JSON và tệp nén lớn hiển thị ngay phần đầu, kèm ghi chú cho biết đã hiển thị bao nhiêu."
+    }
+  },
+  "setup": {
+    "label": "Thiết lập",
+    "title": "Ba bước đến bản xem trước đầu tiên",
+    "s1t": "Cài đặt",
+    "s1d": "Di chuyển {app} vào thư mục <b>Ứng dụng</b>.",
+    "s2t": "Mở một lần",
+    "s2d": "macOS tìm thấy các tiện ích mở rộng của ứng dụng vào lần đầu ứng dụng được mở. Sau đó bạn chỉ cần mở ứng dụng khi muốn thay đổi cài đặt.",
+    "s3t": "Bật các tiện ích mở rộng",
+    "s3d": "Trong Cài đặt hệ thống, mở <b>Cài đặt chung</b>, rồi <b>Mục đăng nhập &amp; tiện ích mở rộng</b>, rồi <b>Xem nhanh</b>, và bật các mục của {app}.",
+    "docs": "Cách bật từng bước"
+  },
+  "download": {
+    "label": "Tải về",
+    "heading": "Tải {app}",
+    "lede": "{app} miễn phí. Tải ảnh đĩa về hoặc cài bằng Homebrew; cách nào thì ứng dụng cũng tự cập nhật.",
+    "needs": "Cần máy Mac có chip Apple chạy macOS {macos} trở lên.",
+    "disk": {
+      "name": "Ảnh đĩa (DMG)",
+      "button": "Tải {app} {version}",
+      "how": "Apple đã công chứng tệp này và nó mang chữ ký Developer ID. Mở ảnh đĩa rồi chuyển {app} vào Ứng dụng.",
+      "all": "Mọi phiên bản và mã kiểm tra của chúng trên GitHub"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "Cài đặt {app} từ tap riêng. {app} tự cập nhật, nên <code>brew upgrade</code> sẽ bỏ qua nó trừ khi bạn thêm <code>--greedy</code>."
+    },
+    "copy": {
+      "button": "Sao chép",
+      "done": "Đã sao chép",
+      "label": "Sao chép lệnh Homebrew"
+    },
+    "more": {
+      "guide": "Hướng dẫn cài đặt",
+      "updates": "Cách cập nhật hoạt động",
+      "changelog": "Phiên bản đầu tiên có gì",
+      "source": "Mã nguồn trên GitHub"
+    }
+  },
+  "faq": {
+    "title": "Câu hỏi",
+    "more": "Xem phần còn lại trong tài liệu",
+    "trouble": "Khắc phục sự cố",
+    "free": {
+      "q": "Có mất phí không?",
+      "a": "Không. {app} miễn phí và là mã nguồn mở theo giấy phép {licence}."
+    },
+    "macos": {
+      "q": "Ứng dụng chạy trên những máy Mac nào?",
+      "a": "Bất kỳ máy Mac nào có chip Apple chạy macOS {macos} trở lên. Từ macOS 15, các plug-in Xem nhanh cũ không còn được tải; {app} được xây dựng trên các tiện ích mở rộng mới đã thay thế chúng."
+    },
+    "apple": {
+      "q": "Ứng dụng có thay thế bản xem trước của chính Apple không?",
+      "a": "Chỉ ở những chỗ nó làm tốt hơn. Ảnh, PDF, tài liệu Office, video và các tệp khác mà macOS đã hiển thị tốt thì được giữ nguyên. Với một vài loại như Markdown, JSON và văn bản thuần, macOS cũng có bản xem trước riêng; Finder dùng bản nào là do macOS quyết định, và phần chẩn đoán của ứng dụng cho bạn biết bản nào đã phản hồi."
+    },
+    "privacy": {
+      "q": "Ứng dụng có đọc tệp của tôi hay gửi gì đi không?",
+      "a": "Ứng dụng chỉ đọc tệp để vẽ bản xem trước, bên trong sandbox của Apple, và các bản xem trước không bao giờ tải gì từ mạng. Bản thân ứng dụng chỉ kiểm tra bản cập nhật. Ứng dụng không thu thập gì, không có phân tích và không bao giờ ghi lại đường dẫn hay nội dung."
+    },
+    "enable": {
+      "q": "Tại sao tôi phải bật các tiện ích mở rộng?",
+      "a": "macOS hỏi bạn trước khi chạy các tiện ích mở rộng Xem nhanh của một ứng dụng. Hãy bật chúng một lần trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập &amp; tiện ích mở rộng › Xem nhanh."
+    },
+    "others": {
+      "q": "Tôi dùng một ứng dụng Xem nhanh khác. Chúng có xung đột không?",
+      "a": "Có thể: khi hai tiện ích mở rộng cùng muốn xử lý một loại tệp, macOS sẽ chọn một. Trong cùng danh sách Xem nhanh ở Cài đặt hệ thống, hãy tắt tiện ích mở rộng của ứng dụng kia cho những loại tệp bạn muốn {app} hiển thị."
+    },
+    "thumbs": {
+      "q": "Tại sao hình thu nhỏ không đổi sau khi tôi thay đổi cài đặt?",
+      "a": "Hình thu nhỏ là một thẻ trung tính không theo cài đặt, và Finder giữ lại những hình đã vẽ. Để vẽ lại chúng, hãy chạy <code>qlmanage -r cache</code> trong Terminal."
+    },
+    "name": {
+      "q": "Cái tên có nghĩa là gì?",
+      "a": "<i>{app}</i> trong tiếng Thổ Nhĩ Kỳ nghĩa là ghé mắt nhìn nhanh qua một khe hở, cũng chính là việc của Xem nhanh."
+    }
+  },
+  "features": {
+    "label": "Tính năng",
+    "pageTitle": "{title} · {app}",
+    "trail": "Vị trí của trang này",
+    "count": "{types} loại tệp, {extensions} phần mở rộng và tên tệp",
+    "types": "Tệp được hỗ trợ",
+    "wavesNote": "1.0 đánh dấu các loại mà phiên bản đầu tiên hiển thị; Sau này đánh dấu các loại dự kiến sau đó.",
+    "allTypes": "Mọi loại tệp trên một trang",
+    "others": "Các nhóm khác",
+    "markdown": {
+      "title": "Markdown và tài liệu",
+      "intro": "Ghi chú trông đúng là ghi chú. {app} vẽ Markdown như trình soạn thảo của bạn, kể cả những phần mà các bản xem trước khác để nguyên dạng thô.",
+      "p1t": "Frontmatter thành bảng",
+      "p1d": "Frontmatter YAML trở thành một bảng gọn gàng gồm tiêu đề, thẻ và ngày tháng, thay vì một tiêu đề toàn dấu gạch ngang.",
+      "p2t": "Wikilink và khối chú thích",
+      "p2d": "[[Wikilink]] trở thành nhãn, và khối chú thích [!NOTE] trở thành hộp có màu, giống như trong Obsidian.",
+      "p3t": "Bảng, mã nguồn, công thức toán và Mermaid",
+      "p3d": "Bảng có lưới, khối mã có màu, công thức toán được dàn trang và sơ đồ Mermaid được vẽ ra, tất cả ngay trong bản xem trước.",
+      "p4t": "Không chỉ .md",
+      "p4d": "MDX, R Markdown, Quarto, notebook Jupyter, LaTeX, trang man, phụ đề, nguồn cấp RSS và trang web đã lưu (MHTML).",
+      "shot": "Một ghi chú Markdown trong Xem nhanh với bảng frontmatter, một khối chú thích và một bảng"
+    },
+    "code": {
+      "title": "Mã nguồn và cấu hình",
+      "intro": "Mã nguồn có màu và số dòng, cho hơn 60 ngôn ngữ, kể cả những ngôn ngữ mà macOS nhầm thành thứ khác.",
+      "p1t": "Hơn 60 ngôn ngữ",
+      "p1d": "Từ Swift, Python và Go đến TSX, Vue, Svelte và Astro, cùng shader, Terraform, GraphQL và các ngôn ngữ mẫu.",
+      "p2t": "Dành cả cho nhà phát triển game",
+      "p2d": "GDScript cùng scene và resource của Godot (.tscn, .tres, .godot) có màu và dễ đọc.",
+      "p3t": "Cấu hình dễ hiểu",
+      "p3d": "YAML cho Kubernetes và Compose, TOML, INI, Dockerfile, Makefile, Caddyfile, tệp khóa và source map.",
+      "p4t": "TypeScript, không phải video",
+      "p4d": "macOS coi tệp .ts là video. {app} xem bên trong và hiển thị TypeScript dưới dạng mã nguồn. Giá trị trong tệp .env luôn bị ẩn cho đến khi bạn yêu cầu.",
+      "shot": "Một tệp GDScript trong Xem nhanh với số dòng và màu"
+    },
+    "3d-printing": {
+      "title": "In 3D và CAD",
+      "intro": "Xem thứ bạn sắp in: bàn in, sợi nhựa, đường chạy dao và mô hình, ngay từ Finder.",
+      "p1t": "3MF với bàn in và sợi nhựa",
+      "p1d": "Mọi bàn in của một dự án Bambu Studio, OrcaSlicer hay PrusaSlicer, cùng màu sợi nhựa và thông số in.",
+      "p2t": "Đường chạy dao G-code",
+      "p2d": "G-code và G-code nhị phân vẽ đường chạy dao theo từng lớp, kèm thời gian in, sợi nhựa và phần mềm cắt lớp đã tạo ra chúng.",
+      "p3t": "Mô hình nhìn từ góc phù hợp",
+      "p3d": "STL, OBJ và PLY được nhìn từ trên xuống và từ bên cạnh, để một chi tiết dẹt trông như chi tiết chứ không phải một đường thẳng. Cả glTF và GLB.",
+      "p4t": "CAD trong nháy mắt",
+      "p4d": "Tóm tắt tệp STEP, mã nguồn OpenSCAD, bản xem trước lưu trong tệp SolidWorks, FreeCAD và Blender, cùng bản vẽ DXF và HP-GL.",
+      "shot": "Một dự án 3MF trong Xem nhanh với một bàn in và các sợi nhựa"
+    },
+    "archives": {
+      "title": "Tệp nén, ứng dụng và gói",
+      "intro": "Xem bên trong trước khi giải nén. {app} liệt kê nội dung của tệp nén hay gói mà không ghi một byte nào xuống đĩa.",
+      "p1t": "Mọi định dạng nén phổ biến",
+      "p1d": "zip, tar và các biến thể nén của nó, 7z, rar, tệp gzip, xz và zstd đơn lẻ, cùng các gói dành cho nhà phát triển như jar, wheel và crate.",
+      "p2t": "Trình cài đặt và ảnh đĩa",
+      "p2d": "Một pkg sẽ cài gì, trong dmg hay ISO có gì, và gói deb, rpm chứa những gì.",
+      "p3t": "Ứng dụng và tệp nhị phân",
+      "p3d": "Tên, phiên bản, biểu tượng và chữ ký của ứng dụng và tệp ipa, apk; kiến trúc và thư viện của tệp nhị phân Mach-O.",
+      "p4t": "An toàn từ thiết kế",
+      "p4d": "Không gì được giải nén hay chạy. Đường dẫn lạ và bom zip được đánh dấu, và tệp nén lồng trong tệp nén dừng ở hai cấp.",
+      "shot": "Một tệp zip trong Xem nhanh liệt kê các thư mục và tệp của nó"
+    },
+    "data": {
+      "title": "Dữ liệu và bảng",
+      "intro": "Dữ liệu đọc được: bảng ra bảng, cây ra cây.",
+      "p1t": "CSV và TSV",
+      "p1d": "Tệp phân tách trở thành bảng có hàng tiêu đề, dù ký tự phân tách là gì.",
+      "p2t": "Danh sách thuộc tính",
+      "p2d": "Danh sách thuộc tính nhị phân và XML, quyền hạn và tệp kê khai quyền riêng tư dưới dạng cây dễ đọc.",
+      "p3t": "SQLite, HAR và trạng thái Terraform",
+      "p3d": "Các bảng của cơ sở dữ liệu SQLite, các yêu cầu trong tệp HAR và tài nguyên trong trạng thái Terraform. Cookie và bí mật được che đi.",
+      "p4t": "Tệp bản địa hóa",
+      "p4d": "Tệp Strings, String Catalog, PO, XLIFF và ARB hiển thị từng khóa cùng các bản dịch của nó.",
+      "shot": "Một tệp CSV trong Xem nhanh hiển thị dưới dạng bảng"
+    },
+    "media": {
+      "title": "Đa phương tiện và thiết kế",
+      "intro": "Những tệp mà macOS chỉ hiển thị bằng biểu tượng trống: phông chữ web, ảnh chất lượng điện ảnh, ảnh bìa âm thanh và tài liệu thiết kế.",
+      "p1t": "Phông chữ",
+      "p1d": "Phông chữ WOFF và WOFF2 hiển thị các ký tự của chúng, như mọi phông chữ khác.",
+      "p2t": "Hình ảnh macOS bỏ qua",
+      "p2d": "OpenEXR có nén DWA và nhiều lớp, QOI, APNG, PCX, EPS và nhiều hơn nữa.",
+      "p3t": "Âm thanh và video",
+      "p3d": "Ảnh bìa và thẻ của tệp FLAC, Ogg và Opus, nốt nhạc của tệp MIDI, và video WebM.",
+      "p4t": "Tệp thiết kế",
+      "p4d": "Bản xem trước lưu bên trong tệp Sketch, Krita, Procreate, Aseprite, XMind, Adobe XD và InDesign.",
+      "shot": "Một phông chữ WOFF2 trong Xem nhanh hiển thị các ký tự"
+    },
+    "books": {
+      "title": "Sách điện tử và truyện tranh",
+      "intro": "Bìa và những trang đầu của sách và truyện tranh trên ổ đĩa của bạn.",
+      "p1t": "EPUB",
+      "p1d": "Bìa, tên sách và tác giả, cùng những trang đầu của cuốn sách.",
+      "p2t": "Tệp nén truyện tranh",
+      "p2d": "Tệp CBZ, CBR và CB7 hiển thị bìa và cho bạn lật qua các trang.",
+      "p3t": "OpenDocument",
+      "p3d": "Văn bản, bảng tính, bản trình bày và bản vẽ từ LibreOffice và các ứng dụng khác.",
+      "p4t": "MOBI, AZW3 và FB2",
+      "p4d": "Tệp Kindle và FictionBook sẽ có trong một phiên bản sau.",
+      "shot": "Một cuốn sách EPUB trong Xem nhanh hiển thị bìa"
+    },
+    "diagrams": {
+      "title": "Sơ đồ",
+      "intro": "Sơ đồ được vẽ ra thành sơ đồ, không phải mã hay XML đằng sau chúng.",
+      "p1t": "draw.io và Excalidraw",
+      "p1d": "Sơ đồ và bản phác thảo đúng như bạn đã vẽ, từng trang một.",
+      "p2t": "Graphviz và Mermaid",
+      "p2d": "Đồ thị DOT và biểu đồ Mermaid được bố trí và vẽ ngay trong bản xem trước, không cần mạng.",
+      "p3t": "Lottie và Rive",
+      "p3d": "Hoạt ảnh chạy ngay trong bản xem trước.",
+      "p4t": "SVG và SVGZ",
+      "p4d": "Hình vẽ vector, nén hay không nén, kèm kích thước và nền ô bàn cờ phía sau các phần trong suốt.",
+      "shot": "Một sơ đồ draw.io trong Xem nhanh"
+    },
+    "text": {
+      "title": "Văn bản, thư mục và phần còn lại",
+      "intro": "Mọi thứ khác mà Finder hiển thị như trang trắng: nhật ký, diff, dotfile, tệp không có phần mở rộng và thư mục.",
+      "p1t": "Nhật ký và diff",
+      "p1d": "Nhật ký mở ở cuối tệp, nơi có thông tin mới nhất. Diff và bản vá hiển thị các dòng thêm và xóa bằng màu.",
+      "p2t": "Tệp không có phần mở rộng",
+      "p2d": "Dockerfile, LICENSE, .gitignore và các script không có phần mở rộng: {app} xem bên trong, hiển thị văn bản dưới dạng văn bản và tệp nhị phân dưới dạng hex dump.",
+      "p3t": "Bảng mã cũ",
+      "p3d": "Văn bản lưu bằng bảng mã Windows tiếng Thổ Nhĩ Kỳ, Tây Âu hay Mac Roman đều đọc đúng, và cả UTF-16 không có dấu thứ tự byte.",
+      "p4t": "Thư mục và bí mật",
+      "p4d": "Thư mục hiển thị nội dung và tổng dung lượng. Khóa riêng tư và thông tin xác thực được nhận diện và không bao giờ được hiển thị.",
+      "shot": "Một thư mục trong Xem nhanh liệt kê nội dung và dung lượng"
+    }
+  },
+  "types": {
+    "type": "Loại",
+    "extensions": "Phần mở rộng và tên tệp",
+    "wave": "Phiên bản",
+    "when": {
+      "first": "1.0",
+      "later": "Sau này"
+    },
+    "tokens": {
+      "binary": "tệp nhị phân không có phần mở rộng",
+      "text": "tệp văn bản không có phần mở rộng",
+      "folder": "mọi thư mục",
+      "code": "mọi tệp khác mà macOS coi là mã nguồn hoặc tập lệnh"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Sơ đồ Mermaid",
+      "markdown-variants": "MDX, R Markdown và Quarto",
+      "jupyter": "Notebook Jupyter",
+      "latex": "LaTeX và BibTeX",
+      "man": "Trang man",
+      "subtitles": "Phụ đề",
+      "rss-opml": "RSS, Atom và OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX và JSX",
+      "code-python": "Python",
+      "code-shell": "Shell script",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C và Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy và C#",
+      "code-systems": "Go, Rust, Zig và Dart",
+      "code-scripting": "PHP, Ruby, Lua và Perl",
+      "code-css": "CSS, SCSS, Sass và Less",
+      "code-vue-astro": "Vue, Svelte và Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Scene và resource của Godot",
+      "shaders": "Shader của Godot và GPU",
+      "code-hcl": "Terraform và HCL",
+      "code-templates": "Ngôn ngữ mẫu (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma và Protobuf",
+      "code-longtail": "Các ngôn ngữ khác (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell và nhiều ngôn ngữ khác)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Source map",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf và properties",
+      "xml": "XML",
+      "plist": "Danh sách thuộc tính và quyền hạn",
+      "lockfiles": "Tệp khóa",
+      "env": "Tệp .env (giá trị bị ẩn)",
+      "logs": "Tệp nhật ký",
+      "diff": "Diff và bản vá",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle và CMake",
+      "dotfiles": "Dotfile và văn bản không có phần mở rộng",
+      "plain-text": "Văn bản thuần (tự nhận diện bảng mã)",
+      "catch-all": "Tệp không xác định và tệp nhị phân",
+      "csv-tsv": "CSV, TSV và các bảng phân tách khác",
+      "localisation": "Tệp bản địa hóa",
+      "sqlite": "Cơ sở dữ liệu SQLite",
+      "har-tfstate": "HAR và trạng thái Terraform",
+      "3mf": "Dự án 3MF",
+      "gcode": "G-code",
+      "bgcode": "G-code nhị phân và UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ và PLY",
+      "gltf": "glTF và GLB",
+      "step": "STEP (tóm tắt)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "Tệp máy vẽ HP-GL",
+      "zip": "ZIP",
+      "tar": "tar và tar nén",
+      "compressed-single": "Tệp nén đơn lẻ (gzip, bzip2, xz, zstd, Brotli và các định dạng khác)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Gói dành cho nhà phát triển (wheel, gem, crate, VSIX và các gói khác)",
+      "apple-archives": "Tệp lưu trữ và ảnh phần mềm của Apple",
+      "pkg": "Gói cài đặt macOS",
+      "dmg": "Ảnh đĩa (DMG)",
+      "iso": "ISO và ảnh đĩa thô",
+      "deb-rpm": "Gói deb và rpm",
+      "ipa": "Ứng dụng iOS (IPA)",
+      "apk": "Gói Android",
+      "mac-bundles": "Bundle macOS (ứng dụng, framework, plug-in)",
+      "xcarchive": "Bản lưu trữ Xcode",
+      "xcodeproj": "Dự án Xcode",
+      "binaries": "Mach-O, dSYM và các tệp nhị phân khác",
+      "torrent": "Tệp torrent",
+      "profiles-vpn": "Hồ sơ cấu hình và tệp VPN",
+      "vm-bundles": "Bundle và appliance máy ảo",
+      "wasm": "WebAssembly",
+      "pkpass": "Thẻ Wallet",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP và PSB",
+      "exr": "OpenEXR (DWA và nhiều lớp)",
+      "eps": "EPS và PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate và Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign và OmniGraffle",
+      "woff": "Phông chữ WOFF và WOFF2",
+      "flac-ogg": "FLAC, Ogg và Opus",
+      "midi": "MIDI",
+      "tracker": "Module tracker",
+      "webm": "Âm thanh WebM và Matroska",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF và RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3 và FB2",
+      "comics": "Tệp nén truyện tranh",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie và Rive",
+      "secrets": "Khóa riêng tư và thông tin xác thực (không bao giờ hiển thị)",
+      "folder": "Thư mục",
+      "mhtml": "Tệp lưu trữ web MHTML",
+      "apple-dev-text": "Tệp văn bản Xcode (xcconfig, module map, danh sách tệp)",
+      "build-names": "Các tệp build khác theo tên (PKGBUILD, Pipfile, tệp Fastlane và các tệp khác)",
+      "chess-pgn": "Ván cờ vua (PGN)",
+      "code-generic": "Mã nguồn và tập lệnh khác mà macOS nhận ra",
+      "code-system-languages": "Các ngôn ngữ macOS nhận ra (Pascal, Ada, Fortran, NASM, AppleScript và các ngôn ngữ khác)",
+      "diagnostic-reports": "Báo cáo chẩn đoán của macOS (crash, hang, spin, panic)",
+      "docc": "Hướng dẫn và bài học DocC",
+      "go-module-files": "Tệp mô-đun Go (.mod, .sum, .work)",
+      "jar-class": "Kho lưu trữ Java và tệp class",
+      "lex-yacc": "Lex và Yacc",
+      "playlists": "Danh sách phát M3U và HLS"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Nhật ký thay đổi · {app}",
+    "title": "Nhật ký thay đổi",
+    "intro": "Những gì đã thay đổi trong từng phiên bản của {app}.",
+    "release": "Phiên bản {version}",
+    "releaseBody": "Phiên bản công khai đầu tiên: bản xem trước Xem nhanh và hình thu nhỏ Finder cho các loại tệp bên dưới, một ứng dụng cài đặt có Chẩn đoán và Thử một tệp, cùng các bản cập nhật tự cài đặt.",
+    "count": "{count} loại tệp",
+    "notes": "Ghi chú phát hành và tệp tải về trên GitHub"
+  },
+  "about": {
+    "pageTitle": "Giới thiệu · {app}",
+    "title": "Giới thiệu về {app}",
+    "intro": "{app} là một ứng dụng Mac nhỏ giúp Xem nhanh và hình thu nhỏ trong Finder dùng được với những tệp mà lập trình viên, người làm đồ và người viết thường giữ.",
+    "what": {
+      "t": "Ứng dụng là gì",
+      "d": "Một ứng dụng cài đặt mang theo các tiện ích mở rộng xem trước và hình thu nhỏ cho Xem nhanh, mỗi nhóm tệp một tiện ích. Trong ứng dụng, bạn bật và tắt các nhóm, chọn chủ đề và cỡ chữ cho mã, thử một tệp, và xem tiện ích mở rộng nào phản hồi cho loại tệp nào."
+    },
+    "name": {
+      "t": "Cái tên",
+      "d": "<i>{app}</i> trong tiếng Thổ Nhĩ Kỳ nghĩa là nhìn nhanh một cái."
+    },
+    "privacy": {
+      "t": "Tệp của bạn vẫn là của bạn",
+      "d": "Các bản xem trước không tải gì từ mạng; bản thân ứng dụng chỉ kiểm tra bản cập nhật. Không phân tích, không nhật ký đường dẫn hay nội dung. Mọi tiện ích mở rộng đều chạy trong sandbox của Apple, và không gì bên trong tệp từng được chạy."
+    },
+    "made": {
+      "t": "Ai làm ra ứng dụng",
+      "d": "Halil Öncen, một lập trình viên, làm ra nó trước hết cho các tệp của chính mình: ghi chú Markdown, dự án Godot, bản in 3D và cấu hình Kubernetes."
+    },
+    "licence": {
+      "t": "Giấy phép",
+      "d": "Mã nguồn, kể cả các tệp đến từ Zembil, một ứng dụng khác của cùng tác giả, theo giấy phép {licence}. Các phần do người khác viết giữ giấy phép dễ dãi riêng của chúng; ứng dụng liệt kê tất cả trong phần Giới thiệu. Tên và biểu tượng không thuộc phạm vi giấy phép."
+    },
+    "more": "Chi tiết về quyền riêng tư và bảo mật",
+    "source": "Mã nguồn trên GitHub",
+    "trademarks": "Tên và biểu tượng: ghi chú về nhãn hiệu"
+  },
+  "closing": {
+    "pitch": "Xem nhanh cho mọi tệp mà Finder không hiển thị được.",
+    "links": {
+      "label": "Thêm",
+      "guide": "Tài liệu",
+      "types": "Loại tệp",
+      "changelog": "Nhật ký thay đổi",
+      "about": "Giới thiệu",
+      "source": "Mã nguồn"
+    },
+    "terms": "Miễn phí và là mã nguồn mở theo giấy phép {licence}. Tên và biểu tượng không thuộc phạm vi giấy phép.",
+    "byline": "Tác giả",
+    "upward": "Lên đầu trang"
+  },
+  "notFound": {
+    "title": "Ở đây chẳng có gì để ngó",
+    "body": "Trang này không tồn tại, hoặc đã được chuyển đi nơi khác.",
+    "home": "Về trang chủ",
+    "docs": "Đọc tài liệu"
+  },
+  "guide": {
+    "title": "Tài liệu {app}",
+    "pageTitle": "{title} – Hướng dẫn {app}",
+    "home": "Tài liệu",
+    "pages": "Tài liệu",
+    "menu": "Menu",
+    "find": "Tìm kiếm",
+    "findLabel": "Tìm một trang trong tài liệu",
+    "findHint": "Phím tắt: /",
+    "nothing": "Không trang nào nhắc đến “{query}”.",
+    "listed": "Số trang tìm thấy: {count}",
+    "outline": "Trên trang này",
+    "trail": "Vị trí của trang này",
+    "earlier": "Trước",
+    "later": "Tiếp",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyCode": "Sao chép đoạn mã này",
+    "note": "Ghi chú",
+    "tip": "Mẹo",
+    "warning": "Cảnh báo",
+    "draft": "Bản nháp: trang này chưa hoàn thành.",
+    "sections": {
+      "start": "Bắt đầu",
+      "files": "Loại tệp",
+      "app": "Ứng dụng",
+      "help": "Trợ giúp"
+    }
+  }
+}

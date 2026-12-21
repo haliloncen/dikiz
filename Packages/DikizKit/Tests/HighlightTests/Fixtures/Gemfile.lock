@@ -1,0 +1,28 @@
+GIT
+  remote: https://example.invalid/demo.git
+  revision: 1111111111111111111111111111111111111111
+  specs:
+    demo (0.1.0)
+
+GEM
+  remote: https://rubygems.example.invalid/
+  specs:
+    rack (3.1.8)
+    rake (13.2.1)
+    rails-dom (2.2.0-arm64-darwin)
+      rack (>= 2.0, < 4)
+      rake (~> 13.0)
+
+PLATFORMS
+  arm64-darwin-24
+  ruby
+
+DEPENDENCIES
+  demo!
+  rake (~> 13.0)
+
+RUBY VERSION
+   ruby 3.4.1p0
+
+BUNDLED WITH
+   2.6.2

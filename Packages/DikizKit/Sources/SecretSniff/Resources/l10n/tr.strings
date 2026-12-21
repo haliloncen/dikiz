@@ -1,0 +1,13 @@
+/* SecretSniff: Turkish. */
+
+"Secret key file" = "Gizli anahtar dosyası";
+"Content is not shown." = "İçerik gösterilmiyor.";
+"File name" = "Dosya adı";
+"Location" = "Konum";
+"Private key block" = "Özel anahtar bloğu";
+"PuTTY key file" = "PuTTY anahtar dosyası";
+"kubeconfig credentials" = "kubeconfig kimlik bilgisi";
+"AWS credentials" = "AWS kimlik bilgileri";
+"npm auth token" = "npm erişim anahtarı";
+"Binary key file" = "İkili anahtar dosyası";
+"Credentials in the content" = "İçerikte kimlik bilgisi";

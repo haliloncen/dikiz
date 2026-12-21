@@ -1,0 +1,16 @@
+language: sql
+chips: SQL | 13 lines
+---
+comment.line«-- Synthetic schema.»
+keyword«CREATE» keyword«TABLE» support.function«users»
+support.type«SERIAL» keyword«PRIMARY» keyword«KEY»
+support.type«VARCHAR» constant.numeric«255» keyword«NOT» constant.language«NULL» keyword«UNIQUE»
+support.type«TIMESTAMP» keyword«DEFAULT»
+
+
+keyword«SELECT» support.function«COUNT» keyword«AS»
+keyword«FROM»
+keyword«LEFT» keyword«JOIN» keyword«ON»
+keyword«WHERE» string«'2026-01-01'»
+keyword«GROUP» keyword«BY»
+keyword«HAVING» support.function«COUNT» constant.numeric«3»

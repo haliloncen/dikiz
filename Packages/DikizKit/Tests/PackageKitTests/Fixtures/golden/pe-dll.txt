@@ -1,0 +1,29 @@
+# dikiz.dll
+Windows executable · PE32+ DLL · x86-64
+
+== Summary ==
+Machine: x86-64
+Subsystem: Windows GUI
+File size: 3.0 KB (3,072 B)
+Linked: 2026-12-19 02:32 UTC
+Version: 2.5.0.7
+Signature: Not signed
+
+== Version information ==
+CompanyName: Dikiz Fixtures
+FileDescription: Synthetic test binary
+FileVersion: 2.5.0.7
+InternalName: dikiz
+LegalCopyright: Public domain test data
+OriginalFilename: dikiz.dll
+ProductName: Dikiz Fixture
+ProductVersion: 2.5
+
+== Exports ==
+Name: dikiz.dll
+- dikiz_add
+
+== Sections ==
+- .text
+- .rdata
+- .rsrc

@@ -1,0 +1,14 @@
+# libdikiz-universal.a
+Universal static library · x86_64, arm64 · 2 members · 2.8 KB
+
+== Summary ==
+File type: static library
+Architectures: x86_64, arm64
+File size: 2.8 KB (2,880 B)
+Symbol table: yes
+- x86_64  2 members  1.5 KB
+- arm64  2 members  1.3 KB
+
+== Members (arm64) ==
+- add.o  512 B
+- mul.o  512 B

@@ -1,0 +1,174 @@
+# Catalog for family "package". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Seeded 2026-12-19 from the plan's type matrix.
+family: package
+owner: package
+types:
+  - id: pkg
+    name: "macOS kurulum paketi"
+    wave: M3
+    extensions: [pkg, mpkg]
+    utis: [com.apple.installer-package-archive, com.apple.installer-package, com.apple.installer-meta-package]
+    dyn: [dyn.ah62d4rv4ge81a45h, dyn.ah62d4rv4ge8046dpq6]
+    preview: PackagePreview
+    thumbnail: null
+  - id: dmg
+    name: "Disk görüntüsü (DMG)"
+    wave: M3
+    extensions: [dmg, sparseimage, sparsebundle]
+    utis: [com.apple.disk-image-udif, com.apple.disk-image-sparse, com.apple.disk-image-sparse-bundle]
+    dyn: [dyn.ah62d4rv4ge80k5ph, dyn.ah62d4rv4ge81g6dbsm30n4prqfx0n, dyn.ah62d4rv4ge81g6dbsm30n2xzr3wg23k]
+    preview: PackagePreview
+    thumbnail: null
+  - id: iso
+    name: "ISO ve ham disk görüntüsü"
+    wave: M3
+    extensions: [iso, img, cdr, toast]
+    utis: [public.iso-image, com.apple.disk-image-cdr, com.roxio.disk-image-toast, com.apple.disk-image-udif]
+    dyn: [dyn.ah62d4rv4ge80w65t, dyn.ah62d4rv4ge80w5ph, dyn.ah62d4rv4ge80g3dw, dyn.ah62d4rv4ge81k55bsr4a]
+    preview: PackagePreview
+    thumbnail: null
+  - id: ipa
+    name: "iOS uygulaması (IPA)"
+    wave: M3
+    extensions: [ipa]
+    utis: [com.apple.itunes.ipa]
+    dyn: [dyn.ah62d4rv4ge80w6db]
+    preview: PackagePreview
+    thumbnail: MediaThumbnail
+  - id: apk
+    name: "Android paketi"
+    wave: M3
+    extensions: [apk, aab, xapk]
+    utis: [works.halil.dikiz.apk, works.halil.dikiz.aab, works.halil.dikiz.xapk]
+    dyn: [dyn.ah62d4rv4ge80c6dp, dyn.ah62d4rv4ge80c2pc, dyn.ah62d4rv4ge81u2purq]
+    preview: PackagePreview
+    thumbnail: MediaThumbnail
+    imports:                # dyn types never reach thumbnail extensions; not public.zip-archive,
+                            # so Archive Utility does not become the double-click default
+      - id: works.halil.dikiz.apk
+        description: "Android app package"
+        conforms_to: [public.data, public.archive]
+        extensions: [apk]
+      - id: works.halil.dikiz.aab
+        description: "Android App Bundle"
+        conforms_to: [public.data, public.archive]
+        extensions: [aab]
+      - id: works.halil.dikiz.xapk
+        description: "Android split package"
+        conforms_to: [public.data, public.archive]
+        extensions: [xapk]
+  - id: mac-bundles
+    name: "macOS paketleri"
+    wave: M3
+    extensions: [app, framework, bundle, appex, plugin, kext]
+    utis: [com.apple.application-bundle, com.apple.framework, com.apple.generic-bundle, com.apple.application-file, com.apple.application-and-system-extension, com.apple.plugin, com.apple.kernel-extension]
+    dyn: [dyn.ah62d4rv4ge80c6du, dyn.ah62d4rv4ge80q6xbrzw1s55wrq, dyn.ah62d4rv4ge80e7psqv0gn, dyn.ah62d4rv4ge80c6duqz6a, dyn.ah62d4rv4ge81a5dzq7y06, dyn.ah62d4rv4ge8003p2su]
+    preview: PackagePreview
+    thumbnail: null
+  - id: xcarchive
+    name: "Xcode arşivi"
+    wave: M3
+    extensions: [xcarchive]
+    utis: [com.apple.xcode.archive]
+    dyn: [dyn.ah62d4rv4ge81u25bsmv0u4p0qy]
+    preview: PackagePreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: com.apple.xcode.archive
+        description: "Xcode archive"
+        conforms_to: [public.composite-content, com.apple.package]
+        extensions: [xcarchive]
+  - id: xcodeproj
+    name: "Xcode projesi"
+    wave: M3
+    extensions: [xcodeproj, xcworkspace, pbxproj]
+    utis: [com.apple.xcode.projectdata, com.apple.xcode.project, com.apple.dt.document.workspace]
+    dyn: [dyn.ah62d4rv4ge81u25tqvw1a6xtrk, dyn.ah62d4rv4ge81u251r73g065uqfv0n, dyn.ah62d4rv4ge81a2x2sb3g84u]
+    preview: PackagePreview
+    thumbnail: null
+    imports:
+      - id: com.apple.xcode.project
+        description: "Xcode project"
+        conforms_to: [public.composite-content, com.apple.package]
+        extensions: [xcodeproj]
+      - id: com.apple.dt.document.workspace
+        description: "Xcode workspace"
+        conforms_to: [public.composite-content, com.apple.package]
+        extensions: [xcworkspace]
+      - id: com.apple.xcode.projectdata
+        description: "Xcode project data"
+        conforms_to: [public.text]
+        extensions: [pbxproj]
+  - id: binaries
+    name: "Mach-O, dSYM ve diğer ikililer"
+    wave: M3
+    extensions: [dylib, so, a, o, dsym, dll, exe]
+    utis: [com.apple.mach-o-dylib, public.object-code, com.apple.xcode.dsym, com.microsoft.windows-executable, com.microsoft.windows-dynamic-link-library]
+    dyn: [dyn.ah62d4rv4ge80k8pqrfva, dyn.ah62d4rv4ge81g52, dyn.ah62d4rv4ge80c, dyn.ah62d4rv4ge808, dyn.ah62d4rv4ge80k653ry, dyn.ah62d4rv4ge80k5dq, dyn.ah62d4rv4ge80n8df]
+    preview: PackagePreview
+    thumbnail: null
+  - id: vm-bundles
+    name: "Sanal makine paketleri ve aygıtları"
+    wave: M4
+    extensions: [utm, vmwarevm, pvm, ova, ovf]
+    utis: [com.utmapp.utm, works.halil.dikiz.vmwarevm, works.halil.dikiz.pvm, works.halil.dikiz.ova, works.halil.dikiz.ovf]
+    dyn: [dyn.ah62d4rv4ge81n7dr, dyn.ah62d4rv4ge81q5p1qf3gn7xr, dyn.ah62d4rv4ge81a7xr, dyn.ah62d4rv4ge8087xb, dyn.ah62d4rv4ge8087xg]
+    preview: PackagePreview
+    thumbnail: MediaThumbnail
+    imports:                # package types: without them .utm/.vmwarevm/.pvm are plain folders
+      - id: com.utmapp.utm
+        description: "UTM virtual machine"
+        conforms_to: [com.apple.package]
+        extensions: [utm]
+      - id: works.halil.dikiz.vmwarevm
+        description: "VMware virtual machine"
+        conforms_to: [com.apple.package]
+        extensions: [vmwarevm]
+      - id: works.halil.dikiz.pvm
+        description: "Parallels virtual machine"
+        conforms_to: [com.apple.package]
+        extensions: [pvm]
+      - id: works.halil.dikiz.ova
+        description: "Open virtual appliance"
+        conforms_to: [public.data, public.archive]
+        extensions: [ova]
+      - id: works.halil.dikiz.ovf
+        description: "Open virtualization format descriptor"
+        conforms_to: [public.xml]
+        extensions: [ovf]
+  - id: wasm
+    name: "WebAssembly"
+    wave: M4
+    extensions: [wasm, wat]
+    utis: [works.halil.dikiz.wasm, works.halil.dikiz.wat]
+    dyn: [dyn.ah62d4rv4ge81s2pxry, dyn.ah62d4rv4ge81s2py]
+    preview: PackagePreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.wasm
+        description: "WebAssembly module"
+        conforms_to: [public.data]
+        extensions: [wasm]
+      - id: works.halil.dikiz.wat
+        description: "WebAssembly text"
+        conforms_to: [public.source-code]
+        extensions: [wat]
+    notes: ".wat is imported (2026-12-19): with only its dyn id the thumbnail agent never asked for it. Both draw the facts card (functions, imports, exports)."
+  - id: pkpass
+    name: "Wallet kartı"
+    wave: M4
+    extensions: [pkpass]
+    utis: [com.apple.pkpass-data, com.apple.pkpass]
+    dyn: [dyn.ah62d4rv4ge81a45uqf31g]
+    preview: PackagePreview
+    thumbnail: MediaThumbnail
+  - id: jar-class
+    name: "Java archive and class file"
+    wave: M3
+    extensions: [jar, class]
+    utis: [com.sun.java-archive, com.sun.java-class]
+    dyn: [dyn.ah62d4rv4ge80y2pw, dyn.ah62d4rv4ge80g5dbsr3u]
+    preview: PackagePreview
+    thumbnail: null

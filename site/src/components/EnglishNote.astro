@@ -1,0 +1,10 @@
+---
+// Banner explaining that content is shown in English because the translation is not done yet. The language name uses
+// the endonym unless the banner text itself is an English fallback.
+import T from './T.astro';
+import { localeOf } from '../i18n/locales.mjs';
+
+const { lang, borrowed } = Astro.locals.wording;
+const { name, english } = localeOf(lang);
+---
+<p class="english-note"><T path="bar.inEnglish" fill={{ language: borrowed('bar.inEnglish') ? english : name }} /></p>

@@ -1,0 +1,22 @@
+language: diff
+chips: Diff | 16 lines | 2 files | +3 −2
+## Changed files
+src/app.js
+README.md
+---
+meta.diff.header«diff --git a/src/app.js b/src/app.js»
+meta.diff.header«index 1111111..2222222 100644»
+meta.diff.header«--- a/src/app.js»
+meta.diff.header«+++ b/src/app.js»
+meta.diff.range«@@ -1,4 +1,5 @@»
+
+markup.deleted«-const a = 1;»
+markup.inserted«+const a = 2;»
+markup.inserted«+const b = 3;»
+
+meta.diff.header«diff --git a/README.md b/README.md»
+meta.diff.header«--- a/README.md»
+meta.diff.header«+++ b/README.md»
+meta.diff.range«@@ -1 +1 @@»
+markup.deleted«-# Old»
+markup.inserted«+# New»

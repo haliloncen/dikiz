@@ -1,0 +1,6 @@
+---
+// <Icon name="docs" /> inlines an interface icon from src/data/icons.ts.
+import { icon, type IconName } from '../data/icons';
+interface Props { name: IconName; size?: number }
+---
+<Fragment set:html={icon(Astro.props.name, Astro.props.size)} />

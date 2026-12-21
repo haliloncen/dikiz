@@ -1,0 +1,17 @@
+kind=zip format=CBZ (ZIP) depth=0
+files=5 total=660 packed=613
+summary Comic book
+  Title: Synthetic Adventure
+  Series: Dikiz Comics
+  Number: 7
+  Writer: Test Writer
+- ComicInfo.xml [file] size=177 packed=130 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 177B «<?xml version="1.0"?><ComicInfo>»
+- page10.png [file] size=158 packed=158 method=stored mode=644 date=2023-11-14 22:13
+    image 60x90
+- page2.png [file] size=160 packed=160 method=stored mode=644 date=2023-11-14 22:13
+    image 60x90
+- page1.png [file] size=161 packed=161 method=stored mode=644 date=2023-11-14 22:13
+    image 60x90
+- __MACOSX/._page1.png [file] size=4 packed=4 method=stored mode=644 date=2023-11-14 22:13
+    binary 4B 00000000  00 05 16 07                                    

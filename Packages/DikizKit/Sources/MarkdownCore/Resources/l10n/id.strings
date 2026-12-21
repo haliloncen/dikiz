@@ -1,0 +1,34 @@
+/* MarkdownCore: id. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"loading" = "Memuat pratinjau…";
+"imageUnavailable" = "Gambar tidak tersedia di pratinjau";
+"remoteImageBlocked" = "Gambar jarak jauh (tidak dimuat)";
+"frontmatter" = "Front matter";
+"invalidFrontmatter" = "Front matter tidak dapat dibaca";
+"truncated" = "Menampilkan %@ pertama dari %@.";
+"diagramFailed" = "Diagram tidak dapat digambar; menampilkan sumbernya.";
+"mathFailed" = "Rumus tidak dapat diatur";
+"notebook" = "Notebook";
+"cellsCount##other" = "%d sel";
+"outputOmitted" = "Output dihilangkan (terlalu besar)";
+"htmlOutputSanitised" = "Output HTML (skrip dihapus)";
+"widgetOutput" = "Widget interaktif (tidak ditampilkan)";
+"feedItems##other" = "%d item";
+"outlineItems##other" = "%d judul";
+"emptyDocument" = "Dokumen kosong";
+"manualPage" = "Halaman manual";
+"webArchive" = "Arsip web";
+"scriptsRemoved" = "Skrip dan konten jarak jauh dinonaktifkan.";
+"secretTitle" = "File kunci rahasia";
+"secretSubtitle" = "Konten tidak ditampilkan.";
+"tooLarge" = "File terlalu besar untuk pratinjau (%@).";
+"notRoff" = "Bukan halaman manual roff; ditampilkan sebagai teks.";
+"attachment" = "Lampiran";
+"embed" = "Catatan tersemat";
+"untitled" = "Tanpa Judul";
+"mermaidDiagram" = "Diagram Mermaid";
+"mermaidSource" = "Sumber";
+"binaryFile" = "File biner: tidak ditampilkan sebagai teks.";
+"doccStep" = "Langkah %d";
+"doccMinutes##other" = "%d mnt";
+"doccAssessments" = "Uji pemahaman Anda";

@@ -1,0 +1,9 @@
+language: xml
+chips: XML | 6 lines
+---
+meta.preprocessor«<?xml version="1.0" encoding="UTF-8"?>»
+comment.block«<!-- Synthetic -->»
+punctuation«<» entity.name.tag«note» entity.other.attribute-name«id» string«"1"» punctuation«>»
+punctuation«<» entity.name.tag«to» punctuation«>» punctuation«</» entity.name.tag«to» punctuation«>»
+punctuation«<» entity.name.tag«body» punctuation«><![CDATA[» string«<b>hi</b>» punctuation«]]></» entity.name.tag«body» punctuation«>»
+punctuation«</» entity.name.tag«note» punctuation«>»

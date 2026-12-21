@@ -1,0 +1,39 @@
+.\" Synthetic mdoc(7) page for tests.
+.Dd December 19, 2026
+.Dt DIKIZD 8
+.Os
+.Sh NAME
+.Nm dikizd
+.Nd thumbnail helper daemon
+.Sh SYNOPSIS
+.Nm
+.Op Fl dv
+.Op Fl c Ar config
+.Ar directory ...
+.Sh DESCRIPTION
+The
+.Nm
+utility draws thumbnails for files in
+.Ar directory .
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl d
+Debug mode; see
+.Xr syslog 3 .
+.It Fl c Ar config
+Read
+.Pa /etc/dikiz.conf
+instead.
+.El
+.Bl -bullet
+.It
+First bullet.
+.It
+Second bullet with
+.Dq quotes .
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+.Xr qlmanage 1

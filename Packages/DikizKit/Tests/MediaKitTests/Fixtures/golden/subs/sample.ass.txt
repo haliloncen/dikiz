@@ -1,0 +1,7 @@
+format: Advanced SubStation Alpha
+cues: 2
+skipped: 1
+duration: 00:00:04.000
+title: Dikiz ASS
+#2 00:00:00.500 --> 00:00:01.500 [Sign] | Tabela, virgüllü, metin
+#1 00:00:02.000 --> 00:00:04.000 [Mehmet] | Merhaba, nasılsın? / Yeni satır

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>ApplicationProperties</key><dict>
+ <key>ApplicationPath</key><string>Applications/Demo.app</string>
+ <key>Architectures</key><array><string>arm64</string></array>
+ <key>CFBundleIdentifier</key><string>works.halil.dikiz.demo</string>
+ <key>CFBundleShortVersionString</key><string>2.0.1</string>
+ <key>CFBundleVersion</key><string>57</string>
+ <key>SigningIdentity</key><string>Apple Development: Fixture Person (TESTTEAM01)</string>
+ <key>Team</key><string>TESTTEAM01</string>
+</dict>
+<key>ArchiveVersion</key><integer>2</integer>
+<key>CreationDate</key><date>2026-12-19T10:30:00Z</date>
+<key>Name</key><string>Demo</string>
+<key>SchemeName</key><string>Demo</string>
+</dict></plist>

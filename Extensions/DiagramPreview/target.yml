@@ -1,0 +1,28 @@
+# Add package products/frameworks here only.
+targets:
+  DiagramPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: DiagramPreview
+        PRODUCT_MODULE_NAME: DiagramPreviewAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.diagram.preview
+        INFOPLIST_FILE: Generated/Info/DiagramPreview.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/DiagramPreview/DiagramPreview.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: DiagramKit
+      - package: DikizKit
+        product: TextCore

@@ -1,0 +1,28 @@
+# Add package products/frameworks here only.
+targets:
+  PackagePreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: PackagePreview
+        PRODUCT_MODULE_NAME: PackagePreviewAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.package.preview
+        INFOPLIST_FILE: Generated/Info/PackagePreview.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/PackagePreview/PackagePreview.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: PackageKit
+      - package: DikizKit
+        product: ContainerCore

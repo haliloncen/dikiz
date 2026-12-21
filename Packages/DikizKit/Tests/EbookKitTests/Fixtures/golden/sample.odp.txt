@@ -1,0 +1,19 @@
+Launch plan
+OpenDocument presentation
+Slides: 2
+Author: Synthetic Author
+Created: 2026-11-02 10:15
+Modified: 2026-12-01 08:05
+Generator: LibreOffice 24.8.4.2
+[Outline]
+Launch plan
+Budget
+[thumbnail 96x72]
+---
+--- Slide 1 ---
+## Launch plan
+• Goals
+• Timeline
+--- Slide 2 · Budget slide ---
+## Budget
+Within limits.

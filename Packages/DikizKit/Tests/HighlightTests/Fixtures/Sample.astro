@@ -1,0 +1,9 @@
+---
+import Layout from './Layout.astro';
+const posts = [{ title: 'One' }, { title: 'Two' }];
+---
+<Layout title="Blog">
+  <ul>
+    {posts.map((p) => <li>{p.title}</li>)}
+  </ul>
+</Layout>

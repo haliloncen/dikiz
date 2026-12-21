@@ -1,0 +1,10 @@
+kind=xar format=xar depth=0
+files=1 total=16 packed=25
+summary xar archive
+  Signature: Not signed
+  Created: 2023-11-14T22:13:20
+  Checksum: sha1
+  Files: 1
+- Belgeler [directory] mode=755 date=2023-11-14 22:13
+- Belgeler/Görüşme notları.txt [file] size=16 packed=25 method=gzip mode=644 date=2023-11-14 22:13
+    text UTF-8 16B «İlk görüşme⏎»

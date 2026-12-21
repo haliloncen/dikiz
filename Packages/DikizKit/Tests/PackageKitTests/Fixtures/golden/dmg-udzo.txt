@@ -1,0 +1,33 @@
+# udzo.dmg
+Disk image · UDZO · 240 KB · Apple_HFS
+i Not mounted: Dikiz reads the image metadata only.
+
+== Summary ==
+Format: UDZO (zlib)
+Capacity: 240 KB
+Compressed size: 9.2 KB (9,431 B)
+Compression: 4%
+Filesystem: Apple_HFS
+Licence agreement: yes
+Flags: flattened, device
+
+== Code signature ==
+Signed by: Dikiz Fixture Signer (TESTTEAM01)
+Signature check: signer as stated in the file, not verified
+Signing time: 2026-12-19 02:32 UTC
+
+== Partitions ==
+- Protective Master Boot Record (MBR : 0)  512 B
+- GPT Header (Primary GPT Header : 1)  512 B
+- GPT Partition Data (Primary GPT Table : 2)  16 KB
+- (Apple_Free : 3)  3.0 KB
+- disk image (Apple_HFS : 4)  200 KB
+- (Apple_Free : 5)  3.5 KB
+- GPT Partition Data (Backup GPT Table : 6)  16 KB
+- GPT Header (Backup GPT Header : 7)  512 B
+
+== Licence agreement ==
+```
+Synthetic licence agreement for Dikiz tests.
+Nothing to agree to.
+```

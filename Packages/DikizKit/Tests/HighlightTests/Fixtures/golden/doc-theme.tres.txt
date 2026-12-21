@@ -1,0 +1,9 @@
+language: godot-resource
+chips: Godot Resource | 6 lines | StyleBoxFlat | uid://dk1synthetic0002
+---
+punctuation«[» entity.name.tag«gd_resource» entity.other.attribute-name«type» keyword.operator«=» string«"StyleBoxFlat"» entity.other.attribute-name«format» keyword.operator«=» constant.numeric«3» entity.other.attribute-name«uid» keyword.operator«=» string«"uid://dk1synthetic0002"» punctuation«]»
+
+punctuation«[» entity.name.tag«resource» punctuation«]»
+support.type.property-name«bg_color» keyword.operator«=» entity.name.type«Color» constant.numeric«0.2» constant.numeric«0.4» constant.numeric«0.8» constant.numeric«1»
+support.type.property-name«corner_radius_top_left» keyword.operator«=» constant.numeric«6»
+support.type.property-name«corner_radius_top_right» keyword.operator«=» constant.numeric«6»

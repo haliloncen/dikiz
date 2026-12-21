@@ -1,0 +1,20 @@
+# demo.jar
+Java archive · Version 3.0.0
+
+== Summary ==
+Main class: works.halil.dikiz.Main
+Classes: 1
+Files: 6
+File size: 1.2 KB (1,243 B)
+Java version: Java 11
+Signature: Not signed
+
+== Manifest ==
+Manifest-Version: 1.0
+Main-Class: works.halil.dikiz.Main
+Implementation-Title: Dikiz Demo
+Implementation-Version: 3.0.0
+Created-By: make-fixtures.zsh
+
+== Packages ==
+- works.halil.dikiz  1

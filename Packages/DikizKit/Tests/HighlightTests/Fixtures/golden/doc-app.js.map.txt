@@ -1,0 +1,8 @@
+language: json
+chips: JSON | 1 line | 3 sources | v3
+## Sources
+src/index.ts
+src/util.ts
+node_modules/lib/a.js
+---
+support.type.property-name«"version"» constant.numeric«3» support.type.property-name«"file"» string«"app.js"» support.type.property-name«"sourceRoot"» string«""» support.type.property-name«"sources"» string«"src/index.ts"» string«"src/util.ts"» string«"node_modules/lib/a.js"» support.type.property-name«"names"» string«"hello"» string«"world"» support.type.property-name«"mappings"» string«"AAAA,SAASA,KAAKC"» support.type.property-name«"sourcesContent"» string«"export const hello = 1;"» string«"export const world = 2;"» constant.language«null»

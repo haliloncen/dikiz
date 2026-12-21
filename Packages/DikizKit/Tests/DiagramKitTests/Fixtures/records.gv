@@ -1,0 +1,10 @@
+graph G {
+  rankdir=LR;
+  node [shape=record];
+  s1 [label="<f0> left|<f1> mid\ dle|<f2> right"];
+  s2 [label="{a|b|c}"];
+  s3 [shape=Mrecord, label="x|{y|z}"];
+  s1 -- s2 -- s3; s1 -- s3 [label="direct"];
+  d [shape=diamond]; h [shape=hexagon]; e [shape=plaintext, label=<<b>html</b> label>];
+  s3 -- d -- h -- e; d -- d;
+}

@@ -1,0 +1,8 @@
+kind=zip format=ZIP depth=0
+files=3 total=1255 packed=272
+- bzip2.txt [file] size=624 packed=156 method=bzip2 mode=644 date=2023-11-14 22:13
+    text UTF-8 624B «# Dikiz fixture⏎⏎Synthetic archi»
+- lzma.txt [file] size=624 packed=109 method=lzma mode=644 date=2023-11-14 22:13
+    text UTF-8 624B «# Dikiz fixture⏎⏎Synthetic archi»
+- stored.txt [file] size=7 packed=7 method=stored mode=644 date=2023-11-14 22:13
+    text UTF-8 7B «stored⏎»

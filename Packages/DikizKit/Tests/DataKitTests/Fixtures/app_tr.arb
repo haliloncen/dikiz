@@ -1,0 +1,17 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Dikiz",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "itemCount": "{count, plural, =0{öğe yok} other{{count} öğe}}",
+  "@itemCount": {
+    "description": "Number of items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "empty": ""
+}

@@ -1,0 +1,10 @@
+# mbr.img
+Raw disk image · 32 KB
+
+== Summary ==
+Partition scheme: MBR
+File size: 32 KB (32,768 B)
+
+== Partitions ==
+- #1 *  FAT32 (LBA)  12 KB  “BOOT”
+- #2  Linux  16 KB

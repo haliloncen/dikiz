@@ -1,0 +1,11 @@
+$brand: #8250df;
+
+@mixin focus($color: $brand) {
+  outline: 2px solid $color;
+}
+
+.button {
+  background: lighten($brand, 10%);
+  &:focus { @include focus; }
+  .icon { width: calc(100% - 8px); }
+}

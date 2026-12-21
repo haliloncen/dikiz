@@ -1,0 +1,42 @@
+scene bounds=-9,-1 190x640 bg=#ffffff elements=8
+shape cluster -8,373 129x239 fill=- stroke=#000000 w=1.0
+text "Draw" -4,375 121x22 size=16 center/top color=#000000
+shape cluster 5,10 123x243 fill=#f6f6f6 stroke=#999999 w=1.0
+text "Parse" 9,12 115x22 size=16 center/top color=#000000
+shape edge 50,101 15x36 fill=- stroke=#555555 w=1.0
+shape arrowhead 56,126 8x11 fill=#555555 stroke=#555555 w=1.0
+shape edge 77,173 9x36 fill=- stroke=#555555 w=1.0
+shape arrowhead 79,198 8x11 fill=#555555 stroke=#555555 w=1.0
+shape edge 73,442 7x36 fill=- stroke=#555555 w=1.0
+shape arrowhead 70,468 8x10 fill=#555555 stroke=#555555 w=1.0
+shape edge 37,514 21x38 fill=- stroke=#555555 w=1.0
+shape arrowhead 37,541 8x11 fill=#555555 stroke=#555555 w=1.0
+shape edge 50,245 35x161 fill=- stroke=#555555 w=1.0
+shape arrowhead 72,395 8x11 fill=#555555 stroke=#555555 w=1.0
+text "graph" 59,313 33x17 size=14 center/middle color=#000000
+shape edge 16,173 48x377 fill=- stroke=#555555 w=1.0 dash
+shape arrowhead 16,540 8x11 fill=#555555 stroke=#555555 w=1.0
+shape edge 13,101 35x377 fill=- stroke=#ff0000 w=1.0
+shape arrowhead 25,101 8x11 fill=#ff0000 stroke=#ff0000 w=1.0
+shape edge 39,7 0x36 fill=- stroke=#555555 w=1.0
+shape arrowhead 35,33 8x10 fill=#555555 stroke=#555555 w=1.0
+shape edge 95,370 21x36 fill=- stroke=#555555 w=1.0
+shape arrowhead 95,395 8x11 fill=#555555 stroke=#555555 w=1.0
+shape node-cylinder 13,43 54x58 fill=#eef4ff stroke=#000000 w=1.0
+shape node-cylinder-lid 13,51 54x8 fill=- stroke=#000000 w=1.0
+text "read⏎file" 17,57 46x42 size=14 center/middle color=#000000
+shape node-box 42,137 63x36 fill=#eef4ff stroke=#000000 w=1.0
+text "decode" 46,139 55x32 size=14 center/middle color=#000000
+shape node-box 61,209 59x36 fill=#eef4ff stroke=#000000 w=1.0
+text "tokens" 65,211 51x32 size=14 center/middle color=#000000
+shape node-box 58,406 55x36 fill=#eef4ff stroke=#000000 w=1.0
+text "layout" 62,408 47x32 size=14 center/middle color=#000000
+shape node-box 43,478 55x36 fill=#eef4ff stroke=#000000 w=1.0
+text "scene" 47,480 47x32 size=14 center/middle color=#000000
+shape node-circle 0,550 54x54 fill=#ffd700 stroke=#000000 w=1.0
+shape node-circle-inner 4,554 46x46 fill=- stroke=#000000 w=1.0
+text "png" 4,552 46x50 size=14 center/middle color=#000000
+shape node-point 35,0 7x7 fill=#eef4ff stroke=#000000 w=1.0
+shape node-box 74,334 107x36 fill=#eef4ff stroke=#000000 w=1.0
+text "Türkçe düğüm" 78,336 99x32 size=14 center/middle color=#000000
+text "Dikiz pipeline" -9,621 190x19 size=16 center/middle color=#000000

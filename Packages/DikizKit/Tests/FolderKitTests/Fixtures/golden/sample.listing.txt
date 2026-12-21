@@ -1,0 +1,11 @@
+.hidden	file	42	Jan 1, 2026 at 12:00 AM
+Çizimler	folder	700	Jan 1, 2026 at 12:00 AM
+data.zzunknown	file	5	Jan 1, 2026 at 12:00 AM
+Demo.app	folder/package	900	Jan 1, 2026 at 12:00 AM
+file2.txt	file	20	Jan 2, 2026 at 12:00 AM
+file10.txt	file	10	Jan 3, 2026 at 12:00 AM
+link-to-sources	symlink	0	Jan 1, 2026 at 12:00 AM
+notes.txt	file	1200	Jan 1, 2026 at 12:00 AM
+photo.png	file	250000	Jan 4, 2026 at 12:00 AM
+README	file	300	Jan 1, 2026 at 12:00 AM
+Sources	folder	3000	Jan 1, 2026 at 12:00 AM

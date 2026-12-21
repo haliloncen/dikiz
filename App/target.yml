@@ -1,0 +1,105 @@
+# Host app target. Embeds every extension.
+targets:
+  Dikiz:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      # Host app UI and logic; the same files form the DikizHost SwiftPM target for tests.
+      - path: ../Packages/DikizKit/Sources/DikizHost
+    settings:
+      base:
+        PRODUCT_NAME: $(DIKIZ_DISPLAY_NAME)
+        PRODUCT_MODULE_NAME: DikizApp
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz
+        INFOPLIST_FILE: Generated/Info/Dikiz.plist
+        CODE_SIGN_ENTITLEMENTS: App/Dikiz.entitlements
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: TypeCatalog
+      # Renderer modules linked into the app for "Try a File" (in-process, same
+      # factories as the appexes). Package products only; the embed list below is unchanged.
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TextCore
+      - package: DikizKit
+        product: SecretSniff
+      - package: DikizKit
+        product: PlainKit
+      - package: DikizKit
+        product: Highlight
+      - package: DikizKit
+        product: MarkdownCore
+      - package: DikizKit
+        product: ContainerCore
+      - package: DikizKit
+        product: Print3D
+      - package: DikizKit
+        product: DataKit
+      - package: DikizKit
+        product: PackageKit
+      - package: DikizKit
+        product: MediaKit
+      - package: DikizKit
+        product: DesignKit
+      - package: DikizKit
+        product: EbookKit
+      - package: DikizKit
+        product: DiagramKit
+      - package: DikizKit
+        product: FolderKit
+      # In-app updates (docs/updates.md): Sparkle.framework in Contents/Frameworks, used by App/Sources/Updates only.
+      - package: Sparkle
+        product: Sparkle
+      - target: CodePreview
+        embed: true
+        codeSign: true
+      - target: PlainPreview
+        embed: true
+        codeSign: true
+      - target: MarkdownPreview
+        embed: true
+        codeSign: true
+      - target: Print3DPreview
+        embed: true
+        codeSign: true
+      - target: DataPreview
+        embed: true
+        codeSign: true
+      - target: ArchivePreview
+        embed: true
+        codeSign: true
+      - target: PackagePreview
+        embed: true
+        codeSign: true
+      - target: MediaPreview
+        embed: true
+        codeSign: true
+      - target: DesignPreview
+        embed: true
+        codeSign: true
+      - target: EbookPreview
+        embed: true
+        codeSign: true
+      - target: DiagramPreview
+        embed: true
+        codeSign: true
+      - target: FolderPreview
+        embed: true
+        codeSign: true
+      - target: TextThumbnail
+        embed: true
+        codeSign: true
+      - target: PlainThumbnail
+        embed: true
+        codeSign: true
+      - target: Print3DThumbnail
+        embed: true
+        codeSign: true
+      - target: MediaThumbnail
+        embed: true
+        codeSign: true

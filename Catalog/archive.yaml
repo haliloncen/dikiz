@@ -1,0 +1,158 @@
+# Catalog for family "archive". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Seeded 2026-12-19 from the plan's type matrix.
+family: archive
+owner: archive
+types:
+  - id: zip
+    name: "ZIP"
+    wave: M3
+    extensions: [zip, zipx]
+    utis: [public.zip-archive, com.pkware.zip-archive, com.winzip.zipx-archive]
+    dyn: [dyn.ah62d4rv4ge81y4pu, dyn.ah62d4rv4ge81y4puta]
+    preview: ArchivePreview
+    thumbnail: null
+    imports:
+      - id: com.winzip.zipx-archive
+        description: "Zipx archive"
+        conforms_to: [public.data, public.archive]
+        extensions: [zipx]
+  - id: tar
+    name: "tar ailesi"
+    wave: M3
+    extensions: [tar, tgz, txz, tbz, tbz2, tzst, tlz4, cpio]
+    filename_patterns: ["*.tar.gz", "*.tar.bz2", "*.tar.xz", "*.tar.zst", "*.tar.lz4", "*.tar.lzma", "*.tar.z", "*.tar.br"]
+    utis: [public.tar-archive, org.gnu.gnu-zip-tar-archive, public.tar-bzip2-archive, org.tukaani.tar-xz-archive, public.cpio-archive]
+    dyn: [dyn.ah62d4rv4ge81k2pw, dyn.ah62d4rv4ge81k354, dyn.ah62d4rv4ge81k8d4, dyn.ah62d4rv4ge81k2x4, dyn.ah62d4rv4ge81k2x4gk, dyn.ah62d4rv4ge81k8xxsu, dyn.ah62d4rv4ge81k5d4gu, dyn.ah62d4rv4ge80g6dmr6]
+    preview: ArchivePreview
+    thumbnail: null
+  - id: compressed-single
+    name: "Tek dosya sıkıştırma (Brotli dahil)"
+    wave: M3
+    extensions: [gz, bz2, xz, zst, lz4, lzma, z, br]
+    utis: [org.gnu.gnu-zip-archive, public.bzip2-archive, org.tukaani.xz-archive, org.tukaani.lzma-archive, public.z-archive]
+    dyn: [dyn.ah62d4rv4ge80s8u, dyn.ah62d4rv4ge80e8vw, dyn.ah62d4rv4ge81u8u, dyn.ah62d4rv4ge81y65y, dyn.ah62d4rv4ge8028vy, dyn.ah62d4rv4ge8028xrqe, dyn.ah62d4rv4ge81y, dyn.ah62d4rv4ge80e6u]
+    preview: ArchivePreview
+    thumbnail: null
+    imports:
+      - id: org.tukaani.lzma-archive
+        description: "LZMA archive"
+        conforms_to: [public.data, public.archive]
+        extensions: [lzma]
+        mime_types: [application/x-lzma]
+  - id: 7z
+    name: "7-Zip"
+    wave: M3
+    extensions: [7z]
+    utis: [org.7-zip.7-zip-archive]
+    dyn: [dyn.ah62d4rv4ge8xs8u]
+    preview: ArchivePreview
+    thumbnail: null
+  - id: rar
+    name: "RAR"
+    wave: M3
+    extensions: [rar]
+    utis: [com.rarlab.rar-archive]
+    dyn: [dyn.ah62d4rv4ge81e2pw]
+    preview: ArchivePreview
+    thumbnail: null
+    imports:
+      - id: com.rarlab.rar-archive
+        description: "RAR archive"
+        conforms_to: [public.data, public.archive]
+        extensions: [rar]
+        mime_types: [application/vnd.rar, application/x-rar, application/x-rar-compressed]
+  - id: dev-packages
+    name: "Geliştirici paketleri"
+    wave: M3
+    extensions: [war, whl, nupkg, gem, crate, vsix, xpi, crx]
+    utis: [com.sun.web-application-archive, org.chromium.extension]
+    dyn: [dyn.ah62d4rv4ge81s2pw, dyn.ah62d4rv4ge81s4dq, dyn.ah62d4rv4ge8067purrxu, dyn.ah62d4rv4ge80s3pr, dyn.ah62d4rv4ge80g6xbsvwu, dyn.ah62d4rv4ge81q65mta, dyn.ah62d4rv4ge81u6dm, dyn.ah62d4rv4ge80g6x2]
+    preview: ArchivePreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.whl
+        description: "Python wheel"
+        conforms_to: [public.data, public.archive]
+        extensions: [whl]
+      - id: works.halil.dikiz.nupkg
+        description: "NuGet package"
+        conforms_to: [public.data, public.archive]
+        extensions: [nupkg]
+      - id: works.halil.dikiz.gem
+        description: "Ruby gem"
+        conforms_to: [public.data, public.archive]
+        extensions: [gem]
+      - id: works.halil.dikiz.crate
+        description: "Rust crate"
+        conforms_to: [public.data, public.archive]
+        extensions: [crate]
+      - id: works.halil.dikiz.vsix
+        description: "Visual Studio extension"
+        conforms_to: [public.data, public.archive]
+        extensions: [vsix]
+      - id: works.halil.dikiz.xpi
+        description: "Firefox add-on"
+        conforms_to: [public.data, public.archive]
+        extensions: [xpi]
+      - id: works.halil.dikiz.crx
+        description: "Chrome extension"
+        conforms_to: [public.data, public.archive]
+        extensions: [crx]
+      - id: org.chromium.extension
+        description: "Chrome extension"
+        conforms_to: [public.data]
+        extensions: [crx]
+        mime_types: [application/x-chrome-extension]
+    notes: "Thumbnail = type badge (ArchiveThumbnails); imported because dyn ids are ignored for thumbnails. .jar moved to package.yaml (jar-class); .aar kept in apple-archives (sniff AA01 vs PK)."
+  - id: apple-archives
+    name: "Apple arşivleri ve yazılım imajları"
+    wave: M3
+    extensions: [xip, xar, cpgz, aar, yaa, ipsw]
+    utis: [com.apple.xip-archive, com.apple.xar-archive, com.apple.bom-compressed-cpio, com.apple.archive, com.apple.itunes.ipsw]
+    dyn: [dyn.ah62d4rv4ge81u4pu, dyn.ah62d4rv4ge81u2pw, dyn.ah62d4rv4ge80g6dhtk, dyn.ah62d4rv4ge80c2pw, dyn.ah62d4rv4ge81w2pb, dyn.ah62d4rv4ge80w6dxs6]
+    preview: ArchivePreview
+    thumbnail: null
+  - id: deb-rpm
+    name: "deb ve rpm"
+    wave: M3
+    extensions: [deb, rpm]
+    utis: [org.debian.deb-archive, com.redhat.rpm-archive]
+    dyn: [dyn.ah62d4rv4ge80k3pc, dyn.ah62d4rv4ge81e6dr]
+    preview: ArchivePreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.deb
+        description: "Debian package"
+        conforms_to: [public.data, public.archive]
+        extensions: [deb]
+      - id: works.halil.dikiz.rpm
+        description: "RPM package"
+        conforms_to: [public.data, public.archive]
+        extensions: [rpm]
+      - id: org.debian.deb-archive
+        description: "Debian package"
+        conforms_to: [public.data, public.archive]
+        extensions: [deb]
+        mime_types: [application/vnd.debian.binary-package, application/x-deb]
+      - id: com.redhat.rpm-archive
+        description: "RPM package"
+        conforms_to: [public.data, public.archive]
+        extensions: [rpm]
+        mime_types: [application/x-rpm]
+    notes: "macOS itself declares neither type; imported so the badge thumbnail also works on a clean Mac."
+  - id: comics
+    name: "Çizgi roman arşivleri (CBZ, CBR, CB7, CBT)"
+    wave: M4
+    extensions: [cbz, cbr, cb7, cbt]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80g2x4, dyn.ah62d4rv4ge80g2xw, dyn.ah62d4rv4ge80g2v1, dyn.ah62d4rv4ge80g2xy]
+    preview: ArchivePreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.cbz
+        description: "Comic book archive"
+        conforms_to: [public.data]
+        extensions: [cbz, cbr, cb7, cbt]
+    notes: "Page grid and reader; first page as thumbnail. One appex for all four containers, so they look the same."

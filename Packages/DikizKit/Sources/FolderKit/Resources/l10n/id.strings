@@ -1,0 +1,27 @@
+/* FolderKit: id. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "File %@";
+"Folder" = "Folder";
+"Document" = "Dokumen";
+"Symbolic link" = "Tautan simbolik";
+"Special file" = "File khusus";
+"Not a folder" = "Bukan folder";
+"Not downloaded from iCloud" = "Belum diunduh dari iCloud";
+"This folder cannot be read" = "Folder ini tidak dapat dibaca";
+"Name" = "Nama";
+"Size" = "Ukuran";
+"Kind" = "Jenis";
+"Date Modified" = "Tanggal Diubah";
+"%d items##other" = "%d item";
+"at least %d items##other" = "sedikitnya %d item";
+"%d folders##other" = "%d folder";
+"%d files##other" = "%d file";
+"at least %@" = "sedikitnya %@";
+"Folder sizes are not counted here" = "Ukuran folder tidak dihitung di sini";
+"calculating…" = "menghitung…";
+"Showing %d of %d items" = "Menampilkan %d dari %d item";
+"Showing the first %d items" = "Menampilkan %d item pertama";
+"Show hidden files (%d)" = "Tampilkan file tersembunyi (%d)";
+"Empty folder" = "Folder kosong";
+"Only hidden files" = "Hanya file tersembunyi";
+"%@ in %d files##other" = "%@ dalam %d file";

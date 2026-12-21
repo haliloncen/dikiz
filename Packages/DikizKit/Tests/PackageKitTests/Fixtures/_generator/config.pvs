@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParallelsVirtualMachine dyn_lists="" schemaVersion="1.0">
+  <Identification>
+    <VmName>Dikiz Test PVM</VmName>
+    <VmUuid>{00000000-0000-4000-8000-000000000001}</VmUuid>
+  </Identification>
+  <Settings><General><OsType>9</OsType><OsNumber>2309</OsNumber></General></Settings>
+  <Hardware>
+    <Cpu><Number>4</Number></Cpu>
+    <Memory><RAM>8192</RAM></Memory>
+    <Hdd id="0"><SystemName>harddisk.hdd</SystemName><Size>65536</Size></Hdd>
+    <NetworkAdapter id="0"><EmulatedType>1</EmulatedType></NetworkAdapter>
+  </Hardware>
+</ParallelsVirtualMachine>

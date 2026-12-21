@@ -1,0 +1,5 @@
+kind=compressed format=gzip depth=0
+files=1 total=89 packed=107
+gzip name=photo.png members=1
+- photo.png [file] size=89 packed=107 date=2023-11-14 22:13
+    image 32x20

@@ -1,0 +1,27 @@
+/* FolderKit: vi. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "Tệp %@";
+"Folder" = "Thư mục";
+"Document" = "Tài liệu";
+"Symbolic link" = "Liên kết tượng trưng";
+"Special file" = "Tệp đặc biệt";
+"Not a folder" = "Không phải thư mục";
+"Not downloaded from iCloud" = "Chưa tải về từ iCloud";
+"This folder cannot be read" = "Không đọc được thư mục này";
+"Name" = "Tên";
+"Size" = "Kích thước";
+"Kind" = "Loại";
+"Date Modified" = "Ngày sửa đổi";
+"%d items##other" = "%d mục";
+"at least %d items##other" = "ít nhất %d mục";
+"%d folders##other" = "%d thư mục";
+"%d files##other" = "%d tệp";
+"at least %@" = "ít nhất %@";
+"Folder sizes are not counted here" = "Không tính kích thước thư mục ở đây";
+"calculating…" = "đang tính…";
+"Showing %d of %d items" = "Đang hiện %d / %d mục";
+"Showing the first %d items" = "Đang hiện %d mục đầu tiên";
+"Show hidden files (%d)" = "Hiện tệp ẩn (%d)";
+"Empty folder" = "Thư mục trống";
+"Only hidden files" = "Chỉ có tệp ẩn";
+"%@ in %d files##other" = "%@ trong %d tệp";

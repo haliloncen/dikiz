@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dk1synthetic0001"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_abc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(16, 32)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(100, 200)
+script = ExtResource("1_abc")
+
+[node name="Shape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Score" type="Label" parent="HUD"]
+text = "0"
+
+[connection signal="died" from="Player" to="." method="_on_player_died"]

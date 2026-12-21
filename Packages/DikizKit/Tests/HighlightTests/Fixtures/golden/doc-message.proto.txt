@@ -1,0 +1,15 @@
+language: protobuf
+chips: Protocol Buffers | 12 lines
+---
+storage.type«syntax» string«"proto3"»
+storage.type«package»
+
+storage.type«message» entity.name.type«Person»
+support.type«string» constant.numeric«1»
+support.type«int32» constant.numeric«2»
+storage.modifier«repeated» support.type«string» constant.numeric«3»
+
+
+storage.type«service» entity.name.type«People»
+storage.type«rpc» entity.name.function«Get» entity.name.type«Person» storage.type«returns» entity.name.type«Person»
+

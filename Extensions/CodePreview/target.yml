@@ -1,0 +1,32 @@
+# Add package products/frameworks here only.
+targets:
+  CodePreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: CodePreview
+        PRODUCT_MODULE_NAME: CodePreviewAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.code.preview
+        INFOPLIST_FILE: Generated/Info/CodePreview.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/CodePreview/CodePreview.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: Highlight
+      - package: DikizKit
+        product: TextCore
+      - package: DikizKit
+        product: SecretSniff
+      - package: DikizKit
+        product: DiagramKit

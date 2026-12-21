@@ -1,0 +1,4 @@
+kind=compressed format=Brotli depth=0
+files=1 total=180 packed=46
+- page.html [file] size=180 packed=46
+    text UTF-8 180B «<!doctype html><title>x</title><»

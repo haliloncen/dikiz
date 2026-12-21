@@ -1,0 +1,28 @@
+scene bounds=-1,-1 444x241 bg=#ffffff elements=4
+shape edge 272,87 33x36 fill=- stroke=#000000 w=1.0
+shape arrowhead 295,113 10x10 fill=#ffffff stroke=#000000 w=1.0
+shape edge 362,87 3x36 fill=- stroke=#000000 w=1.0
+shape arrowhead 358,113 8x10 fill=#ffffff stroke=#000000 w=1.0
+shape edge 145,87 54x71 fill=- stroke=#000000 w=1.0 dash
+shape arrowhead 145,147 9x10 fill=- stroke=#000000 w=1.0
+shape node-record 272,123 171x117 fill=- stroke=#000000 w=1.0
+shape node-record-fields 272,147 171x69 fill=- stroke=#000000 w=1.0
+text "Animal" 280,125 155x20 size=12 center/middle color=#000000
+text "+ name : String⏎+ age : Int⏎+ habitat : Optional<Habitat>⏎# tags : Set<String>" 280,149 155x65 size=12 left/middle color=#000000
+text "+ eat()" 280,218 155x20 size=12 left/middle color=#000000
+shape node-record 167,0 131x87 fill=- stroke=#000000 w=1.0
+shape node-record-fields 167,24 131x24 fill=- stroke=#000000 w=1.0
+text "Duck" 175,2 115x20 size=12 center/middle color=#000000
+text "+ beakColour : String" 175,26 115x20 size=12 left/middle color=#000000
+text "+ swim()⏎+ quack()" 175,50 115x35 size=12 left/middle color=#000000
+shape node-record 316,0 104x87 fill=- stroke=#000000 w=1.0
+shape node-record-fields 316,24 104x24 fill=- stroke=#000000 w=1.0
+text "Fish" 324,2 88x20 size=12 center/middle color=#000000
+text "- sizeInFeet : Int⏎- canEat()" 324,50 88x35 size=12 left/middle color=#000000
+shape node-record 0,158 254x48 fill=- stroke=#000000 w=1.0
+shape node-record-fields 27,158 227x48 fill=- stroke=#000000 w=1.0
+text "id" 8,160 11x44 size=12 center/middle color=#000000
+text "a much longer column title" 35,160 142x44 size=12 center/middle color=#000000
+text "ok" 193,160 14x44 size=12 center/middle color=#000000
+text "x" 223,160 23x20 size=12 center/middle color=#000000
+text "y | z" 223,184 23x20 size=12 center/middle color=#000000

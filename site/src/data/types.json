@@ -1,0 +1,598 @@
+[
+ {
+  "id": "zip",
+  "family": "archives",
+  "extensions": [".zip", ".zipx"]
+ },
+ {
+  "id": "tar",
+  "family": "archives",
+  "extensions": [".tar", ".tgz", ".txz", ".tbz", ".tbz2", ".tzst", ".tlz4", ".cpio", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar.zst", ".tar.lz4", ".tar.lzma", ".tar.z", ".tar.br"]
+ },
+ {
+  "id": "compressed-single",
+  "family": "archives",
+  "extensions": [".gz", ".bz2", ".xz", ".zst", ".lz4", ".lzma", ".z", ".br"]
+ },
+ {
+  "id": "7z",
+  "family": "archives",
+  "extensions": [".7z"]
+ },
+ {
+  "id": "rar",
+  "family": "archives",
+  "extensions": [".rar"]
+ },
+ {
+  "id": "dev-packages",
+  "family": "archives",
+  "extensions": [".war", ".whl", ".nupkg", ".gem", ".crate", ".vsix", ".xpi", ".crx"]
+ },
+ {
+  "id": "apple-archives",
+  "family": "archives",
+  "extensions": [".xip", ".xar", ".cpgz", ".aar", ".yaa", ".ipsw"]
+ },
+ {
+  "id": "deb-rpm",
+  "family": "archives",
+  "extensions": [".deb", ".rpm"]
+ },
+ {
+  "id": "comics",
+  "family": "books",
+  "extensions": [".cbz", ".cbr", ".cb7", ".cbt"]
+ },
+ {
+  "id": "code-js",
+  "family": "code",
+  "extensions": [".js", ".mjs", ".cjs"]
+ },
+ {
+  "id": "code-ts",
+  "family": "code",
+  "extensions": [".ts", ".mts", ".cts"]
+ },
+ {
+  "id": "code-tsx",
+  "family": "code",
+  "extensions": [".tsx", ".jsx"]
+ },
+ {
+  "id": "code-python",
+  "family": "code",
+  "extensions": [".py", ".pyi", ".pyw"]
+ },
+ {
+  "id": "code-shell",
+  "family": "code",
+  "extensions": [".sh", ".bash", ".zsh", ".fish", ".command", ".csh", ".tcsh"],
+  "names": [".zshrc", ".zshenv", ".zprofile", ".zlogin", ".bashrc", ".bash_profile", ".bash_aliases", ".profile", ".cshrc", ".tcshrc"]
+ },
+ {
+  "id": "code-sql",
+  "family": "code",
+  "extensions": [".sql"]
+ },
+ {
+  "id": "code-swift",
+  "family": "code",
+  "extensions": [".swift", ".swiftinterface"]
+ },
+ {
+  "id": "code-c-family",
+  "family": "code",
+  "extensions": [".c", ".h", ".cpp", ".hpp", ".cc", ".m", ".mm", ".ino", ".cxx", ".hxx", ".hh", ".inl", ".i", ".ii", ".mi", ".mii", ".pch", ".pch++", ".iig", ".cl", ".defs", ".mig", ".tightbeam"]
+ },
+ {
+  "id": "code-jvm",
+  "family": "code",
+  "extensions": [".java", ".kt", ".kts", ".scala", ".groovy", ".cs", ".sbt"]
+ },
+ {
+  "id": "code-systems",
+  "family": "code",
+  "extensions": [".go", ".rs", ".zig", ".dart"]
+ },
+ {
+  "id": "code-scripting",
+  "family": "code",
+  "extensions": [".php", ".rb", ".lua", ".pl", ".pm"]
+ },
+ {
+  "id": "code-css",
+  "family": "code",
+  "extensions": [".css", ".scss", ".sass", ".less"]
+ },
+ {
+  "id": "code-vue-astro",
+  "family": "code",
+  "extensions": [".vue", ".svelte", ".astro"]
+ },
+ {
+  "id": "code-gdscript",
+  "family": "code",
+  "extensions": [".gd"]
+ },
+ {
+  "id": "godot-resources",
+  "family": "code",
+  "extensions": [".tscn", ".tres", ".import", ".uid", ".godot", ".gdextension"]
+ },
+ {
+  "id": "shaders",
+  "family": "code",
+  "extensions": [".gdshader", ".gdshaderinc", ".glsl", ".frag", ".vert", ".hlsl", ".metal", ".wgsl", ".gs", ".geom", ".gsh", ".geometry", ".ctrl", ".eval", ".tesc", ".tese"]
+ },
+ {
+  "id": "code-hcl",
+  "family": "code",
+  "extensions": [".tf", ".tfvars", ".hcl", ".nomad"]
+ },
+ {
+  "id": "code-templates",
+  "family": "code",
+  "extensions": [".tpl", ".gotmpl", ".j2", ".jinja", ".jinja2", ".hbs", ".handlebars", ".erb", ".ejs", ".twig", ".mustache", ".liquid", ".njk", ".tmpl"]
+ },
+ {
+  "id": "code-schema",
+  "family": "code",
+  "extensions": [".graphql", ".gql", ".prisma", ".proto"]
+ },
+ {
+  "id": "code-longtail",
+  "family": "code",
+  "extensions": [".hs", ".ex", ".exs", ".erl", ".ml", ".clj", ".jl", ".r", ".fs", ".fsx", ".nix", ".ps1", ".bat", ".asm", ".f90", ".vb", ".mli", ".cljs", ".cljc", ".fsi", ".psm1", ".psd1", ".cmd", ".s", ".hrl"]
+ },
+ {
+  "id": "json",
+  "family": "code",
+  "extensions": [".json", ".jsonc", ".json5", ".geojson", ".webmanifest", ".uproject", ".canvas", ".storekit", ".uplugin"],
+  "names": [".babelrc", ".eslintrc", ".prettierrc", ".swcrc"]
+ },
+ {
+  "id": "jsonl",
+  "family": "code",
+  "extensions": [".jsonl", ".ndjson"]
+ },
+ {
+  "id": "sourcemap",
+  "family": "code",
+  "extensions": [".map"]
+ },
+ {
+  "id": "yaml",
+  "family": "code",
+  "extensions": [".yml", ".yaml"]
+ },
+ {
+  "id": "config-ini",
+  "family": "code",
+  "extensions": [".toml", ".ini", ".conf", ".cfg", ".properties"],
+  "names": [".editorconfig", ".gitconfig", ".gitmodules", ".flake8", ".pylintrc"]
+ },
+ {
+  "id": "xml",
+  "family": "code",
+  "extensions": [".xml", ".xsd", ".xsl", ".storyboard", ".xib", ".xslt"]
+ },
+ {
+  "id": "lockfiles",
+  "family": "code",
+  "extensions": [".lock"]
+ },
+ {
+  "id": "env",
+  "family": "code",
+  "extensions": [".env", ".local", ".example", ".sample", ".development", ".production", ".staging", ".test", ".dev", ".prod", ".ci", ".qa", ".stage", ".uat", ".e2e", ".defaults", ".docker", ".preview", ".vault", ".keys", ".env.*"],
+  "names": [".env", ".envrc"]
+ },
+ {
+  "id": "logs",
+  "family": "text",
+  "extensions": [".log", ".out", ".err"]
+ },
+ {
+  "id": "diff",
+  "family": "text",
+  "extensions": [".diff", ".patch"]
+ },
+ {
+  "id": "build-files",
+  "family": "code",
+  "extensions": [".gradle", ".cmake", ".just"],
+  "names": ["Dockerfile", "Makefile", "Caddyfile", "Podfile", "sdkconfig", "Containerfile", "GNUmakefile", "Justfile", "Jenkinsfile", "Vagrantfile", "Gemfile", "Rakefile", "Brewfile", "Fastfile", "Procfile", "Tiltfile", "go.mod", "go.sum", "go.work"]
+ },
+ {
+  "id": "go-module-files",
+  "family": "code",
+  "extensions": [".mod", ".sum", ".work"]
+ },
+ {
+  "id": "lex-yacc",
+  "family": "code",
+  "extensions": [".l", ".lm", ".lmm", ".lpp", ".lxx", ".ll", ".y", ".ym", ".ymm", ".ypp", ".yxx", ".yy"]
+ },
+ {
+  "id": "code-system-languages",
+  "family": "code",
+  "extensions": [".pas", ".ada", ".adb", ".ads", ".f", ".for", ".f77", ".f95", ".nasm", ".applescript", ".scpt", ".pkl", ".pcf", ".dlyan", ".lid", ".clp", ".dylan"]
+ },
+ {
+  "id": "apple-dev-text",
+  "family": "code",
+  "extensions": [".xcconfig", ".xcfilelist", ".modulemap", ".exp"]
+ },
+ {
+  "id": "diagnostic-reports",
+  "family": "text",
+  "extensions": [".crash", ".hang", ".spin", ".panic", ".gpurestart", ".shutdownstall", ".ips", ".synced"]
+ },
+ {
+  "id": "chess-pgn",
+  "family": "text",
+  "extensions": [".pgn", ".game"]
+ },
+ {
+  "id": "playlists",
+  "family": "media",
+  "extensions": [".m3u", ".m3u8"]
+ },
+ {
+  "id": "latex",
+  "family": "markdown",
+  "extensions": [".tex", ".bib", ".sty", ".cls"]
+ },
+ {
+  "id": "code-generic",
+  "family": "code",
+  "extensions": ["@code"]
+ },
+ {
+  "id": "plist",
+  "family": "data",
+  "extensions": [".plist", ".entitlements", ".xcprivacy", ".bplist"]
+ },
+ {
+  "id": "csv-tsv",
+  "family": "data",
+  "extensions": [".tsv", ".tab", ".psv", ".csv"]
+ },
+ {
+  "id": "localisation",
+  "family": "data",
+  "extensions": [".strings", ".stringsdict", ".xcstrings", ".po", ".xliff", ".xlf", ".arb"]
+ },
+ {
+  "id": "sqlite",
+  "family": "data",
+  "extensions": [".sqlite", ".sqlite3", ".db", ".db3", ".s3db", ".sl3"]
+ },
+ {
+  "id": "har-tfstate",
+  "family": "data",
+  "extensions": [".har", ".tfstate"]
+ },
+ {
+  "id": "torrent",
+  "family": "archives",
+  "extensions": [".torrent"]
+ },
+ {
+  "id": "profiles-vpn",
+  "family": "archives",
+  "extensions": [".mobileconfig", ".ovpn"]
+ },
+ {
+  "id": "design-embedded",
+  "family": "media",
+  "extensions": [".sketch", ".kra", ".ora", ".procreate", ".aseprite", ".ase"]
+ },
+ {
+  "id": "design-embedded-2",
+  "family": "media",
+  "extensions": [".xmind", ".xd", ".indd", ".idml", ".graffle"]
+ },
+ {
+  "id": "svg",
+  "family": "diagrams",
+  "extensions": [".svg"]
+ },
+ {
+  "id": "svgz",
+  "family": "diagrams",
+  "extensions": [".svgz"]
+ },
+ {
+  "id": "drawio",
+  "family": "diagrams",
+  "extensions": [".drawio", ".dio"]
+ },
+ {
+  "id": "excalidraw",
+  "family": "diagrams",
+  "extensions": [".excalidraw"]
+ },
+ {
+  "id": "graphviz",
+  "family": "diagrams",
+  "extensions": [".gv"]
+ },
+ {
+  "id": "lottie-rive",
+  "family": "diagrams",
+  "extensions": [".lottie", ".riv"]
+ },
+ {
+  "id": "odf",
+  "family": "books",
+  "extensions": [".odt", ".ods", ".odp", ".odg"]
+ },
+ {
+  "id": "epub",
+  "family": "books",
+  "extensions": [".epub"]
+ },
+ {
+  "id": "kindle-fb2",
+  "family": "books",
+  "extensions": [".mobi", ".azw3", ".azw", ".fb2"],
+  "later": true
+ },
+ {
+  "id": "folder",
+  "family": "text",
+  "extensions": ["@folder"]
+ },
+ {
+  "id": "markdown",
+  "family": "markdown",
+  "extensions": [".md", ".markdown", ".mdown", ".mkd"]
+ },
+ {
+  "id": "mermaid",
+  "family": "diagrams",
+  "extensions": [".mmd", ".mermaid"]
+ },
+ {
+  "id": "markdown-variants",
+  "family": "markdown",
+  "extensions": [".mdx", ".rmd", ".qmd"]
+ },
+ {
+  "id": "jupyter",
+  "family": "markdown",
+  "extensions": [".ipynb"]
+ },
+ {
+  "id": "mhtml",
+  "family": "markdown",
+  "extensions": [".mhtml", ".mht"]
+ },
+ {
+  "id": "man",
+  "family": "markdown",
+  "extensions": [".man", ".mdoc", ".1", ".5", ".8"]
+ },
+ {
+  "id": "rss-opml",
+  "family": "markdown",
+  "extensions": [".rss", ".atom", ".opml"]
+ },
+ {
+  "id": "docc",
+  "family": "markdown",
+  "extensions": [".tutorial", ".guide"]
+ },
+ {
+  "id": "subtitles",
+  "family": "markdown",
+  "extensions": [".srt", ".vtt", ".ass", ".ssa", ".sbv"]
+ },
+ {
+  "id": "images-niche",
+  "family": "media",
+  "extensions": [".qoi", ".apng", ".pcx", ".xbm", ".xpm", ".wbmp", ".psb"]
+ },
+ {
+  "id": "exr",
+  "family": "media",
+  "extensions": [".exr"]
+ },
+ {
+  "id": "eps",
+  "family": "media",
+  "extensions": [".eps", ".epsf", ".epsi", ".ps"]
+ },
+ {
+  "id": "woff",
+  "family": "media",
+  "extensions": [".woff", ".woff2"]
+ },
+ {
+  "id": "flac-ogg",
+  "family": "media",
+  "extensions": [".flac", ".ogg", ".opus", ".oga"]
+ },
+ {
+  "id": "midi",
+  "family": "media",
+  "extensions": [".mid", ".midi", ".kar", ".rmi"]
+ },
+ {
+  "id": "tracker",
+  "family": "media",
+  "extensions": [".xm", ".it", ".s3m"],
+  "later": true
+ },
+ {
+  "id": "webm",
+  "family": "media",
+  "extensions": [".webm", ".mka"]
+ },
+ {
+  "id": "video-other",
+  "family": "media",
+  "extensions": [".mkv", ".avi", ".wmv", ".asf", ".flv", ".ogv", ".mxf", ".rm", ".rmvb", ".divx"],
+  "later": true
+ },
+ {
+  "id": "pkg",
+  "family": "archives",
+  "extensions": [".pkg", ".mpkg"]
+ },
+ {
+  "id": "dmg",
+  "family": "archives",
+  "extensions": [".dmg", ".sparseimage", ".sparsebundle"]
+ },
+ {
+  "id": "iso",
+  "family": "archives",
+  "extensions": [".iso", ".img", ".cdr", ".toast"]
+ },
+ {
+  "id": "ipa",
+  "family": "archives",
+  "extensions": [".ipa"]
+ },
+ {
+  "id": "apk",
+  "family": "archives",
+  "extensions": [".apk", ".aab", ".xapk"]
+ },
+ {
+  "id": "mac-bundles",
+  "family": "archives",
+  "extensions": [".app", ".framework", ".bundle", ".appex", ".plugin", ".kext"]
+ },
+ {
+  "id": "xcarchive",
+  "family": "archives",
+  "extensions": [".xcarchive"]
+ },
+ {
+  "id": "xcodeproj",
+  "family": "archives",
+  "extensions": [".xcodeproj", ".xcworkspace", ".pbxproj"]
+ },
+ {
+  "id": "binaries",
+  "family": "archives",
+  "extensions": [".dylib", ".so", ".a", ".o", ".dsym", ".dll", ".exe"]
+ },
+ {
+  "id": "vm-bundles",
+  "family": "archives",
+  "extensions": [".utm", ".vmwarevm", ".pvm", ".ova", ".ovf"]
+ },
+ {
+  "id": "wasm",
+  "family": "archives",
+  "extensions": [".wasm", ".wat"]
+ },
+ {
+  "id": "pkpass",
+  "family": "archives",
+  "extensions": [".pkpass"]
+ },
+ {
+  "id": "jar-class",
+  "family": "archives",
+  "extensions": [".jar", ".class"]
+ },
+ {
+  "id": "catch-all",
+  "family": "text",
+  "extensions": ["@binary", "@text"]
+ },
+ {
+  "id": "dotfiles",
+  "family": "text",
+  "extensions": [],
+  "names": [".gitignore", ".gitattributes", ".mailmap", ".dockerignore", ".helmignore", ".gdignore", ".npmignore", ".eslintignore", ".prettierignore", ".vscodeignore", ".gcloudignore", ".npmrc", ".nvmrc", ".node-version", ".python-version", ".ruby-version", ".tool-versions", ".clang-format", ".swiftformat", ".vimrc", ".tmux.conf", ".inputrc", ".gemrc", ".psqlrc", ".htaccess", "CODEOWNERS", "LICENSE", "COPYING", "NOTICE", "AUTHORS", "CONTRIBUTORS", "README", "CHANGELOG", "VERSION", "TODO"]
+ },
+ {
+  "id": "build-names",
+  "family": "code",
+  "extensions": [],
+  "names": ["Appfile", "Matchfile", "Pluginfile", "Gymfile", "Snapfile", "Scanfile", "Deliverfile", "Guardfile", "Dangerfile", "Berksfile", "Capfile", "Cartfile", "Earthfile", "Pipfile", "PKGBUILD", "APKBUILD"]
+ },
+ {
+  "id": "plain-text",
+  "family": "text",
+  "extensions": [".txt", ".nfo", ".diz", ".mxi", ".mxif"]
+ },
+ {
+  "id": "secrets",
+  "family": "text",
+  "extensions": [],
+  "names": ["id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", "kubeconfig", ".htpasswd", ".netrc", ".pgpass", "credentials", ".git-credentials"]
+ },
+ {
+  "id": "3mf",
+  "family": "3d-printing",
+  "extensions": [".3mf"]
+ },
+ {
+  "id": "gcode",
+  "family": "3d-printing",
+  "extensions": [".gcode", ".gco"]
+ },
+ {
+  "id": "bgcode",
+  "family": "3d-printing",
+  "extensions": [".bgcode", ".ufp"]
+ },
+ {
+  "id": "stl",
+  "family": "3d-printing",
+  "extensions": [".stl"]
+ },
+ {
+  "id": "obj-ply",
+  "family": "3d-printing",
+  "extensions": [".obj", ".ply"]
+ },
+ {
+  "id": "gltf",
+  "family": "3d-printing",
+  "extensions": [".gltf", ".glb"]
+ },
+ {
+  "id": "step",
+  "family": "3d-printing",
+  "extensions": [".step", ".stp"]
+ },
+ {
+  "id": "scad",
+  "family": "3d-printing",
+  "extensions": [".scad"]
+ },
+ {
+  "id": "blend",
+  "family": "3d-printing",
+  "extensions": [".blend", ".blend1"]
+ },
+ {
+  "id": "solidworks",
+  "family": "3d-printing",
+  "extensions": [".sldprt", ".sldasm", ".slddrw"]
+ },
+ {
+  "id": "freecad",
+  "family": "3d-printing",
+  "extensions": [".fcstd"]
+ },
+ {
+  "id": "dxf",
+  "family": "3d-printing",
+  "extensions": [".dxf"]
+ },
+ {
+  "id": "hpgl",
+  "family": "3d-printing",
+  "extensions": [".plt", ".hpgl", ".hpg"]
+ }
+]

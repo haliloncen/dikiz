@@ -1,0 +1,36 @@
+language: godot-resource
+chips: Godot Resource | 22 lines | 5 nodes | uid://dk1synthetic0001
+## Scene tree
+Main (Node2D)
+  Player (CharacterBody2D)
+    Shape (CollisionShape2D)
+  HUD (CanvasLayer)
+    Score (Label)
+## External resources
+Script: res://player.gd
+## Summary
+1 sub-resources
+1 connections
+---
+punctuation«[» entity.name.tag«gd_scene» entity.other.attribute-name«load_steps» keyword.operator«=» constant.numeric«3» entity.other.attribute-name«format» keyword.operator«=» constant.numeric«3» entity.other.attribute-name«uid» keyword.operator«=» string«"uid://dk1synthetic0001"» punctuation«]»
+
+punctuation«[» entity.name.tag«ext_resource» entity.other.attribute-name«type» keyword.operator«=» string«"Script"» entity.other.attribute-name«path» keyword.operator«=» string«"res://player.gd"» entity.other.attribute-name«id» keyword.operator«=» string«"1_abc"» punctuation«]»
+
+punctuation«[» entity.name.tag«sub_resource» entity.other.attribute-name«type» keyword.operator«=» string«"RectangleShape2D"» entity.other.attribute-name«id» keyword.operator«=» string«"RectangleShape2D_1"» punctuation«]»
+support.type.property-name«size» keyword.operator«=» entity.name.type«Vector2» constant.numeric«16» constant.numeric«32»
+
+punctuation«[» entity.name.tag«node» entity.other.attribute-name«name» keyword.operator«=» string«"Main"» entity.other.attribute-name«type» keyword.operator«=» string«"Node2D"» punctuation«]»
+
+punctuation«[» entity.name.tag«node» entity.other.attribute-name«name» keyword.operator«=» string«"Player"» entity.other.attribute-name«type» keyword.operator«=» string«"CharacterBody2D"» entity.other.attribute-name«parent» keyword.operator«=» string«"."» punctuation«]»
+support.type.property-name«position» keyword.operator«=» entity.name.type«Vector2» constant.numeric«100» constant.numeric«200»
+support.type.property-name«script» keyword.operator«=» support.function.builtin«ExtResource» string«"1_abc"»
+
+punctuation«[» entity.name.tag«node» entity.other.attribute-name«name» keyword.operator«=» string«"Shape"» entity.other.attribute-name«type» keyword.operator«=» string«"CollisionShape2D"» entity.other.attribute-name«parent» keyword.operator«=» string«"Player"» punctuation«]»
+support.type.property-name«shape» keyword.operator«=» support.function.builtin«SubResource» string«"RectangleShape2D_1"»
+
+punctuation«[» entity.name.tag«node» entity.other.attribute-name«name» keyword.operator«=» string«"HUD"» entity.other.attribute-name«type» keyword.operator«=» string«"CanvasLayer"» entity.other.attribute-name«parent» keyword.operator«=» string«"."» punctuation«]»
+
+punctuation«[» entity.name.tag«node» entity.other.attribute-name«name» keyword.operator«=» string«"Score"» entity.other.attribute-name«type» keyword.operator«=» string«"Label"» entity.other.attribute-name«parent» keyword.operator«=» string«"HUD"» punctuation«]»
+support.type.property-name«text» keyword.operator«=» string«"0"»
+
+punctuation«[» entity.name.tag«connection» entity.other.attribute-name«signal» keyword.operator«=» string«"died"» entity.other.attribute-name«from» keyword.operator«=» string«"Player"» entity.other.attribute-name«to» keyword.operator«=» string«"."» entity.other.attribute-name«method» keyword.operator«=» string«"_on_player_died"» punctuation«]»

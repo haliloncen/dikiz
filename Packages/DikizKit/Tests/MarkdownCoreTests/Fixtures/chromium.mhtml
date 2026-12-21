@@ -1,0 +1,45 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: http://example.com/page.html
+Subject: Chromium capture
+Date: Sat, 19 Dec 2026 06:29:40 +0300
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--vaQwoBLfr49T2ffsXdNsDpAF78kZ94QDogCC9co9AQ----"
+
+
+------MultipartBoundary--vaQwoBLfr49T2ffsXdNsDpAF78kZ94QDogCC9co9AQ----
+Content-Type: text/html
+Content-ID: <frame-E6C8E05D20DB33E964D89E9A88147009@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: http://example.com/page.html
+
+<!DOCTYPE html><html class=3D"dark-ready" data-theme=3D"plain" lang=3D"en">=
+<head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF=
+-8"><link rel=3D"stylesheet" type=3D"text/css" href=3D"cid:css-86694f26-5dc=
+9-418b-b9b2-b3d2943c8f5f@mhtml.blink" /><title>Chromium capture</title>
+</head><body class=3D"home" style=3D"margin:40px">
+<div class=3D"hero"><h1>Synthetic hero</h1></div>
+<div class=3D"ic"></div><p class=3D"after">After icon</p>
+<button class=3D"after" type=3D"button">Press me</button>
+
+</body></html>
+------MultipartBoundary--vaQwoBLfr49T2ffsXdNsDpAF78kZ94QDogCC9co9AQ----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-86694f26-5dc9-418b-b9b2-b3d2943c8f5f@mhtml.blink
+
+@charset "utf-8";
+
+body.home { font-family: Georgia; color: rgb(34, 34, 34); }
+
+.hero { background: rgb(0, 51, 102); color: rgb(255, 255, 255); padding: 30=
+px; border-radius: 10px; }
+
+.ic { width: 30px; height: 30px; background: url("data:image/svg+xml,%3csvg=
+ xmlns=3D'http://www.w3.org/2000/svg' viewBox=3D'0 0 30 30'%3e%3cpath strok=
+e=3D'rgba(0, 0, 0, 0.5)' stroke-width=3D'2' d=3D'M4 7h22'/%3e%3c/svg%3e"); =
+}
+
+.after { color: red; font-size: 30px; }
+------MultipartBoundary--vaQwoBLfr49T2ffsXdNsDpAF78kZ94QDogCC9co9AQ------

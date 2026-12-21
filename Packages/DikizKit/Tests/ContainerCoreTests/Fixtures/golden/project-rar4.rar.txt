@@ -1,0 +1,6 @@
+kind=rar format=RAR 4 depth=0
+files=2 total=667 packed=-
+- project/README.md [file] size=624 mode=644 date=2023-11-14 22:13
+    text UTF-8 624B «# Dikiz fixture⏎⏎Synthetic archi»
+- project/main.swift [file] size=43 mode=644 date=2023-11-14 22:13
+    text UTF-8 43B «import Foundation⏎⏎print("merhab»

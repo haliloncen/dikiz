@@ -1,0 +1,83 @@
+# Catalog for family "diagram". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Seeded 2026-12-19 from the plan's type matrix.
+family: diagram
+owner: diagram-folder
+types:
+  - id: svg
+    name: "SVG"
+    wave: M4
+    extensions: [svg]
+    utis: [public.svg-image]
+    dyn: [dyn.ah62d4rv4ge81g7xh]
+    preview: DiagramPreview
+    thumbnail: MediaThumbnail
+    notes: "Our preview replaces the system's. Thumbnails: Apple's ImageThumbnail wins public.svg-image; ours is the equal fallback."
+  - id: svgz
+    name: "SVGZ"
+    wave: M4
+    extensions: [svgz]
+    utis: [public.svg-image]
+    dyn: [dyn.ah62d4rv4ge81g7xhtk]
+    preview: DiagramPreview
+    thumbnail: MediaThumbnail
+    notes: "D16: claiming public.svg-image takes plain SVG previews too. Same UTI as .svg, so Apple's ImageThumbnail may also keep the thumbnails."
+  - id: drawio
+    name: "draw.io"
+    wave: M4
+    extensions: [drawio, dio]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80k6xbs7y08, dyn.ah62d4rv4ge80k4pt]
+    preview: DiagramPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.drawio
+        description: "draw.io diagram"
+        conforms_to: [public.xml]
+        extensions: [drawio, dio]
+  - id: excalidraw
+    name: "Excalidraw"
+    wave: M4
+    extensions: [excalidraw]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80n8ddqf0gw3dwqf5u]
+    preview: DiagramPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.excalidraw
+        description: "Excalidraw drawing"
+        conforms_to: [public.json]
+        extensions: [excalidraw]
+  - id: graphviz
+    name: "Graphviz"
+    wave: M4
+    extensions: [gv]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80s7u]
+    preview: DiagramPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.gv
+        description: "Graphviz graph"
+        conforms_to: [public.plain-text]
+        extensions: [gv]
+    notes: ".dot is NOT claimed: on this Mac it resolves to com.microsoft.word.dot (Word template); claiming it would hijack Word previews."
+  - id: lottie-rive
+    name: "Lottie ve Rive"
+    wave: M4
+    extensions: [lottie, riv]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80255ysvy0n, dyn.ah62d4rv4ge81e4p0]
+    preview: DiagramPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.lottie
+        description: "Lottie animation"
+        conforms_to: [public.zip-archive]
+        extensions: [lottie]
+      - id: works.halil.dikiz.riv
+        description: "Rive animation"
+        conforms_to: [public.data]
+        extensions: [riv]
+    notes: ".riv is imported (2026-12-19): with only its dyn id the thumbnail agent never asked for it and Finder showed a blank document. Without a Rive runtime both the preview and the thumbnail are information cards (artboard, size, animation and state machine counts)."

@@ -1,0 +1,41 @@
+## people.csv delim=comma enc=UTF-8 header=true cols=7 rows=4 ragged=0
+id | name | city | joined | score | active | note
+integer | text | text | date | decimal | bool | text
+1 | Ada Lovelace | London | 1843-07-10 | 98.5 | true | Analyst, poet
+2 | Grace "Amazing" Hopper | New York | 1952-05-01 | 97 | true | Line one⏎line two
+3 | Alan Turing | Wilmslow | 1936-11-12 | 99.25 | false | 
+4 | Halide Edib | İstanbul | 1912-01-01 | 91 | yes | Türkçe karakterler: ğüşıöç
+## turkish-semicolon.csv delim=semicolon enc=Windows-1254 header=true cols=4 rows=3 ragged=0
+Ürün | Fiyat | Adet | Tarih
+text | decimal | integer | date
+Çay | 12,50 | 3 | 19.12.2026
+Şeker | 8,75 | 10 | 18.12.2026
+Iğdır kayısısı | 145,00 | 1 | 17.12.2026
+## sample.tsv delim=tab enc=UTF-8 header=true cols=3 rows=3 ragged=0
+name | language | stars
+text | text | integer
+Dikiz | Swift | 42
+Yams | Swift | 1100
+cmark | C | 1600
+## pipes.psv delim=pipe enc=UTF-8 header=true cols=3 rows=2 ragged=0
+a | b | c
+integer | integer | integer
+1 | 2 | 3
+4 | 5 | 6
+## noheader.tab delim=tab enc=UTF-8 header=false cols=3 rows=3 ragged=0
+A | B | C
+integer | decimal | date
+1 | 2.5 | 2026-01-01
+2 | 3.5 | 2026-01-02
+3 | 4.5 | 2026-01-03
+## ragged.csv delim=comma enc=UTF-8 header=true cols=4 rows=3 ragged=2
+x | y | z | D
+integer | integer | integer | integer
+1 | 2 | 3
+4 | 5
+6 | 7 | 8 | 9
+## bom-utf8.csv delim=comma enc=UTF-8 (BOM) header=true cols=2 rows=2 ragged=0
+k | v
+text | integer
+alpha | 1
+beta | 2

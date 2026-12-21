@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "简体中文",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · 为访达显示不了的文件提供快速查看",
+    "description": "{app} 是一款小巧的免费 Mac 应用，让快速查看和访达缩略图能够显示 macOS 显示不好或根本不显示的文件：Markdown、60 多种语言的代码、3D 打印文件、归档、数据、字体、电子书、图表等。运行在沙盒中、开源。",
+    "shareImage": "{app} 图标：一只以钥匙孔为瞳孔的眼睛，旁边是显示一篇 Markdown 笔记的快速查看窗口。"
+  },
+  "bar": {
+    "toContent": "跳到正文",
+    "toHome": "{app} 首页",
+    "families": "功能",
+    "types": "文件类型",
+    "docs": "文档",
+    "questions": "常见问题",
+    "get": "下载",
+    "look": "外观",
+    "lookSystem": "与系统一致",
+    "lookNight": "深色",
+    "lookDay": "浅色",
+    "language": "语言",
+    "readIn": "网站语言",
+    "inEnglish": "此页面暂无{language}版本，因此以英文显示。"
+  },
+  "hero": {
+    "label": "适用于 macOS {macos} 及更高版本的快速查看",
+    "title": "为访达显示不了的文件提供快速查看",
+    "intro": "在访达中选择一个文件，然后按下空格键。{app} 会显示带表格和标注框的 Markdown、带颜色的代码、带打印板和耗材的 3D 打印文件，以及归档里的内容：共 {types} 种文件、{extensions} 个扩展名，无需打开其他应用。",
+    "download": "下载 Mac 版",
+    "docs": "阅读文档",
+    "free": "免费、开源",
+    "private": "运行在沙盒中：你的文件从不离开你的 Mac",
+    "macos": "macOS {macos} 或更高版本",
+    "demoLabel": "快速查看示例",
+    "filesLabel": "访达窗口中的文件"
+  },
+  "film": {
+    "play": "观看视频",
+    "playLabel": "播放关于 {app} 的视频（从 YouTube 加载）",
+    "note": "视频通过 YouTube 播放，不使用 Cookie。在你按下播放之前，不会从 YouTube 加载任何内容。",
+    "english": "视频为英语。",
+    "frameTitle": "一分钟了解 {app}"
+  },
+  "demo": {
+    "plate": "打印板 {n}",
+    "plateLabel": "一块打印板，上面有炭灰色、橙色和青绿色三个物体",
+    "objects": "{n} 个物体",
+    "toolpathLabel": "刀路的一层：围绕支架及其孔的外壁，中间是斜向填充",
+    "layer": "第 {n} 层，共 {total} 层",
+    "items": "{n} 个文件",
+    "masked": "已隐藏的值",
+    "show": "显示值",
+    "envNote": "在你要求之前，值会一直隐藏。",
+    "secretTitle": "私钥：不显示内容",
+    "secretBody": "{app} 从不显示或绘制密钥和凭证。此行为无法关闭。"
+  },
+  "families": {
+    "label": "文件类别",
+    "title": "九类文件，一按空格键",
+    "intro": "它们背后共有十二个独立的扩展，每类文件家族一个，你可以在系统设置中关闭其中任何一个，保留其余的。",
+    "kinds": "{count} 种文件",
+    "markdown": {
+      "name": "Markdown 和文稿",
+      "short": "前言元数据、维基链接、标注框、表格、Mermaid 和数学公式，还有笔记本、LaTeX 和字幕。"
+    },
+    "code": {
+      "name": "代码和配置",
+      "short": "60 多种语言，带行号和语法着色，从 TSX 到 GDScript，从 YAML 到 Dockerfile。"
+    },
+    "3d-printing": {
+      "name": "3D 打印和 CAD",
+      "short": "3MF 打印板和耗材、G-code 刀路，以及从能看清零件的角度显示的 STL。"
+    },
+    "archives": {
+      "name": "归档、应用和软件包",
+      "short": "zip、tar、7z、rar、pkg、dmg、ipa 和 apk 文件里有什么，以及一个应用或二进制文件是什么。"
+    },
+    "data": {
+      "name": "数据和表格",
+      "short": "CSV 显示为表格，属性列表显示为树，还有 SQLite 结构、HAR 文件和本地化文件。"
+    },
+    "media": {
+      "name": "媒体和设计",
+      "short": "网页字体、EXR、音频封面、MIDI、WebM，以及设计文件中保存的预览。"
+    },
+    "books": {
+      "name": "电子书和漫画",
+      "short": "EPUB 封面和页面、漫画归档和 OpenDocument 文件。"
+    },
+    "diagrams": {
+      "name": "图表",
+      "short": "draw.io、Excalidraw、Graphviz、Mermaid、Lottie 和 SVG，按图表绘制出来。"
+    },
+    "text": {
+      "name": "文本、文件夹及其他",
+      "short": "日志、差异、点文件、无扩展名的文件、文件夹，旧编码也能正确读取。"
+    }
+  },
+  "highlights": {
+    "label": "每个预览都如此",
+    "title": "{app} 对每个文件的承诺",
+    "space": {
+      "t": "快速查看和预览面板",
+      "d": "按下空格键或在访达的预览面板中，预览都会打开，并跟随 Mac 的浅色或深色外观。"
+    },
+    "thumbs": {
+      "t": "看得懂的缩略图",
+      "d": "文本、代码和 Markdown 的访达图标会以彩色显示开头几行，让你一眼就能分辨文件。"
+    },
+    "secrets": {
+      "t": "机密始终保密",
+      "d": "私钥、kubeconfig 和凭证文件从不在 {app} 的预览和图标中显示或绘制。.env 文件和 Kubernetes Secret 中的值在你要求之前一直隐藏。"
+    },
+    "offline": {
+      "t": "运行在沙盒中、你的文件留在你的 Mac 上",
+      "d": "每个扩展都运行在 Apple 沙盒中，从不从互联网加载任何内容。文件中的任何内容都不会被执行，你的文件也从不离开你的 Mac。"
+    },
+    "encodings": {
+      "t": "旧编码也能正确读取",
+      "d": "来自旧 Windows 和 Mac 文件的土耳其语、西欧语言和 Mac Roman 文本会显示真正的字母，而不是问号。"
+    },
+    "big": {
+      "t": "大文件也很快",
+      "d": "大型日志、JSON 文件和归档会立即显示开头部分，并注明显示了多少。"
+    }
+  },
+  "setup": {
+    "label": "设置",
+    "title": "三步看到第一个预览",
+    "s1t": "安装",
+    "s1d": "将 {app} 移到<b>应用程序</b>文件夹。",
+    "s2t": "打开一次",
+    "s2d": "macOS 会在应用第一次打开时找到它的扩展。之后只有在更改设置时才需要打开应用。",
+    "s3t": "打开扩展",
+    "s3d": "在系统设置中依次打开<b>通用</b>、<b>登录项与扩展</b>、<b>快速查看</b>，然后打开 {app} 的各项。",
+    "docs": "逐步了解如何打开"
+  },
+  "download": {
+    "label": "下载",
+    "heading": "获取 {app}",
+    "lede": "{app} 是免费的。下载磁盘映像，或用 Homebrew 安装；无论哪种方式，它都会自己保持最新。",
+    "needs": "需要配备 Apple 芯片、装有 macOS {macos} 或更高版本的 Mac。",
+    "disk": {
+      "name": "磁盘映像（DMG）",
+      "button": "下载 {app} {version}",
+      "how": "已通过 Apple 公证，并带有 Developer ID 签名。打开映像后，把 {app} 移到“应用程序”中。",
+      "all": "在 GitHub 上查看所有版本及其校验和"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "从专用 tap 安装 {app}。{app} 会自己更新，所以除非加上 <code>--greedy</code>，否则 <code>brew upgrade</code> 会跳过它。"
+    },
+    "copy": {
+      "button": "拷贝",
+      "done": "已拷贝",
+      "label": "拷贝 Homebrew 命令"
+    },
+    "more": {
+      "guide": "安装指南",
+      "updates": "更新如何进行",
+      "changelog": "第一个版本包含什么",
+      "source": "GitHub 上的源代码"
+    }
+  },
+  "faq": {
+    "title": "常见问题",
+    "more": "其余内容请查阅文档",
+    "trouble": "故障排除",
+    "free": {
+      "q": "要付费吗？",
+      "a": "不需要。{app} 是基于 {licence} 许可证的免费开源软件。"
+    },
+    "macos": {
+      "q": "可以在哪些 Mac 上运行？",
+      "a": "任何配备 Apple 芯片、装有 macOS {macos} 或更高版本的 Mac。从 macOS 15 开始，旧式快速查看插件不再加载；{app} 基于取代它们的新式扩展构建。"
+    },
+    "apple": {
+      "q": "它会取代 Apple 自带的预览吗？",
+      "a": "只在它做得更好的地方。照片、PDF、Office 文稿、视频以及 macOS 本来就能很好显示的其他文件，它都不会去碰。对于 Markdown、JSON 和纯文本等少数类型，macOS 也有自己的预览；访达使用哪一个由 macOS 决定，应用的诊断功能会告诉你是哪一个做出了响应。"
+    },
+    "privacy": {
+      "q": "它会读取我的文件或发送什么吗？",
+      "a": "它只为了绘制预览而读取文件，而且是在 Apple 沙盒中进行，预览从不从网络加载任何内容。应用本身只检查更新。它不收集任何信息，没有分析功能，也从不记录路径或内容。"
+    },
+    "enable": {
+      "q": "为什么我必须打开扩展？",
+      "a": "macOS 在运行应用的快速查看扩展之前会先征得你的同意。在“系统设置 › 通用 › 登录项与扩展 › 快速查看”中打开一次即可。"
+    },
+    "others": {
+      "q": "我在用另一款快速查看应用，它们会冲突吗？",
+      "a": "可能会：当两个扩展都想处理同一种类型时，macOS 会挑选其中一个。在系统设置的同一个快速查看列表中，针对你希望由 {app} 显示的类型，关闭另一款应用的扩展。"
+    },
+    "thumbs": {
+      "q": "为什么更改设置后缩略图没有变化？",
+      "a": "缩略图是一张不跟随设置的中性卡片，而且访达会保留已经绘制的缩略图。要让它们重新绘制，请在终端中运行 <code>qlmanage -r cache</code>。"
+    },
+    "name": {
+      "q": "这个名字是什么意思？",
+      "a": "<i>{app}</i> 在土耳其语中意为“透过缝隙快速瞄一眼”，这正是快速查看的用途。"
+    }
+  },
+  "features": {
+    "label": "功能",
+    "pageTitle": "{title} · {app}",
+    "trail": "本页位置",
+    "count": "{types} 种文件，{extensions} 个扩展名和文件名",
+    "types": "支持的文件",
+    "wavesNote": "“1.0”表示第一个版本能显示的类型；“以后”表示之后计划支持的类型。",
+    "allTypes": "所有文件类型一页看全",
+    "others": "其他类别",
+    "markdown": {
+      "title": "Markdown 和文稿",
+      "intro": "笔记就该像笔记。{app} 按照编辑器的方式绘制 Markdown，包括其他预览原样留下的部分。",
+      "p1t": "前言元数据显示为表格",
+      "p1d": "YAML 前言元数据会变成一张整齐的表格，列出标题、标签和日期，而不是一行由短横线组成的标题。",
+      "p2t": "维基链接和标注框",
+      "p2d": "和 Obsidian 一样，[[维基链接]] 变成标签，[!NOTE] 标注框变成彩色框。",
+      "p3t": "表格、代码、数学公式和 Mermaid",
+      "p3d": "表格有网格，代码块有颜色，数学公式经过排版，Mermaid 图表也会绘制出来，全都在预览中完成。",
+      "p4t": "不止 .md",
+      "p4d": "MDX、R Markdown、Quarto、Jupyter 笔记本、LaTeX、man 手册页、字幕、RSS 订阅源和存储的网页（MHTML）。",
+      "shot": "快速查看中的一篇 Markdown 笔记，含前言元数据表格、标注框和表格"
+    },
+    "code": {
+      "title": "代码和配置",
+      "intro": "带颜色和行号的源代码，支持 60 多种语言，包括 macOS 会误认为其他东西的语言。",
+      "p1t": "60 多种语言",
+      "p1d": "从 Swift、Python 和 Go 到 TSX、Vue、Svelte 和 Astro，还有着色器、Terraform、GraphQL 和模板语言。",
+      "p2t": "也为游戏开发者而做",
+      "p2d": "GDScript 以及 Godot 场景和资源（.tscn、.tres、.godot）都有颜色，易于阅读。",
+      "p3t": "一看就懂的配置",
+      "p3d": "用于 Kubernetes 和 Compose 的 YAML、TOML、INI、Dockerfile、Makefile、Caddyfile、锁文件和 source map。",
+      "p4t": "是 TypeScript，不是视频",
+      "p4d": "macOS 把 .ts 文件当作视频。{app} 会查看文件内容，把 TypeScript 显示为代码。.env 文件中的值在你要求之前一直隐藏。",
+      "shot": "快速查看中的一个 GDScript 文件，带行号和颜色"
+    },
+    "3d-printing": {
+      "title": "3D 打印和 CAD",
+      "intro": "直接在访达中看清你要打印的东西：打印板、耗材、刀路和模型。",
+      "p1t": "带打印板和耗材的 3MF",
+      "p1d": "Bambu Studio、OrcaSlicer 或 PrusaSlicer 项目中的每块打印板，连同耗材颜色和打印设置。",
+      "p2t": "G-code 刀路",
+      "p2d": "G-code 和二进制 G-code 会逐层绘制刀路，并显示打印时间、耗材和生成它们的切片软件。",
+      "p3t": "从合适的角度看模型",
+      "p3d": "STL、OBJ 和 PLY 从上方和侧面显示，扁平的零件看起来是零件而不是一条线。也支持 glTF 和 GLB。",
+      "p4t": "CAD 一目了然",
+      "p4d": "STEP 文件摘要、OpenSCAD 源代码，SolidWorks、FreeCAD 和 Blender 文件中保存的预览，以及 DXF 和 HP-GL 图纸。",
+      "shot": "快速查看中的一个 3MF 项目，含一块打印板及其耗材"
+    },
+    "archives": {
+      "title": "归档、应用和软件包",
+      "intro": "解压之前先看看里面。{app} 列出归档或软件包中的内容，不往磁盘写入一个字节。",
+      "p1t": "所有常见归档",
+      "p1d": "zip、tar 及其压缩变体、7z、rar，单个 gzip、xz 和 zstd 文件，以及 jar、wheel 和 crate 等开发者软件包。",
+      "p2t": "安装器和磁盘映像",
+      "p2d": "pkg 会安装什么，dmg 或 ISO 中有什么，以及 deb 和 rpm 软件包中包含什么。",
+      "p3t": "应用和二进制文件",
+      "p3d": "应用以及 ipa 和 apk 文件的名称、版本、图标和签名；Mach-O 二进制文件的架构和库。",
+      "p4t": "设计上就安全",
+      "p4d": "不解压也不运行任何东西。可疑路径和 zip 炸弹会被标出，归档中的归档最多打开两层。",
+      "shot": "快速查看中的一个 zip 归档，列出其中的文件夹和文件"
+    },
+    "data": {
+      "title": "数据和表格",
+      "intro": "看得懂的数据：表格就显示为表格，树就显示为树。",
+      "p1t": "CSV 和 TSV",
+      "p1d": "无论分隔符是什么，分隔文件都会变成带标题行的表格。",
+      "p2t": "属性列表",
+      "p2d": "二进制和 XML 属性列表、权利和隐私清单，以易读的树形结构显示。",
+      "p3t": "SQLite、HAR 和 Terraform 状态",
+      "p3d": "SQLite 数据库中的表、HAR 文件中的请求和 Terraform 状态中的资源。Cookie 和机密会被遮盖。",
+      "p4t": "本地化文件",
+      "p4d": "Strings 文件、字符串目录、PO、XLIFF 和 ARB 文件会显示每个键及其翻译。",
+      "shot": "快速查看中以表格显示的 CSV 文件"
+    },
+    "media": {
+      "title": "媒体和设计",
+      "intro": "那些 macOS 只显示为空白图标的文件：网页字体、影视级图像、音频封面和设计文稿。",
+      "p1t": "字体",
+      "p1d": "WOFF 和 WOFF2 字体会像其他字体一样显示字形。",
+      "p2t": "macOS 跳过的图像",
+      "p2d": "带 DWA 压缩和图层的 OpenEXR、QOI、APNG、PCX、EPS 等。",
+      "p3t": "音频和视频",
+      "p3d": "FLAC、Ogg 和 Opus 文件的封面和标签、MIDI 文件的音符，以及 WebM 视频。",
+      "p4t": "设计文件",
+      "p4d": "Sketch、Krita、Procreate、Aseprite、XMind、Adobe XD 和 InDesign 文件中保存的预览。",
+      "shot": "快速查看中显示字形的 WOFF2 字体"
+    },
+    "books": {
+      "title": "电子书和漫画",
+      "intro": "你磁盘上那些书籍和漫画的封面，以及它们的前几页。",
+      "p1t": "EPUB",
+      "p1d": "封面、书名和作者，以及书的前几页。",
+      "p2t": "漫画归档",
+      "p2d": "CBZ、CBR 和 CB7 文件会显示封面，并可以逐页翻看。",
+      "p3t": "OpenDocument",
+      "p3d": "来自 LibreOffice 等应用的文本文稿、电子表格、演示文稿和绘图。",
+      "p4t": "MOBI、AZW3 和 FB2",
+      "p4d": "Kindle 和 FictionBook 文件将在以后的版本中支持。",
+      "shot": "快速查看中显示封面的 EPUB 图书"
+    },
+    "diagrams": {
+      "title": "图表",
+      "intro": "图表按图表绘制，而不是显示背后的代码或 XML。",
+      "p1t": "draw.io 和 Excalidraw",
+      "p1d": "你的图表和草图，按你绘制的样子逐页显示。",
+      "p2t": "Graphviz 和 Mermaid",
+      "p2d": "DOT 图和 Mermaid 图表在预览中排版并绘制，无需联网。",
+      "p3t": "Lottie 和 Rive",
+      "p3d": "动画直接在预览中播放。",
+      "p4t": "SVG 和 SVGZ",
+      "p4d": "矢量图，无论压缩与否，都会显示尺寸，并在透明部分后面衬上棋盘格。",
+      "shot": "快速查看中的一张 draw.io 图表"
+    },
+    "text": {
+      "title": "文本、文件夹及其他",
+      "intro": "访达只显示为空白页的其他一切：日志、差异、点文件、无扩展名的文件和文件夹。",
+      "p1t": "日志和差异",
+      "p1d": "日志从末尾打开，那里是最新的内容。差异和补丁以颜色标出增加和删除的行。",
+      "p2t": "无扩展名的文件",
+      "p2d": "Dockerfile、LICENSE、.gitignore 和无扩展名的脚本：{app} 会查看内容，文本显示为文本，二进制文件显示为十六进制转储。",
+      "p3t": "旧编码",
+      "p3d": "以 Windows 土耳其语、西欧语言或 Mac Roman 编码保存的文本都能正确读取，没有字节顺序标记的 UTF-16 也一样。",
+      "p4t": "文件夹和机密",
+      "p4d": "文件夹会显示其内容和总大小。私钥和凭证会被识别出来，从不显示。",
+      "shot": "快速查看中的一个文件夹，列出其内容和大小"
+    }
+  },
+  "types": {
+    "type": "类型",
+    "extensions": "扩展名和文件名",
+    "wave": "版本",
+    "when": {
+      "first": "1.0",
+      "later": "以后"
+    },
+    "tokens": {
+      "binary": "无扩展名的二进制文件",
+      "text": "无扩展名的文本文件",
+      "folder": "任何文件夹",
+      "code": "macOS 视为源代码或脚本的任何其他文件"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Mermaid 图表",
+      "markdown-variants": "MDX、R Markdown 和 Quarto",
+      "jupyter": "Jupyter 笔记本",
+      "latex": "LaTeX 和 BibTeX",
+      "man": "man 手册页",
+      "subtitles": "字幕",
+      "rss-opml": "RSS、Atom 和 OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript（.ts、.mts、.cts）",
+      "code-tsx": "TSX 和 JSX",
+      "code-python": "Python",
+      "code-shell": "Shell 脚本",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C、C++、Objective-C 和 Arduino",
+      "code-jvm": "Java、Kotlin、Scala、Groovy 和 C#",
+      "code-systems": "Go、Rust、Zig 和 Dart",
+      "code-scripting": "PHP、Ruby、Lua 和 Perl",
+      "code-css": "CSS、SCSS、Sass 和 Less",
+      "code-vue-astro": "Vue、Svelte 和 Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Godot 场景和资源",
+      "shaders": "Godot 和 GPU 着色器",
+      "code-hcl": "Terraform 和 HCL",
+      "code-templates": "模板语言（Helm、Go、Jinja、Handlebars、ERB、EJS、Twig、Mustache、Liquid）",
+      "code-schema": "GraphQL、Prisma 和 Protobuf",
+      "code-longtail": "更多语言（Haskell、Elixir、Erlang、OCaml、Clojure、Julia、R、F#、Nix、PowerShell 等）",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Source map",
+      "yaml": "YAML",
+      "config-ini": "TOML、INI、conf 和 properties",
+      "xml": "XML",
+      "plist": "属性列表和权利",
+      "lockfiles": "锁文件",
+      "env": ".env 文件（值已隐藏）",
+      "logs": "日志文件",
+      "diff": "差异和补丁",
+      "build-files": "Dockerfile、Makefile、Caddyfile、Gradle 和 CMake",
+      "dotfiles": "点文件和无扩展名的文本",
+      "plain-text": "纯文本（自动检测编码）",
+      "catch-all": "未知文件和二进制文件",
+      "csv-tsv": "CSV、TSV 及其他分隔表格",
+      "localisation": "本地化文件",
+      "sqlite": "SQLite 数据库",
+      "har-tfstate": "HAR 和 Terraform 状态",
+      "3mf": "3MF 项目",
+      "gcode": "G-code",
+      "bgcode": "二进制 G-code 和 UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ 和 PLY",
+      "gltf": "glTF 和 GLB",
+      "step": "STEP（摘要）",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "HP-GL 绘图仪文件",
+      "zip": "ZIP",
+      "tar": "tar 和压缩的 tar",
+      "compressed-single": "单个压缩文件（gzip、bzip2、xz、zstd、Brotli 等）",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "开发者软件包（wheel、gem、crate、VSIX 等）",
+      "apple-archives": "Apple 归档和软件映像",
+      "pkg": "macOS 安装器软件包",
+      "dmg": "磁盘映像（DMG）",
+      "iso": "ISO 和原始磁盘映像",
+      "deb-rpm": "deb 和 rpm 软件包",
+      "ipa": "iOS 应用（IPA）",
+      "apk": "Android 软件包",
+      "mac-bundles": "macOS 包（应用、框架、插件）",
+      "xcarchive": "Xcode 归档",
+      "xcodeproj": "Xcode 项目",
+      "binaries": "Mach-O、dSYM 及其他二进制文件",
+      "torrent": "种子文件",
+      "profiles-vpn": "描述文件和 VPN 文件",
+      "vm-bundles": "虚拟机包和虚拟设备",
+      "wasm": "WebAssembly",
+      "pkpass": "钱包卡券",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI、APNG、PCX、XBM/XPM、WBMP 和 PSB",
+      "exr": "OpenEXR（DWA 和多图层）",
+      "eps": "EPS 和 PostScript",
+      "design-embedded": "Sketch、Krita、OpenRaster、Procreate 和 Aseprite",
+      "design-embedded-2": "XMind、Adobe XD、InDesign 和 OmniGraffle",
+      "woff": "WOFF 和 WOFF2 字体",
+      "flac-ogg": "FLAC、Ogg 和 Opus",
+      "midi": "MIDI",
+      "tracker": "Tracker 音乐模块",
+      "webm": "WebM 和 Matroska 音频",
+      "video-other": "MKV、AVI、WMV、FLV、OGV、MXF 和 RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI、AZW3 和 FB2",
+      "comics": "漫画归档",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie 和 Rive",
+      "secrets": "私钥和凭证（从不显示）",
+      "folder": "文件夹",
+      "mhtml": "MHTML 网页归档",
+      "apple-dev-text": "Xcode 文本文件（xcconfig、模块映射、文件列表）",
+      "build-names": "按名称识别的更多构建文件（PKGBUILD、Pipfile、Fastlane 文件等）",
+      "chess-pgn": "国际象棋棋谱（PGN）",
+      "code-generic": "macOS 识别的其他源代码和脚本",
+      "code-system-languages": "macOS 识别的语言（Pascal、Ada、Fortran、NASM、AppleScript 等）",
+      "diagnostic-reports": "macOS 诊断报告（crash、hang、spin、panic）",
+      "docc": "DocC 教程和指南",
+      "go-module-files": "Go 模块文件（.mod、.sum、.work）",
+      "jar-class": "Java 归档和 class 文件",
+      "lex-yacc": "Lex 和 Yacc",
+      "playlists": "M3U 和 HLS 播放列表"
+    }
+  },
+  "changelog": {
+    "pageTitle": "更新日志 · {app}",
+    "title": "更新日志",
+    "intro": "{app} 每个版本中有哪些变化，都记录在这里。",
+    "release": "版本 {version}",
+    "releaseBody": "第一个公开版本：为下列文件类型提供快速查看预览和访达缩略图，一个带有“诊断”和“试用文件”的设置应用，以及会自己安装的更新。",
+    "count": "{count} 种文件",
+    "notes": "GitHub 上的发布说明和下载"
+  },
+  "about": {
+    "pageTitle": "关于 · {app}",
+    "title": "关于 {app}",
+    "intro": "{app} 是一款小巧的 Mac 应用，让快速查看和访达缩略图能够处理开发者、创客和写作者手头的文件。",
+    "what": {
+      "t": "它是什么",
+      "d": "一个设置应用，内含快速查看的预览扩展和缩略图扩展，每类文件一个。在应用中，你可以开关各个类别、选择主题和代码字体大小、试用文件，并查看哪个扩展在响应哪种类型。"
+    },
+    "name": {
+      "t": "名字",
+      "d": "<i>{app}</i> 在土耳其语中意为“快速瞄一眼”。"
+    },
+    "privacy": {
+      "t": "你的文件只属于你",
+      "d": "预览从不从网络加载任何内容；应用本身只检查更新。没有分析，不记录路径或内容。每个扩展都在 Apple 沙盒中运行，文件里的任何内容都不会被执行。"
+    },
+    "made": {
+      "t": "谁在做",
+      "d": "软件开发者 Halil Öncen 最初为自己的文件而做：Markdown 笔记、Godot 项目、3D 打印文件和 Kubernetes 配置。"
+    },
+    "licence": {
+      "t": "许可证",
+      "d": "源代码（包括来自同一作者的另一个应用 Zembil 的文件）采用 {licence} 许可证。他人编写的部分保留各自的宽松许可证；应用在“关于”中全部列出。名字和图标不在许可证范围内。"
+    },
+    "more": "隐私与安全详解",
+    "source": "GitHub 上的源代码",
+    "trademarks": "名字和图标：商标说明"
+  },
+  "closing": {
+    "pitch": "为访达显示不了的文件提供快速查看。",
+    "links": {
+      "label": "更多",
+      "guide": "文档",
+      "types": "文件类型",
+      "changelog": "更新日志",
+      "about": "关于",
+      "source": "源代码"
+    },
+    "terms": "基于 {licence} 许可证免费开源。名称和图标不在许可范围内。",
+    "byline": "作者",
+    "upward": "回到顶部"
+  },
+  "notFound": {
+    "title": "这里没什么可看的",
+    "body": "此页面不存在，或者已经移走。",
+    "home": "前往首页",
+    "docs": "阅读文档"
+  },
+  "guide": {
+    "title": "{app} 文档",
+    "pageTitle": "{title} – {app} 指南",
+    "home": "文档",
+    "pages": "文档",
+    "menu": "菜单",
+    "find": "搜索",
+    "findLabel": "在文档中查找页面",
+    "findHint": "快捷键：/",
+    "nothing": "没有页面提到“{query}”。",
+    "listed": "找到的页面：{count}",
+    "outline": "本页内容",
+    "trail": "本页位置",
+    "earlier": "上一页",
+    "later": "下一页",
+    "copy": "拷贝",
+    "copied": "已拷贝",
+    "copyCode": "拷贝这段代码",
+    "note": "注",
+    "tip": "提示",
+    "warning": "警告",
+    "draft": "草稿：本页尚未完成。",
+    "sections": {
+      "start": "入门",
+      "files": "文件类型",
+      "app": "应用",
+      "help": "帮助"
+    }
+  }
+}

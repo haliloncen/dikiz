@@ -1,0 +1,92 @@
+---
+// Docs page layout: sidebar (search and page list), article with outline, and previous/next links. When the article is
+// an English fallback on a translated page, the article carries lang="en" while the UI strings inside it keep the page
+// language, and hreflang alternates point only to languages that really have the page.
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import EnglishNote from '../EnglishNote.astro';
+import Icon from '../Icon.astro';
+import T from '../T.astro';
+import Trail from '../Trail.astro';
+import DocsShelf from './DocsShelf.astro';
+import DocsTopics from './DocsTopics.astro';
+import { guideHref, type GuidePage } from '../../data/docs';
+import { docsText } from '../../data/docs-html';
+import { printHtml } from '../../data/html';
+import { perLanguage } from '../../data/pages';
+import { localeOf } from '../../i18n/locales.mjs';
+import '../../styles/docs.css';
+
+interface Props { page: GuidePage; pages: GuidePage[] }
+const { page, pages } = Astro.props;
+const wording = Astro.locals.wording;
+const { phrase, lang, tag } = wording;
+
+const borrowed = page.bodyLang !== lang;
+const textTag = borrowed ? localeOf(page.bodyLang).tag : undefined; // lang for the article
+const siteTag = borrowed ? tag : undefined; // lang for UI strings inside the article
+
+const place = pages.findIndex(({ slug }) => slug === page.slug);
+const neighbours = [
+  { side: 'earlier', rel: 'prev', page: pages[place - 1] },
+  { side: 'later', rel: 'next', page: pages[place + 1] },
+].filter((neighbour) => neighbour.page);
+const section = `guide.sections.${page.section}`;
+---
+<Base
+  title={page.home ? phrase('guide.title') : phrase('guide.pageTitle', { title: page.title })}
+  description={page.summary}
+  path={page.href}
+  versions={Object.fromEntries(page.writtenIn.map((code) => [code, guideHref(code, page.slug)]))}
+  searchable={!borrowed && !page.draft}
+>
+  <Header current={page.href} versions={perLanguage((code) => guideHref(code, page.slug))} inEnglish={false} />
+  <div class="handbook wrap">
+    <DocsShelf page={page} pages={pages} />
+    <main id="main" class="reading">
+      {borrowed && <EnglishNote />}
+      {!page.home && (
+        <Trail label={phrase('guide.trail')} steps={[
+          { path: 'guide.home', href: guideHref(lang) },
+          { path: section, href: `${guideHref(lang)}#${page.section}` },
+          { text: page.title, lang: textTag },
+        ]} />
+      )}
+      <article class="reading-page" lang={textTag}>
+        <header class="reading-head">
+          {page.home
+            ? <h1 lang={siteTag}><T path="guide.title" /></h1>
+            : <Fragment><p class="kicker" lang={siteTag}><T path={section} caps /></p><h1>{page.title}</h1></Fragment>}
+          <p>{page.summary}</p>
+        </header>
+        {page.draft && <p class="notice draft" role="note" lang={siteTag}><T path="guide.draft" /></p>}
+        {page.headings.length > 1 && (
+          <nav class="outline" aria-labelledby="outline-title">
+            <div class="outline-top" lang={siteTag}>
+              <p id="outline-title"><T path="guide.outline" caps /></p>
+              <button type="button" aria-labelledby="outline-title" aria-expanded="false" aria-controls="outline-list"><Icon name="unfold" size={16} /></button>
+            </div>
+            <ol id="outline-list">
+              {page.headings.map(({ id, text, level }) => <li data-level={level}><a href={`#${id}`}>{text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <div class="writing" set:html={printHtml(docsText(page, wording))} />
+        {page.home && <DocsTopics pages={pages} />}
+      </article>
+      <nav class="pager" aria-label={`${phrase('guide.earlier')} / ${phrase('guide.later')}`}>
+        {neighbours.map(({ side, rel, page: other }) => (
+          <a class="pager-link card" data-side={side} href={other.href} rel={rel}>
+            <small><T path={`guide.${side}`} /></small>
+            {other.home ? <b><T path="guide.home" /></b> : <b lang={other.bodyLang === lang ? undefined : localeOf(other.bodyLang).tag}>{other.title}</b>}
+          </a>
+        ))}
+      </nav>
+    </main>
+  </div>
+  <Footer />
+  <script>
+    import '../../scripts/docs';
+  </script>
+</Base>

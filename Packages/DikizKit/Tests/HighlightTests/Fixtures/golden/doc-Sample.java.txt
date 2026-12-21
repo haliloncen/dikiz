@@ -1,0 +1,17 @@
+language: java
+chips: Java | 14 lines
+---
+storage.type«package» variable.other.property«example»
+
+storage.type«import» variable.other.property«util» entity.name.type«List»
+
+comment.block.documentation«/** Synthetic Java class. */»
+storage.modifier«public» storage.type«class» entity.name.type«Sample»
+storage.modifier«private» storage.modifier«final» entity.name.type«List» entity.name.type«String»
+
+storage.modifier«public» support.function«Sample» entity.name.type«List» entity.name.type«String» variable.language«this» variable.other.property«names»
+
+storage.modifier«public» support.type«long» support.function«count» entity.name.type«String»
+keyword.control«return» support.function«stream» support.function«filter» support.function«startsWith» support.function«count»
+
+

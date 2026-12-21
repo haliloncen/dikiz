@@ -1,0 +1,5 @@
+kind=compressed format=gzip depth=0
+files=1 total=27 packed=79
+gzip name=multi members=2
+- multi [file] size=27 packed=79 date=2023-11-14 22:13
+    text UTF-8 27B «first member⏎second member⏎»

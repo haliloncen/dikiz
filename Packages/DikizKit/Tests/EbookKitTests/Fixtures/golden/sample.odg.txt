@@ -1,0 +1,11 @@
+
+OpenDocument drawing
+Pages: 1
+Author: Synthetic Author
+Created: 2026-11-02 10:15
+Modified: 2026-12-01 08:05
+Generator: LibreOffice 24.8.4.2
+---
+--- Page 1 ---
+Shape label
+Second shape

@@ -1,0 +1,37 @@
+/* FolderKit: fr. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "Fichier %@";
+"Folder" = "Dossier";
+"Document" = "Document";
+"Symbolic link" = "Lien symbolique";
+"Special file" = "Fichier spécial";
+"Not a folder" = "Pas un dossier";
+"Not downloaded from iCloud" = "Non téléchargé depuis iCloud";
+"This folder cannot be read" = "Ce dossier ne peut pas être lu";
+"Name" = "Nom";
+"Size" = "Taille";
+"Kind" = "Type";
+"Date Modified" = "Date de modification";
+"%d items##one" = "%d élément";
+"%d items##many" = "%d éléments";
+"%d items##other" = "%d éléments";
+"at least %d items##one" = "au moins %d élément";
+"at least %d items##many" = "au moins %d éléments";
+"at least %d items##other" = "au moins %d éléments";
+"%d folders##one" = "%d dossier";
+"%d folders##many" = "%d dossiers";
+"%d folders##other" = "%d dossiers";
+"%d files##one" = "%d fichier";
+"%d files##many" = "%d fichiers";
+"%d files##other" = "%d fichiers";
+"at least %@" = "au moins %@";
+"Folder sizes are not counted here" = "La taille des dossiers n’est pas calculée ici";
+"calculating…" = "calcul…";
+"Showing %d of %d items" = "%d éléments affichés sur %d";
+"Showing the first %d items" = "Affichage des %d premiers éléments";
+"Show hidden files (%d)" = "Afficher les fichiers masqués (%d)";
+"Empty folder" = "Dossier vide";
+"Only hidden files" = "Uniquement des fichiers masqués";
+"%@ in %d files##one" = "%@ dans %d fichier";
+"%@ in %d files##many" = "%@ dans %d fichiers";
+"%@ in %d files##other" = "%@ dans %d fichiers";

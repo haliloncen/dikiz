@@ -1,0 +1,4 @@
+kind=compressed format=xz depth=0
+files=1 total=188 packed=148
+- data.json [file] size=188 packed=148
+    text UTF-8 188B «{⏎  "name": "dikiz",⏎  "items": »

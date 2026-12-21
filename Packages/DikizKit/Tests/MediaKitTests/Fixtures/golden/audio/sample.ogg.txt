@@ -1,0 +1,14 @@
+container: Ogg
+codec: Vorbis
+rate: 22050
+channels: 2
+bits: 0
+duration: 0.500
+vendor: Lavf63.16.100
+tag encoder=Lavc63.24.100 vorbis
+tag title=Dikiz Sınaması
+tag artist=Synthetic
+tag album=Fixtures
+tag date=2026
+tag genre=Test
+picture type=3 mime=image/png 16x16 bytes=197 desc=Front cover

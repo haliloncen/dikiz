@@ -1,0 +1,4 @@
+/* RenderKit: every key the module shows, with its English text (source; scripts/l10n-export.py reads it). */
+
+"Previewed by %@" = "Previewed by %@";
+"%@ file" = "%@ file";

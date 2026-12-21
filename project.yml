@@ -1,0 +1,38 @@
+# XcodeGen root. Each extension has its own Extensions/<Target>/target.yml.
+# The .xcodeproj is generated and git-ignored: run scripts/build.sh (or scripts/gen-project.sh).
+name: Dikiz
+options:
+  bundleIdPrefix: works.halil.dikiz
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+packages:
+  DikizKit:
+    path: Packages/DikizKit
+  # In-app updates (docs/updates.md): the app target only, never an extension. Pinned exactly, as Zembil 1.0.0 pins it;
+  # scripts/release/sparkle-tools.sh pins the same release for sign_update and generate_keys.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.0
+include:
+  - path: App/target.yml
+  - path: Extensions/CodePreview/target.yml
+  - path: Extensions/PlainPreview/target.yml
+  - path: Extensions/MarkdownPreview/target.yml
+  - path: Extensions/Print3DPreview/target.yml
+  - path: Extensions/DataPreview/target.yml
+  - path: Extensions/ArchivePreview/target.yml
+  - path: Extensions/PackagePreview/target.yml
+  - path: Extensions/MediaPreview/target.yml
+  - path: Extensions/DesignPreview/target.yml
+  - path: Extensions/EbookPreview/target.yml
+  - path: Extensions/DiagramPreview/target.yml
+  - path: Extensions/FolderPreview/target.yml
+  - path: Extensions/TextThumbnail/target.yml
+  - path: Extensions/PlainThumbnail/target.yml
+  - path: Extensions/Print3DThumbnail/target.yml
+  - path: Extensions/MediaThumbnail/target.yml

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dikiz Markdown örneği</title>
+<style>/* MarkdownPage.css */</style>
+</head><body class="markdown"><main class="page">
+<table class="frontmatter">
+<tbody>
+<tr><th>name</th><td>Örnek not</td></tr>
+<tr><th>description</th><td>Sentetik bir test notu; frontmatter, wikilink ve tablo içerir.</td></tr>
+<tr><th>type</th><td>journal</td></tr>
+<tr><th>scope</th><td>personal/mac-quicklook</td></tr>
+<tr><th>created</th><td>2026-12-19</td></tr>
+<tr><th>tags</th><td><span class="chip tag">#quicklook</span> <span class="chip tag">#markdown</span> <span class="chip tag">#test</span></td></tr>
+<tr><th>related</th><td><span class="wikilink" title="plan-taslağı">plan-taslağı</span> <span class="wikilink" title="0003-gece-kararları">0003-gece-kararları</span></td></tr>
+</tbody></table>
+<h1 id="dikiz-markdown-örneği">Dikiz Markdown örneği</h1>
+
+
+<p>Bu paragraf <strong>kalın</strong>, <em>italik</em>, <del>üstü çizili</del> ve <code>satır içi kod</code> içerir.
+Bağlantı: <a href="https://example.com/plan" title="Plan">plan sayfası</a> ve <a href="https://example.org" title="https://example.org">https://example.org</a> otomatik bağlantı.
+Wikilink: <span class="wikilink" title="Proje Notu">Proje Notu</span>, takma adlı <span class="wikilink" title="hedef-sayfa">görünen ad</span> ve başlığa <span class="wikilink" title="Not#Bölüm">Not › Bölüm</span>.
+Gömülü: <span class="img-ph" title="Image not available in preview: şema.png"><span class="img-ph-icon">🖼︎</span> şema.png</span> ve <span class="wikilink embed" title="Embedded note: başka-not">⎘ başka-not</span>.</p>
+<div class="callout callout-note"><div class="callout-title"><span class="callout-icon">ⓘ</span>Note</div><div class="callout-body">
+<p>GitHub tarzı not çağrısı.</p>
+</div></div>
+<details class="callout callout-warning"><summary class="callout-title"><span class="callout-icon">⚠︎</span>Katlanmış uyarı</summary><div class="callout-body">
+<p>İçerik gizli başlar.</p>
+</div></details>
+<blockquote>
+<p>Sıradan alıntı.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead><tr><th style="text-align:left">Ad</th><th style="text-align:right">Değer</th><th style="text-align:center">Bağlantı</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">bir</td><td style="text-align:right">1</td><td style="text-align:center"><span class="wikilink" title="a">b</span></td></tr>
+<tr><td style="text-align:left">iki</td><td style="text-align:right">2.50</td><td style="text-align:center"><code>kod</code></td></tr>
+</tbody></table></div>
+<ul class="tasks">
+<li class="task done"><span class="task-box checked" aria-checked="true"></span>tamamlanan görev</li>
+<li class="task"><span class="task-box" aria-checked="false"></span>bekleyen görev<ul>
+<li>iç içe madde</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>birinci</li>
+<li>ikinci</li>
+</ol>
+<p>Formül <span class="math">E = mc^2</span> ve fiyat $5 ile $10 arasında.</p>
+<p><span class="math display">\int_0^1 x^2\,dx = \frac{1}{3}</span></p>
+<pre class="code" data-lang="swift"><code>let greeting = &quot;Merhaba&quot;
+print(greeting) // yorum
+</code></pre>
+<pre class="code" data-lang="python"><code>def kare(x):
+    return x * x  # $not math$
+</code></pre>
+<div class="mermaid-block"><details class="mermaid-source" open><summary>Mermaid · Source</summary><pre class="code mermaid-src"><code>graph TD
+  A[Başla] --&gt; B{Karar}
+  B --&gt;|evet| C[Bitti]
+</code></pre></details><p class="mermaid-error">The diagram could not be drawn; showing its source.</p></div>
+<p>Dipnot örneği<sup class="fn-ref"><a href="#fn-1" id="fnref-1-1">1</a></sup> ve ikinci<sup class="fn-ref"><a href="#fn-2" id="fnref-2-1">2</a></sup>.</p>
+<p><kbd>⌘</kbd> + <kbd>Space</kbd> </p>
+<p><span class="img-ph" title="Image not available in preview: images/diagram.png"><span class="img-ph-icon">🖼︎</span> göreli görsel</span> <span class="img-ph" title="Remote image (not loaded): https://example.com/x.png"><span class="img-ph-icon">🖼︎</span> uzak</span></p>
+<section class="footnotes">
+<hr>
+<ol>
+<li id="fn-1"><p>Birinci dipnot. <a class="fn-back" href="#fnref-1-1" aria-label="back">↩︎</a></p>
+</li>
+<li id="fn-2"><p>İkinci dipnot <strong>kalın</strong>. <a class="fn-back" href="#fnref-2-1" aria-label="back">↩︎</a></p>
+</li>
+</ol>
+</section>
+</main></body></html>

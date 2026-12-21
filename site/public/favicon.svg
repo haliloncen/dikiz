@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Dikiz</title>
+  <defs>
+    <linearGradient id="dk-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2759"/><stop offset="1" stop-color="#110d21"/></linearGradient>
+    <linearGradient id="dk-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ff9640"/></linearGradient>
+    <radialGradient id="dk-iris" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#2a2150"/><stop offset="1" stop-color="#0f0b1d"/></radialGradient>
+    <linearGradient id="dk-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffc35c"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14.5" fill="url(#dk-bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#fff" stroke-opacity=".12"/>
+  <path d="M6.5 32C13.6 20.2 22.4 14.6 32 14.6S50.4 20.2 57.5 32C50.4 43.8 41.6 49.4 32 49.4S13.6 43.8 6.5 32Z" fill="url(#dk-lid)"/>
+  <circle cx="32" cy="32" r="12.6" fill="url(#dk-iris)"/>
+  <circle cx="32" cy="28.6" r="4.3" fill="url(#dk-beam)"/>
+  <path d="M29.5 31.2h5l1.7 9.2h-8.4Z" fill="url(#dk-beam)"/>
+  <circle cx="38.2" cy="24.6" r="1.7" fill="#fff" fill-opacity=".75"/>
+</svg>

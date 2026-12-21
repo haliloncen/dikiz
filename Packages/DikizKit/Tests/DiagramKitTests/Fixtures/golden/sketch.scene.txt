@@ -1,0 +1,16 @@
+scene bounds=-1,-1 622x371 bg=#ffffff elements=11
+shape rectangle 0,0 200x100 fill=#a5d8ff/hachure stroke=#1e1e1e w=2.0
+text "Parse JSON" 40,37 120x25 size=20 center/middle color=#1e1e1e
+shape ellipse 300,0 160x100 fill=#b2f2bb/crossHatch stroke=#1e1e1e w=2.0
+shape diamond 300,180 160x120 fill=#ffec99 stroke=#1e1e1e w=2.0 dash
+shape arrow 200,50 100x0 fill=- stroke=#1e1e1e w=2.0
+shape arrowhead 276,40 24x20 fill=- stroke=#1e1e1e w=2.0
+shape arrow 380,100 10x80 fill=- stroke=#e03131 w=2.0
+shape arrowhead 376,154 20x26 fill=#e03131 stroke=#e03131 w=2.0
+shape arrowhead 375,100 14x14 fill=#e03131 stroke=#e03131 w=2.0
+shape line 0,150 200x40 fill=- stroke=#1e1e1e w=2.0 dash
+shape freedraw 20,220 150x50 fill=- stroke=#2f9e44 w=3.2
+text "İkinci satır⏎second line" 0,320 260x50 size=16 left/top color=#1e1e1e
+image 500,180 80x80 2x2
+shape frame 480,150 140x140 fill=- stroke=#99999e w=1.0
+text "Frame A" 480,130 140x18 size=12 left/bottom color=#737378

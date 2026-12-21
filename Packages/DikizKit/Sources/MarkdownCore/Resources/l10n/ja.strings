@@ -1,0 +1,34 @@
+/* MarkdownCore: ja. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"loading" = "プレビューを読み込み中…";
+"imageUnavailable" = "プレビューではイメージを利用できません";
+"remoteImageBlocked" = "リモートイメージ（読み込まれていません）";
+"frontmatter" = "フロントマター";
+"invalidFrontmatter" = "フロントマターを読み込めませんでした";
+"truncated" = "%2$@ 中最初の %1$@ を表示しています。";
+"diagramFailed" = "ダイアグラムを描画できなかったため、ソースを表示しています。";
+"mathFailed" = "数式を組版できませんでした";
+"notebook" = "ノートブック";
+"cellsCount##other" = "%d セル";
+"outputOmitted" = "出力は省略（大きすぎます）";
+"htmlOutputSanitised" = "HTML 出力（スクリプトは削除済み）";
+"widgetOutput" = "インタラクティブウィジェット（非表示）";
+"feedItems##other" = "%d 項目";
+"outlineItems##other" = "%d 個のアウトライン";
+"emptyDocument" = "空の書類";
+"manualPage" = "マニュアルページ";
+"webArchive" = "Web アーカイブ";
+"scriptsRemoved" = "スクリプトとリモートコンテンツは無効です。";
+"secretTitle" = "秘密鍵ファイル";
+"secretSubtitle" = "内容は表示されません。";
+"tooLarge" = "ファイルが大きすぎてプレビューできません（%@）。";
+"notRoff" = "roff のマニュアルページではないため、テキストとして表示しています。";
+"attachment" = "添付ファイル";
+"embed" = "埋め込みノート";
+"untitled" = "名称未設定";
+"mermaidDiagram" = "Mermaid ダイアグラム";
+"mermaidSource" = "ソース";
+"binaryFile" = "バイナリファイル: テキストとして表示されません。";
+"doccStep" = "ステップ %d";
+"doccMinutes##other" = "%d 分";
+"doccAssessments" = "理解度チェック";

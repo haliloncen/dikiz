@@ -1,0 +1,14 @@
+WEBVTT - Dikiz test
+
+NOTE this is a comment
+
+STYLE
+::cue { color: lime }
+
+intro
+00:01.000 --> 00:02.500 align:start
+<v Ayşe>Selam <b>Ali</b></v>
+
+00:00:03.000 --> 00:00:05.000
+İki
+satır

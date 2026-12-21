@@ -1,0 +1,17 @@
+language: makefile
+chips: Makefile | 14 lines
+---
+variable«CC»
+variable«OBJS»
+
+entity.name.function«all»
+
+entity.name.function«app» punctuation.section.embedded«$(» variable«OBJS» punctuation.section.embedded«)»
+punctuation.section.embedded«$(» variable«CC» punctuation.section.embedded«)» variable«$@» variable«$^»
+
+entity.name.function«%.o»
+punctuation.section.embedded«$(» variable«CC» punctuation.section.embedded«)» variable«$<»
+
+entity.name.function«.PHONY»
+entity.name.function«clean»
+punctuation.section.embedded«$(» variable«OBJS» punctuation.section.embedded«)»

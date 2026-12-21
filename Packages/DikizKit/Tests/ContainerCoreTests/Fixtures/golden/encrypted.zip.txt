@@ -1,0 +1,7 @@
+kind=zip format=ZIP depth=0
+files=2 total=22 packed=34
+warning 1 encrypted entry: content not shown.
+- secret-plan.txt [file] size=15 packed=27 method=stored mode=644 date=2023-11-14 22:13 encrypted
+    encrypted
+- public.txt [file] size=7 packed=7 method=stored mode=644 date=2023-11-14 22:13
+    text UTF-8 7B «public⏎»

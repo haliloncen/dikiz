@@ -1,0 +1,14 @@
+Eski Kitap
+EPUB book
+Author: Deneme Yazar
+Language: tr
+Identifier: isbn-000-0-00-000000-0
+Chapters: 1
+Format: EPUB 2.0
+[Contents]
+Birinci Bölüm
+  Alt başlık
+[cover 40x60]
+---
+# Birinci Bölüm
+Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli. Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli. Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli. Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli. Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli. Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli. Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli. Bu bölüm UTF-16 olarak kodlandı; çğıöşü harfleri doğru görünmeli.

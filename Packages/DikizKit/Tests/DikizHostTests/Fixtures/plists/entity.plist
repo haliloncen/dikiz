@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE plist [<!ENTITY xxe SYSTEM "file:///etc/hosts">]>
+<plist version="1.0"><dict><key>CFBundleDisplayName</key><string>&xxe;</string><key>NSExtension</key><dict><key>NSExtensionPointIdentifier</key><string>com.apple.quicklook.preview</string><key>NSExtensionAttributes</key><dict><key>QLSupportedContentTypes</key><array><string>public.text</string></array></dict></dict></dict></plist>

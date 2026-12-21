@@ -1,0 +1,153 @@
+/* The frame around each page's content: the header (.masthead) with its language popover, the English-fallback banner,
+   the breadcrumb trail and the footer. Measurements come from the base.css tokens. Breakpoints: at 1000 px and below
+   the text links in the header collapse into one Docs button; at 680 px and below only icons remain and the bar gets
+   shorter. */
+
+/* .masthead is a full-width fixed box that holds the glass bar (.chrome-glass, surfaces.css). The box itself ignores the
+   pointer so the page beside the bar stays clickable; the bar, the popover and the banner opt back in. */
+.masthead {
+  position: fixed; inset: var(--strip-gap) 0 auto; z-index: var(--z-strip);
+  pointer-events: none;
+}
+.strip, .languages, .english-note { pointer-events: auto; }
+
+.strip {
+  display: flex; align-items: center; gap: var(--s4);
+  width: min(var(--max), 100% - 2 * var(--s3)); height: var(--strip-h);
+  margin-inline: auto; padding-inline: var(--s3) var(--s2);
+  border-radius: var(--r-lg);
+}
+.strip-home { display: inline-flex; align-items: center; gap: var(--s2); text-decoration: none; }
+.strip-home img { display: block; }
+.strip-home b { font: 760 1.18rem/1 var(--font-head); letter-spacing: -.012em; }
+
+/* Header links use full --text: any softer grey drops under 4.5:1 when something bright scrolls beneath the glass, as
+   tests/layout.test.mjs measures from captures. The current page is marked with a tinted fill. */
+.strip-places { display: flex; gap: var(--s1); margin: 0; padding: 0; list-style: none; }
+.strip-places a {
+  display: block; padding: var(--s2) var(--s3); border-radius: var(--r-sm);
+  color: var(--text); font-size: .9rem; font-weight: 560; text-decoration: none; white-space: nowrap;
+  transition: background-color .2s;
+}
+.strip-places a:hover { background: color-mix(in oklab, var(--text) 9%, transparent); }
+.strip-places a[aria-current] { background: color-mix(in oklab, var(--amber) 18%, transparent); }
+
+.strip-tools { display: flex; align-items: center; gap: var(--s2); margin-inline-start: auto; }
+.language-now { max-width: 11ch; overflow: hidden; text-overflow: ellipsis; }
+.strip-docs { display: none; padding-inline: var(--s3); color: var(--text-soft); }
+.strip-docs:is(:hover, [aria-current]) { color: var(--text); }
+
+/* The look switch: a pill split into three equal cells with an amber marker behind the selected one. The marker is
+   driven by html[data-look], which the head script sets before the first paint, so it never jumps on load. */
+.look {
+  --at: 0;
+  position: relative; display: grid; grid: 1fr / auto-flow 1fr;
+  height: 36px; padding: 3px; border-radius: 999px;
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+[data-look='dark'] .look { --at: 1; }
+[data-look='light'] .look { --at: 2; }
+.look::before {
+  content: ''; position: absolute; inset: 3px auto 3px 3px; width: calc((100% - 6px) / 3);
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--amber) 24%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-spec), inset 0 0 0 1px color-mix(in oklab, var(--amber) 40%, transparent);
+  translate: calc(var(--at) * 100%) 0;
+}
+[data-movement='full'] .look::before { transition: translate .45s var(--settle); }
+.look label {
+  position: relative; display: grid; place-items: center; padding-inline: var(--s2);
+  border-radius: 999px; color: var(--text-soft); cursor: pointer;
+  transition: color .2s;
+}
+.look label:is(:hover, :has(:checked)) { color: var(--text); }
+.look label:has(:focus-visible) { outline: 2.5px solid var(--amber); outline-offset: 1px; }
+/* the radio stays in place, invisible, on top of its icon: it keeps focus handling and the accessible name */
+.look input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+
+/* Language popover: a glass panel hanging below the right end of the bar, with as many columns as fit. */
+.languages {
+  position: fixed; inset: calc(var(--strip-gap) + var(--strip-h) + var(--s2)) max(var(--s3), (100% - var(--max)) / 2) auto auto;
+  width: min(34rem, 100% - 2 * var(--s3)); max-height: calc(100dvh - var(--strip-gap) - var(--strip-h) - var(--s8));
+  margin: 0; padding: var(--s3); border: 0; overflow: auto;
+  border-radius: var(--r-lg); color: var(--text);
+}
+.languages > p { margin: var(--s1) var(--s2) var(--s3); color: var(--text-soft); font-size: .8rem; }
+.languages ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.languages a {
+  display: block; padding: var(--s2) var(--s3); border-radius: var(--r-sm);
+  color: var(--text-soft); font-size: .92rem; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.languages a:hover { color: var(--text); background: color-mix(in oklab, var(--text) 9%, transparent); }
+.languages a[aria-current] { color: var(--text); font-weight: 650; background: color-mix(in oklab, var(--amber) 20%, transparent); }
+[data-movement='full'] .languages:popover-open { animation: drop-open .35s var(--glide); transform-origin: 100% 0; }
+@keyframes drop-open { from { opacity: 0; translate: 0 calc(-1 * var(--s2)); scale: .98; } }
+
+/* Fallback banner: below the bar on site pages, above the article on docs pages. */
+.english-note {
+  width: fit-content; max-width: min(46rem, 100% - 2 * var(--s3)); margin: var(--s2) auto 0; padding: var(--s2) var(--s4);
+  border-radius: var(--r-md); color: var(--text-soft); font-size: .875rem; text-align: center;
+  background: var(--glass-sheen), var(--glass-dense);
+  box-shadow: var(--edge-light), inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+}
+
+/* Breadcrumb trail. The separators are drawn with CSS borders rather than typed characters, so screen readers skip
+   them. */
+.trail ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: 0 0 var(--s4); padding: 0; list-style: none; font-size: .85rem; color: var(--text-faint); }
+.trail li { display: inline-flex; align-items: center; gap: var(--s3); min-width: 0; overflow-wrap: anywhere; }
+.trail li + li::before { content: ''; flex: none; width: 5px; height: 5px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; rotate: 45deg; opacity: .7; }
+.trail a { color: var(--text-soft); text-decoration: none; }
+.trail a:hover { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+.trail [aria-current] { color: var(--text); font-weight: 600; }
+
+/* Footer: one sheen card (.card). The app and the fine print run down the left; the right column holds the page links
+   and, set apart below them, a quiet pill button back to the top of the content. */
+.foot { margin-top: clamp(var(--s16), 10vw, 9rem); padding-bottom: clamp(var(--s6), 4vw, var(--s10)); }
+.foot-slab {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'app side' 'small side';
+  gap: var(--s6) var(--s12); padding: clamp(var(--s6), 4vw, var(--s10)); border-radius: var(--r-xl);
+}
+.foot-app { grid-area: app; display: flex; align-items: center; gap: var(--s4); }
+.foot-name { font: 760 1.25rem/1.1 var(--font-head); }
+.foot-tagline { margin-top: var(--s1); color: var(--text-soft); }
+.foot-side { grid-area: side; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s5); }
+.foot-places { display: grid; gap: var(--s2); }
+.foot-up { color: var(--text-soft); }
+.foot-up:hover { color: var(--text); }
+.foot-places a, .foot-small a { color: var(--link); font-weight: 560; text-decoration: none; }
+.foot-places a { white-space: nowrap; }
+.foot-places a:hover, .foot-small a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.foot-small { grid-area: small; display: grid; gap: var(--s1); max-width: 60ch; color: var(--text-faint); font-size: .875rem; }
+
+/* Reduced transparency or increased contrast: the bar and the banner become opaque. */
+@media (prefers-reduced-transparency: reduce) {
+  .strip { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--opaque); }
+  .english-note { background: var(--opaque); }
+}
+@media (prefers-contrast: more) {
+  :root { --text-soft: var(--text); --text-faint: color-mix(in oklab, var(--text) 85%, var(--bg)); }
+  .strip { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--opaque); box-shadow: inset 0 0 0 1.5px var(--text-soft); }
+  .english-note { background: var(--opaque); box-shadow: inset 0 0 0 1.5px var(--text-soft); }
+  .look { box-shadow: inset 0 0 0 1.5px var(--text-soft); }
+}
+@media (forced-colors: active) {
+  .english-note { border: 1px solid CanvasText; background: Canvas; }
+  .look::before { background: Highlight; }
+}
+
+@media (max-width: 1000px) {
+  .strip-places { display: none; }
+  .strip-docs { display: inline-flex; }
+}
+@media (max-width: 760px) {
+  .foot-slab { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'app' 'side' 'small'; }
+}
+@media (max-width: 680px) {
+  :root { --strip-gap: 8px; --strip-h: 50px; }
+  .strip { gap: var(--s2); padding-inline: var(--s2) 6px; }
+  .strip-home b, .language-now, .strip-get span { display: none; }
+  .look label { padding-inline: 6px; }
+  .language, .strip-docs, .strip-get { padding-inline: 10px; }
+}

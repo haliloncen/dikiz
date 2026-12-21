@@ -1,0 +1,255 @@
+# CI for every pull request to main and every push to main (docs/ci.md): the type catalog, the Swift package and its
+# tests, the app (Release, signed ad hoc), dry runs of every release script, the website (site/), and the workflows and
+# scripts themselves. No secrets: pull requests from forks run it as is.
+# Adapted from Zembil (.github/workflows/ci.yml).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nothing by default; each job asks for what it reads.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  # A newer push to the same pull request replaces the run; runs on main always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  swift:
+    name: Swift package and app
+    # GitHub's hosted Xcode 27 image, fixed here on purpose (docs/ci.md, "Runner"): this job runs pull-request code, so
+    # it must never land on a self-hosted machine. A larger hosted image (xcode-27-xlarge) is a reviewed change of this
+    # line. XCODE_DEVELOPER_DIR picks the Xcode on the image.
+    runs-on: xcode-27
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      DEVELOPER_DIR: ${{ vars.XCODE_DEVELOPER_DIR || '/Applications/Xcode_27.0.app/Contents/Developer' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: |
+          # An image that dropped this Xcode fails here with the variable to set, not with xcode-select's own message.
+          if [ ! -d "$DEVELOPER_DIR" ]; then
+            echo "::error title=Toolchain::$DEVELOPER_DIR is not on this image; set the repository variable XCODE_DEVELOPER_DIR to an Xcode 26 or later that is (docs/ci.md, Runner)."
+            exit 1
+          fi
+          xcodebuild -version
+          swift --version
+          sdk=$(xcrun --sdk macosx --show-sdk-version)
+          echo "macOS SDK $sdk"
+          if [ "${sdk%%.*}" -lt 26 ]; then
+            echo "::error title=Toolchain::Dikiz needs the macOS 26 SDK or later (Xcode 26+); this runner has $sdk. Set the repository variable XCODE_DEVELOPER_DIR (docs/ci.md, Runner)."
+            exit 1
+          fi
+
+      # scripts/gen-project.sh makes Dikiz.xcodeproj from project.yml with XcodeGen, which the hosted image does not
+      # carry. The release archive, checksum-pinned (the version the owner builds with).
+      - name: XcodeGen 2.49.1
+        env:
+          XCODEGEN_VERSION: 2.49.1
+          XCODEGEN_SHA256: 85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b
+        run: |
+          archive="$RUNNER_TEMP/xcodegen.zip"
+          curl -fsSL -o "$archive" "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          echo "${XCODEGEN_SHA256}  $archive" | shasum -a 256 -c -
+          unzip -q -o "$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" --version
+
+      # What the tests meet on this machine, printed for the record (docs/ci.md, "The hosted runner"): Zembil's first
+      # hosted run failed on exactly these facts (legacy scrollers, Reduce Motion and Reduce Transparency on, a small main
+      # display without a notch). Dikiz's chrome follows Reduce Transparency and Increase Contrast. Never fails the job.
+      - name: Runner facts (system, displays, scrollers, accessibility, Quick Look)
+        continue-on-error: true
+        run: |
+          sw_vers
+          echo "CPUs $(sysctl -n hw.ncpu), memory $(( $(sysctl -n hw.memsize) / 1073741824 )) GB, launchd session $(launchctl managername)"
+          cat > "$RUNNER_TEMP/facts.swift" <<'SWIFT'
+          import AppKit
+          _ = NSApplication.shared
+          for (i, s) in NSScreen.screens.enumerated() {
+              print("screen \(i): \(s.localizedName) frame \(s.frame) visible \(s.visibleFrame) scale \(s.backingScaleFactor) notch \(s.safeAreaInsets.top)")
+          }
+          print("scrollers: \(NSScroller.preferredScrollerStyle == .legacy ? "legacy" : "overlay")")
+          let w = NSWorkspace.shared
+          print("reduceMotion \(w.accessibilityDisplayShouldReduceMotion) reduceTransparency \(w.accessibilityDisplayShouldReduceTransparency) increaseContrast \(w.accessibilityDisplayShouldIncreaseContrast)")
+          print("appearance \(NSApp.effectiveAppearance.name.rawValue)")
+          SWIFT
+          swift "$RUNNER_TEMP/facts.swift"
+          echo "Quick Look extensions known to pluginkit: $(pluginkit -mA -p com.apple.quicklook.preview 2>/dev/null | wc -l | tr -d ' ') preview, $(pluginkit -mA -p com.apple.quicklook.thumbnail 2>/dev/null | wc -l | tr -d ' ') thumbnail"
+
+      # Only what SwiftPM downloads (the sources of the pinned packages), keyed on Package.resolved. Build products are
+      # not cached: a fresh checkout makes every source newer than any cached object.
+      - name: Cache SwiftPM dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            Packages/DikizKit/.build/artifacts
+            Packages/DikizKit/.build/checkouts
+            Packages/DikizKit/.build/repositories
+            Packages/DikizKit/.build/workspace-state.json
+            ~/Library/Caches/org.swift.swiftpm
+          key: spm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Packages/DikizKit/Package.resolved') }}
+
+      - name: Type catalog is up to date (gen-catalog --check)
+        run: scripts/gen-catalog --check
+
+      # Generated/ is git-ignored: the tests read the appexes' Info.plists gen-catalog writes there (PredictorTests:
+      # without them three tests fail on a fresh checkout). After --check, so the committed tables are verified before
+      # anything is written; the same run the App step makes later (scripts/gen-project.sh).
+      - name: Generated Info.plists (gen-catalog)
+        run: scripts/gen-catalog
+
+      # Every user-visible literal is in the string tables (docs/i18n.md), as Zembil's "Language scan" asks.
+      - name: Every user-visible string is in the tables (l10n-scan --check)
+        run: python3 -I scripts/l10n-scan.py --check
+
+      - name: Build (debug, with the tests)
+        working-directory: Packages/DikizKit
+        # --force-resolved-versions: exactly Package.resolved; a manifest that no longer matches it fails here.
+        run: swift build --build-tests --force-resolved-versions
+
+      - name: Tests
+        working-directory: Packages/DikizKit
+        # Everything but a skip list, so that a test target added later runs here without anyone listing it. The list
+        # is empty. The corpus, dump and performance suites that read files of the owner's (DIKIZ_DIAGRAM_CORPUS,
+        # DIKIZ_P3D_CORPUS, DIKIZ_DUMP, DIKIZ_PERF, DIKIZ_SHOTS) skip themselves unless their variable is set, and none
+        # is set here. The other tests do not read the machine (no pluginkit, a fixed type tree, a fixed accent, Increase
+        # Contrast and Reduce Transparency off, window tests one at a time), except the this-Mac tests, whose names end
+        # in ThisMac: they read this Mac's pluginkit and type database by design (docs/ci.md, "Which Swift tests run").
+        # A test that fails here is reported and fixed, or added to SWIFT_TEST_SKIP (a regular expression for
+        # `swift test --skip`) in a reviewed pull request with its reason next to it; never loosened.
+        env:
+          SWIFT_TEST_SKIP: ''
+        run: |
+          skip=()
+          if [ -n "$SWIFT_TEST_SKIP" ]; then skip=(--skip "$SWIFT_TEST_SKIP"); fi
+          swift test --skip-build ${skip[@]+"${skip[@]}"}
+
+      # The committed English strings and third-party notices match their sources (L10n.swift, the packages' licences).
+      - name: Strings and notices are up to date (dikiz-host-tool --check)
+        working-directory: Packages/DikizKit
+        run: |
+          swift run --skip-build dikiz-host-tool strings --check
+          swift run --skip-build dikiz-host-tool notices --check
+
+      - name: Release scripts compile (Python, Swift)
+        run: |
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/pycache" python3 -m py_compile scripts/release/appcast.py
+          for script in scripts/release/*.swift packaging/dmg/background.swift; do
+            echo "swiftc -typecheck $script"
+            xcrun swiftc -typecheck "$script"
+          done
+
+      - name: App (Release, signed ad hoc, inside out)
+        run: |
+          version=$(sed -n 's/^MARKETING_VERSION *= *//p' Config/Base.xcconfig | head -1)
+          build=$(scripts/release/build-number.sh)
+          scripts/release/build-app.sh --version "$version" --build "$build" --out "$RUNNER_TEMP/app.noindex" \
+            --derived "$RUNNER_TEMP/app.noindex/DerivedData"
+          scripts/release/sign-app.sh "$RUNNER_TEMP/app.noindex/Dikiz.app" -
+          echo "version=$version" >> "$GITHUB_ENV"
+
+      # The whole release path without Apple and without a secret: release.sh on the app above (signed again, ad hoc),
+      # the DMG, the update signed with a throwaway EdDSA key, the appcast, the cask, then verify-release.sh; and the
+      # dry run of every other script.
+      - name: Release scripts (dry runs, no secrets)
+        run: |
+          id=$(scripts/release/bundle-id.sh)
+          keys="$RUNNER_TEMP/keys"
+          mkdir -p "$keys"
+          public=$(swift scripts/release/test-ed-key.swift "$keys/test-ed25519.key")
+          BUNDLE_ID="$id" scripts/release/release.sh "$version" --dry-run --app "$RUNNER_TEMP/app.noindex/Dikiz.app" \
+            --ed-key-file "$keys/test-ed25519.key" --ed-public-key "$public" --out "$RUNNER_TEMP/dist"
+          scripts/release/verify-release.sh "$RUNNER_TEMP/dist" --version "$version" --bundle-id "$id" --dry-run \
+            --ed-public-key "$public"
+          rm -rf "$keys"
+          scripts/release/notarize.sh "$RUNNER_TEMP/dist/Dikiz-$version.dmg" --staple "$RUNNER_TEMP/dist/Dikiz-$version.dmg" --dry-run
+          scripts/release/keychain.sh setup --dry-run
+          scripts/release/keychain.sh cleanup --dry-run
+          scripts/release/release-notes.sh "$version" --placeholder --dry-run
+          scripts/release/fetch-appcast.sh --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/appcast.xml" --dry-run
+          scripts/release/sparkle-tools.sh --dry-run
+          code=0
+          scripts/release/publish-cut.sh --dry-run || code=$?
+          if [ "$code" != 2 ]; then
+            echo "::error title=publish-cut::publish-cut.sh without --i-am-the-owner must refuse (exit 2), it exited $code"
+            exit 1
+          fi
+
+  site:
+    name: Website
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Translations (check:i18n)
+        run: npm run check:i18n
+      - name: Build (astro build, then the size report of scripts/size.mjs)
+        run: npm run build
+      - name: Tests
+        # npm test runs every tests/*.test.mjs: the static checks of the built pages and the source checks run here; the
+        # layout tests drive a headless Chromium (tests/chrome.mjs) and skip themselves when there is none, as on this
+        # runner (run them on a Mac after a build: CHROME=<path> node --test tests/layout.test.mjs).
+        run: npm test
+
+  lint:
+    name: Workflows and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history: the open-repository scan reads the addresses it was written with.
+          fetch-depth: 0
+      # The public tree holds no private address of its history (nor its company domain), no machine path, no
+      # secret-shaped token or key file outside the tests, no agent file and no file of the drop list
+      # (docs/publication.md). The public history starts with the owner's "Dikiz 1.0.0" commit, so its author is the
+      # public address. Warnings (the made-up secrets of the tests' fixtures) are printed to be read; they do not fail.
+      - name: Open-repository scan (prepub-scan.sh --release)
+        run: |
+          root=$(git rev-list --max-parents=0 HEAD | tail -n 1)
+          public=$(git log -1 --format=%ae "$root")
+          scripts/prepub-scan.sh --release --public-email "$public"
+      - name: Install actionlint (pinned version and checksum)
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl -fsSL -o "$archive" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+      - name: actionlint (shellcheck checks every run block)
+        run: '"$RUNNER_TEMP/actionlint" -color'
+      - name: shellcheck the release scripts
+        run: shellcheck scripts/release/*.sh scripts/prepub-scan.sh
+      - name: Python of the release scripts compiles
+        run: PYTHONPYCACHEPREFIX="$RUNNER_TEMP/pycache" python3 -m py_compile scripts/release/appcast.py

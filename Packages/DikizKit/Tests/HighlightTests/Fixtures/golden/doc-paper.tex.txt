@@ -1,0 +1,24 @@
+language: latex
+chips: LaTeX | 16 lines | article
+## Outline
+“A Synthetic Paper”
+Introduction  ·7
+  Background  ·10
+Conclusion  ·14
+---
+storage.type«\documentclass» entity.other.attribute-name«[11pt]» punctuation«{» string«article» punctuation«}»
+storage.type«\usepackage» entity.other.attribute-name«[utf8]» punctuation«{» string«inputenc» punctuation«}»
+keyword«\title» punctuation«{» punctuation«}»
+keyword«\author» punctuation«{» punctuation«}»
+keyword.control«\begin» punctuation«{» entity.name.type«document» punctuation«}»
+keyword«\maketitle»
+storage.type«\section» punctuation«{» markup.heading«Introduction» punctuation«}»
+comment.line«% a comment»
+punctuation«$» string.other«E = mc^2» punctuation«$» keyword«\cite» punctuation«{» constant.other«ada2026» punctuation«}»
+storage.type«\subsection» punctuation«{» markup.heading«Background» punctuation«}»
+keyword.control«\begin» punctuation«{» entity.name.type«itemize» punctuation«}»
+keyword«\item»
+keyword.control«\end» punctuation«{» entity.name.type«itemize» punctuation«}»
+storage.type«\section» punctuation«{» markup.heading«Conclusion» punctuation«}»
+storage.type«\bibliography» punctuation«{» string«refs» punctuation«}»
+keyword.control«\end» punctuation«{» entity.name.type«document» punctuation«}»

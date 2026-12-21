@@ -1,0 +1,21 @@
+format: 1
+division: 480
+tracks: 3
+notes: 8
+duration: 2.250
+bpm: 120.0
+time: 3/4
+key: D minor
+track 0: Dikiz Song notes=0
+track 1: Piano notes=5
+track 2: Bass notes=3
+program ch1=0
+program ch2=33
+note 0.000-0.250 key=60 vel=100 ch=0
+note 0.000-1.000 key=36 vel=90 ch=1
+note 0.250-0.500 key=62 vel=100 ch=0
+note 0.500-0.750 key=64 vel=100 ch=0
+note 0.750-1.000 key=65 vel=100 ch=0
+note 1.000-1.500 key=67 vel=100 ch=0
+note 1.000-1.250 key=38 vel=120 ch=9
+note 1.250-2.250 key=43 vel=80 ch=1

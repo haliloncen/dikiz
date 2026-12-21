@@ -1,0 +1,14 @@
+Spring brochure
+InDesign document
+Size: 11 KB
+Pages: 2
+Page size: 210 × 297 mm
+Application: Adobe InDesign 20.0 (Macintosh)
+Created: 2026-03-01 09:30
+Modified: 2026-03-02 17:45
+Fonts: 2
+[Fonts]
+MinionPro-Regular — Regular
+MyriadPro-Bold — Bold
+[image 60x80]
+[pages 2: 60x80, 60x80]

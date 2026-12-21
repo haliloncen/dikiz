@@ -1,0 +1,8 @@
+kind=sevenZip format=7-Zip depth=0
+files=3 total=479 packed=-
+- page10.png [file] size=158 mode=644 date=2023-11-14 22:13
+    image 60x90
+- page2.png [file] size=160 mode=644 date=2023-11-14 22:13
+    image 60x90
+- page1.png [file] size=161 mode=644 date=2023-11-14 22:13
+    image 60x90

@@ -1,0 +1,11 @@
+language: ini
+chips: INI | 8 lines
+---
+comment.line«; Synthetic settings»
+punctuation«[» entity.name.type«general» punctuation«]»
+support.type.property-name«theme»
+support.type.property-name«font_size» constant.numeric«13»
+
+punctuation«[» entity.name.type«window» punctuation«]»
+support.type.property-name«width» constant.numeric«1280»
+support.type.property-name«maximized» constant.language«true»

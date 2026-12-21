@@ -1,0 +1,32 @@
+/* FolderKit: sv. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@-fil";
+"Folder" = "Mapp";
+"Document" = "Dokument";
+"Symbolic link" = "Symbolisk länk";
+"Special file" = "Specialfil";
+"Not a folder" = "Inte en mapp";
+"Not downloaded from iCloud" = "Inte hämtad från iCloud";
+"This folder cannot be read" = "Mappen kan inte läsas";
+"Name" = "Namn";
+"Size" = "Storlek";
+"Kind" = "Sort";
+"Date Modified" = "Ändringsdatum";
+"%d items##one" = "%d objekt";
+"%d items##other" = "%d objekt";
+"at least %d items##one" = "minst %d objekt";
+"at least %d items##other" = "minst %d objekt";
+"%d folders##one" = "%d mapp";
+"%d folders##other" = "%d mappar";
+"%d files##one" = "%d fil";
+"%d files##other" = "%d filer";
+"at least %@" = "minst %@";
+"Folder sizes are not counted here" = "Mappstorlekar räknas inte här";
+"calculating…" = "beräknar…";
+"Showing %d of %d items" = "Visar %d av %d objekt";
+"Showing the first %d items" = "Visar de första %d objekten";
+"Show hidden files (%d)" = "Visa dolda filer (%d)";
+"Empty folder" = "Tom mapp";
+"Only hidden files" = "Bara dolda filer";
+"%@ in %d files##one" = "%@ i %d fil";
+"%@ in %d files##other" = "%@ i %d filer";

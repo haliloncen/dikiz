@@ -1,0 +1,4 @@
+/* RenderKit: pl. A missing key shows in English. */
+
+"Previewed by %@" = "Podgląd wygenerowany przez %@";
+"%@ file" = "Plik %@";

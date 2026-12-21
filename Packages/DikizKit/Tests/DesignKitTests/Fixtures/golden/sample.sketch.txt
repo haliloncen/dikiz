@@ -1,0 +1,13 @@
+sample
+Sketch document
+Size: 2 KB
+Application: Sketch 2025.1
+Pages: 2
+Artboards: 3
+[Pages]
+Home
+  Desktop
+  Mobile
+Icons
+  Icon 16
+[image 120x80 Embedded preview · 120 × 80 px]

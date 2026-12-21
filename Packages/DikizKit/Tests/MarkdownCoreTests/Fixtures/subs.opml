@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>Abonelikler</title></head>
+  <body>
+    <outline text="Teknoloji">
+      <outline text="Örnek Blog" type="rss" xmlUrl="https://example.com/feed.xml" htmlUrl="https://example.com/"/>
+      <outline text="Başka Blog" type="rss" xmlUrl="https://example.net/rss"/>
+    </outline>
+    <outline text="Tekil" type="rss" xmlUrl="https://example.org/atom.xml"/>
+  </body>
+</opml>

@@ -1,0 +1,16 @@
+kind=zip format=WAR (ZIP) depth=0
+files=4 total=205 packed=172
+summary Web application
+  Display name: Dikiz Web App
+  Title: Dikiz Web
+  Version: 4.5
+  Created by: test
+  Classes: 1
+- META-INF/MANIFEST.MF [file] size=105 packed=83 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 105B «Manifest-Version: 1.0⏎Implementa»
+- WEB-INF/web.xml [file] size=82 packed=67 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 82B «<?xml version="1.0"?><web-app><d»
+- WEB-INF/classes/App.class [file] size=8 packed=10 method=deflate mode=644 date=2023-11-14 22:13
+    binary 8B 00000000  ca fe ba be 00 00 00 41                        
+- index.html [file] size=10 packed=12 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 10B «<p>hi</p>⏎»

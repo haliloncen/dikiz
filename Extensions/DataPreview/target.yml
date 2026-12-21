@@ -1,0 +1,28 @@
+# Add package products/frameworks here only.
+targets:
+  DataPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: DataPreview
+        PRODUCT_MODULE_NAME: DataPreviewAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.data.preview
+        INFOPLIST_FILE: Generated/Info/DataPreview.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/DataPreview/DataPreview.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: DataKit
+      - package: DikizKit
+        product: TextCore

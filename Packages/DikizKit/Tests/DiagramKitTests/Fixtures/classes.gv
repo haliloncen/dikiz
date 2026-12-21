@@ -1,0 +1,9 @@
+digraph classes {
+  node [shape=record, fontname="Helvetica", fontsize=12];
+  edge [arrowhead=onormal];
+  Animal [label="{Animal|+ name : String\l+ age : Int\l+ habitat : Optional\<Habitat\>\l# tags : Set\<String\>\l|+ eat()\l}"];
+  Duck [label="{Duck|+ beakColour : String\l|+ swim()\l+ quack()\l}"];
+  Fish [label="{Fish||- sizeInFeet : Int\l- canEat()\r}"];
+  row [label="id|a much longer column title|ok|{x|y \| z}"];
+  Duck -> Animal; Fish -> Animal; Duck -> row [style=dashed, arrowhead=vee];
+}

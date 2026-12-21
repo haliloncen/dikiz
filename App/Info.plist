@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Host app template. UTImportedTypeDeclarations and CFBundleLocalizations (the twenty languages of
+     AppLanguages, Core/Localization.swift) are injected by scripts/gen-catalog into Generated/Info/Dikiz.plist.
+     No exported types (docs/architecture.md). CFBundleDocumentTypes only put Dikiz
+     in Finder's "Open With" menu and accept drops on the Dock icon: every entry is Viewer with
+     LSHandlerRank Alternate, so Dikiz never outranks another app that opens the type; for types no other
+     app opens (our imported works.halil.dikiz.* types) a double-click may still open Dikiz, which
+     shows the file in Try a File.
+     Includes the types Quick Look keeps for Apple (plain text, CSV, SVG, ODT, STL/OBJ/PLY).
+     DocumentTypesTests checks the roles and ranks. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Text, code and data</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.plain-text</string>
+				<string>public.json</string>
+				<string>public.yaml</string>
+				<string>public.xml</string>
+				<string>com.apple.property-list</string>
+				<string>public.comma-separated-values-text</string>
+				<string>public.tab-separated-values-text</string>
+				<string>net.daringfireball.markdown</string>
+				<string>org.jupyter.ipynb</string>
+				<string>works.halil.dikiz.mermaid</string>
+				<string>works.halil.dikiz.nfo</string>
+				<string>works.halil.dikiz.har</string>
+				<string>works.halil.dikiz.tfstate</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>SVG image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.svg-image</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>OpenDocument text</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.oasis-open.opendocument.text</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>3D model</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.standard-tesselated-geometry-format</string>
+				<string>public.geometry-definition-format</string>
+				<string>public.polygon-file-format</string>
+				<string>works.halil.dikiz.3mf</string>
+				<string>com.bambulab.3mf</string>
+				<string>works.halil.dikiz.gcode</string>
+				<string>works.halil.dikiz.bgcode</string>
+				<string>works.halil.dikiz.step</string>
+				<string>org.iso.step</string>
+				<string>works.halil.dikiz.scad</string>
+				<string>org.khronos.gltf</string>
+				<string>org.khronos.glb</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Diagram</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>works.halil.dikiz.drawio</string>
+				<string>works.halil.dikiz.excalidraw</string>
+				<string>works.halil.dikiz.gv</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Archive</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.archive</string>
+				<string>works.halil.dikiz.cbz</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Database</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>works.halil.dikiz.sqlite</string>
+				<string>works.halil.dikiz.db</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>E-book</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.idpf.epub-container</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>$(DIKIZ_DISPLAY_NAME)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright 2026 Halil Öncen. Apache License 2.0.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<!-- In-app updates with Sparkle 2 (docs/updates.md), the defaults Zembil 1.0.0 ships: a check once a day, the
+	     update downloaded in the background and installed when Dikiz quits; the user's own choice lives in Sparkle's
+	     user defaults. The feed is the appcast of the Latest GitHub release, served by the site. The EdDSA private key
+	     is in the owner's login keychain, account works.halil.dikiz; UpdatesConfigurationTests holds
+	     these values to Updates/Updater.swift. -->
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://dikiz.halil.works/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>Awti9INe1Gvije4u5DICl7hPMh7ldSKQMHo2SMJFYqg=</string>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+</dict>
+</plist>

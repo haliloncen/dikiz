@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace version = "1.0">
+   <FileRef location = "group:Demo.xcodeproj"></FileRef>
+   <Group location = "container:" name = "Libraries">
+      <FileRef location = "group:Libraries/Core.xcodeproj"></FileRef>
+   </Group>
+   <FileRef location = "group:Pods/Pods.xcodeproj"></FileRef>
+</Workspace>

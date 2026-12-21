@@ -1,0 +1,11 @@
+language: gotmpl+yaml
+chips: Go template (yaml) | 8 lines
+---
+comment.block«{{/* Chart name. */}}»
+punctuation.section.embedded«{{-» keyword«define» string«"app.name"» punctuation.section.embedded«-}}»
+punctuation.section.embedded«{{-» keyword«default» variable.other.property«.Chart.Name» variable.other.property«.Values.nameOverride» support.function«trunc» constant.numeric«63» support.function«trimSuffix» string«"-"» punctuation.section.embedded«-}}»
+punctuation.section.embedded«{{-» keyword«end» punctuation.section.embedded«-}}»
+support.type.property-name«apiVersion» punctuation«:»
+support.type.property-name«kind» punctuation«:»
+support.type.property-name«metadata» punctuation«:»
+support.type.property-name«name» punctuation«:» punctuation.section.embedded«{{» keyword«include» string«"app.name"» punctuation.section.embedded«}}»

@@ -1,0 +1,18 @@
+language: bibtex
+chips: BibTeX | 12 lines | 2 entries
+## Bibliography
+[ada2026] On Synthetic Data (2026) — Lovelace, Ada
+[turing1950] Machines (1950) — Turing
+---
+comment.line«% Synthetic entries»
+storage.type«@article» punctuation«{» entity.name.label«ada2026» punctuation«,»
+support.type.property-name«title» keyword.operator«=» string«{On {Synthetic} Data}»
+support.type.property-name«author» keyword.operator«=» string«{Lovelace, Ada}»
+support.type.property-name«year» keyword.operator«=» string«{2026}»
+
+
+storage.type«@book» punctuation«{» entity.name.label«turing1950» punctuation«,»
+support.type.property-name«title» keyword.operator«=» string«"Machines"»
+support.type.property-name«author» keyword.operator«=» string«"Turing, Alan"»
+support.type.property-name«year» keyword.operator«=» constant.numeric«1950»
+

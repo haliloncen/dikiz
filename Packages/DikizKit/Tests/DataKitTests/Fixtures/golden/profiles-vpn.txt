@@ -1,0 +1,156 @@
+## wifi.mobileconfig
+signed=false signers= status=-
+name=Synthetic Office Wi-Fi org=Example Org id=works.halil.example.profile scope=System removal_disallowed=false removal_password=true encrypted=false
+payload com.apple.wifi.managed (Wi-Fi) Office Wi-Fi works.halil.example.wifi SSID ExampleNet · WPA2
+payload com.apple.vpn.managed (VPN) Office VPN works.halil.example.vpn IKEv2 · vpn.example.org
+payload com.apple.security.root (Root certificate) Example Root works.halil.example.root Dikiz Test Signer
+payload com.apple.security.pkcs12 (Certificate (PKCS#12)) Client identity works.halil.example.p12 client.p12 · •••••• 68 bytes
+payload com.apple.profileRemovalPassword (Removal password)  works.halil.example.removal 
+Configuration profile [Dictionary] 10 items
+  PayloadContent [Array] 5 items
+    0 [Dictionary] 9 items
+      AutoJoin [Boolean] YES
+      EncryptionType [String] WPA2
+      Password [String] •••••• (18)
+      PayloadDisplayName [String] Office Wi-Fi
+      PayloadIdentifier [String] works.halil.example.wifi
+      PayloadType [String] com.apple.wifi.managed
+      PayloadUUID [String] aaaaaaaa-0000-0000-0000-000000000001
+      PayloadVersion [Number] 1
+      SSID_STR [String] ExampleNet
+    1 [Dictionary] 7 items
+      IKEv2 [Dictionary] 4 items
+        AuthenticationMethod [String] SharedSecret
+        LocalIdentifier [String] client
+        RemoteAddress [String] vpn.example.org
+        SharedSecret [String] •••••• (18)
+      PayloadDisplayName [String] Office VPN
+      PayloadIdentifier [String] works.halil.example.vpn
+      PayloadType [String] com.apple.vpn.managed
+      PayloadUUID [String] aaaaaaaa-0000-0000-0000-000000000002
+      PayloadVersion [Number] 1
+      VPNType [String] IKEv2
+    2 [Dictionary] 7 items
+      PayloadCertificateFileName [String] root.cer
+      PayloadContent [Data] certificate · Dikiz Test Signer · 804 bytes
+      PayloadDisplayName [String] Example Root
+      PayloadIdentifier [String] works.halil.example.root
+      PayloadType [String] com.apple.security.root
+      PayloadUUID [String] aaaaaaaa-0000-0000-0000-000000000003
+      PayloadVersion [Number] 1
+    3 [Dictionary] 8 items
+      Password [String] •••••• (17)
+      PayloadCertificateFileName [String] client.p12
+      PayloadContent [Data] •••••• (68 bytes)
+      PayloadDisplayName [String] Client identity
+      PayloadIdentifier [String] works.halil.example.p12
+      PayloadType [String] com.apple.security.pkcs12
+      PayloadUUID [String] aaaaaaaa-0000-0000-0000-000000000004
+      PayloadVersion [Number] 1
+    4 [Dictionary] 5 items
+      PayloadIdentifier [String] works.halil.example.removal
+      PayloadType [String] com.apple.profileRemovalPassword
+      PayloadUUID [String] aaaaaaaa-0000-0000-0000-000000000005
+      PayloadVersion [Number] 1
+      RemovalPassword [String] •••••• (12)
+  PayloadDescription [String] Fixture for DataKit tests
+  PayloadDisplayName [String] Synthetic Office Wi-Fi
+  PayloadIdentifier [String] works.halil.example.profile
+  PayloadOrganization [String] Example Org
+  PayloadRemovalDisallowed [Boolean] NO
+  PayloadScope [String] System
+  PayloadType [String] Configuration
+  PayloadUUID [String] 11111111-2222-3333-4444-555555555555
+  PayloadVersion [Number] 1
+## signed.mobileconfig
+signed=true signers=Dikiz Test Signer status=signature valid (certificate trust not checked)
+name=Signed Synthetic Profile org=Example Org id=works.halil.example.profile scope=System removal_disallowed=false removal_password=false encrypted=false
+payload com.apple.wifi.managed (Wi-Fi) Office Wi-Fi works.halil.example.wifi SSID ExampleNet · WPA2
+payload com.apple.vpn.managed (VPN) Office VPN works.halil.example.vpn IKEv2 · vpn.example.org
+Configuration profile [Dictionary] 10 items
+  PayloadContent [Array] 2 items
+    0 [Dictionary] 9 items
+      AutoJoin [Boolean] YES
+      EncryptionType [String] WPA2
+      Password [String] •••••• (18)
+      PayloadDisplayName [String] Office Wi-Fi
+      PayloadIdentifier [String] works.halil.example.wifi
+      PayloadType [String] com.apple.wifi.managed
+      PayloadUUID [String] aaaaaaaa-0000-0000-0000-000000000001
+      PayloadVersion [Number] 1
+      SSID_STR [String] ExampleNet
+    1 [Dictionary] 7 items
+      IKEv2 [Dictionary] 4 items
+        AuthenticationMethod [String] SharedSecret
+        LocalIdentifier [String] client
+        RemoteAddress [String] vpn.example.org
+        SharedSecret [String] •••••• (18)
+      PayloadDisplayName [String] Office VPN
+      PayloadIdentifier [String] works.halil.example.vpn
+      PayloadType [String] com.apple.vpn.managed
+      PayloadUUID [String] aaaaaaaa-0000-0000-0000-000000000002
+      PayloadVersion [Number] 1
+      VPNType [String] IKEv2
+  PayloadDescription [String] Fixture for DataKit tests
+  PayloadDisplayName [String] Signed Synthetic Profile
+  PayloadIdentifier [String] works.halil.example.profile
+  PayloadOrganization [String] Example Org
+  PayloadRemovalDisallowed [Boolean] NO
+  PayloadScope [String] System
+  PayloadType [String] Configuration
+  PayloadUUID [String] 11111111-2222-3333-4444-555555555555
+  PayloadVersion [Number] 1
+## client.ovpn
+kind=OpenVPN
+Remote=vpn.example.org 1194, vpn2.example.org 443 tcp
+proto=udp
+dev=tun
+cipher=AES-256-GCM
+auth=SHA256
+auth-user-pass=✓
+block ca lines=19 masked=false Dikiz Test Signer
+block cert lines=19 masked=false Dikiz Test Signer
+block key lines=3 masked=true 
+block tls-auth lines=3 masked=true 
+---
+# synthetic OpenVPN client
+client
+dev tun
+proto udp
+remote vpn.example.org 1194
+remote vpn2.example.org 443 tcp
+cipher AES-256-GCM
+auth SHA256
+auth-user-pass
+verb 3
+<ca>
+  [certificate · 19 lines: Dikiz Test Signer]
+</ca>
+<cert>
+  [certificate · 19 lines: Dikiz Test Signer]
+</cert>
+<key>
+  •••••• (masked, 3 lines)
+</key>
+<tls-auth>
+  •••••• (masked, 3 lines)
+</tls-auth>
+key-direction 1
+
+## wireguard-sample.conf
+kind=WireGuard
+Address=10.0.0.2/32
+DNS=1.1.1.1
+Peers=1
+Endpoint=vpn.example.org:51820
+---
+[Interface]
+PrivateKey = ••••••
+Address = 10.0.0.2/32
+DNS = 1.1.1.1
+
+[Peer]
+PublicKey = PUBLICxBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=
+PresharedKey = ••••••
+Endpoint = vpn.example.org:51820
+AllowedIPs = 0.0.0.0/0

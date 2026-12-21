@@ -1,0 +1,14 @@
+language: prisma
+chips: Prisma | 11 lines
+---
+storage.type«datasource» entity.name.type«db»
+support.type.property-name«provider» keyword.operator«=» string«"postgresql"»
+support.type.property-name«url» keyword.operator«=» support.function.builtin«env» string«"DATABASE_URL"»
+
+
+storage.type«model» entity.name.type«User»
+variable.other.property«id» support.type«Int» storage.modifier.attribute«@id» storage.modifier.attribute«@default» support.function.builtin«autoincrement»
+variable.other.property«email» support.type«String» storage.modifier.attribute«@unique»
+variable.other.property«posts» entity.name.type«Post»
+storage.modifier.attribute«@@index»
+

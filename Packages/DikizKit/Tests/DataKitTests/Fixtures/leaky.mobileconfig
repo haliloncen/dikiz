@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadIdentifier</key>
+			<string>works.halil.example.wg</string>
+			<key>PayloadType</key>
+			<string>com.apple.vpn.managed</string>
+			<key>VPNSubType</key>
+			<string>com.wireguard.macos</string>
+			<key>VPNType</key>
+			<string>VPN</string>
+			<key>VendorConfig</key>
+			<dict>
+				<key>WgQuickConfig</key>
+				<string>[Interface]
+PrivateKey = FAKEyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+Address = 10.0.0.2/32
+
+[Peer]
+PublicKey = PUBLICx
+PresharedKey = FAKEpskCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC=
+Endpoint = vpn.example.org:51820
+</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>PayloadIdentifier</key>
+			<string>works.halil.example.ovpn</string>
+			<key>PayloadType</key>
+			<string>com.apple.vpn.managed</string>
+			<key>VPNSubType</key>
+			<string>net.openvpn.connect.app</string>
+			<key>VPNType</key>
+			<string>VPN</string>
+			<key>VendorConfig</key>
+			<dict>
+				<key>config</key>
+				<string>client
+remote vpn.example.org 1194
+http-proxy-user-pass FAKEproxy
+&lt;tls-crypt&gt;
+FAKEblock
+&lt;/tls-crypt&gt;
+</string>
+				<key>remote</key>
+				<string>vpn.example.org 1194</string>
+				<key>tls-crypt</key>
+				<string>-----BEGIN OpenVPN Static key V1-----
+FAKEstatic
+-----END OpenVPN Static key V1-----</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>Challenge</key>
+				<string>FAKE-challenge</string>
+				<key>Keysize</key>
+				<integer>2048</integer>
+				<key>URL</key>
+				<string>https://ca.example.org/scep?challenge=1&amp;token=FAKE-scep</string>
+			</dict>
+			<key>PayloadIdentifier</key>
+			<string>works.halil.example.scep</string>
+			<key>PayloadType</key>
+			<string>com.apple.security.scep</string>
+		</dict>
+		<dict>
+			<key>CheckInURL</key>
+			<string>https://ada:FAKE-pw@mdm.example.org/c</string>
+			<key>PayloadIdentifier</key>
+			<string>works.halil.example.mdm</string>
+			<key>PayloadType</key>
+			<string>com.apple.mdm</string>
+			<key>ServerURL</key>
+			<string>https://mdm.example.org/checkin?token=FAKE-mdm</string>
+		</dict>
+		<dict>
+			<key>PayloadIdentifier</key>
+			<string>works.halil.example.clip</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>URL</key>
+			<string>https://intranet.example.org/#access_token=FAKE-clip</string>
+		</dict>
+		<dict>
+			<key>Passwords</key>
+			<array>
+				<string>FAKE-one</string>
+				<string>FAKE-two</string>
+			</array>
+			<key>PayloadIdentifier</key>
+			<string>works.halil.example.multi</string>
+			<key>PayloadType</key>
+			<string>com.example.multi</string>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Setup password: FAKE-description</string>
+	<key>PayloadDisplayName</key>
+	<string>Synthetic leaky profile</string>
+	<key>PayloadIdentifier</key>
+	<string>works.halil.example.leaky</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>22222222-2222-3333-4444-555555555555</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

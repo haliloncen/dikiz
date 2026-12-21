@@ -1,0 +1,13 @@
+language: objective-c
+chips: Objective-C | 10 lines
+---
+meta.preprocessor«#import» string«<Foundation/Foundation.h>»
+
+keyword«@interface» entity.name.type«Greeter» entity.name.type«NSObject»
+keyword«@property» storage.modifier«nonatomic» storage.modifier«copy» entity.name.type«NSString»
+entity.name.type«NSString»
+keyword«@end»
+
+keyword«@implementation» entity.name.type«Greeter»
+entity.name.type«NSString» keyword.control«return» entity.name.type«NSString» support.function«stringWithFormat» string«@"Hi %@"» variable.language«self» variable.other.property«name»
+keyword«@end»

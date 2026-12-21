@@ -1,0 +1,16 @@
+language: conf
+chips: Config | 13 lines | WireGuard | Values hidden
+---
+comment.line«# Synthetic WireGuard configuration. Every key is fake.»
+punctuation«[» entity.name.type«Interface» punctuation«]»
+support.type.property-name«Address» keyword.operator«=» constant.other«10.8.0.2/32»
+support.type.property-name«PrivateKey» keyword.operator«=» markup.masked«••••••»
+support.type.property-name«DNS» keyword.operator«=» constant.other«1.1.1.1»
+comment.line«#PrivateKey = ••••••»
+
+punctuation«[» entity.name.type«Peer» punctuation«]»
+support.type.property-name«PublicKey» keyword.operator«=»
+support.type.property-name«PresharedKey» keyword.operator«=» markup.masked«••••••»
+support.type.property-name«AllowedIPs» keyword.operator«=» constant.other«0.0.0.0/0» constant.numeric«0»
+support.type.property-name«Endpoint» keyword.operator«=» constant.numeric«51820»
+support.type.property-name«PersistentKeepalive» keyword.operator«=» constant.numeric«25»

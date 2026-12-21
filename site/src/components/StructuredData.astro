@@ -1,0 +1,50 @@
+---
+// The homepage's structured data (schema.org JSON-LD) in the page's language: the app as a SoftwareApplication with its
+// version, price, licence and download, and, once there is a film (src/data/video.ts), the film as a VideoObject. Only
+// search engines read it; nothing in it is loaded by the page, and the film's addresses are those of the click facade.
+import { downloadHref, licence, product } from '../config.mjs';
+import { homeHref } from '../i18n/locales.mjs';
+import { embedHref, film, filmId, watchHref } from '../data/video';
+
+const { phrase, lang, tag } = Astro.locals.wording;
+const absolute = (href: string) => new URL(href, Astro.site).href;
+const home = absolute(homeHref(lang));
+const id = filmId();
+
+const video = id && {
+  '@type': 'VideoObject',
+  '@id': `${home}#film`,
+  name: film.title,
+  description: film.summary,
+  thumbnailUrl: [absolute(film.poster), absolute(film.posterJpeg)],
+  uploadDate: film.uploaded,
+  duration: film.duration,
+  embedUrl: embedHref(id),
+  url: watchHref(id),
+  inLanguage: film.spoken,
+};
+
+const app = {
+  '@type': 'SoftwareApplication',
+  '@id': `${home}#app`,
+  name: product.name,
+  description: phrase('meta.description'),
+  url: home,
+  inLanguage: tag,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: `macOS ${product.macos}`,
+  softwareVersion: product.version,
+  downloadUrl: downloadHref,
+  image: absolute('/img/og.png'),
+  license: licence.href,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: product.author, url: product.authorSite },
+  sameAs: [product.repo],
+  ...(video ? { subjectOf: { '@id': video['@id'] } } : {}),
+};
+
+// "<" is escaped so that no text in the data can close the script element
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': video ? [app, video] : [app] }).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" is:inline set:html={json} />

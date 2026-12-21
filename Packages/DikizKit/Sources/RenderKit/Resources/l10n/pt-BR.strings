@@ -1,0 +1,4 @@
+/* RenderKit: pt-BR. A missing key shows in English. */
+
+"Previewed by %@" = "Pré-visualização gerada por %@";
+"%@ file" = "Arquivo %@";

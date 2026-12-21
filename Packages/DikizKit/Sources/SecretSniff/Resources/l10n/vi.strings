@@ -1,0 +1,13 @@
+/* SecretSniff: vi. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"Secret key file" = "Tệp khóa bí mật";
+"Content is not shown." = "Không hiển thị nội dung.";
+"File name" = "Tên tệp";
+"Location" = "Vị trí";
+"Private key block" = "Khối khóa riêng";
+"PuTTY key file" = "Tệp khóa PuTTY";
+"kubeconfig credentials" = "Thông tin xác thực kubeconfig";
+"AWS credentials" = "Thông tin xác thực AWS";
+"npm auth token" = "Token npm";
+"Binary key file" = "Tệp khóa nhị phân";
+"Credentials in the content" = "Thông tin xác thực trong nội dung";

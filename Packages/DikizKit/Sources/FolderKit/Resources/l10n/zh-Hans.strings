@@ -1,0 +1,27 @@
+/* FolderKit: zh-Hans. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@ 文件";
+"Folder" = "文件夹";
+"Document" = "文稿";
+"Symbolic link" = "符号链接";
+"Special file" = "特殊文件";
+"Not a folder" = "不是文件夹";
+"Not downloaded from iCloud" = "未从 iCloud 下载";
+"This folder cannot be read" = "无法读取此文件夹";
+"Name" = "名称";
+"Size" = "大小";
+"Kind" = "种类";
+"Date Modified" = "修改日期";
+"%d items##other" = "%d 项";
+"at least %d items##other" = "至少 %d 项";
+"%d folders##other" = "%d 个文件夹";
+"%d files##other" = "%d 个文件";
+"at least %@" = "至少 %@";
+"Folder sizes are not counted here" = "此处不计算文件夹大小";
+"calculating…" = "正在计算…";
+"Showing %d of %d items" = "显示 %2$d 项中的 %1$d 项";
+"Showing the first %d items" = "显示前 %d 项";
+"Show hidden files (%d)" = "显示隐藏文件（%d）";
+"Empty folder" = "空文件夹";
+"Only hidden files" = "仅有隐藏文件";
+"%@ in %d files##other" = "%2$d 个文件共 %1$@";

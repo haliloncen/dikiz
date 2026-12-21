@@ -1,0 +1,12 @@
+language: hlsl
+chips: HLSL | 9 lines
+---
+storage.type«cbuffer» entity.name.type«Camera» storage.type«register» support.type«float4x4»
+support.type«Texture2D» storage.type«register»
+support.type«SamplerState» storage.type«register»
+
+storage.type«struct» entity.name.type«VSOut» support.type«float4» storage.modifier.attribute«SV_POSITION» support.type«float2» storage.modifier.attribute«TEXCOORD0»
+
+support.type«float4» support.function«PSMain» entity.name.type«VSOut» storage.modifier.attribute«SV_TARGET»
+keyword.control«return» support.function«Sample» variable.other.property«uv» constant.numeric«0.5f»
+

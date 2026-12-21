@@ -1,0 +1,9 @@
+zipped
+OmniGraffle document
+Size: 2 KB
+Application: OmniGraffle7 202.12.0.0
+Sheets: 1
+Objects: 1
+[Sheets]
+Canvas 1 — 1
+[image 90x60 Embedded preview]

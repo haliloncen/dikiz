@@ -1,0 +1,69 @@
+# Catalog for family "design". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Every design extension is dyn on this Mac and on a clean Mac, so each
+# one that gets a thumbnail is imported (measured on macOS 27.3: the thumbnail agent ignores dyn claims). conforms_to is
+# public.data only (not public.zip-archive) so double-clicking never opens Archive Utility.
+family: design
+owner: design-ebook
+types:
+  - id: design-embedded
+    name: "Sketch, Krita, OpenRaster, Procreate, Aseprite"
+    wave: M4
+    extensions: [sketch, kra, ora, procreate, aseprite, ase]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81g45fsvv0u, dyn.ah62d4rv4ge8006xb, dyn.ah62d4rv4ge8086xb, dyn.ah62d4rv4ge81a6xtqr3gn2pyqy, dyn.ah62d4rv4ge80c65fsb3gw7df, dyn.ah62d4rv4ge80c65f]
+    preview: DesignPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.sketch
+        description: "Sketch document"
+        conforms_to: [public.data]
+        extensions: [sketch]
+      - id: works.halil.dikiz.kra
+        description: "Krita document"
+        conforms_to: [public.data]
+        extensions: [kra]
+      - id: works.halil.dikiz.ora
+        description: "OpenRaster image"
+        conforms_to: [public.data]
+        extensions: [ora]
+      - id: works.halil.dikiz.procreate
+        description: "Procreate artwork"
+        conforms_to: [public.data]
+        extensions: [procreate]
+      - id: works.halil.dikiz.aseprite
+        description: "Aseprite sprite"
+        conforms_to: [public.data]
+        extensions: [aseprite, ase]
+    notes: "Embedded previews: Krita mergedimage.png/preview.png + maindoc.xml layers; OpenRaster mergedimage.png/Thumbnails/thumbnail.png + stack.xml; Sketch previews/preview.png + meta.json pages; Procreate QuickLook/Thumbnail.png + Document.archive read as plain plist data (never unarchived). Aseprite: own frame decoder (first frame, Normal blending). .ase files that start with ASEF are Adobe Swatch Exchange and get a swatch grid."
+  - id: design-embedded-2
+    name: "XMind, Adobe XD, InDesign, OmniGraffle"
+    wave: M4
+    extensions: [xmind, xd, indd, idml, graffle]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81u5pmr3wa, dyn.ah62d4rv4ge81u3a, dyn.ah62d4rv4ge80w5xequ, dyn.ah62d4rv4ge80w3drru, dyn.ah62d4rv4ge80s6xbq3xg23k]
+    preview: DesignPreview
+    thumbnail: MediaThumbnail
+    imports:
+      - id: works.halil.dikiz.xmind
+        description: "XMind mind map"
+        conforms_to: [public.data]
+        extensions: [xmind]
+      - id: works.halil.dikiz.xd
+        description: "Adobe XD document"
+        conforms_to: [public.data]
+        extensions: [xd]
+      - id: works.halil.dikiz.indd
+        description: "Adobe InDesign document"
+        conforms_to: [public.data]
+        extensions: [indd]
+      - id: works.halil.dikiz.idml
+        description: "InDesign Markup document"
+        conforms_to: [public.data]
+        extensions: [idml]
+      - id: works.halil.dikiz.graffle
+        description: "OmniGraffle document"
+        conforms_to: [public.data]
+        extensions: [graffle]
+    notes: "XMind Thumbnails/thumbnail.png + content.json/content.xml outline; XD preview.png/thumbnail.png + manifest artboards; InDesign XMP page thumbnails (xmpGImg:image, base64 JPEG) + pages/fonts; IDML story text (+ XMP image if present); OmniGraffle preview image (zip/package) or gzip plist sheets. When the real app is installed its exported type wins and its own Quick Look extension handles the file."

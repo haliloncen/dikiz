@@ -1,0 +1,13 @@
+language: julia
+chips: Julia | 10 lines
+---
+string«"""Synthetic Julia."""»
+storage.type«function» support.function«newton» constant.numeric«1e-8»
+
+keyword.control«while» support.function«abs» support.function«f»
+support.function«f» support.function«df»
+keyword.control«end»
+keyword.control«return»
+keyword.control«end»
+
+support.function«println» support.function«newton» constant.numeric«2» constant.numeric«2» constant.numeric«2x» constant.numeric«1.0»

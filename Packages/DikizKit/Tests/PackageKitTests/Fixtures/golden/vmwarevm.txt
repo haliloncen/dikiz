@@ -1,0 +1,18 @@
+# Dikiz Test VM
+VMware virtual machine · arm-ubuntu-64 · 4.0 GB
+
+== Summary ==
+Guest OS: arm-ubuntu-64
+CPU cores: 2
+Memory: 4.0 GB
+Hardware: v21
+Firmware: efi
+
+== Disks ==
+- nvme0:0: Virtual Disk.vmdk
+
+== Network ==
+- ethernet0: nat
+
+== Files ==
+- Demo.vmx

@@ -1,0 +1,27 @@
+/* FolderKit: zh-Hant. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "%@ 檔案";
+"Folder" = "檔案夾";
+"Document" = "文件";
+"Symbolic link" = "符號連結";
+"Special file" = "特殊檔案";
+"Not a folder" = "不是檔案夾";
+"Not downloaded from iCloud" = "未從 iCloud 下載";
+"This folder cannot be read" = "無法讀取此檔案夾";
+"Name" = "名稱";
+"Size" = "大小";
+"Kind" = "種類";
+"Date Modified" = "修改日期";
+"%d items##other" = "%d 個項目";
+"at least %d items##other" = "至少 %d 個項目";
+"%d folders##other" = "%d 個檔案夾";
+"%d files##other" = "%d 個檔案";
+"at least %@" = "至少 %@";
+"Folder sizes are not counted here" = "此處不計算檔案夾大小";
+"calculating…" = "正在計算⋯";
+"Showing %d of %d items" = "顯示 %2$d 個項目中的 %1$d 個";
+"Showing the first %d items" = "顯示前 %d 個項目";
+"Show hidden files (%d)" = "顯示隱藏檔案（%d）";
+"Empty folder" = "空的檔案夾";
+"Only hidden files" = "只有隱藏檔案";
+"%@ in %d files##other" = "%2$d 個檔案共 %1$@";

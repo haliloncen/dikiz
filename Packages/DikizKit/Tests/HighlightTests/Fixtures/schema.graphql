@@ -1,0 +1,10 @@
+"""A user."""
+type User {
+  id: ID!
+  name: String
+  posts(first: Int = 10): [Post!]!
+}
+
+type Query { user(id: ID!): User }
+
+directive @auth(role: String) on FIELD_DEFINITION

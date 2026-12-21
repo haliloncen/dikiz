@@ -1,0 +1,18 @@
+language: css
+chips: CSS | 15 lines
+---
+keyword«:root»
+variable«--accent» constant.other«#0969da»
+variable«--danger» support.function«rgb» constant.numeric«207» constant.numeric«34» constant.numeric«46»
+
+
+entity.other.attribute-name«.card» keyword«:hover» entity.other.attribute-name«.title»
+support.type.property-name«color» support.function«var» variable«--accent»
+support.type.property-name«background» support.function«hsl» constant.numeric«210» constant.numeric«60%» constant.numeric«95%»
+support.type.property-name«border» constant.numeric«1px» constant.other«#d0d7de»
+support.type.property-name«transition» constant.numeric«150ms»
+
+
+keyword«@media» entity.name.tag«max-width»
+entity.other.attribute-name«.card» support.type.property-name«padding» constant.numeric«4px»
+

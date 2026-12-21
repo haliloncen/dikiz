@@ -1,0 +1,206 @@
+# Catalog for family "print3d". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Seeded 2026-12-19 from the plan's type matrix.
+family: print3d
+owner: print3d
+types:
+  - id: 3mf
+    name: "3MF"
+    wave: M1
+    extensions: [3mf]
+    utis: [com.bambulab.3mf, com.shapr3d.3d-manufacturing.3mf]
+    dyn: [dyn.ah62d4rv4ge8xg5pg]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.3mf
+        description: "3MF model"
+        conforms_to: [public.data]
+        extensions: [3mf]
+      - id: com.bambulab.3mf
+        description: "3MF model"
+        conforms_to: [public.data]
+        extensions: [3mf]
+        mime_types: [model/3mf]
+      - id: com.shapr3d.3d-manufacturing.3mf
+        description: "3MF model"
+        conforms_to: [public.data]
+        extensions: [3mf]
+        mime_types: [model/3mf]
+    notes: "Imported so thumbnails reach us (dyn ids are ignored for thumbnails). public.data, not public.zip-archive: otherwise Archive Utility offers to unpack models."
+  - id: gcode
+    name: "G-code"
+    wave: M1
+    extensions: [gcode, gco]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80s25tqvwu, dyn.ah62d4rv4ge80s25t]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.gcode
+        description: "G-code toolpath"
+        conforms_to: [public.plain-text]
+        extensions: [gcode, gco]
+    notes: "Imported so thumbnails reach us: dyn ids are ignored by the thumbnail agent (previews accept them)."
+  - id: bgcode
+    name: "Binary G-code ve UFP"
+    wave: M2
+    extensions: [bgcode, ufp]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80e35dr7wgn, dyn.ah62d4rv4ge81n3xu]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.bgcode
+        description: "Binary G-code"
+        conforms_to: [public.data]
+        extensions: [bgcode]
+      - id: works.halil.dikiz.ufp
+        description: "Ultimaker Format Package"
+        conforms_to: [public.data]
+        extensions: [ufp]
+    notes: "Imported so thumbnails reach us (dyn ids are ignored for thumbnails)."
+  - id: stl
+    name: "STL"
+    wave: M2
+    extensions: [stl]
+    utis: [public.standard-tesselated-geometry-format]
+    dyn: [dyn.ah62d4rv4ge81g7dq]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+  - id: obj-ply
+    name: "OBJ ve PLY"
+    wave: M2
+    extensions: [obj, ply]
+    utis: [public.geometry-definition-format, public.polygon-file-format]
+    dyn: [dyn.ah62d4rv4ge8082xn, dyn.ah62d4rv4ge81a5d3]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+  - id: gltf
+    name: "glTF ve GLB"
+    wave: M2
+    extensions: [gltf, glb]
+    utis: [org.khronos.gltf, org.khronos.glb]
+    dyn: [dyn.ah62d4rv4ge80s5dyq2, dyn.ah62d4rv4ge80s5dc]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+  - id: step
+    name: "STEP"
+    wave: M2
+    extensions: [step, stp]
+    utis: [com.bambulab.step, com.shapr3d.step, com.maccadpreview.step, org.kicad.step, org.iso.step]
+    dyn: [dyn.ah62d4rv4ge81g7dfsa, dyn.ah62d4rv4ge81g7du]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.step
+        description: "STEP model"
+        conforms_to: [public.plain-text]
+        extensions: [step, stp]
+      - id: org.iso.step
+        description: "STEP model"
+        conforms_to: [public.plain-text]
+        extensions: [step, stp]
+        mime_types: [model/step]
+      - id: com.bambulab.step
+        description: "STEP model"
+        conforms_to: [public.plain-text]
+        extensions: [step, stp]
+        mime_types: [model/step]
+      - id: com.shapr3d.step
+        description: "STEP model"
+        conforms_to: [public.plain-text]
+        extensions: [step, stp]
+        mime_types: [model/step]
+      - id: com.maccadpreview.step
+        description: "STEP model"
+        conforms_to: [public.plain-text]
+        extensions: [step, stp]
+        mime_types: [model/step]
+      - id: org.kicad.step
+        description: "STEP model"
+        conforms_to: [public.plain-text]
+        extensions: [step, stp]
+        mime_types: [model/step]
+    notes: "Information card in both places; 3D would need a CAD kernel."
+  - id: scad
+    name: "OpenSCAD"
+    wave: M2
+    extensions: [scad]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81g25bqu]
+    preview: CodePreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.scad
+        description: "OpenSCAD model"
+        conforms_to: [public.source-code]
+        extensions: [scad]
+    notes: "Coloured source plus the customizer parameters; the model is not drawn (plan)."
+  - id: blend
+    name: "Blender"
+    wave: M4
+    extensions: [blend, blend1]
+    utis: [org.blenderfoundation.blender.file]
+    dyn: [dyn.ah62d4rv4ge80e5dfr3wa, dyn.ah62d4rv4ge80e5dfr3wdc]
+    preview: Print3DPreview
+    thumbnail: null
+    imports:
+      - id: org.blenderfoundation.blender.file
+        description: "Blender file"
+        conforms_to: [public.data]
+        extensions: [blend]
+    notes: "Plan: thumbnails stay with Blender's own extension; Print3DThumbnails can draw them if that changes."
+  - id: solidworks
+    name: "SolidWorks"
+    wave: M4
+    extensions: [sldprt, sldasm, slddrw]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81g5desb3hk, dyn.ah62d4rv4ge81g5deqf304, dyn.ah62d4rv4ge81g5deqv3hs]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.solidworks
+        description: "SolidWorks document"
+        conforms_to: [public.data]
+        extensions: [sldprt, sldasm, slddrw]
+  - id: freecad
+    name: "FreeCAD"
+    wave: M4
+    extensions: [fcstd]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80q25xsvwa]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.freecad
+        description: "FreeCAD document"
+        conforms_to: [public.data]
+        extensions: [fcstd]
+  - id: dxf
+    name: "DXF"
+    wave: M4
+    extensions: [dxf]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge80k8dg]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.dxf
+        description: "DXF drawing"
+        conforms_to: [public.data]
+        extensions: [dxf]
+  - id: hpgl
+    name: "HP-GL çizici dosyaları"
+    wave: M4
+    extensions: [plt, hpgl, hpg]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge81a5dy, dyn.ah62d4rv4ge80u6dhru, dyn.ah62d4rv4ge80u6dh]
+    preview: Print3DPreview
+    thumbnail: Print3DThumbnail
+    imports:
+      - id: works.halil.dikiz.hpgl
+        description: "HP-GL plot"
+        conforms_to: [public.data]
+        extensions: [plt, hpgl, hpg]

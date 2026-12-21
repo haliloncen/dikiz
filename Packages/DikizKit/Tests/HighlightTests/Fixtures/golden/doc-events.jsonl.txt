@@ -1,0 +1,28 @@
+language: json
+chips: JSON | 25 lines | 4 records | 1 invalid
+---
+comment.line«// #1 (line 1)»
+
+support.type.property-name«"ts"» string«"2026-12-19T10:00:00Z"»
+support.type.property-name«"level"» string«"info"»
+support.type.property-name«"msg"» string«"start"»
+
+
+comment.line«// #2 (line 2)»
+
+support.type.property-name«"ts"» string«"2026-12-19T10:00:01Z"»
+support.type.property-name«"level"» string«"warn"»
+support.type.property-name«"msg"» string«"slow"»
+support.type.property-name«"ms"» constant.numeric«812»
+
+
+comment.line«// #3 (line 3) INVALID JSON»
+
+
+comment.line«// #4 (line 4)»
+
+support.type.property-name«"ts"» string«"2026-12-19T10:00:02Z"»
+support.type.property-name«"level"» string«"error"»
+support.type.property-name«"msg"» string«"fail"»
+support.type.property-name«"code"» constant.numeric«502»
+

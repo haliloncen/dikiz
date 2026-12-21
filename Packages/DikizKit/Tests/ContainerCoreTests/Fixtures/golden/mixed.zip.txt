@@ -1,0 +1,10 @@
+kind=zip format=ZIP depth=0
+files=4 total=827 packed=531
+- keys/id_ed25519 [file] size=103 packed=74 method=deflate mode=644 date=2023-11-14 22:13
+    secret
+- notes/config.txt [file] size=111 packed=80 method=deflate mode=644 date=2023-11-14 22:13
+    secret
+- img/photo.png [file] size=101 packed=101 method=stored mode=644 date=2023-11-14 22:13
+    image 40x30
+- data/blob.bin [file] size=512 packed=276 method=deflate mode=644 date=2023-11-14 22:13
+    binary 512B 00000000  00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f

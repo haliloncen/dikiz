@@ -1,0 +1,32 @@
+# Add package products/frameworks here only.
+targets:
+  PlainThumbnail:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: PlainThumbnail
+        PRODUCT_MODULE_NAME: PlainThumbnailAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.plain.thumbnail
+        INFOPLIST_FILE: Generated/Info/PlainThumbnail.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/PlainThumbnail/PlainThumbnail.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: PlainKit
+      - package: DikizKit
+        product: Highlight
+      - package: DikizKit
+        product: TextCore
+      - package: DikizKit
+        product: SecretSniff

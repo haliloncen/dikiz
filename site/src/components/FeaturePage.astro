@@ -1,0 +1,64 @@
+---
+// Feature page for one family: key points, a screenshot and the full table of its file types.
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import T from './T.astro';
+import FamilyIcon from './FamilyIcon.astro';
+import Shot from './Shot.astro';
+import Trail from './Trail.astro';
+import { families } from '../data/families.mjs';
+import { counts, typesTable } from '../data/types';
+import { perLanguage, featureHref, pageHref } from '../data/pages';
+import { guideHref } from '../data/docs';
+
+interface Props { family: string }
+const { family } = Astro.props;
+const wording = Astro.locals.wording;
+const { phrase, lang } = wording;
+const key = (name: string) => `features.${family}.${name}`;
+const n = counts(family);
+const at = families.indexOf(family);
+const others = families.filter((f) => f !== family);
+const path = featureHref(lang, family);
+---
+<Base title={phrase('features.pageTitle', { title: phrase(key('title')) })} description={phrase(key('intro'))} path={path}>
+  <Header current={path} versions={perLanguage((code) => featureHref(code, family))} />
+  <main id="main" class="feature wrap" data-family={family}>
+    <Trail label={phrase('features.trail')} steps={[{ path: 'features.label', href: `${pageHref(lang)}#families` }, { path: `families.${family}.name` }]} />
+    <header class="feat-head">
+      <span class="feat-icon"><FamilyIcon family={family} size={40} /></span>
+      <h1 class="feat-title"><T path={key('title')} /></h1>
+      <p class="intro"><T path={key('intro')} /></p>
+      <p class="feat-count"><T path="features.count" fill={{ types: n.types, extensions: n.names }} /></p>
+    </header>
+    <Shot id={`family-${family}`} alt={phrase(key('shot'))} class="feat-shot" />
+    <ul class="points">
+      {['p1', 'p2', 'p3', 'p4'].map((p) => (
+        <li class="point card">
+          <h2><T path={key(`${p}t`)} /></h2>
+          <p><T path={key(`${p}d`)} /></p>
+        </li>
+      ))}
+    </ul>
+    <section class="feat-types" aria-labelledby="types-title">
+      <h2 id="types-title"><T path="features.types" /></h2>
+      <p class="feat-note"><T path="features.wavesNote" /></p>
+      <div class="prose" set:html={typesTable(family, wording)} />
+      <p class="band-more"><a class="onward" href={guideHref(lang, 'file-types')}><T path="features.allTypes" /></a></p>
+    </section>
+    <nav class="feat-more" aria-labelledby="others-title">
+      <h2 id="others-title"><T path="features.others" /></h2>
+      <ul>
+        {others.map((f) => (
+          <li><a class="sheen-pill" href={featureHref(lang, f)} rel={families.indexOf(f) === at + 1 ? 'next' : families.indexOf(f) === at - 1 ? 'prev' : undefined}><FamilyIcon family={f} size={20} /><span><T path={`families.${f}.name`} /></span></a></li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/pages';
+  </script>
+</Base>

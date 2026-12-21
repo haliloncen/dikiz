@@ -1,0 +1,6 @@
+kind=rar format=RAR 5 depth=0
+files=1 total=14 packed=-
+volume=2 first=false
+warning Part 2 of a multi-part archive. Other parts cannot be read in Quick Look.
+- part/two.txt [file] size=14 mode=644 date=2023-11-14 22:13
+    text UTF-8 14B «second volume⏎»

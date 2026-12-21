@@ -1,0 +1,8 @@
+set dotenv-load := true
+
+# Run the tests
+test target="all":
+    cargo test {{target}}
+
+deploy: test
+    ./deploy.sh

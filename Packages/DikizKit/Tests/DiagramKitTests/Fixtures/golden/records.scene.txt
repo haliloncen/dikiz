@@ -1,0 +1,29 @@
+scene bounds=-1,-1 545x79 bg=#ffffff elements=6
+shape edge 60,26 36x8 fill=- stroke=#000000 w=1.0
+shape edge 168,28 36x10 fill=- stroke=#000000 w=1.0
+shape edge 60,46 144x7 fill=- stroke=#000000 w=1.0
+text "direct" 116,51 33x17 size=14 center/middle color=#000000
+shape edge 258,48 37x1 fill=- stroke=#000000 w=1.0
+shape edge 348,50 36x0 fill=- stroke=#000000 w=1.0
+shape edge 438,51 40x0 fill=- stroke=#000000 w=1.0
+shape edge 340,31 29x38 fill=- stroke=#000000 w=1.0
+shape node-record 0,3 60x75 fill=- stroke=#000000 w=1.0
+shape node-record-fields 0,28 60x25 fill=- stroke=#000000 w=1.0
+text "left" 8,5 44x21 size=14 center/middle color=#000000
+text "mid dle" 8,30 44x21 size=14 center/middle color=#000000
+text "right" 8,55 44x21 size=14 center/middle color=#000000
+shape node-record 96,0 72x36 fill=- stroke=#000000 w=1.0
+shape node-record-fields 120,0 24x36 fill=- stroke=#000000 w=1.0
+text "a" 104,2 8x32 size=14 center/middle color=#000000
+text "b" 128,2 8x32 size=14 center/middle color=#000000
+text "c" 152,2 8x32 size=14 center/middle color=#000000
+shape node-record 204,22 54x50 fill=- stroke=#000000 w=1.0
+shape node-record-fields 204,47 54x25 fill=- stroke=#000000 w=1.0
+text "x" 212,24 38x21 size=14 center/middle color=#000000
+text "y" 212,49 11x21 size=14 center/middle color=#000000
+text "z" 239,49 11x21 size=14 center/middle color=#000000
+shape node-diamond 294,30 54x40 fill=- stroke=#000000 w=1.0
+text "d" 298,32 46x36 size=14 center/middle color=#000000
+shape node-hexagon 384,33 54x36 fill=- stroke=#000000 w=1.0
+text "h" 388,35 46x32 size=14 center/middle color=#000000
+text "html label" 478,35 66x32 size=14 center/middle color=#000000

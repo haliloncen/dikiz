@@ -1,0 +1,31 @@
+language: gemlock
+chips: Gemfile Lock | 28 lines | Bundler · 4 packages
+---
+keyword«GIT»
+variable.other.property«  remote» punctuation«:» markup.underline.link«https://example.invalid/demo.git»
+variable.other.property«  revision» punctuation«:» constant.numeric«1111111111111111111111111111111111111111»
+variable.other.property«  specs» punctuation«:»
+support.type.property-name«demo» constant.numeric«0.1.0»
+
+keyword«GEM»
+variable.other.property«  remote» punctuation«:» markup.underline.link«https://rubygems.example.invalid/»
+variable.other.property«  specs» punctuation«:»
+support.type.property-name«rack» constant.numeric«3.1.8»
+support.type.property-name«rake» constant.numeric«13.2.1»
+support.type.property-name«rails-dom» constant.numeric«2.2.0-arm64-darwin»
+variable«rack» keyword.operator«>=» constant.numeric«2.0» keyword.operator«<» constant.numeric«4»
+variable«rake» keyword.operator«~>» constant.numeric«13.0»
+
+keyword«PLATFORMS»
+variable«arm64-darwin-24»
+variable«ruby»
+
+keyword«DEPENDENCIES»
+variable«demo» keyword.operator«!»
+variable«rake» keyword.operator«~>» constant.numeric«13.0»
+
+keyword«RUBY VERSION»
+constant.numeric«3.4.1p0»
+
+keyword«BUNDLED WITH»
+constant.numeric«2.6.2»

@@ -1,0 +1,19 @@
+kind=zip format=WHL (ZIP) depth=0
+files=4 total=286 packed=254
+summary Python wheel
+  Package: dikiz-demo
+  Version: 1.2.0
+  Summary: Demo wheel for Dikiz
+  Author: Dikiz Tests
+  License: MIT
+  Python: >=3.9
+  Tags: py3-none-any
+  Requires: requests (>=2)
+- dikiz_demo/__init__.py [file] size=22 packed=24 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 22B «__version__ = '1.2.0'⏎»
+- dikiz_demo-1.2.0.dist-info/METADATA [file] size=189 packed=152 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 189B «Metadata-Version: 2.1⏎Name: diki»
+- dikiz_demo-1.2.0.dist-info/WHEEL [file] size=75 packed=76 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 75B «Wheel-Version: 1.0⏎Generator: te»
+- dikiz_demo-1.2.0.dist-info/RECORD [file] size=0 packed=2 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 0B «»

@@ -1,0 +1,13 @@
+language: graphql
+chips: GraphQL | 10 lines
+---
+string«"""A user."""»
+storage.type«type» entity.name.type«User»
+variable.other.property«id» entity.name.type«ID»
+variable.other.property«name» entity.name.type«String»
+variable.other.property«posts» variable.other.property«first» entity.name.type«Int» constant.numeric«10» entity.name.type«Post»
+
+
+storage.type«type» entity.name.type«Query» variable.other.property«user» variable.other.property«id» entity.name.type«ID» entity.name.type«User»
+
+storage.type«directive» storage.modifier.attribute«@auth» variable.other.property«role» entity.name.type«String» storage.type«on» entity.name.type«FIELD_DEFINITION»

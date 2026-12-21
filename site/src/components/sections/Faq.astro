@@ -1,0 +1,26 @@
+---
+// Pre-install FAQ as eight <details> elements, the first expanded. Answers are messages with markup (links, code).
+import T from '../T.astro';
+import { guideHref } from '../../data/docs';
+import { licenceSlot } from '../../config.mjs';
+
+const { lang } = Astro.locals.wording;
+const questions = ['free', 'macos', 'apple', 'privacy', 'enable', 'others', 'thumbs', 'name'];
+---
+<section id="faq" class="band" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 class="section-title rise" id="faq-title"><T path="faq.title" /></h2>
+    <div class="questions" data-cascade="2">
+      {questions.map((id, i) => (
+        <details class="question card rise" open={!i}>
+          <summary><T path={`faq.${id}.q`} /></summary>
+          <p><T path={`faq.${id}.a`} fill={licenceSlot} markup /></p>
+        </details>
+      ))}
+    </div>
+    <p class="band-more rise">
+      <a class="onward" href={guideHref(lang, 'faq')}><T path="faq.more" /></a>
+      <a class="onward" href={guideHref(lang, 'troubleshooting')}><T path="faq.trouble" /></a>
+    </p>
+  </div>
+</section>

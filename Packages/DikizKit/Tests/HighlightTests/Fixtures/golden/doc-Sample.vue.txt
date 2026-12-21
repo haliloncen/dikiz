@@ -1,0 +1,17 @@
+language: vue
+chips: Vue | 14 lines
+---
+punctuation«<» entity.name.tag«template» punctuation«>»
+punctuation«<» entity.name.tag«button» entity.other.attribute-name«@click» string«"add"» punctuation«>» punctuation.section.embedded«{{» punctuation.section.embedded«}}» punctuation.section.embedded«{{» punctuation.section.embedded«}}» punctuation«</» entity.name.tag«button» punctuation«>»
+punctuation«</» entity.name.tag«template» punctuation«>»
+
+punctuation«<» entity.name.tag«script» entity.other.attribute-name« setup lang="ts"» punctuation«>»
+storage.type«import» storage.type«from» string«'vue'»
+storage.type«const» support.type«number» constant.numeric«0»
+storage.type«const» string«'Clicks'»
+storage.type«function» entity.name.function«add» variable.other.property«value»
+punctuation«</» entity.name.tag«script» punctuation«>»
+
+punctuation«<» entity.name.tag«style» entity.other.attribute-name« scoped lang="scss"» punctuation«>»
+entity.name.tag«button» support.type.property-name«color» variable«$primary»
+punctuation«</» entity.name.tag«style» punctuation«>»

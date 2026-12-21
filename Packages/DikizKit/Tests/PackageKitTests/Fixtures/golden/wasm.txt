@@ -1,0 +1,44 @@
+# demo.wasm
+WebAssembly module · wasm v1 · 323 B
+
+== Summary ==
+Functions: 2 + 2 imported
+Imports: 3
+Exports: 3
+Types: 2
+Tables: 1
+Globals: 1
+Data segments: 1
+Memory: min 1 × 64 KB (64 KB) (imported)
+File size: 323 B
+
+== Imports ==
+- env.log  (func)
+- env.memory  (memory)
+- wasi_snapshot_preview1.proc_exit  (func)
+
+== Exports ==
+- add  (func)
+- mul  (func)
+- __stack_pointer  (global)
+
+== Producers ==
+language: Rust 1.92.0
+processed-by: rustc 1.92.0, wasm-bindgen 0.2.105
+
+== Target features ==
+- +mutable-globals
+- +sign-ext
+
+== Sections ==
+- type  11 B
+- import  60 B
+- function  3 B
+- table  4 B
+- global  7 B
+- export  31 B
+- code  17 B
+- data  17 B
+- custom “producers”  81 B
+- custom “name”  18 B
+- custom “target_features”  44 B

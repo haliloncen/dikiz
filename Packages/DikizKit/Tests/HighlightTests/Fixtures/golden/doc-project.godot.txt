@@ -1,0 +1,16 @@
+language: godot-resource
+chips: Godot Resource | 13 lines
+---
+comment.line«; Engine configuration file.»
+support.type.property-name«config_version» keyword.operator«=» constant.numeric«5»
+
+punctuation«[» entity.name.tag«application» punctuation«]»
+
+support.type.property-name«config/name» keyword.operator«=» string«"Synthetic Game"»
+support.type.property-name«run/main_scene» keyword.operator«=» string«"res://main.tscn"»
+support.type.property-name«config/features» keyword.operator«=» entity.name.type«PackedStringArray» string«"4.4"» string«"Mobile"»
+
+punctuation«[» entity.name.tag«display» punctuation«]»
+
+support.type.property-name«window/size/viewport_width» keyword.operator«=» constant.numeric«1280»
+support.type.property-name«window/stretch/mode» keyword.operator«=» string«"canvas_items"»

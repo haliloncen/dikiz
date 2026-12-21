@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE x [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;"><!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;"><!ENTITY ext SYSTEM "file:///etc/hosts">]>
+<xliff version="1.2"><file source-language="en" target-language="tr"><body><trans-unit id="x"><source>&c;</source><target>&ext;</target></trans-unit></body></file></xliff>

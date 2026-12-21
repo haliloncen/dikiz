@@ -1,0 +1,12 @@
+kind=zip format=VSIX (ZIP) depth=0
+files=2 total=410 packed=291
+summary VS Code extension
+  Display name: Dikiz Demo
+  Identifier: dikiz-demo
+  Version: 0.3.0
+  Publisher: dikiz
+  Description: Demo extension
+- extension.vsixmanifest [file] size=312 packed=210 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 312B «<?xml version="1.0"?><PackageMan»
+- extension/package.json [file] size=98 packed=81 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 98B «{"name": "dikiz-demo", "version"»

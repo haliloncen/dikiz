@@ -1,0 +1,30 @@
+---
+// Homepage layout, shared by the English and the [lang] index routes.
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Families from './sections/Families.astro';
+import Highlights from './sections/Highlights.astro';
+import Setup from './sections/Setup.astro';
+import Install from './sections/Install.astro';
+import Faq from './sections/Faq.astro';
+import Footer from './Footer.astro';
+import StructuredData from './StructuredData.astro';
+---
+<Base>
+  <StructuredData slot="head" />
+  <Header />
+  <main id="main">
+    <Hero />
+    <Families />
+    <Highlights />
+    <Setup />
+    <Install />
+    <Faq />
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/site';
+  </script>
+</Base>

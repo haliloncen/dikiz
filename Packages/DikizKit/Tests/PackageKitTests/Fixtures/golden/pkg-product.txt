@@ -1,0 +1,56 @@
+# product.pkg
+macOS installer package · 9 files · Not signed
+i Scripts are shown, never run.
+
+== Summary ==
+Product: works.halil.dikiz.fixture · 1.2.3
+Host architectures: x86_64,arm64
+Choices: customize=never
+File size: 3.5 KB (3,615 B)
+Archive entries: 6
+
+== Signature ==
+Signed by: Not signed
+
+== Package: component-raw.pkg ==
+Identifier: works.halil.dikiz.fixture.component
+Version: 1.2.3
+Install location: /Library/DikizFixture
+Requires admin: yes
+Files: 9
+Installed size: 5.0 KB
+Install scripts: preinstall: ./preinstall, postinstall: ./postinstall
+- works.halil.dikiz.demo  ./Demo.app
+
+== Components ==
+- works.halil.dikiz.fixture.component 1.2.3  5.0 KB  #component-raw.pkg
+
+== Choices ==
+- default
+- works.halil.dikiz.fixture.component (hidden)
+
+== Payload files: component-raw.pkg ==
+Files: 3
+Size: 1.0 KB
+- drwxr-xr-x  Demo.app/
+- drwxr-xr-x  Demo.app/Contents/
+- -rw-r--r--  Demo.app/Contents/Info.plist  1001 B
+- drwxr-xr-x  Demo.app/Contents/MacOS/
+- -rwxr-xr-x  Demo.app/Contents/MacOS/Demo  20 B
+- drwxr-xr-x  share/
+- drwxr-xr-x  share/doc/
+- -rw-r--r--  share/doc/README.txt  8 B
+
+== Script: component-raw.pkg/postinstall ==
+```
+#!/bin/sh
+# synthetic fixture script, never run by Dikiz
+echo "post install for $1"
+exit 0
+```
+
+== Script: component-raw.pkg/preinstall ==
+```
+#!/bin/sh
+echo preinstall
+```

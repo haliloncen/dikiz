@@ -1,0 +1,10 @@
+#!/bin/zsh
+# Validates Catalog/*.yaml, regenerates the TypeCatalog Swift tables (committed) and the
+# Info.plists in Generated/Info (git-ignored). `scripts/gen-catalog --check` only verifies.
+set -euo pipefail
+ROOT=${0:A:h:h}
+export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
+cd "$ROOT/Packages/DikizKit"
+swift build --product gen-catalog -q >/dev/null
+BIN=$(swift build --product gen-catalog --show-bin-path)/gen-catalog
+"$BIN" --repo "$ROOT" "$@"

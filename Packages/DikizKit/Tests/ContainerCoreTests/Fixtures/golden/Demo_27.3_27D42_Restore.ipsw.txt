@@ -1,0 +1,11 @@
+kind=zip format=IPSW (ZIP) depth=0
+files=2 total=502 packed=296
+summary iOS/macOS firmware
+  Version: 27.3
+  Build: 27D42
+  Devices: Mac99,1
+- Restore.plist [file] size=251 packed=148 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 251B «<?xml version="1.0" encoding="UT»
+- BuildManifest.plist [file] size=251 packed=148 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 251B «<?xml version="1.0" encoding="UT»
+- Firmware [directory] method=stored mode=644 date=2023-11-14 22:13

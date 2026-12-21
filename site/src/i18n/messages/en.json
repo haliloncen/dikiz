@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "title": "{app} · Quick Look for everything Finder can’t show",
+    "description": "{app} is a small, free Mac app that teaches Quick Look and Finder thumbnails the files macOS shows badly or not at all: Markdown, code in 60+ languages, 3D printing files, archives, data, fonts, ebooks, diagrams and more. Sandboxed, open source.",
+    "shareImage": "The {app} icon, an eye with a keyhole for a pupil, beside a Quick Look window showing a Markdown note."
+  },
+  "bar": {
+    "toContent": "Skip to content",
+    "toHome": "{app} home",
+    "families": "Features",
+    "types": "File types",
+    "docs": "Docs",
+    "questions": "FAQ",
+    "get": "Download",
+    "look": "Appearance",
+    "lookSystem": "Same as the system",
+    "lookNight": "Dark",
+    "lookDay": "Light",
+    "language": "Language",
+    "readIn": "Read this site in",
+    "inEnglish": "There is no {language} version of this page yet, so it is shown in English."
+  },
+  "hero": {
+    "label": "Quick Look for macOS {macos} and later",
+    "title": "Quick Look for everything Finder can’t show",
+    "intro": "Select a file in Finder and press Space. {app} shows Markdown with its tables and callouts, code in colour, 3D prints with their plates and filaments, and archives with what is inside: {types} kinds of file and {extensions} extensions, without opening another app.",
+    "download": "Download for Mac",
+    "docs": "Read the docs",
+    "free": "Free and open source",
+    "private": "Sandboxed: your files never leave your Mac",
+    "macos": "macOS {macos} or later",
+    "demoLabel": "Quick Look examples",
+    "filesLabel": "Files in a Finder window"
+  },
+  "film": {
+    "play": "Watch the film",
+    "playLabel": "Play the film about {app} (it loads from YouTube)",
+    "note": "The film plays from YouTube without cookies. Nothing is loaded from YouTube until you press Play.",
+    "english": "It is in English.",
+    "frameTitle": "{app} in one minute"
+  },
+  "demo": {
+    "plate": "Plate {n}",
+    "plateLabel": "A build plate with three objects in charcoal, orange and teal",
+    "objects": "{n} objects",
+    "toolpathLabel": "One layer of a toolpath: walls around a bracket and its hole, with diagonal infill between them",
+    "layer": "Layer {n} of {total}",
+    "items": "{n} files",
+    "masked": "hidden value",
+    "show": "Show values",
+    "envNote": "Values stay hidden until you ask.",
+    "secretTitle": "Private key: contents not shown",
+    "secretBody": "{app} never shows or draws keys and credentials. This cannot be turned off."
+  },
+  "families": {
+    "label": "File families",
+    "title": "Nine groups of files, one press of Space",
+    "intro": "Behind them are twelve extensions, one for each family of files, so you can turn any of them off in System Settings and keep the rest.",
+    "kinds": "{count} kinds of file",
+    "markdown": {
+      "name": "Markdown and documents",
+      "short": "Frontmatter, wikilinks, callouts, tables, Mermaid and math, plus notebooks, LaTeX and subtitles."
+    },
+    "code": {
+      "name": "Code and config",
+      "short": "60+ languages in colour with line numbers, from TSX to GDScript and from YAML to Dockerfile."
+    },
+    "3d-printing": {
+      "name": "3D printing and CAD",
+      "short": "3MF plates and filaments, G-code toolpaths, and STL seen from an angle that shows the part."
+    },
+    "archives": {
+      "name": "Archives, apps and packages",
+      "short": "What is inside zip, tar, 7z, rar, pkg, dmg, ipa and apk files, and what an app or a binary is."
+    },
+    "data": {
+      "name": "Data and tables",
+      "short": "CSV as a table, property lists as a tree, SQLite schemas, HAR files and localisation files."
+    },
+    "media": {
+      "name": "Media and design",
+      "short": "Web fonts, EXR, audio covers, MIDI, WebM, and the previews saved inside design files."
+    },
+    "books": {
+      "name": "Ebooks and comics",
+      "short": "EPUB covers and pages, comic book archives and OpenDocument files."
+    },
+    "diagrams": {
+      "name": "Diagrams",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie and SVG, drawn as diagrams."
+    },
+    "text": {
+      "name": "Text, folders and the rest",
+      "short": "Logs, diffs, dotfiles, files without an extension, folders, and old encodings read right."
+    }
+  },
+  "highlights": {
+    "label": "In every preview",
+    "title": "What {app} promises for every file",
+    "space": {
+      "t": "Quick Look and the preview pane",
+      "d": "Previews open when you press Space and in Finder’s preview pane, in the light or dark look of your Mac."
+    },
+    "thumbs": {
+      "t": "Thumbnails you can read",
+      "d": "Finder icons of text, code and Markdown show their first lines in colour, so you can tell files apart at a glance."
+    },
+    "secrets": {
+      "t": "Secrets stay secret",
+      "d": "Private keys, kubeconfig and credential files are never shown or drawn in the previews and icons {app} makes. Values in .env files and Kubernetes Secrets stay hidden until you ask."
+    },
+    "offline": {
+      "t": "Sandboxed, your files stay on your Mac",
+      "d": "Every extension runs in Apple’s sandbox and never loads anything from the internet. Nothing in a file is ever run, and your files never leave your Mac."
+    },
+    "encodings": {
+      "t": "Old encodings read right",
+      "d": "Turkish, Western European and Mac Roman text from old Windows and Mac files shows its real letters, not question marks."
+    },
+    "big": {
+      "t": "Big files stay quick",
+      "d": "Large logs, JSON files and archives show their first part at once, with a note of how much is shown."
+    }
+  },
+  "setup": {
+    "label": "Setup",
+    "title": "Three steps to the first preview",
+    "s1t": "Install",
+    "s1d": "Move {app} to your <b>Applications</b> folder.",
+    "s2t": "Open it once",
+    "s2d": "macOS finds the app’s extensions the first time it opens. After that you only need the app to change its settings.",
+    "s3t": "Turn on the extensions",
+    "s3d": "In System Settings, open <b>General</b>, then <b>Login Items &amp; Extensions</b>, then <b>Quick Look</b>, and turn on the {app} items.",
+    "docs": "How to turn them on, step by step"
+  },
+  "download": {
+    "label": "Download",
+    "heading": "Get {app}",
+    "lede": "{app} is free. Download the disk image or install it with Homebrew; either way it keeps itself up to date.",
+    "needs": "Needs a Mac with Apple silicon and macOS {macos} or later.",
+    "disk": {
+      "name": "Disk image (DMG)",
+      "button": "Download {app} {version}",
+      "how": "Apple has notarised it, and it carries a Developer ID signature. Open the image, then move {app} into Applications.",
+      "all": "Every version and its checksums on GitHub"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "Installs {app} from its own tap. {app} updates itself, so <code>brew upgrade</code> leaves it alone unless you add <code>--greedy</code>."
+    },
+    "copy": {
+      "button": "Copy",
+      "done": "Copied",
+      "label": "Copy the Homebrew command"
+    },
+    "more": {
+      "guide": "Installation guide",
+      "updates": "How updates work",
+      "changelog": "What the first version brings",
+      "source": "Source code on GitHub"
+    }
+  },
+  "faq": {
+    "title": "Questions",
+    "more": "Browse the docs for the rest",
+    "trouble": "Troubleshooting",
+    "free": {
+      "q": "Does it cost anything?",
+      "a": "No. {app} is free and open source under the {licence} licence."
+    },
+    "macos": {
+      "q": "Which Macs does it run on?",
+      "a": "Any Mac with Apple silicon and macOS {macos} or later. Since macOS 15 the old Quick Look plug-ins no longer load; {app} is built on the newer extensions that replaced them."
+    },
+    "apple": {
+      "q": "Does it replace Apple’s own previews?",
+      "a": "Only where it does better. Photos, PDFs, Office documents, video and the other files macOS already shows well are left alone. For a few types macOS has its own preview too, such as Markdown, JSON and plain text; which one Finder uses is up to macOS, and the app’s diagnostics show you which one answered."
+    },
+    "privacy": {
+      "q": "Does it read my files or send anything?",
+      "a": "It reads a file only to draw its preview, inside Apple’s sandbox, and previews never load anything from the network. The app itself only checks for updates. It collects nothing, has no analytics and never logs paths or contents."
+    },
+    "enable": {
+      "q": "Why do I have to turn the extensions on?",
+      "a": "macOS asks you before an app’s Quick Look extensions run. Turn them on once in System Settings › General › Login Items &amp; Extensions › Quick Look."
+    },
+    "others": {
+      "q": "I use another Quick Look app. Do they clash?",
+      "a": "They can: when two extensions want the same type, macOS picks one. In the same Quick Look list in System Settings, turn off the other app’s extensions for the types you want {app} to show."
+    },
+    "thumbs": {
+      "q": "Why does a thumbnail stay the same after I change a setting?",
+      "a": "Thumbnails are a neutral card that does not follow settings, and Finder keeps the ones it has drawn. To have them drawn again, run <code>qlmanage -r cache</code> in Terminal."
+    },
+    "name": {
+      "q": "What does the name mean?",
+      "a": "<i>{app}</i> is Turkish for a quick peek through a gap, which is what Quick Look is for."
+    }
+  },
+  "features": {
+    "label": "Features",
+    "pageTitle": "{title} · {app}",
+    "trail": "Where this page is",
+    "count": "{types} kinds of file, {extensions} extensions and file names",
+    "types": "Supported files",
+    "wavesNote": "1.0 marks the types the first version shows; Later marks the ones planned after it.",
+    "allTypes": "Every file type on one page",
+    "others": "Other families",
+    "markdown": {
+      "title": "Markdown and documents",
+      "intro": "Notes look like notes. {app} draws Markdown the way your editor does, including the parts other previews leave raw.",
+      "p1t": "Frontmatter as a table",
+      "p1d": "YAML frontmatter becomes a tidy table of title, tags and dates instead of a heading made of dashes.",
+      "p2t": "Wikilinks and callouts",
+      "p2d": "[[Wikilinks]] become chips, and [!NOTE] callouts become coloured boxes, as in Obsidian.",
+      "p3t": "Tables, code, math and Mermaid",
+      "p3d": "Tables get their grid, code blocks their colours, math is typeset and Mermaid diagrams are drawn, all inside the preview.",
+      "p4t": "More than .md",
+      "p4d": "MDX, R Markdown, Quarto, Jupyter notebooks, LaTeX, man pages, subtitles, RSS feeds and saved web pages (MHTML).",
+      "shot": "A Markdown note in Quick Look with a frontmatter table, a callout and a table"
+    },
+    "code": {
+      "title": "Code and config",
+      "intro": "Source code in colour and with line numbers, in more than 60 languages, including the ones macOS mistakes for something else.",
+      "p1t": "60+ languages",
+      "p1d": "From Swift, Python and Go to TSX, Vue, Svelte and Astro, plus shaders, Terraform, GraphQL and template languages.",
+      "p2t": "Made for game developers too",
+      "p2d": "GDScript and Godot scenes and resources (.tscn, .tres, .godot) are coloured and easy to read.",
+      "p3t": "Config that makes sense",
+      "p3d": "YAML for Kubernetes and Compose, TOML, INI, Dockerfile, Makefile, Caddyfile, lock files and source maps.",
+      "p4t": "TypeScript, not video",
+      "p4d": "macOS takes .ts files for video. {app} looks inside and shows TypeScript as code. Values in .env files stay hidden until you ask.",
+      "shot": "A GDScript file in Quick Look with line numbers and colours"
+    },
+    "3d-printing": {
+      "title": "3D printing and CAD",
+      "intro": "See what you are about to print: plates, filaments, toolpaths and models, straight from Finder.",
+      "p1t": "3MF with plates and filaments",
+      "p1d": "Every plate of a Bambu Studio, OrcaSlicer or PrusaSlicer project, with its filament colours and print settings.",
+      "p2t": "G-code toolpaths",
+      "p2d": "G-code and binary G-code draw their toolpaths layer by layer, with print time, filament and the slicer that made them.",
+      "p3t": "Models seen from the right angle",
+      "p3d": "STL, OBJ and PLY are seen from above and from the side, so a flat part looks like a part, not a line. glTF and GLB too.",
+      "p4t": "CAD at a glance",
+      "p4d": "A summary of STEP files, OpenSCAD source, the previews saved in SolidWorks, FreeCAD and Blender files, and DXF and HP-GL drawings.",
+      "shot": "A 3MF project in Quick Look with a build plate and its filaments"
+    },
+    "archives": {
+      "title": "Archives, apps and packages",
+      "intro": "Look inside before you unpack. {app} lists what an archive or a package holds without writing a byte to disk.",
+      "p1t": "Every common archive",
+      "p1d": "zip, tar and its compressed kin, 7z, rar, single gzip, xz and zstd files, and developer packages such as jar, wheel and crate.",
+      "p2t": "Installers and disk images",
+      "p2d": "What a pkg installs, what is on a dmg or an ISO, and what deb and rpm packages hold.",
+      "p3t": "Apps and binaries",
+      "p3d": "The name, version, icon and signature of apps and of ipa and apk files; the architectures and libraries of Mach-O binaries.",
+      "p4t": "Safe by design",
+      "p4d": "Nothing is unpacked or run. Odd paths and zip bombs are flagged, and archives inside archives stop at two levels.",
+      "shot": "A zip archive in Quick Look listing its folders and files"
+    },
+    "data": {
+      "title": "Data and tables",
+      "intro": "Data you can read: tables as tables and trees as trees.",
+      "p1t": "CSV and TSV",
+      "p1d": "Delimited files become a table with a header row, whatever the separator.",
+      "p2t": "Property lists",
+      "p2d": "Binary and XML property lists, entitlements and privacy manifests as a tree you can read.",
+      "p3t": "SQLite, HAR and Terraform state",
+      "p3d": "The tables of a SQLite database, the requests in a HAR file and the resources in a Terraform state. Cookies and secrets are masked.",
+      "p4t": "Localisation files",
+      "p4d": "Strings files, string catalogs, PO, XLIFF and ARB files show each key with its translations.",
+      "shot": "A CSV file in Quick Look shown as a table"
+    },
+    "media": {
+      "title": "Media and design",
+      "intro": "The files macOS shows as a blank icon: web fonts, film-grade images, audio covers and design documents.",
+      "p1t": "Fonts",
+      "p1d": "WOFF and WOFF2 fonts show their letters, like any other font.",
+      "p2t": "Images macOS skips",
+      "p2d": "OpenEXR with DWA compression and layers, QOI, APNG, PCX, EPS and more.",
+      "p3t": "Sound and video",
+      "p3d": "Covers and tags of FLAC, Ogg and Opus files, the notes of MIDI files, and WebM video.",
+      "p4t": "Design files",
+      "p4d": "The preview saved inside Sketch, Krita, Procreate, Aseprite, XMind, Adobe XD and InDesign files.",
+      "shot": "A WOFF2 font in Quick Look showing its letters"
+    },
+    "books": {
+      "title": "Ebooks and comics",
+      "intro": "The covers and first pages of the books and comics on your disk.",
+      "p1t": "EPUB",
+      "p1d": "The cover, title and author, and the first pages of the book.",
+      "p2t": "Comic book archives",
+      "p2d": "CBZ, CBR and CB7 files show their cover and let you leaf through the pages.",
+      "p3t": "OpenDocument",
+      "p3d": "Text documents, spreadsheets, presentations and drawings from LibreOffice and other apps.",
+      "p4t": "MOBI, AZW3 and FB2",
+      "p4d": "Kindle and FictionBook files come in a later version.",
+      "shot": "An EPUB book in Quick Look showing its cover"
+    },
+    "diagrams": {
+      "title": "Diagrams",
+      "intro": "Diagrams drawn as diagrams, not as the code or XML behind them.",
+      "p1t": "draw.io and Excalidraw",
+      "p1d": "Your diagrams and sketches as you drew them, page by page.",
+      "p2t": "Graphviz and Mermaid",
+      "p2d": "DOT graphs and Mermaid charts are laid out and drawn inside the preview, with no network.",
+      "p3t": "Lottie and Rive",
+      "p3d": "Animations play right in the preview.",
+      "p4t": "SVG and SVGZ",
+      "p4d": "Vector drawings, compressed or not, with their size and a checkerboard behind the transparent parts.",
+      "shot": "A draw.io diagram in Quick Look"
+    },
+    "text": {
+      "title": "Text, folders and the rest",
+      "intro": "Everything else Finder shows as a blank page: logs, diffs, dotfiles, files without an extension, and folders.",
+      "p1t": "Logs and diffs",
+      "p1d": "Logs open at their end, where the news is. Diffs and patches show added and removed lines in colour.",
+      "p2t": "Files without an extension",
+      "p2d": "Dockerfile, LICENSE, .gitignore and scripts without an extension: {app} looks inside, shows text as text and binaries as a hex dump.",
+      "p3t": "Old encodings",
+      "p3d": "Text saved as Windows Turkish, Western European or Mac Roman reads correctly, and so does UTF-16 without a byte order mark.",
+      "p4t": "Folders and secrets",
+      "p4d": "A folder shows its contents and total size. Private keys and credentials are recognised and never shown.",
+      "shot": "A folder in Quick Look listing its contents and size"
+    }
+  },
+  "types": {
+    "type": "Type",
+    "extensions": "Extensions and names",
+    "wave": "Version",
+    "when": {
+      "first": "1.0",
+      "later": "Later"
+    },
+    "tokens": {
+      "binary": "binary files without an extension",
+      "text": "text files without an extension",
+      "folder": "any folder",
+      "code": "any other file macOS calls source code or a script"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Mermaid diagrams",
+      "markdown-variants": "MDX, R Markdown and Quarto",
+      "jupyter": "Jupyter notebooks",
+      "latex": "LaTeX and BibTeX",
+      "man": "man pages",
+      "subtitles": "Subtitles",
+      "rss-opml": "RSS, Atom and OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX and JSX",
+      "code-python": "Python",
+      "code-shell": "Shell scripts",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C and Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy and C#",
+      "code-systems": "Go, Rust, Zig and Dart",
+      "code-scripting": "PHP, Ruby, Lua and Perl",
+      "code-css": "CSS, SCSS, Sass and Less",
+      "code-vue-astro": "Vue, Svelte and Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Godot scenes and resources",
+      "shaders": "Godot and GPU shaders",
+      "code-hcl": "Terraform and HCL",
+      "code-templates": "Template languages (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma and Protobuf",
+      "code-longtail": "More languages (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell and others)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Source maps",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf and properties",
+      "xml": "XML",
+      "plist": "Property lists and entitlements",
+      "lockfiles": "Lock files",
+      "env": ".env files (values hidden)",
+      "logs": "Log files",
+      "diff": "Diffs and patches",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle and CMake",
+      "dotfiles": "Dotfiles and text without an extension",
+      "plain-text": "Plain text (encoding detected)",
+      "catch-all": "Unknown and binary files",
+      "csv-tsv": "CSV, TSV and other delimited tables",
+      "localisation": "Localisation files",
+      "sqlite": "SQLite databases",
+      "har-tfstate": "HAR and Terraform state",
+      "3mf": "3MF projects",
+      "gcode": "G-code",
+      "bgcode": "Binary G-code and UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ and PLY",
+      "gltf": "glTF and GLB",
+      "step": "STEP (summary)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "HP-GL plotter files",
+      "zip": "ZIP",
+      "tar": "tar and compressed tar",
+      "compressed-single": "Single compressed files (gzip, bzip2, xz, zstd, Brotli and others)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Developer packages (wheel, gem, crate, VSIX and others)",
+      "apple-archives": "Apple archives and software images",
+      "pkg": "macOS installer packages",
+      "dmg": "Disk images (DMG)",
+      "iso": "ISO and raw disk images",
+      "deb-rpm": "deb and rpm packages",
+      "ipa": "iOS apps (IPA)",
+      "apk": "Android packages",
+      "mac-bundles": "macOS bundles (apps, frameworks, plug-ins)",
+      "xcarchive": "Xcode archives",
+      "xcodeproj": "Xcode projects",
+      "binaries": "Mach-O, dSYM and other binaries",
+      "torrent": "Torrent files",
+      "profiles-vpn": "Configuration profiles and VPN files",
+      "vm-bundles": "Virtual machine bundles and appliances",
+      "wasm": "WebAssembly",
+      "pkpass": "Wallet passes",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP and PSB",
+      "exr": "OpenEXR (DWA and multi-layer)",
+      "eps": "EPS and PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate and Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign and OmniGraffle",
+      "woff": "WOFF and WOFF2 fonts",
+      "flac-ogg": "FLAC, Ogg and Opus",
+      "midi": "MIDI",
+      "tracker": "Tracker modules",
+      "webm": "WebM and Matroska audio",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF and RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3 and FB2",
+      "comics": "Comic book archives",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie and Rive",
+      "secrets": "Private keys and credentials (never shown)",
+      "folder": "Folders",
+      "mhtml": "MHTML web archives",
+      "apple-dev-text": "Xcode text files (xcconfig, module maps, file lists)",
+      "build-names": "More build files by name (PKGBUILD, Pipfile, Fastlane files and others)",
+      "chess-pgn": "Chess games (PGN)",
+      "code-generic": "Other source code and scripts macOS knows",
+      "code-system-languages": "Languages macOS knows (Pascal, Ada, Fortran, NASM, AppleScript and others)",
+      "diagnostic-reports": "macOS diagnostic reports (crash, hang, spin, panic)",
+      "docc": "DocC tutorials and guides",
+      "go-module-files": "Go module files (.mod, .sum, .work)",
+      "jar-class": "Java archives and class files",
+      "lex-yacc": "Lex and Yacc",
+      "playlists": "M3U and HLS playlists"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Changelog · {app}",
+    "title": "Changelog",
+    "intro": "What changed in each version of {app}.",
+    "release": "Version {version}",
+    "releaseBody": "The first public version: Quick Look previews and Finder thumbnails for the kinds of file below, a settings app with Diagnostics and Try a File, and updates that install themselves.",
+    "count": "{count} kinds of file",
+    "notes": "Release notes and downloads on GitHub"
+  },
+  "about": {
+    "pageTitle": "About · {app}",
+    "title": "About {app}",
+    "intro": "{app} is a small Mac app that makes Quick Look and Finder thumbnails work for the files developers, makers and writers keep.",
+    "what": {
+      "t": "What it is",
+      "d": "A settings app that carries Quick Look preview and thumbnail extensions, one per family of files. In the app you turn families on and off, choose a theme and a code font size, try a file, and see which extension answers for which type."
+    },
+    "name": {
+      "t": "The name",
+      "d": "<i>{app}</i> is Turkish for a quick peek."
+    },
+    "privacy": {
+      "t": "Your files stay yours",
+      "d": "Previews load nothing from the network; the app itself only checks for updates. No analytics, no logs of paths or contents. Every extension runs in Apple’s sandbox, and nothing inside a file is ever run."
+    },
+    "made": {
+      "t": "Who makes it",
+      "d": "Halil Öncen, a software developer, made it for his own files first: Markdown notes, Godot projects, 3D prints and Kubernetes configs."
+    },
+    "licence": {
+      "t": "Licence",
+      "d": "The source code, including the files that come from Zembil, another app by the same author, is under the {licence} licence. Parts by others keep their own permissive licences; the app lists them all in About. The name and the icon are not covered by the licence."
+    },
+    "more": "Privacy and security in detail",
+    "source": "Source code on GitHub",
+    "trademarks": "The name and the icon: trademark notes"
+  },
+  "closing": {
+    "pitch": "Quick Look for everything Finder can’t show.",
+    "links": {
+      "label": "More",
+      "guide": "Documentation",
+      "types": "File types",
+      "changelog": "Changelog",
+      "about": "About",
+      "source": "Source code"
+    },
+    "terms": "Free and open source under the {licence} licence. The name and the icon are not covered by the licence.",
+    "byline": "Made by",
+    "upward": "Back to top"
+  },
+  "notFound": {
+    "title": "Nothing to peek at here",
+    "body": "This page does not exist, or it has moved.",
+    "home": "Go to the homepage",
+    "docs": "Read the docs"
+  },
+  "guide": {
+    "title": "{app} documentation",
+    "pageTitle": "{title} – {app} docs",
+    "home": "Docs",
+    "pages": "Documentation",
+    "menu": "Menu",
+    "find": "Search",
+    "findLabel": "Find a page in the documentation",
+    "findHint": "Shortcut: the / key",
+    "nothing": "No page mentions “{query}”.",
+    "listed": "Pages found: {count}",
+    "outline": "On this page",
+    "trail": "Where this page is",
+    "earlier": "Previous",
+    "later": "Next",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyCode": "Copy this code",
+    "note": "Note",
+    "tip": "Tip",
+    "warning": "Warning",
+    "draft": "Draft: this page is not finished yet.",
+    "sections": {
+      "start": "Getting started",
+      "files": "File types",
+      "app": "The app",
+      "help": "Help"
+    }
+  }
+}

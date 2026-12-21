@@ -1,0 +1,19 @@
+language: javascript
+chips: JavaScript | 16 lines
+---
+comment.line«// Small synthetic JavaScript module.»
+storage.type«import» storage.type«from» string«'node:fs/promises'»
+
+storage.type«const» constant.other«LIMIT» constant.numeric«10»
+storage.type«const» string.regexp«/^[a-z]+\d{2,}$/i»
+
+storage.type«export» storage.type«async» storage.type«function» entity.name.function«load»
+storage.type«const» keyword.control«await» support.function«readFile» string«'utf8'»
+storage.type«const» support.function«split» string«'» constant.character.escape«\n» string«'» support.function«filter» support.function«test»
+keyword.control«return» support.function«slice» constant.numeric«0» constant.other«LIMIT» support.function«map» string«`» punctuation.section.embedded«${» constant.numeric«1» punctuation.section.embedded«}» string«: » punctuation.section.embedded«${» punctuation.section.embedded«}» string«`»
+
+
+storage.type«class» entity.name.type«Counter»
+variable.other.property«#count» constant.numeric«0»
+support.function«increment» variable.language«this» variable.other.property«#count» constant.numeric«1» keyword.control«return» variable.language«this» variable.other.property«#count»
+

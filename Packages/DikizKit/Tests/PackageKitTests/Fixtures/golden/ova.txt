@@ -1,0 +1,24 @@
+# Dikiz Appliance
+Virtual appliance (OVA) · Debian GNU/Linux 12 (64-bit) · 2 CPU · 2.0 GB
+
+== Summary ==
+Guest OS: Debian GNU/Linux 12 (64-bit)
+CPU cores: 2
+Memory: 2.0 GB
+Product: Dikiz Appliance · 1.0 · Dikiz Fixtures
+
+== Disks ==
+- vmdisk1  20 GB  file1
+
+== Hardware ==
+- 2 virtual CPUs
+- 2048MB of memory
+- Network adapter 1
+
+== Disk files ==
+- demo-disk1.vmdk  512 B
+
+== Files ==
+- demo.ovf  1.8 KB
+- demo.mf  21 B
+- demo-disk1.vmdk  512 B

@@ -1,0 +1,1 @@
+{"version":3,"file":"app.js","sourceRoot":"","sources":["src/index.ts","src/util.ts","node_modules/lib/a.js"],"names":["hello","world"],"mappings":"AAAA,SAASA,KAAKC","sourcesContent":["export const hello = 1;","export const world = 2;",null]}

@@ -1,0 +1,32 @@
+/* FolderKit: every key the module shows, with its English text (source; scripts/l10n-export.py reads it). A plural key has "##one" and "##other" forms. */
+
+"%@ file" = "%@ file";
+"Folder" = "Folder";
+"Document" = "Document";
+"Symbolic link" = "Symbolic link";
+"Special file" = "Special file";
+"Not a folder" = "Not a folder";
+"Not downloaded from iCloud" = "Not downloaded from iCloud";
+"This folder cannot be read" = "This folder cannot be read";
+"Name" = "Name";
+"Size" = "Size";
+"Kind" = "Kind";
+"Date Modified" = "Date Modified";
+"%d items##one" = "%d item";
+"%d items##other" = "%d items";
+"at least %d items##one" = "at least %d item";
+"at least %d items##other" = "at least %d items";
+"%d folders##one" = "%d folder";
+"%d folders##other" = "%d folders";
+"%d files##one" = "%d file";
+"%d files##other" = "%d files";
+"at least %@" = "at least %@";
+"Folder sizes are not counted here" = "Folder sizes are not counted here";
+"calculating…" = "calculating…";
+"Showing %d of %d items" = "Showing %d of %d items";
+"Showing the first %d items" = "Showing the first %d items";
+"Show hidden files (%d)" = "Show hidden files (%d)";
+"Empty folder" = "Empty folder";
+"Only hidden files" = "Only hidden files";
+"%@ in %d files##one" = "%@ in %d file";
+"%@ in %d files##other" = "%@ in %d files";

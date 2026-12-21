@@ -1,0 +1,12 @@
+---
+// Docs under a language prefix (/tr/docs/, /ja/docs/, …): each page exists in every language and shows the English
+// article until a translation lands.
+import DocsPage from '../../../components/docs/DocsPage.astro';
+import { docsRoutes } from '../../../data/docs';
+import { wordingFor } from '../../../i18n/t';
+import { translations } from '../../../i18n/locales.mjs';
+
+export const getStaticPaths = () => docsRoutes(translations);
+Astro.locals.wording = wordingFor({ lang: Astro.params.lang!, kind: 'docs' });
+---
+<DocsPage {...Astro.props} />

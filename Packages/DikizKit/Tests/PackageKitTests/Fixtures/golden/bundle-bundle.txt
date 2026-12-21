@@ -1,0 +1,11 @@
+# Demo Plugin
+Bundle · 0.9 (9) · works.halil.dikiz.plugin
+
+== Summary ==
+Bundle ID: works.halil.dikiz.plugin
+Version: 0.9 (9)
+Type: BNDL
+Size: 464 B · 1 file
+
+== Signature ==
+Signed by: Not signed

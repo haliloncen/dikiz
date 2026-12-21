@@ -1,0 +1,13 @@
+/* SecretSniff: it. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"Secret key file" = "File di chiave segreta";
+"Content is not shown." = "Il contenuto non viene mostrato.";
+"File name" = "Nome file";
+"Location" = "Posizione";
+"Private key block" = "Blocco di chiave privata";
+"PuTTY key file" = "File di chiave PuTTY";
+"kubeconfig credentials" = "Credenziali kubeconfig";
+"AWS credentials" = "Credenziali AWS";
+"npm auth token" = "Token di autenticazione npm";
+"Binary key file" = "File di chiave binario";
+"Credentials in the content" = "Credenziali nel contenuto";

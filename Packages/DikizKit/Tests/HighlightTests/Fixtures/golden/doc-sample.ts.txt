@@ -1,0 +1,16 @@
+language: typescript
+chips: TypeScript | 13 lines
+---
+comment.block.documentation«/** Synthetic TypeScript types. */»
+storage.type«interface» entity.name.type«User»
+support.type«number»
+support.type«string»
+storage.modifier«readonly» support.type«string»
+
+
+storage.type«type» entity.name.type«Result» entity.name.type«T» constant.language«true» entity.name.type«T» constant.language«false» support.type«string»
+
+storage.type«export» storage.type«function» entity.name.function«greet» entity.name.type«User» entity.name.type«Result» support.type«string»
+keyword.control«if» variable.other.property«name» keyword.control«return» constant.language«false» string«'no name'»
+keyword.control«return» constant.language«true» string«`Hello » punctuation.section.embedded«${» variable.other.property«name» punctuation.section.embedded«}» string«`»
+

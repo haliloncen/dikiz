@@ -1,0 +1,37 @@
+---
+// File family grid: one linked card per family with a type count and a handful of example extensions.
+import T from '../T.astro';
+import FamilyIcon from '../FamilyIcon.astro';
+import { families, released } from '../../data/families.mjs';
+import { counts, typesOf } from '../../data/types';
+import { featureHref } from '../../data/pages';
+const { lang } = Astro.locals.wording;
+const cards = families.map((id) => ({
+  id,
+  count: counts(id).types,
+  // one extension per type rather than several of the same type, to show the breadth of the family
+  sample: typesOf(id).filter(released).map((type) => type.extensions.find((e) => !e.startsWith('@'))).filter(Boolean).slice(0, 5),
+}));
+---
+<section id="families" class="band" aria-labelledby="families-title">
+  <div class="wrap">
+    <div class="band-head rise">
+      <p class="kicker"><T path="families.label" caps /></p>
+      <h2 class="section-title" id="families-title"><T path="families.title" /></h2>
+      <p class="intro"><T path="families.intro" /></p>
+    </div>
+    <ul class="fam-grid" data-cascade="3">
+      {cards.map((c) => (
+        <li class="rise">
+          <a class="fam card" href={featureHref(lang, c.id)} data-family={c.id} data-glow>
+            <span class="fam-icon"><FamilyIcon family={c.id} /></span>
+            <span class="fam-name"><T path={`families.${c.id}.name`} /></span>
+            <span class="fam-short"><T path={`families.${c.id}.short`} /></span>
+            <span class="fam-exts" aria-hidden="true">{c.sample.map((e) => <code>{e}</code>)}</span>
+            <span class="fam-count"><T path="families.kinds" fill={{ count: c.count }} /> <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+swatches
+Adobe swatches
+Size: 244 bytes
+Colors: 5
+Groups: 1
+Version: 1.0
+[Colors]
+  Ocean — #1966CC RGB
+  Sand — #F2D899 RGB
+  Print red — #F21830 CMYK
+Mid grey — #7F7F7F Gray
+Lab green — #49A258 LAB
+[image 768x512]

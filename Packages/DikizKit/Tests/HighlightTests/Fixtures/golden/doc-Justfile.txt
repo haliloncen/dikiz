@@ -1,0 +1,11 @@
+language: just
+chips: Justfile | 8 lines
+---
+storage.type«set»
+
+comment.line«# Run the tests»
+entity.name.function«test» string«"all"»
+punctuation.section.embedded«{{» punctuation.section.embedded«}}»
+
+entity.name.function«deploy»
+

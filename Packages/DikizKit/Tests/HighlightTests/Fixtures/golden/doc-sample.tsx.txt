@@ -1,0 +1,16 @@
+language: tsx
+chips: TSX | 13 lines
+---
+storage.type«import» entity.name.type«React» storage.type«from» string«'react'»
+
+storage.type«type» entity.name.type«Props» support.type«string» support.type«number»
+
+storage.type«export» storage.type«const» entity.name.type«Card» entity.name.type«React» constant.other«FC» entity.name.type«Props» constant.numeric«0»
+storage.type«const» support.type«number»
+keyword.control«return»
+punctuation«<» entity.name.tag«section» entity.other.attribute-name«className» string«"card"» entity.other.attribute-name«onClick» support.function«setN» constant.numeric«1» punctuation«>»
+punctuation«<» entity.name.tag«h2» punctuation«>» punctuation«</» entity.name.tag«h2» punctuation«>»
+punctuation«<» entity.name.tag«p» punctuation«>» entity.name.type«Clicked» punctuation«</» entity.name.tag«p» punctuation«>»
+punctuation«</» entity.name.tag«section» punctuation«>»
+
+

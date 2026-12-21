@@ -1,0 +1,6 @@
+kind=zip format=ZIP depth=0
+files=2 total=40 packed=40
+- big/one.txt [file] size=10 packed=10 method=stored mode=644 date=2025-11-14 00:00
+    text UTF-8 10B «zip64 one⏎»
+- big/two.txt [file] size=30 packed=30 method=stored mode=644 date=2025-11-14 00:00
+    text UTF-8 30B «zip64 two⏎zip64 two⏎zip64 two⏎»

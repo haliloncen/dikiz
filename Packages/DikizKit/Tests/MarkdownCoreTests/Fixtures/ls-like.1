@@ -1,0 +1,39 @@
+.\" Synthetic man(7) page for tests.
+.TH DIKIZ 1 "December 2026" "Dikiz 0.1" "User Commands"
+.SH NAME
+dikiz \- preview files in Quick Look
+.SH SYNOPSIS
+.B dikiz
+[\fB\-v\fR]
+[\fB\-o\fR \fIfile\fR]
+.IR path ...
+.SH DESCRIPTION
+.B dikiz
+renders a \fIpreview\fP of each \fBpath\fR.
+Quotes: \(lqtext\(rq and an em\(emdash.
+.PP
+Second paragraph with a line
+.br
+break.
+.SS Options
+.TP
+.B \-v
+Verbose output.
+.TP
+\fB\-o\fR \fIfile\fR
+Write to \fIfile\fR.
+.IP \(bu 4
+A bullet item.
+.RS
+.nf
+indented  literal
+  block
+.fi
+.RE
+.SH EXAMPLES
+.EX
+$ dikiz notes.md
+.EE
+.SH SEE ALSO
+.BR qlmanage (1),
+.BR mdls (1)

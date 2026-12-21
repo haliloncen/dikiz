@@ -1,0 +1,13 @@
+language: powershell
+chips: PowerShell | 10 lines
+---
+storage.type«param» support.type«[string]» variable«$Configuration» string«"Debug"»
+
+storage.type«function» support.function«Invoke-Build»
+variable«$files» support.function«Get-ChildItem» entity.other.attribute-name«-Path» entity.other.attribute-name«-Filter» variable.other.property«cs»
+keyword.control«foreach» variable«$f» keyword.control«in» variable«$files»
+support.function«Write-Host» string«"Building » punctuation.section.embedded«$(» variable«$f» variable.other.property«Name» punctuation.section.embedded«)» string«"»
+
+
+
+keyword.control«if» variable«$Configuration» keyword.operator«-eq» string«"Release"» support.function«Invoke-Build»

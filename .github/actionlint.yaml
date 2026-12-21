@@ -1,0 +1,7 @@
+# actionlint (ci.yml's "Workflows and scripts" job, and locally) does not know GitHub's newer hosted image labels yet.
+# These are GitHub-hosted images, not self-hosted runners; actionlint simply names its list of extra labels this way. A
+# self-hosted label never goes into ci.yml (docs/ci.md, Runner). Adapted from Zembil (.github/actionlint.yaml).
+self-hosted-runner:
+  labels:
+    - xcode-27
+    - xcode-27-xlarge

@@ -1,0 +1,75 @@
+---
+// Site header: a glass bar pinned to the top with the home link and main navigation on the left, and the visitor
+// controls (look switch, language popover) plus the download button on the right. On narrower screens the text links
+// collapse into a single Docs button.
+import T from './T.astro';
+import Icon from './Icon.astro';
+import EnglishNote from './EnglishNote.astro';
+import { guideHref } from '../data/docs';
+import type { IconName } from '../data/icons';
+import { defaultLocale, homeHref, localeOf, locales } from '../i18n/locales.mjs';
+import { product } from '../config.mjs';
+
+interface Props {
+  /** Address of the current page, used to mark the active link. */
+  current?: string;
+  /** Address of this page per language for the language popover; when absent the entries point to the home pages. */
+  versions?: Record<string, string>;
+  /** Show the English-fallback banner; by default it appears whenever some text on the page is untranslated. */
+  inEnglish?: boolean;
+}
+const { phrase, lang, untranslated } = Astro.locals.wording;
+const { current = '', versions = {}, inEnglish = lang !== defaultLocale && untranslated.length > 0 } = Astro.props;
+
+const home = homeHref(lang);
+const docs = guideHref(lang);
+const types = guideHref(lang, 'file-types');
+const inDocs = current.startsWith(docs);
+// File types is technically a docs page but gets its own header link
+const places = [
+  { path: 'bar.families', href: `${home}#families` },
+  { path: 'bar.types', href: types, here: current === types },
+  { path: 'bar.docs', href: docs, here: inDocs && current !== types },
+  { path: 'bar.questions', href: `${home}#faq` },
+];
+const looks: { value: string; sign: IconName; name: string }[] = [
+  { value: 'auto', sign: 'system', name: 'bar.lookSystem' },
+  { value: 'dark', sign: 'night', name: 'bar.lookNight' },
+  { value: 'light', sign: 'day', name: 'bar.lookDay' },
+];
+const own = localeOf(lang).name;
+---
+<header class="masthead">
+  <nav class="strip chrome-glass" aria-label={product.name} data-glow>
+    <a class="strip-home" href={home} aria-label={phrase('bar.toHome')}>
+      <img src="/img/icon.svg" width="32" height="32" alt="" /><b>{product.name}</b>
+    </a>
+    <ul class="strip-places">
+      {places.map(({ path, href, here }) => <li><a href={href} aria-current={here ? 'page' : undefined}><T path={path} /></a></li>)}
+    </ul>
+    <div class="strip-tools">
+      <div class="look" role="radiogroup" aria-label={phrase('bar.look')}>
+        {looks.map(({ value, sign, name }) => (
+          <label title={phrase(name)}>
+            <input type="radio" name="look" value={value} checked={value === 'auto'} aria-label={phrase(name)} autocomplete="off" />
+            <Icon name={sign} />
+          </label>
+        ))}
+      </div>
+      <button type="button" class="language btn small ghost" popovertarget="languages" aria-label={`${phrase('bar.language')}: ${own}`}>
+        <Icon name="language" /><span class="language-now">{own}</span>
+      </button>
+      <a class="strip-docs btn small ghost" href={docs} title={phrase('bar.docs')} aria-label={phrase('bar.docs')} aria-current={inDocs ? 'page' : undefined}><Icon name="docs" /></a>
+      <a class="strip-get btn small primary" href={`${home}#install`}><Icon name="download" size={17} /><span><T path="bar.get" /></span></a>
+    </div>
+  </nav>
+  <div id="languages" class="languages chrome-glass dense" popover aria-labelledby="languages-title">
+    <p id="languages-title"><T path="bar.readIn" /></p>
+    <ul>
+      {locales.map(({ code, tag, name }) => (
+        <li><a href={versions[code] ?? homeHref(code)} lang={tag} hreflang={tag} aria-current={code === lang ? 'page' : undefined}>{name}</a></li>
+      ))}
+    </ul>
+  </div>
+  {inEnglish && <EnglishNote />}
+</header>

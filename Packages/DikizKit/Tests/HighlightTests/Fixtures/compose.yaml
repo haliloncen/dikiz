@@ -1,0 +1,11 @@
+services:
+  web:
+    image: nginx:1.27
+    ports: ["8080:80"]
+    environment:
+      - MODE=dev
+  db:
+    image: postgres:16
+    volumes: [data:/var/lib/postgresql/data]
+volumes:
+  data: {}

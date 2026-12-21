@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Synthetic media feed</title>
+  <link>https://example.com/</link>
+  <atom:link href="https://example.com/media.rss" rel="self"/>
+  <image><title>Logo title</title><link>https://example.com/logo</link></image>
+  <item>
+    <title>A &amp; B</title>
+    <link>https://example.com/1</link>
+    <dc:creator>Writer</dc:creator>
+    <pubDate>Sat, 19 Dec 2026 05:00:00 +0300</pubDate>
+    <content:encoded><![CDATA[<p>First paragraph.</p><p>Second.</p>]]></content:encoded>
+    <media:group>
+      <media:title>Media title</media:title>
+      <media:description>Media description</media:description>
+      <media:credit>Photographer</media:credit>
+    </media:group>
+    <media:title type="plain">Another media title</media:title>
+    <source url="https://example.net/feed"><title>Source title</title></source>
+  </item>
+  <item>
+    <media:title>Wrong</media:title>
+    <title>Media title only stays out</title>
+  </item>
+</channel>
+</rss>

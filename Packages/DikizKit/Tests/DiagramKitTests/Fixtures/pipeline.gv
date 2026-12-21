@@ -1,0 +1,19 @@
+// synthetic pipeline graph
+digraph pipeline {
+  graph [label="Dikiz pipeline", fontsize=16];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", fontname="Helvetica"];
+  edge [color="#555555"];
+  subgraph cluster_parse {
+    label = "Parse"; style=filled; fillcolor="#f6f6f6"; color="#999999";
+    read -> decode -> tokens;
+  }
+  subgraph cluster_draw { label="Draw"; layout -> scene -> png; }
+  tokens -> layout [label="graph"];
+  read [shape=cylinder, label="read\nfile"];
+  png [shape=doublecircle, fillcolor=gold];
+  decode -> png [style=dashed, constraint=false];
+  scene -> read [color=red];  /* back edge */
+  start [shape=point]; start -> read;
+  "Türkçe düğüm" -> layout;
+  { rank=same; scene; "Türkçe düğüm"; }
+}

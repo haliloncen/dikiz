@@ -1,0 +1,12 @@
+language: astro
+chips: Astro | 9 lines
+---
+punctuation«---»
+storage.type«import» entity.name.type«Layout» storage.type«from» string«'./Layout.astro'»
+storage.type«const» string«'One'» string«'Two'»
+punctuation«---»
+punctuation«<» entity.name.tag«Layout» entity.other.attribute-name«title» string«"Blog"» punctuation«>»
+punctuation«<» entity.name.tag«ul» punctuation«>»
+punctuation.section.embedded«{» support.function«map» punctuation«<» entity.name.tag«li» punctuation«>» variable.other.property«title» punctuation.section.embedded«}» punctuation«</» entity.name.tag«li» punctuation«>»
+punctuation«</» entity.name.tag«ul» punctuation«>»
+punctuation«</» entity.name.tag«Layout» punctuation«>»

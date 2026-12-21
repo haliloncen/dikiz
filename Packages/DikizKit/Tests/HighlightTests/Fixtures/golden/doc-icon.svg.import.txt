@@ -1,0 +1,14 @@
+language: godot-resource
+chips: Godot Resource | 11 lines
+---
+punctuation«[» entity.name.tag«remap» punctuation«]»
+
+support.type.property-name«importer» keyword.operator«=» string«"texture"»
+support.type.property-name«type» keyword.operator«=» string«"CompressedTexture2D"»
+support.type.property-name«uid» keyword.operator«=» string«"uid://dk1synthetic0003"»
+support.type.property-name«path» keyword.operator«=» string«"res://.godot/imported/icon.svg-synthetic.ctex"»
+
+punctuation«[» entity.name.tag«params» punctuation«]»
+
+support.type.property-name«compress/mode» keyword.operator«=» constant.numeric«0»
+support.type.property-name«mipmaps/generate» keyword.operator«=» constant.language«false»

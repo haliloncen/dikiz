@@ -1,0 +1,14 @@
+language: yaml
+chips: YAML | 11 lines | Docker Compose
+---
+support.type.property-name«services» punctuation«:»
+support.type.property-name«web» punctuation«:»
+support.type.property-name«image» punctuation«:»
+support.type.property-name«ports» punctuation«:» punctuation«[» string«"8080:80"» punctuation«]»
+support.type.property-name«environment» punctuation«:»
+punctuation.definition.list«      -»
+support.type.property-name«db» punctuation«:»
+support.type.property-name«image» punctuation«:»
+support.type.property-name«volumes» punctuation«:» punctuation«[» punctuation«]»
+support.type.property-name«volumes» punctuation«:»
+support.type.property-name«data» punctuation«:» punctuation«{}»

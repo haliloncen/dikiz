@@ -1,0 +1,81 @@
+/* Material system. Navigation floats over the page as glass that blurs the backlight; reading content stays opaque or
+   uses sheen. Three materials:
+   - .chrome-glass, live glass: header bar, language popover, docs sidebar, the hero's file list, and standalone ghost
+     buttons. Translucent fill + sheen gradient + backdrop blur + edge light.
+   - .card / .sheen-pill, sheen: the same fill and edge light without blur, for cards and pills.
+   - opaque: running text, tables, code and images.
+   Edge light (--edge-light) is a stack of inset shadows (bright top edge, dimmer left edge, faint bottom line, hairline
+   all round); being a shadow it follows any border radius without extra elements. Elements placed on glass use fills,
+   never nested glass, which would just blur its parent again. Blur radii are literal because var() is not used inside
+   backdrop-filter here. ::after stays free for the pointer glow ([data-glow]), layered between surface and content. */
+
+:where(.chrome-glass) { position: relative; isolation: isolate; border-radius: var(--r-lg); }
+.chrome-glass {
+  background: var(--glass-sheen), var(--glass-fill);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: var(--edge-light), inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+}
+.btn.chrome-glass {
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+/* Variant for panels that open over running text (popover, results): almost opaque so the two layers of text do not
+   mix. Variants only set variables, never background itself, so the opaque fallbacks further down keep priority. */
+.chrome-glass.dense { --glass-fill: var(--glass-dense); }
+/* standalone ghost button: a glass pill, a little brighter on hover */
+.btn.chrome-glass { border-radius: 999px; }
+.btn.chrome-glass:hover { --glass-fill: var(--glass-fill-hover); }
+
+/* Text colours on glass and cards are limited to --text and --text-soft (header links use --text, chrome.css). --text-faint
+   only reaches 4.5:1 on opaque ground, not over the backlight. */
+.chrome-glass, .card, .sheen-pill { --text-faint: var(--text-soft); }
+
+/* sheen pills: small links and labels styled like cards, no blur */
+.sheen-pill {
+  border-radius: 999px;
+  background: var(--card-sheen), var(--card-fill);
+  box-shadow: var(--edge-light), inset 0 0 0 1px var(--card-edge, var(--glass-edge)), 0 6px 18px -10px rgba(0, 0, 0, .45);
+}
+[data-shade='light'] .sheen-pill { box-shadow: var(--edge-light), inset 0 0 0 1px var(--card-edge, var(--glass-edge)), 0 4px 14px -8px rgba(60, 40, 10, .28); }
+
+/* Pointer glow. src/scripts/glow.ts adds .lit to a [data-glow] element while the pointer is over it and keeps --gx/--gy
+   at the pointer position; a radial highlight fades in at that spot and fades out on leave. */
+[data-glow] { isolation: isolate; }
+.js[data-movement='full'] [data-glow]::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 0), var(--glass-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity .25s;
+}
+.js[data-movement='full'] [data-glow].lit::after { opacity: 1; }
+
+/* Browsers without backdrop-filter get the dense fill instead, which stays legible without blur. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chrome-glass { background: var(--glass-sheen), var(--glass-dense); }
+}
+
+/* Reduce Transparency: every glass and sheen surface turns opaque. .btn.chrome-glass is listed because it sets its own blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .chrome-glass, .btn.chrome-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--opaque); }
+  .card, .sheen-pill { background: var(--surface); }
+}
+
+/* Increase Contrast: opaque fills, a visible border, no pointer glow. Safari does not support the Reduce Transparency
+   query, so this block cannot rely on it and repeats what it needs. */
+@media (prefers-contrast: more) {
+  .chrome-glass, .btn.chrome-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--opaque); box-shadow: inset 0 0 0 1.5px var(--text-soft); }
+  .card, .sheen-pill { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--text-soft); }
+  [data-glow]::after { display: none; }
+}
+
+/* Forced colours: text colours come from the system palette (a linked card stays LinkText). Backgrounds are set to opaque
+   Canvas because the browser would keep our alpha and let the page show through the bar. Blur and glow are removed,
+   and since the edge shadows are dropped in this mode a real border replaces them. */
+@media (forced-colors: active) {
+  .chrome-glass, .btn.chrome-glass, .card, .sheen-pill { background: Canvas; border: 1px solid CanvasText; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .chrome-glass::after, .card::after, .sheen-pill::after, [data-glow]::after { display: none; }
+}
+
+[data-movement='still'] .sheen-pill, [data-movement='still'] .card { transition: none; }

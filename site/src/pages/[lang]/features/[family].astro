@@ -1,0 +1,13 @@
+---
+// Feature pages for the translated languages: /<lang>/features/<family>/.
+import type { GetStaticPaths } from 'astro';
+import FeaturePage from '../../../components/FeaturePage.astro';
+import { families } from '../../../data/families.mjs';
+import { wordingFor } from '../../../i18n/t';
+import { translations } from '../../../i18n/locales.mjs';
+
+export const getStaticPaths = (() =>
+  translations.flatMap((lang) => families.map((family) => ({ params: { lang, family } })))) satisfies GetStaticPaths;
+Astro.locals.wording = wordingFor({ lang: Astro.params.lang! });
+---
+<FeaturePage family={Astro.params.family!} />

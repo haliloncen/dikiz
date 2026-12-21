@@ -1,0 +1,21 @@
+<mxfile host="synthetic"><diagram id="l" name="Lanes"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="pool" value="Order handling" style="swimlane;html=1;childLayout=stackLayout;horizontal=0;startSize=24;horizontalStack=0;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="560" height="240" as="geometry"/></mxCell>
+<mxCell id="l1" value="Customer" style="swimlane;html=1;startSize=24;horizontal=0;" vertex="1" parent="pool"><mxGeometry x="24" y="0" width="536" height="120" as="geometry"/></mxCell>
+<mxCell id="l2" value="Warehouse team" style="swimlane;html=1;startSize=24;horizontal=0;fillColor=light-dark(#dae8fc,#1d293b);" vertex="1" parent="pool"><mxGeometry x="24" y="120" width="536" height="120" as="geometry"/></mxCell>
+<mxCell id="order" value="Place order" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="l1"><mxGeometry x="60" y="30" width="110" height="60" as="geometry"/></mxCell>
+<mxCell id="pay" value="Pay" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="l1"><mxGeometry x="360" y="30" width="110" height="60" as="geometry"/></mxCell>
+<mxCell id="ship" value="Ship parcel" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#d5e8d4, rgb(31, 47, 30));" vertex="1" parent="l2"><mxGeometry x="200" y="30" width="110" height="60" as="geometry"/></mxCell>
+<mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="order" target="pay"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="order" target="ship"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ship" target="pay"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="bar" value="Network backbone" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="0" y="300" width="560" height="24" as="geometry"/></mxCell>
+<mxCell id="d1" value="PC 1" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="20" y="380" width="70" height="50" as="geometry"/></mxCell>
+<mxCell id="d2" value="PC 2" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="245" y="380" width="70" height="50" as="geometry"/></mxCell>
+<mxCell id="d3" value="PC 3" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="380" width="70" height="50" as="geometry"/></mxCell>
+<mxCell id="b1" style="edgeStyle=elbowEdgeStyle;elbow=vertical;endArrow=none;" edge="1" parent="1" source="d1" target="bar"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="b2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="d2" target="bar"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="b3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="bar" target="d3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="folded" value="Archive (folded)" style="swimlane;html=1;startSize=26;" vertex="1" parent="1" collapsed="1"><mxGeometry x="620" y="300" width="150" height="26" as="geometry"/></mxCell>
+<mxCell id="secret" value="must stay invisible" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="folded"><mxGeometry x="20" y="60" width="110" height="60" as="geometry"/></mxCell>
+<mxCell id="g1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="secret" target="d3"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

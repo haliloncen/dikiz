@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Blob</key>
+	<data>
+	AAECAwQFBgcICQoLDA0ODxAREhM=
+	</data>
+	<key>Built</key>
+	<date>2026-12-19T05:00:00Z</date>
+	<key>CFBundleIdentifier</key>
+	<string>works.halil.example</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.2.3</string>
+	<key>CFBundleVersion</key>
+	<string>45</string>
+	<key>Enabled</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Synthetic fixture</string>
+	<key>Nested</key>
+	<dict>
+		<key>Level2</key>
+		<dict>
+			<key>Level3</key>
+			<array>
+				<string>a</string>
+				<string>b</string>
+				<dict>
+					<key>deep</key>
+					<false/>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>Ratio</key>
+	<real>0.75</real>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+		<integer>2</integer>
+	</array>
+</dict>
+</plist>

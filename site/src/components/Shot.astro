@@ -1,0 +1,13 @@
+---
+// Renders one SHOTS.md screenshot, resolved by src/data/shots.ts (localised capture, shared capture or placeholder), as a
+// lazy-loaded image at 2x density.
+import { shotFile } from '../data/shots';
+interface Props { id: string; alt: string; caption?: string; class?: string }
+const { id, alt, caption } = Astro.props;
+const { lang } = Astro.locals.wording;
+const shot = shotFile(id, lang);
+---
+<figure class:list={['shot', Astro.props.class, { ph: shot.placeholder }]} data-shot={id}>
+  <img src={shot.src} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={alt} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

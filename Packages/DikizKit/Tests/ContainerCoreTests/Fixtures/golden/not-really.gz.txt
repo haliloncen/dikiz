@@ -1,0 +1,6 @@
+kind=compressed format=gzip depth=0
+files=1 total=0 packed=93
+gzip name=- members=1
+error=damaged data (deflate data)
+- not-really [file] packed=93 date=2022-05-04 11:20
+    failed damaged data (deflate data)

@@ -1,0 +1,10 @@
+# Dikiz Test PVM
+Parallels virtual machine · 4 CPU · 8.0 GB
+
+== Summary ==
+CPU cores: 4
+Memory: 8.0 GB
+Guest OS: OsType 9
+
+== Disks ==
+- harddisk.hdd  64 GB

@@ -1,0 +1,8 @@
+kind=zip format=ZIP depth=0
+files=2 total=8589934560 packed=22
+warning Possible zip bomb: expands 36398027 times its size.
+warning 2 entries have a suspicious compression ratio.
+- zeros1.bin [file] size=4294967280 packed=11 method=deflate mode=644 date=2023-11-14 22:13
+    binary 4294967280B 00000000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+- zeros2.bin [file] size=4294967280 packed=11 method=deflate mode=644 date=2023-11-14 22:13
+    binary 4294967280B 00000000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

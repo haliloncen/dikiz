@@ -1,0 +1,28 @@
+# Add package products/frameworks here only.
+targets:
+  ArchivePreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: ArchivePreview
+        PRODUCT_MODULE_NAME: ArchivePreviewAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.archive.preview
+        INFOPLIST_FILE: Generated/Info/ArchivePreview.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/ArchivePreview/ArchivePreview.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: ContainerCore
+      - package: DikizKit
+        product: Highlight

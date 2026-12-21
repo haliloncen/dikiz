@@ -1,0 +1,218 @@
+/* Türkçe arayüz metinleri. Anahtarlar Str (DikizHost/L10n.swift) durumlarıdır; L10nTests eksik ve fazla anahtarı yakalar. */
+
+/* Kenar çubuğu */
+"sectionGeneral" = "Genel";
+"sectionFamilies" = "Aileler";
+"sectionTryFile" = "Dosya Dene";
+"sectionDiagnostics" = "Tanılama";
+"sectionAbout" = "Hakkında";
+
+/* Genel */
+"appearanceHeader" = "Görünüm";
+"themeLabel" = "Tema";
+"themeSystem" = "Otomatik";
+"themeLight" = "Açık";
+"themeDark" = "Koyu";
+"themeFootnote" = "Önizlemeler bu temayı izler; küçük resimler her zaman açık renklidir.";
+"fontSizeLabel" = "Kod yazı boyutu";
+"fontSizeValue" = "%@ pt";
+"lineNumbers" = "Satır numaralarını göster";
+"previewFooter" = "Önizlemelerin altında Dikiz şeridini göster";
+"previewFooterFootnote" = "Her önizlemenin altında Dikiz'in simgesi ve adıyla dosyanın türünü ve boyutunu gösteren ince bir satır. Finder'ın sütun görünümü gibi küçük önizlemelerde çıkmaz; küçük resimlerde hiç yoktur.";
+"privacyHeader" = "Gizlilik";
+"maskEnv" = ".env dosyalarındaki değerleri maskele";
+"maskEnvFootnote" = ".env dosyalarını ve .env.example gibi şablonları kapsar. Metin, kod ve yapılandırma dosyalarındaki parola, token ve anahtarlar (kabuk başlangıç dosyaları, yapılandırmalar, profiller, URL'ler) her zaman maskelenir; kod önizlemesinde Değerleri göster onları o bakış için açar. Özel anahtarlar ve kimlik dosyaları hiçbir zaman gösterilmez.";
+"plainThumbnails" = "Düz ve tanınmayan metin dosyaları için küçük resim";
+"thumbnailCacheFootnote" = "Finder küçük resimleri önbelleğe alır: değişiklik yeni ya da değişen dosyalarda veya önbellek temizlenince görünür.";
+"extensionsFootnote" = "Dikiz uzantılarını sistem genelinde Sistem Ayarları'ndan açıp kapatın.";
+"openSystemSettings" = "Giriş Öğeleri ve Uzantılar'ı Aç…";
+"storageShared" = "Ayarlar App Group üzerinden uzantılarla paylaşılır; uzantılar her istekte yeniden okur.";
+"storageUnavailable" = "Bu yapıda App Group kullanılamıyor: değişiklikler kaydedilmez.";
+"restoreDefaults" = "Varsayılanlara Dön";
+"appNeedNotRun" = "Uygulamanın açık kalması gerekmez: uzantılar onsuz çalışır.";
+"quickLookHeader" = "Quick Look";
+"refreshQuickLook" = "Quick Look'u Yenile";
+"refreshFootnote" = "Finder'ın küçük resim ajanını yeniden başlatır ve küçük resim önbelleğini temizler; böylece Dikiz kurulmadan önce macOS'in çizdiği dosya türleri Dikiz'e geçer. Dikiz bunu her kurulum ve güncellemeden sonra bir kez kendisi yapar. Açık Finder pencerelerindeki simgeler birkaç saniye içinde yeniden çizilir.";
+"refreshRunning" = "Quick Look yenileniyor…";
+"refreshDoneAuto" = "Quick Look, Dikiz'in bu sürümü için yenilendi (%@).";
+"refreshDoneManual" = "Quick Look yenilendi (%@).";
+"refreshPartial" = "Küçük resim ajanı yeniden başlatıldı ama küçük resim önbelleği temizlenemedi: %@";
+"refreshFailed" = "Quick Look yenilenemedi: %@";
+"refreshWaiting" = "Dikiz'in uzantıları henüz kayıtlı değildi, bu yüzden Quick Look yenilenmedi. Dikiz Uygulamalar klasöründeyken yenileyin.";
+"refreshNever" = "Dikiz, Quick Look'u henüz yenilemedi.";
+"hydraToggle" = "STL, OBJ ve PLY dosyalarını Dikiz önizlesin";
+"hydraFootnote" = "Apple'ın 3B önizlemesini (Hydra) yalnız sizin kullanıcı hesabınızda, pluginkit ile kapatır. Bundan sonra USD dosyalarını (.usda, .usdc) Apple'ın SceneKit görüntüleyicisi gösterir, .usdz değişmez; MaterialX (.mtlx) ve Alembic (.abc) önizlemeleri kaybolabilir. Küçük resimler değişmez. Bu ayarı kapatınca önizlemeler Apple'a geri döner. macOS bu ayarı Dikiz silindikten sonra da korur: Dikiz'i silmeden önce bu ayarı kapatın.";
+"hydraStateApple" = "Şu an: bu dosyaları Apple önizliyor.";
+"hydraStateDikiz" = "Şu an: bu dosyaları Dikiz önizliyor; Apple'ın 3B önizlemesi kapalı.";
+"hydraStateNobody" = "Şu an: Apple'ın 3B önizlemesi kapalı, ama Dikiz'in 3B önizleme uzantısı yok ya da Sistem Ayarları'nda kapalı; bu dosyalar yalnız genel bir önizlemeyle gösteriliyor.";
+"hydraStateMissing" = "Bu Mac'te Apple'ın 3B önizlemesi yok: bu dosyaları Dikiz önizliyor.";
+"hydraStateUnknown" = "Apple'ın 3B önizlemesinin durumu okunamadı: %@";
+"hydraAppliedAtLaunch" = "Dikiz bunu açılırken yaptı: ayar varsayılan olarak açıktır.";
+"hydraTurnedBackOn" = "Apple'ın 3B önizlemesi Dikiz dışında (ya da bir macOS güncellemesiyle) yeniden açılmış; bu yüzden bu ayar kapatıldı. Bu dosyaları yeniden Dikiz önizlesin isterseniz ayarı açın.";
+"hydraRestored" = "Dikiz 3B önizlemeleri Apple'a geri verdi.";
+"hydraRestoredWithoutPrint3D" = "Dikiz'in 3B önizleme uzantısı yok ya da Sistem Ayarları'nda kapalı; bu yüzden Dikiz 3B önizlemeleri Apple'a geri verdi. Uzantı açılınca sonraki bir açılışta yeniden alır.";
+"hydraWaitsForPrint3D" = "Bu önizlemeler şimdilik Apple'da: Dikiz'in 3B önizleme uzantısı henüz kayıtlı değil ya da Sistem Ayarları'nda kapalı. Dikiz bir sonraki açılışında yeniden dener.";
+"hydraFailed" = "Apple'ın 3B önizlemesi değiştirilemedi: %@";
+
+/* Aileler */
+"familiesIntro" = "Dikiz'in hangi dosya ailelerini ele alacağını seçin.";
+"familiesExplain" = "Kapalı bir aile dosyalarını geri çevirir: Quick Look o zaman genel önizlemesini ya da düz simgeyi gösterir. Bir türü başka bir uygulamaya bırakmak için uzantıyı Sistem Ayarları'ndan kapatın.";
+"kindPreview" = "Önizleme";
+"kindThumbnail" = "Küçük resim";
+"typeCount" = "%@ tür";
+"turnAllOn" = "Hepsini Aç";
+"turnAllOff" = "Hepsini Kapat";
+"familyCode" = "Kod";
+"familyCodeInfo" = "Söz dizimi renkli kaynak kod, yapılandırma ve betikler.";
+"familyText" = "Metin küçük resimleri";
+"familyTextInfo" = "Kod, yapılandırma ve Markdown dosyaları için Finder küçük resimleri.";
+"familyMarkdown" = "Markdown";
+"familyMarkdownInfo" = "İşlenmiş Markdown, not defterleri ve web arşivleri.";
+"familyPlain" = "Düz metin ve tanınmayan dosyalar";
+"familyPlainInfo" = "Dotfile'lar, uzantısız ve ikili dosyalar (yakalayıcı).";
+"familyData" = "Veri";
+"familyDataInfo" = "Tablolar, property list'ler, yerelleştirme dosyaları ve veritabanları.";
+"familyPrint3D" = "3D baskı";
+"familyPrint3DInfo" = "3MF, G-code ve üçgen ağ modelleri.";
+"familyArchive" = "Arşivler";
+"familyArchiveInfo" = "Zip ve diğer arşivler, açılmadan listelenir.";
+"familyPackage" = "Paketler";
+"familyPackageInfo" = "Yükleyiciler, uygulama paketleri ve geliştirici paketleri.";
+"familyMedia" = "Medya";
+"familyMediaInfo" = "macOS'un kendi göstermediği ses, video ve görsel biçimleri.";
+"familyDesign" = "Tasarım";
+"familyDesignInfo" = "Tasarım ve vektör dosyaları.";
+"familyEbook" = "E-kitaplar";
+"familyEbookInfo" = "EPUB ve diğer e-kitaplar.";
+"familyDiagram" = "Diyagramlar";
+"familyDiagramInfo" = "Graphviz, Mermaid, draw.io ve Excalidraw.";
+"familyFolder" = "Klasörler";
+"familyFolderInfo" = "Klasör içeriğine hızlı bakış.";
+
+/* Dosya dene */
+"dropHere" = "Dosyayı buraya bırakın";
+"chooseFile" = "Dosya Seç…";
+"tryExplain" = "Dosyayı, uzantıların kullandığı kodla bu pencerede çizer. Hiçbir şey kaydedilmez ya da önbelleğe alınmaz.";
+"infoFile" = "Dosya";
+"infoSize" = "Boyut";
+"infoType" = "Tür (UTI)";
+"infoEntry" = "Katalog kaydı";
+"infoPreviewAppex" = "Önizleme uzantısı";
+"infoThumbnailAppex" = "Küçük resim uzantısı";
+"none" = "yok";
+"previewNotSent" = "Quick Look bu dosya türünü Dikiz'e göndermez. Yine de %@ ile çiziliyor.";
+"previewAppleKeeps" = "Finder bu dosya türünde Apple'ın kendi önizlemesini gösterir. Yine de %@ ile çiziliyor.";
+"thumbnailNotAsked" = "Finder bu dosya türünün küçük resmini Dikiz'e sormaz. Burada deneme için çiziliyor.";
+"openedOneOfMany" = "Açılan %@ dosyanın ilki gösteriliyor: Dosya Dene bir seferde tek dosya gösterir.";
+"familyOff" = "Ailelerde kapalı: uzantı bu dosyayı geri çevirir.";
+"ignoreSwitches" = "Aile kapalı olsa da çiz";
+"appearanceFromSettings" = "Ayarlardaki";
+"firstContentMs" = "İlk içerik: %@ ms";
+"thumbnailMs" = "Küçük resim: %@ ms";
+"budgetMs" = "bütçe %@ ms";
+"overBudget" = "bütçe aşıldı";
+"rendering" = "Çiziliyor…";
+"declined" = "Uzantı bu dosyayı geri çevirdi: %@";
+"genericPreviewNote" = "Quick Look genel önizlemesini gösterirdi.";
+"noThumbnail" = "Küçük resim yok: Finder sistem simgesini korur.";
+"badge" = "Rozet: %@";
+"renderAgain" = "Yeniden Çiz";
+"previewAppearance" = "Önizleme Görünümü";
+"infoTiming" = "Süre";
+"infoDetails" = "Ayrıntılar";
+
+/* Tanılama */
+"diagTitle" = "Quick Look hangi uzantıyı kullanıyor?";
+"diagExplain" = "Kurulu uzantıların iddialarından ve macOS 27.3'te ölçülen Apple kurallarından tahmin edilir. macOS bunu doğrudan söyleyen bir API sunmaz. Küçük resimler yeni başlamış bir küçük resim ajanı için tahmin edilir: macOS'in Dikiz kurulmadan önce çizdiği türler, Quick Look yenilenene kadar (Genel) eski küçük resimlerini korur.";
+"diagLimits" = "Gizli içerik koruması ve Türkçe karakter düzeltmesi yalnız Dikiz'in çizdiği yerlerde geçerlidir. Apple .txt, .csv, .svg ve .odt dosyalarını her zaman, STL, OBJ ve PLY küçük resimlerini ve son Quick Look yenilemesinden önce çizdiği türleri kendisi çizer; anahtar, sertifika ve veritabanı dosyalarının (.pem, .key, .asc, .gpg, .kdbx, .db ve benzerleri) ve türü bilinmeyen dosyaların (nokta dosyaları, Dockerfile) küçük resmini macOS hiçbir zaman başka bir uygulamaya çizdirmez. Bu yerlerde Finder dosyayı macOS'in gösterdiği gibi gösterir: içindeki özel anahtar ya da parola simgede görünebilir. Apple'ın SVG önizlemesi uzaktaki içeriği yükleyebilir.";
+"diagPlaceholder" = "Uzantı, dosya adı ya da UTI";
+"diagAllCatalog" = "Tüm Katalog Türleri";
+"diagRescan" = "Uzantıları Yeniden Tara";
+"diagCopy" = "Raporu Kopyala";
+"diagAssumeInstalled" = "Dikiz kurulu varsay";
+"diagRegistered" = "Dikiz kayıtlı: %@";
+"diagNotRegistered" = "Dikiz bu Mac'te kayıtlı değil: kurulunca ne olacağı gösteriliyor.";
+"diagDuplicates" = "Dikiz birden fazla kez kayıtlı: %@";
+"colQuery" = "Sorgu";
+"colUTI" = "UTI";
+"colCatalog" = "Katalog";
+"colConflicts" = "Çakışmalar";
+"winnerGenericPreview" = "Sistem (genel)";
+"winnerSystemIcon" = "Sistem simgesi";
+"winnerBuiltIn" = "Sistem (yerleşik)";
+"reasonMostSpecific" = "en özgül iddia";
+"reasonTie" = "eşitlik: sistemin seçimi belirsiz";
+"reasonAppleInternal" = "Quick Look bu türü her zaman kendisi gösterir; hiçbir uzantıya sorulmaz";
+"reasonExternalPreferred" = "Quick Look bu türde diğer uygulamaların uzantılarını öne alır";
+"reasonAppleExact" = "Apple aynı türü birebir istiyor; eşitlikte Apple kazanır";
+"reasonSupertypeOnly" = "yalnız üst türle isteniyor; Quick Look diğer uygulamalarda üst tür isteğini hiç kullanmaz";
+"reasonForbiddenThumbnail" = "Quick Look bu dosya uzantısında başka uygulamaya küçük resim çizdirmez (anahtarlar, sertifikalar, veritabanları)";
+"reasonDynamic" = "bildirilmemiş uzantı: hiçbir küçük resim uzantısına sorulmaz";
+"reasonGenericNoThumbnail" = "bilinmeyen tür (public.data): hiçbir küçük resim uzantısına sorulmaz";
+"reasonBuiltIn" = "hiçbir uzantı iddia etmiyor: macOS kendi görüntüleyicisini ya da simgesini kullanır";
+"reasonNoClaim" = "hiçbir uzantı iddia etmiyor";
+"statusOurs" = "Dikiz";
+"statusLost" = "%@ kazanıyor";
+"statusNotClaimed" = "iddia edilmiyor";
+"statusOff" = "Ailelerde kapalı";
+"statusConflict" = "çakışma: başka bir uygulama da aynı ölçüde iddia ediyor";
+"afterInstall" = "kurulumdan sonra";
+"installedHeader" = "Kurulu Quick Look uzantıları";
+"colName" = "Ad";
+"colKind" = "Tür";
+"colOwner" = "Sahip";
+"colState" = "Durum";
+"colTypes" = "Türler";
+"ownerApple" = "Apple";
+"ownerThirdParty" = "Üçüncü taraf";
+"stateOn" = "Açık";
+"stateOff" = "Kapalı";
+"stateNotRegistered" = "Kayıtlı değil";
+"stateSuperseded" = "Yerini başka bir kopya aldı";
+"scanning" = "Taranıyor…";
+"extensionsFound" = "%@ uzantı bulundu";
+"summaryReach" = "İddia edilen %2$@ önizleme ve küçük resmin %1$@ tanesi Dikiz'e ulaşıyor";
+"scanFailed" = "Tarama sorunu: %@";
+
+/* Hakkında */
+"versionLine" = "Sürüm %1$@ (%2$@)";
+"aboutTagline" = "Geliştirici, 3D baskı ve veri dosyaları için Quick Look önizlemeleri ve Finder küçük resimleri.";
+"aboutPrivacy" = "Apache Lisansı 2.0 altında özgür yazılım. İzleme yok: dosyalar yalnızca çizmek için okunur ve Mac'inizden çıkmaz. Dikiz ağı yalnızca güncellemeleri denetlemek için kullanır (dikiz.halil.works/appcast.xml).";
+"thirdPartyHeader" = "Üçüncü taraf yazılımlar";
+"licenceLine" = "Lisans: %@";
+"copyNotices" = "Bildirimleri Kopyala";
+"noNotices" = "Bu yapıda bildirim dosyası yok.";
+
+/* Window */
+"sidebarSections" = "Bölümler";
+"typeValue" = "%@ için bir değer yazın";
+"settingsMenu" = "Ayarlar…";
+"aboutMenu" = "%@ Hakkında";
+
+/* Panes */
+"showLicence" = "Lisans";
+"typeCountOne" = "%@ tür";
+
+/* Status tags */
+"clearSearch" = "Temizle";
+"statusLostTag" = "kaybediyor";
+"statusConflictTag" = "çakışma";
+
+/* Details */
+"maskEnvDetail" = "Diğer sırlar her zaman maskelenir.";
+"hydraDetail" = "Apple'ın 3B önizlemesini kapatır. Dikiz'i silmeden önce kapatın.";
+"diagSummary" = "Kurulu uzantıların iddialarından ve Apple'ın kurallarından tahmin edilir; macOS bunu söyleyen bir API sunmaz.";
+"diagMore" = "Daha fazla";
+"diagMoreVoice" = "Quick Look'un nasıl tahmin edildiği ve Dikiz'in yardım edemediği yerler";
+"licenceOf" = "Lisans, %@";
+"detailsOf" = "Ayrıntılar, %@";
+
+/* Updates */
+"updatesHeader" = "Güncellemeler";
+"updatesAutomatic" = "Güncellemeleri otomatik denetle";
+"updatesAutomaticFootnote" = "Günde bir kez, dikiz.halil.works'ten; yeni sürüm arka planda iner ve Dikiz kapanınca kurulur. Dikiz ağı yalnızca bu denetim için kullanır; dosyalarınızı ya da onlardan hiçbir şeyi göndermez.";
+"updatesCheckNow" = "Şimdi Denetle";
+"updatesChecking" = "Güncellemeler denetleniyor…";
+"updatesLastChecked" = "Güncellemeler en son denetlendi (%@).";
+"updatesNeverChecked" = "Güncellemeler henüz denetlenmedi.";
+"checkForUpdatesMenu" = "Güncellemeleri Denetle…";

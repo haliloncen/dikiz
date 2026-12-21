@@ -1,0 +1,32 @@
+/* FolderKit: Turkish. */
+
+"%@ file" = "%@ dosyası";
+"Folder" = "Klasör";
+"Document" = "Belge";
+"Symbolic link" = "Sembolik bağlantı";
+"Special file" = "Özel dosya";
+"Not a folder" = "Klasör değil";
+"Not downloaded from iCloud" = "iCloud'dan indirilmemiş";
+"This folder cannot be read" = "Bu klasör okunamıyor";
+"Name" = "Ad";
+"Size" = "Boyut";
+"Kind" = "Tür";
+"Date Modified" = "Değiştirilme Tarihi";
+"%d items##one" = "%d öğe";
+"%d items##other" = "%d öğe";
+"at least %d items##one" = "en az %d öğe";
+"at least %d items##other" = "en az %d öğe";
+"%d folders##one" = "%d klasör";
+"%d folders##other" = "%d klasör";
+"%d files##one" = "%d dosya";
+"%d files##other" = "%d dosya";
+"at least %@" = "en az %@";
+"Folder sizes are not counted here" = "Klasör boyutları burada hesaplanmaz";
+"calculating…" = "hesaplanıyor…";
+"Showing %d of %d items" = "%2$d öğenin %1$d tanesi gösteriliyor";
+"Showing the first %d items" = "İlk %d öğe gösteriliyor";
+"Show hidden files (%d)" = "Gizli dosyaları göster (%d)";
+"Empty folder" = "Boş klasör";
+"Only hidden files" = "Yalnız gizli dosyalar var";
+"%@ in %d files##one" = "%2$d dosyada %1$@";
+"%@ in %d files##other" = "%2$d dosyada %1$@";

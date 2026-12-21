@@ -1,0 +1,13 @@
+/* SecretSniff: nl. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"Secret key file" = "Geheim sleutelbestand";
+"Content is not shown." = "Inhoud wordt niet getoond.";
+"File name" = "Bestandsnaam";
+"Location" = "Locatie";
+"Private key block" = "Privésleutelblok";
+"PuTTY key file" = "PuTTY-sleutelbestand";
+"kubeconfig credentials" = "kubeconfig-inloggegevens";
+"AWS credentials" = "AWS-inloggegevens";
+"npm auth token" = "npm-authenticatietoken";
+"Binary key file" = "Binair sleutelbestand";
+"Credentials in the content" = "Inloggegevens in de inhoud";

@@ -1,0 +1,77 @@
+{
+  "choices": [
+    {
+      "package": "zstd",
+      "files": ["LICENSE"],
+      "licence": "BSD-3-Clause",
+      "reason": "zstd is offered under BSD-3-Clause (LICENSE) or GPLv2 (COPYING) at the user's choice; Dikiz uses it under BSD-3-Clause."
+    }
+  ],
+  "vendored": [
+    {
+      "name": "libyaml",
+      "version": "0.2.7",
+      "source": "https://github.com/yaml/libyaml",
+      "package": "yams",
+      "path": "Sources/CYaml/src/scanner.c",
+      "text": "libyaml.txt"
+    },
+    {
+      "name": "libdivsufsort-lite",
+      "version": "-",
+      "source": "https://github.com/y-256/libdivsufsort",
+      "package": "zstd",
+      "path": "lib/dictBuilder/divsufsort.c",
+      "text": "divsufsort.txt"
+    },
+    {
+      "name": "ZIPFoundation",
+      "version": "0.9.20",
+      "source": "https://github.com/weichsel/ZIPFoundation",
+      "package": "lottie-ios",
+      "path": "Sources/Private/EmbeddedLibraries/ZipFoundation",
+      "text": "ZIPFoundation.txt"
+    },
+    {
+      "name": "EpoxyCore",
+      "version": "0.11.0",
+      "source": "https://github.com/airbnb/epoxy-ios",
+      "package": "lottie-ios",
+      "path": "Sources/Private/EmbeddedLibraries/EpoxyCore",
+      "text": "EpoxyCore.txt"
+    },
+    {
+      "name": "LRUCache",
+      "version": "1.0.4",
+      "source": "https://github.com/nicklockwood/LRUCache",
+      "package": "lottie-ios",
+      "path": "Sources/Private/EmbeddedLibraries/LRUCache",
+      "text": "LRUCache.txt"
+    }
+  ],
+  "ownAssets": [],
+  "ported": [
+    {
+      "name": "Zembil",
+      "version": "1.0.0",
+      "source": "https://github.com/haliloncen/zembil",
+      "paths": [
+        "Sources/DikizHost/Chrome/Kit",
+        "Sources/DikizHost/Chrome/Window",
+        "Sources/DikizHost/Updates/Updater.swift",
+        "Sources/RenderKit/Chrome/GlassRim.swift",
+        "Sources/dikiz-host-tool/WindowShot.swift",
+        "Tests/DikizHostTests/Window"
+      ],
+      "text": "Zembil.txt"
+    }
+  ],
+  "linked": [
+    {
+      "name": "Sparkle",
+      "version": "2.11.0",
+      "source": "https://github.com/sparkle-project/Sparkle",
+      "text": "Sparkle.txt"
+    }
+  ]
+}

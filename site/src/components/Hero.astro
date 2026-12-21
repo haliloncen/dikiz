@@ -1,0 +1,198 @@
+---
+// Hero section: headline, the download button and the docs, the product film once there is one (Film.astro), then a
+// mock Finder list with a Quick Look panel. Each file row is a tab.
+// src/scripts/hero.ts cycles through the files on a timer until the visitor selects one; without JavaScript or with
+// reduced motion the first file stays open. File contents are sample data and stay untranslated, just like real files
+// would; only the app's interface strings come from the message files.
+// Under the preview sits the Dikiz bar the app draws under every preview (RenderKit's PreviewFooter): its icon and name,
+// then the file's kind as macOS names it and its size. Like the previews it stays English in every site language: the
+// kinds are what the app shows for these files with English as the system language (a file without an extension, such
+// as .env or a key, has no kind to show, only its size), the sizes those of the sample files the site's screenshots use
+// (tools/shots), and for the archive the size the mock itself shows.
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { guideHref } from '../data/docs';
+import { counts } from '../data/types';
+import { downloadHref, product } from '../config.mjs';
+import Film from './Film.astro';
+const { phrase, lang } = Astro.locals.wording;
+const all = counts();
+
+const files = [
+  { id: 'md', name: 'kas-dive-trip.md', badge: 'MD', tint: '#5b8cff', facts: ['Markdown', '849 bytes'] },
+  { id: 'gd', name: 'player.gd', badge: 'GD', tint: '#478cbf', facts: ['GDScript script', '1 KB'] },
+  { id: '3mf', name: 'desk-organizer.3mf', badge: '3MF', tint: '#ff8a3d', facts: ['3MF model', '7 KB'] },
+  { id: 'gcode', name: 'bracket.gcode', badge: 'GCODE', tint: '#f0b429', facts: ['G-code toolpath', '68 KB'] },
+  { id: 'zip', name: 'site-export.zip', badge: 'ZIP', tint: '#9a7bff', facts: ['Zip archive', '31 KB'] },
+  { id: 'env', name: '.env', badge: 'ENV', tint: '#3fbf8f', facts: ['214 bytes'] },
+  { id: 'key', name: 'id_ed25519', badge: 'KEY', tint: '#ff5d6c', facts: ['411 bytes'] },
+];
+
+// Sample GDScript with the same token classes the app's highlighter emits.
+const code: [string, string][][] = [
+  [['k', 'extends'], ['', ' '], ['ty', 'CharacterBody2D']],
+  [],
+  [['at', '@export'], ['', ' '], ['k', 'var'], ['', ' speed := '], ['n', '220.0']],
+  [['at', '@onready'], ['', ' '], ['k', 'var'], ['', ' sprite: '], ['ty', 'AnimatedSprite2D'], ['', ' = '], ['s', '$Sprite']],
+  [],
+  [['k', 'func'], ['', ' '], ['f', '_physics_process'], ['', '(delta: '], ['ty', 'float'], ['', ') -> '], ['ty', 'void'], ['', ':']],
+  [['', '\t'], ['k', 'var'], ['', ' dir := '], ['ty', 'Input'], ['', '.'], ['f', 'get_vector'], ['', '('], ['s', '"left"'], ['', ', '], ['s', '"right"'], ['', ', '], ['s', '"up"'], ['', ', '], ['s', '"down"'], ['', ')']],
+  [['', '\tvelocity = dir * speed']],
+  [['', '\tsprite.flip_h = dir.x < '], ['n', '0']],
+  [['', '\t'], ['f', 'move_and_slide'], ['', '()']],
+];
+
+// 3MF build plate in isometric projection; the boxes are given in millimetres on the plate.
+const iso = (x: number, y: number, z: number) => [200 + (x - y) * 1.16, 64 + (x + y) * 0.58 - z * 1.3];
+const pt = (p: number[]) => p.map((n) => n.toFixed(1)).join(',');
+const box = (x: number, y: number, w: number, d: number, h: number, c: string) => {
+  const [a, b, cc, dd] = [iso(x, y, h), iso(x + w, y, h), iso(x + w, y + d, h), iso(x, y + d, h)];
+  const [b0, c0, d0] = [iso(x + w, y, 0), iso(x + w, y + d, 0), iso(x, y + d, 0)];
+  return [
+    { d: [b, cc, c0, b0].map(pt).join(' '), fill: c, shade: 0.72 },
+    { d: [dd, cc, c0, d0].map(pt).join(' '), fill: c, shade: 0.55 },
+    { d: [a, b, cc, dd].map(pt).join(' '), fill: c, shade: 1 },
+  ];
+};
+const plate = [iso(0, 0, 0), iso(150, 0, 0), iso(150, 150, 0), iso(0, 150, 0)].map(pt).join(' ');
+const grid = Array.from({ length: 9 }, (_, i) => (i + 1) * 15).flatMap((v) => [[iso(v, 0, 0), iso(v, 150, 0)], [iso(0, v, 0), iso(150, v, 0)]]);
+const parts = [...box(18, 20, 52, 34, 22, '#3d3a46'), ...box(84, 16, 34, 34, 46, '#ff8a3d'), ...box(30, 82, 92, 38, 14, '#2bb3a8')];
+const filaments = [
+  { color: '#3d3a46', name: 'PLA Matte Charcoal', grams: '21 g' },
+  { color: '#ff8a3d', name: 'PLA Basic Orange', grams: '12 g' },
+  { color: '#2bb3a8', name: 'PETG Translucent Teal', grams: '9 g' },
+];
+
+// One G-code layer of a bracket seen from above: three perimeters around the outline and the hole, diagonal infill.
+const walls = [0, 5, 10].map((o, i) => ({ d: `M${40 + o} ${30 + o}h${260 - 2 * o}a${18 - o / 2} ${18 - o / 2} 0 0 1 ${18 - o / 2} ${18 - o / 2}v${104 - 2 * o}a${18 - o / 2} ${18 - o / 2} 0 0 1 -${18 - o / 2} ${18 - o / 2}h-${260 - 2 * o}a${18 - o / 2} ${18 - o / 2} 0 0 1 -${18 - o / 2} -${18 - o / 2}v-${104 - 2 * o}a${18 - o / 2} ${18 - o / 2} 0 0 1 ${18 - o / 2} -${18 - o / 2}Z`, cls: i === 0 ? 'outer' : 'inner' }));
+const holes = [30, 24, 18].map((r, i) => ({ r, cls: i === 0 ? 'outer' : 'inner' }));
+const infill = Array.from({ length: 30 }, (_, i) => 60 + i * 14).map((x) => `M${x} 36l-150 150`);
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="kicker"><T path="hero.label" caps /></p>
+      <h1 class="hero-title" id="hero-title"><T path="hero.title" /></h1>
+      <p class="intro hero-intro"><T path="hero.intro" fill={{ types: all.types, extensions: all.extensions }} /></p>
+      <div class="hero-actions">
+        <a class="btn primary big" href={downloadHref} data-download>
+          <Icon name="download" size={20} />
+          <span><T path="hero.download" /></span>
+        </a>
+        <a class="btn ghost big chrome-glass" href={guideHref(lang)}><T path="hero.docs" /></a>
+      </div>
+      <ul class="hero-facts">
+        <li><T path="hero.free" /></li>
+        <li><T path="hero.private" /></li>
+        <li><T path="hero.macos" /></li>
+      </ul>
+      <Film />
+    </div>
+
+    <div class="peek" id="peek" role="group" aria-label={phrase('hero.demoLabel')} data-onscreen="no">
+      <div class="files chrome-glass" data-glow role="tablist" aria-label={phrase('hero.filesLabel')} aria-orientation="vertical">
+        {files.map((f, i) => (
+          <button type="button" role="tab" class="file" id={`pk-tab-${f.id}`} aria-controls={`pk-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-peek={f.id} style={`--tint:${f.tint}`}>
+            <span class="ficon" aria-hidden="true"><span>{f.badge}</span></span>
+            <span class="fname">{f.name}</span>
+          </button>
+        ))}
+        <p class="space-hint" aria-hidden="true"><kbd>space</kbd></p>
+      </div>
+
+      <div class="qlwin">
+        <div class="qlbar" aria-hidden="true">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="qltitle">{files.map((f, i) => <span data-for={f.id} hidden={i !== 0}>{f.name}</span>)}</span>
+          <span class="qlopen sheen-pill"></span>
+        </div>
+
+        <div class="qlbody">
+          <div class="pane md" lang="en" role="tabpanel" id="pk-md" aria-labelledby="pk-tab-md" tabindex="0">
+            <table class="fm"><tbody>
+              <tr><th>title</th><td>Kaş dive trip</td></tr>
+              <tr><th>tags</th><td><span class="tag">travel</span> <span class="tag">diving</span></td></tr>
+              <tr><th>date</th><td>2026-08-14</td></tr>
+            </tbody></table>
+            <p class="md-h">Kaş dive trip</p>
+            <p>Three days on the Lycian coast. Gear in <span class="wl">Packing list</span>, depths in <span class="wl">Dive log</span>.</p>
+            <div class="md-callout"><b>Tip</b> Book the boat a day ahead; the morning dives fill up first.</div>
+            <table class="md-t"><thead><tr><th>Day</th><th>Site</th><th>Depth</th></tr></thead><tbody>
+              <tr><td>1</td><td>Kanyon</td><td>24 m</td></tr>
+              <tr><td>2</td><td>Likya Batığı</td><td>30 m</td></tr>
+            </tbody></table>
+            <p class="md-math">Air left: <i>V</i> = <i>p</i> · <i>t</i> / 1.4</p>
+          </div>
+
+          <div class="pane src" role="tabpanel" id="pk-gd" aria-labelledby="pk-tab-gd" tabindex="0" hidden>
+            <pre><code>{code.map((line, i) => <span class="cl"><span class="ln" aria-hidden="true">{i + 1}</span>{line.map(([c, s]) => (c ? <span class={c}>{s}</span> : s))}{'\n'}</span>)}</code></pre>
+          </div>
+
+          <div class="pane p3" role="tabpanel" id="pk-3mf" aria-labelledby="pk-tab-3mf" tabindex="0" hidden>
+            <div class="p3-tabs" aria-hidden="true"><span class="on"><T path="demo.plate" fill={{ n: 1 }} /></span><span><T path="demo.plate" fill={{ n: 2 }} /></span></div>
+            <svg class="plate" viewBox="0 0 400 250" role="img" aria-label={phrase('demo.plateLabel')}>
+              <polygon points={plate} class="bed" />
+              {grid.map(([a, b]) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} class="grid" />)}
+              {parts.map((p) => <polygon points={p.d} fill={p.fill} style={`filter:brightness(${p.shade})`} />)}
+            </svg>
+            <ul class="fil">
+              {filaments.map((f) => <li><i style={`background:${f.color}`}></i><span>{f.name}</span><b>{f.grams}</b></li>)}
+            </ul>
+            <p class="p3-meta">Bambu Lab X1C · 0.20 mm · 2 h 14 min · <T path="demo.objects" fill={{ n: 3 }} /></p>
+          </div>
+
+          <div class="pane gc" role="tabpanel" id="pk-gcode" aria-labelledby="pk-tab-gcode" tabindex="0" hidden>
+            <svg class="path" viewBox="0 0 360 200" role="img" aria-label={phrase('demo.toolpathLabel')}>
+              <defs><clipPath id="pk-in"><rect x="52" y="42" width="256" height="116" rx="12" /></clipPath></defs>
+              <g clip-path="url(#pk-in)">{infill.map((d) => <path d={d} class="infill" />)}</g>
+              <circle cx="240" cy="100" r="34" class="hole-mask" />
+              {walls.map((w) => <path d={w.d} class={w.cls} />)}
+              {holes.map((h) => <circle cx="240" cy="100" r={h.r} class={h.cls} />)}
+              <path d="M20 190 L 40 30" class="travel" />
+            </svg>
+            <div class="layer" aria-hidden="true"><span class="track"><i style="width:35%"></i></span></div>
+            <p class="p3-meta"><T path="demo.layer" fill={{ n: 42, total: 120 }} /> · PrusaSlicer · 0.20 mm · 1 h 03 min · 14.2 g PLA</p>
+          </div>
+
+          <div class="pane zip" role="tabpanel" id="pk-zip" aria-labelledby="pk-tab-zip" tabindex="0" hidden>
+            <ul class="tree">
+              <li><span class="dir">site-export</span></li>
+              <li class="d1"><span class="f">index.html</span><b>12 KB</b></li>
+              <li class="d1"><span class="dir">about</span></li>
+              <li class="d2"><span class="f">index.html</span><b>8 KB</b></li>
+              <li class="d1"><span class="dir">assets</span></li>
+              <li class="d2"><span class="f">app.css</span><b>21 KB</b></li>
+              <li class="d2"><span class="f">app.js</span><b>44 KB</b></li>
+              <li class="d2"><span class="f">logo.svg</span><b>3 KB</b></li>
+              <li class="d1"><span class="f">robots.txt</span><b>1 KB</b></li>
+            </ul>
+            <p class="p3-meta"><T path="demo.items" fill={{ n: 6 }} /> · 89 KB → 31 KB</p>
+          </div>
+
+          <div class="pane env" role="tabpanel" id="pk-env" aria-labelledby="pk-tab-env" tabindex="0" hidden>
+            <pre><code><span class="c"># local development only</span>
+<span class="k">DATABASE_URL</span>=<span class="mask" aria-label={phrase('demo.masked')}>••••••••••••••</span>
+<span class="k">SESSION_SECRET</span>=<span class="mask" aria-label={phrase('demo.masked')}>••••••••••</span>
+<span class="k">MAIL_FROM</span>=<span class="mask" aria-label={phrase('demo.masked')}>•••••••••</span>
+<span class="k">PORT</span>=<span class="mask" aria-label={phrase('demo.masked')}>••••</span></code></pre>
+            <p class="env-note"><span class="pill" aria-hidden="true"><T path="demo.show" /></span> <T path="demo.envNote" /></p>
+          </div>
+
+          <div class="pane key" role="tabpanel" id="pk-key" aria-labelledby="pk-tab-key" tabindex="0" hidden>
+            <div class="secret">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="19" width="26" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M15 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="currentColor" stroke-width="2.4" /><circle cx="22" cy="28" r="2.6" fill="currentColor" /></svg>
+              <p class="secret-t"><T path="demo.secretTitle" /></p>
+              <p><T path="demo.secretBody" /></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qlfoot" aria-hidden="true">
+          <img src="/img/icon.svg" width="15" height="15" alt="" />
+          <b>{product.name}</b>
+          <span class="qlfacts">{files.map((f, i) => <span data-for={f.id} hidden={i !== 0}>{f.facts.join(' · ')}</span>)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

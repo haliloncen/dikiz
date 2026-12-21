@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Page from '../../components/Page.astro';
+import { wordingFor } from '../../i18n/t';
+import { translations } from '../../i18n/locales.mjs';
+
+export const getStaticPaths = (() => translations.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+Astro.locals.wording = wordingFor({ lang: Astro.params.lang! });
+---
+<Page />

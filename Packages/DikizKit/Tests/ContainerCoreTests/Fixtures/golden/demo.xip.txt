@@ -1,0 +1,13 @@
+kind=xar format=XIP depth=0
+files=2 total=204 packed=133
+summary Xcode archive (xip)
+  Signature: RSA
+  Created: 2023-11-14T22:13:20
+  Checksum: sha1
+  Files: 2
+  UncompressedSize: 32
+  Version: 1
+- Content [file] size=36 packed=14 method=gzip mode=644 date=2023-11-14 22:13
+    binary 36B 00000000  70 62 7a 78 00 00 00 00 00 00 00 00 00 00 00 00
+- Metadata [file] size=168 packed=119 method=gzip mode=644 date=2023-11-14 22:13
+    text UTF-8 168B «<?xml version="1.0" encoding="UT»

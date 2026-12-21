@@ -1,0 +1,41 @@
+# Dikiz Demo
+iOS app · 2.0.1 (57) · works.halil.dikiz.demo
+
+== Summary ==
+Bundle ID: works.halil.dikiz.demo
+Version: 2.0.1 (57)
+Minimum OS: 17.0
+Devices: iPhone, iPad
+Required capabilities: [arm64]
+Size: 41 KB (file size 7.1 KB)
+Architectures: arm64
+
+== Provisioning profile ==
+Name: Dikiz Demo Development
+Team: Dikiz Fixtures · TESTTEAM01
+Profile type: Development
+Provisioned devices: 2
+Expires: 2049-12-01 09:00 UTC
+Platforms: iOS
+Signed by: Dikiz Fixture Signer (TESTTEAM01)
+Signature check: signer as stated in the file, not verified
+- application-identifier = TESTTEAM01.works.halil.dikiz.demo
+- aps-environment = development
+- get-task-allow = true
+
+== Code signature ==
+Identifier: works.halil.dikiz.demo
+Signed by: Ad-hoc signature
+CodeDirectory: v20400 · SHA-256 · adhoc
+
+== Entitlements ==
+- application-identifier = TESTTEAM01.works.halil.dikiz.demo
+- aps-environment = development
+- com.apple.developer.team-identifier = TESTTEAM01
+- get-task-allow = true
+
+== URL schemes ==
+- dikizdemo
+
+== Privacy usage strings ==
+- Camera: Synthetic camera usage string.

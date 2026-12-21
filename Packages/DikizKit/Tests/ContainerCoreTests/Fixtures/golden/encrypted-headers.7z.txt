@@ -1,0 +1,4 @@
+kind=sevenZip format=7-Zip depth=0
+files=0 total=0 packed=0
+encryptedHeaders
+warning Encrypted archive: the file list itself is encrypted.

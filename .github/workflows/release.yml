@@ -1,0 +1,490 @@
+# Releases Dikiz (docs/ci.md, "Cutting a release"). Pushing the tag v<version> (on a commit of main):
+#   prepare  version, notes and checks, before anyone is asked anything;
+#   build    (1st approval, environment "release") the release build with the final bundle id, signed inside out with
+#            Developer ID (by the certificate's SHA-1) and the hardened runtime, notarized and stapled; the DMG, signed,
+#            notarized and stapled; the DMG's EdDSA signature for Sparkle, checked against the app's SUPublicEDKey; the
+#            appcast with this release on top of the published one; the cask; all checked by verify-release.sh and the
+#            cask by `brew audit --cask --strict` and `brew style`;
+#   publish  (2nd approval, environment "release") the GitHub release with the DMG, the appcast and the checksums; the
+#            website (pages.yml) serves the new appcast; the cask goes into the tap;
+#   check    the website's appcast and the tap show the new version.
+# By hand (Actions → Release → Run workflow) it is a dry run by default: the same build and checks, signed ad hoc, the
+# update signed with a throwaway key, nothing sent to Apple, nothing published; the files are the run's artifact.
+# Adapted from Zembil (.github/workflows/release.yml).
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, e.g. 1.0.0 (docs/release-notes/<version>.md is used when it exists)'
+        required: true
+        type: string
+      dry-run:
+        description: 'Dry run: signed ad hoc, not notarized, not published. A real run must be started on the tag v<version>.'
+        required: true
+        type: boolean
+        default: true
+
+permissions: {}
+
+# Real releases one at a time (each adds to the appcast the previous one published); dry runs side by side. A running
+# release is never cancelled; GitHub keeps one more run waiting in the group, and a newer tag run replaces that waiting
+# one (docs/ci.md, release.yml).
+concurrency:
+  group: ${{ inputs.dry-run == true && format('release-dry-run-{0}', github.run_id) || 'release' }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      dry-run: ${{ steps.meta.outputs.dry-run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Version, tag, mode and bundle id
+        id: meta
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_DRY_RUN: ${{ inputs.dry-run }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID || 'works.halil.dikiz' }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = push ]; then
+            version=${REF_NAME#v}
+            dry=false
+          else
+            version=$INPUT_VERSION
+            dry=$INPUT_DRY_RUN
+          fi
+          if ! [[ $version =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error title=Version::'$version' is not a version like 1.0.0 or 1.1"
+            exit 1
+          fi
+          tag="v$version"
+          if [ "$dry" != true ]; then
+            if [ "$REF_TYPE" != tag ] || [ "$REF_NAME" != "$tag" ]; then
+              echo "::error title=Release::A real release runs only on its tag $tag (push the tag, or start the workflow on it)."
+              exit 1
+            fi
+            # checkout may have turned an annotated tag into a lightweight one; its message can be the notes.
+            git fetch --force --no-tags origin "refs/tags/$tag:refs/tags/$tag"
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+              echo "::error title=Release::$tag points at a commit that is not on main."
+              exit 1
+            fi
+          fi
+          # The id the sources declare (App/target.yml, Config/*.xcconfig) must be the release id, dry runs included;
+          # verify-release.sh checks the built app's id again.
+          id=$(scripts/release/bundle-id.sh)
+          if [ "$id" != "$BUNDLE_ID" ]; then
+            echo "::error title=Bundle id::The app target says $id; a release must be $BUNDLE_ID (docs/ci.md, Bundle id)."
+            exit 1
+          fi
+          # The website names the version it hands out (site/src/config.mjs: the download button, the disk image's name,
+          # the changelog); it is bumped in the pull request with the release notes. A real release refuses a tag it
+          # does not match; a dry run only warns.
+          site=$(sed -n "s/^[[:space:]]*version: '\([^']*\)',.*/\1/p" site/src/config.mjs)
+          if [ "$site" != "$version" ]; then
+            msg="site/src/config.mjs says version '$site', the release is $version: bump product.version in the pull request with the release notes (docs/ci.md, Cutting a release)."
+            if [ "$dry" = true ]; then
+              echo "::warning title=Site version::$msg"
+            else
+              echo "::error title=Site version::$msg"
+              exit 1
+            fi
+          fi
+          {
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "dry-run=$dry"
+          } >> "$GITHUB_OUTPUT"
+          echo "Dikiz $version, tag $tag, dry run: $dry, bundle id $id"
+
+      - name: Release notes
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          DRY_RUN: ${{ steps.meta.outputs.dry-run }}
+        run: |
+          placeholder=()
+          if [ "$DRY_RUN" = true ]; then placeholder=(--placeholder); fi
+          scripts/release/release-notes.sh "$VERSION" --tag "$TAG" --out "$RUNNER_TEMP/notes/release-notes.md" "${placeholder[@]}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes/release-notes.md
+          if-no-files-found: error
+          retention-days: 7
+
+  build:
+    name: Build, sign, notarize
+    needs: prepare
+    # Its own variable (docs/ci.md, "Runner"): a self-hosted label may only ever reach this job, never ci.yml.
+    runs-on: ${{ vars.RELEASE_MACOS_RUNNER || 'xcode-27' }}
+    # The clean release build on 3 CPUs plus Apple's notary service twice (NOTARY_TIMEOUT below, 40 minutes each at most).
+    timeout-minutes: 150
+    # A real release waits here for the first approval; only then does the job get the signing secrets. A dry run uses an
+    # environment without secrets or reviewers.
+    environment: ${{ needs.prepare.outputs.dry-run == 'true' && 'release-dry-run' || 'release' }}
+    permissions:
+      contents: read
+    env:
+      DEVELOPER_DIR: ${{ vars.RELEASE_XCODE_DEVELOPER_DIR || vars.XCODE_DEVELOPER_DIR || '/Applications/Xcode_27.0.app/Contents/Developer' }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      DRY_RUN: ${{ needs.prepare.outputs.dry-run }}
+      DIST: ${{ github.workspace }}/dist/${{ needs.prepare.outputs.version }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID || 'works.halil.dikiz' }}
+    steps:
+      # No SwiftPM cache here: a release builds from a clean checkout.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Every secret of a real release, checked first and only for being set: a missing one would otherwise show only at
+      # notarization (or, for the tap's deploy key, after the GitHub release is already out). Nothing is written here;
+      # the key files and the signing keychain come only after the build (below), so that no key waits on disk or
+      # unlocked in the search list while Xcode and the third-party packages build.
+      - name: Secrets are set (real run)
+        if: env.DRY_RUN != 'true'
+        env:
+          CERTIFICATE_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          CERTIFICATE_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_API_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_API_ISSUER_ID }}
+          SPARKLE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          TAP_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+        run: |
+          missing=()
+          for name in CERTIFICATE_P12_BASE64 CERTIFICATE_P12_PASSWORD NOTARY_KEY_P8 NOTARY_KEY_ID NOTARY_ISSUER SPARKLE_KEY TAP_KEY; do
+            if [ -z "${!name}" ]; then missing+=("$name"); fi
+          done
+          if [ "${#missing[@]}" != 0 ]; then
+            echo "::error title=Secrets::Not set in the release environment: ${missing[*]} (DEVELOPER_ID_P12_BASE64, DEVELOPER_ID_P12_PASSWORD, NOTARY_API_KEY_P8, NOTARY_API_KEY_ID, NOTARY_API_ISSUER_ID, SPARKLE_ED_PRIVATE_KEY, HOMEBREW_TAP_DEPLOY_KEY; docs/ci.md, Secrets)."
+            exit 1
+          fi
+          echo "All seven release secrets are set."
+
+      - name: Toolchain
+        run: |
+          # An image that dropped this Xcode fails here with the variable to set, not with xcode-select's own message.
+          if [ ! -d "$DEVELOPER_DIR" ]; then
+            echo "::error title=Toolchain::$DEVELOPER_DIR is not on this image; set the repository variable RELEASE_XCODE_DEVELOPER_DIR (or XCODE_DEVELOPER_DIR) to an Xcode 26 or later that is (docs/ci.md, Runner)."
+            exit 1
+          fi
+          xcodebuild -version
+          swift --version
+          sdk=$(xcrun --sdk macosx --show-sdk-version)
+          echo "macOS SDK $sdk"
+          if [ "${sdk%%.*}" -lt 26 ]; then
+            echo "::error title=Toolchain::Dikiz needs the macOS 26 SDK or later; this runner has $sdk (docs/ci.md, Runner)."
+            exit 1
+          fi
+
+      - name: XcodeGen 2.49.1
+        env:
+          XCODEGEN_VERSION: 2.49.1
+          XCODEGEN_SHA256: 85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b
+        run: |
+          archive="$RUNNER_TEMP/xcodegen.zip"
+          curl -fsSL -o "$archive" "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          echo "${XCODEGEN_SHA256}  $archive" | shasum -a 256 -c -
+          unzip -q -o "$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+
+      # release.sh signs the DMG for Sparkle with sign_update before anything else would fail: fetched first, pinned by
+      # version and SHA-256 (scripts/release/sparkle-tools.sh). Assigned first, so that its failure fails the step (an
+      # `echo "…$(…)"` would hide it behind echo's exit status).
+      - name: Sparkle's tools (sign_update)
+        run: |
+          bin=$(scripts/release/sparkle-tools.sh)
+          echo "SPARKLE_BIN=$bin" >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes
+
+      - name: Published appcast
+        id: appcast
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/release/fetch-appcast.sh --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/published/appcast.xml"
+
+      # The clean Release build, signed ad hoc, before any key is on disk or in the keychain search list: Xcode and the
+      # SwiftPM packages it builds never run next to the Developer ID key, the notary key or the update key, and the
+      # notary key's id and issuer are not in their environment. The build number is above the published appcast's
+      # newest (release.sh checks it again).
+      - name: App (Release build, signed ad hoc)
+        env:
+          HAS_APPCAST: ${{ steps.appcast.outputs.found }}
+        run: |
+          newest=""
+          if [ "$HAS_APPCAST" = true ]; then
+            newest=$(python3 -I scripts/release/appcast.py newest "$RUNNER_TEMP/published/appcast.xml" | awk '{ print $1 }')
+          fi
+          if [ -n "$newest" ]; then build=$(scripts/release/build-number.sh "$newest"); else build=$(scripts/release/build-number.sh); fi
+          scripts/release/build-app.sh --version "$VERSION" --build "$build" --out "$RUNNER_TEMP/app.noindex" \
+            --derived "$RUNNER_TEMP/app.noindex/DerivedData"
+
+      - name: Signing keychain (Developer ID)
+        id: keychain
+        if: env.DRY_RUN != 'true'
+        env:
+          CERTIFICATE_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          CERTIFICATE_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: scripts/release/keychain.sh setup
+
+      # Checked for being set in the first step; written only now, for release.sh alone, and removed in an always() step.
+      - name: Keys (notary API key, Sparkle update key)
+        if: env.DRY_RUN != 'true'
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_API_KEY_P8 }}
+          SPARKLE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$NOTARY_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+          printf '%s\n' "$SPARKLE_KEY" > "$RUNNER_TEMP/keys/sparkle-ed25519.key"
+
+      - name: Throwaway update key (dry run)
+        id: testkey
+        if: env.DRY_RUN == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          public=$(swift scripts/release/test-ed-key.swift "$RUNNER_TEMP/keys/sparkle-ed25519.key")
+          echo "public=$public" >> "$GITHUB_OUTPUT"
+
+      # release.sh packages the app built above (--app): it signs it again inside out, then notarizes, makes the DMG and
+      # the appcast item. It builds nothing.
+      - name: release.sh
+        env:
+          GITHUB_REPO: ${{ github.repository }}
+          TAP: ${{ vars.HOMEBREW_TAP || 'haliloncen/tap' }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_API_ISSUER_ID }}
+          # Each of the two notarizations waits at most this long; with the build it stays inside timeout-minutes, and
+          # the gap between two signing steps stays inside the signing keychain's lock time (keychain.sh, -lut 7200).
+          NOTARY_TIMEOUT: 40m
+          # Finder lays out the DMG window on the runner (at most two minutes, plain otherwise); `plain` skips it.
+          DMG_LAYOUT: ${{ vars.DMG_LAYOUT || 'finder' }}
+          IDENTITY_SHA1: ${{ steps.keychain.outputs.sha1 }}
+          HAS_APPCAST: ${{ steps.appcast.outputs.found }}
+          TEST_PUBLIC_KEY: ${{ steps.testkey.outputs.public }}
+        run: |
+          args=("$VERSION" --app "$RUNNER_TEMP/app.noindex/Dikiz.app" --notes "$RUNNER_TEMP/notes/release-notes.md"
+                --ed-key-file "$RUNNER_TEMP/keys/sparkle-ed25519.key" --out "$DIST")
+          if [ "$DRY_RUN" = true ]; then
+            args+=(--dry-run --ed-public-key "$TEST_PUBLIC_KEY")
+          else
+            export NOTARY_KEY="$RUNNER_TEMP/keys/AuthKey.p8"
+            args+=(--identity "$IDENTITY_SHA1")
+          fi
+          if [ "$HAS_APPCAST" = true ]; then args+=(--appcast "$RUNNER_TEMP/published/appcast.xml"); fi
+          scripts/release/release.sh "${args[@]}"
+
+      - name: Verify
+        env:
+          TEST_PUBLIC_KEY: ${{ steps.testkey.outputs.public }}
+        run: |
+          mode=()
+          if [ "$DRY_RUN" = true ]; then mode=(--dry-run --ed-public-key "$TEST_PUBLIC_KEY"); fi
+          scripts/release/verify-release.sh "$DIST" --version "$VERSION" --bundle-id "$BUNDLE_ID" --repo "$GITHUB_REPOSITORY" "${mode[@]}"
+          cp "$RUNNER_TEMP/notes/release-notes.md" "$DIST/release-notes.md"
+
+      # The cask goes to the tap unattended, so Homebrew itself reads it first: `brew audit` takes casks only from a tap,
+      # hence a throwaway local one. HOMEBREW_DEVELOPER turns Homebrew's deprecations into errors (a deprecated stanza
+      # becomes an install failure once Homebrew disables it). --strict adds the stricter checks; no --online, the release
+      # files are not public yet. `brew style` is RuboCop with Homebrew's rules (line length among them), which a tap's
+      # own CI runs and audit leaves out.
+      - name: Homebrew reads the cask (brew audit --strict, brew style)
+        env:
+          HOMEBREW_DEVELOPER: '1'
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_ANALYTICS: '1'
+          HOMEBREW_NO_ENV_HINTS: '1'
+          CHECK_TAP: dikiz-release/check
+        run: |
+          brew untap "$CHECK_TAP" > /dev/null 2>&1 || true
+          brew tap-new --no-git "$CHECK_TAP"
+          tap=$(brew --repo "$CHECK_TAP")
+          mkdir -p "$tap/Casks"
+          cp "$DIST/dikiz.rb" "$tap/Casks/dikiz.rb"
+          # Homebrew 6+ loads nothing from a non-official tap until it is trusted; trust only this cask (docs/Tap-Trust.md).
+          # Users need no such step: `brew install --cask haliloncen/tap/dikiz`, a fully qualified name, trusts the cask.
+          if brew trust --help > /dev/null 2>&1; then brew trust --cask "$CHECK_TAP/dikiz"; fi
+          code=0
+          brew audit --cask --strict "$CHECK_TAP/dikiz" || code=$?
+          if [ "$code" = 0 ]; then brew style "$tap/Casks/dikiz.rb" || code=$?; fi
+          if brew untrust --help > /dev/null 2>&1; then brew untrust --cask "$CHECK_TAP/dikiz" > /dev/null 2>&1 || true; fi
+          brew untap "$CHECK_TAP" > /dev/null 2>&1 || true
+          if [ "$code" != 0 ]; then
+            echo "::error title=Cask::brew audit --cask --strict or brew style rejects dikiz.rb (packaging/homebrew/dikiz.rb)."
+            exit "$code"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dikiz-${{ env.VERSION }}${{ env.DRY_RUN == 'true' && '-dry-run' || '' }}
+          path: |
+            dist/${{ env.VERSION }}/Dikiz-${{ env.VERSION }}.dmg
+            dist/${{ env.VERSION }}/appcast.xml
+            dist/${{ env.VERSION }}/dikiz.rb
+            dist/${{ env.VERSION }}/SHA256SUMS.txt
+            dist/${{ env.VERSION }}/release-notes.md
+            dist/${{ env.VERSION }}/release-notes.html
+          if-no-files-found: error
+          retention-days: ${{ env.DRY_RUN == 'true' && 7 || 30 }}
+
+      - name: Remove the keys
+        if: always()
+        run: rm -rf "${RUNNER_TEMP:?}/keys"
+
+      - name: Remove the signing keychain
+        if: always() && env.DRY_RUN != 'true'
+        run: scripts/release/keychain.sh cleanup
+
+  publish:
+    name: Publish
+    needs: [prepare, build]
+    if: needs.prepare.outputs.dry-run != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The second approval: everything below is public. Between the two, the build's artifact can be downloaded and
+    # looked at.
+    environment:
+      name: release
+      url: https://github.com/${{ github.repository }}/releases/tag/${{ needs.prepare.outputs.tag }}
+    permissions:
+      contents: write      # the GitHub release
+      actions: write       # start pages.yml, which serves the new appcast
+      id-token: write      # build provenance (Sigstore)
+      attestations: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Only the release scripts of the tagged commit (write-cask.sh puts the cask into the tap).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: src
+          sparse-checkout: |
+            scripts/release
+            packaging/homebrew
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dikiz-${{ needs.prepare.outputs.version }}
+          path: dist
+
+      - name: The artifact is what the build checked
+        working-directory: dist
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/Dikiz-${{ needs.prepare.outputs.version }}.dmg
+
+      - name: GitHub release
+        run: |
+          set -euo pipefail
+          files=("dist/Dikiz-$VERSION.dmg" dist/appcast.xml dist/SHA256SUMS.txt)
+          {
+            cat dist/release-notes.md
+            printf '\n### Install\n\n    brew install --cask haliloncen/tap/dikiz\n\nor open Dikiz-%s.dmg and drag Dikiz to Applications. macOS 26 or later, Apple silicon.\n' "$VERSION"
+            printf '\n### SHA-256\n\n```\n'
+            cat dist/SHA256SUMS.txt
+            printf '```\n'
+          } > "$RUNNER_TEMP/body.md"
+          if draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> /dev/null); then
+            if [ "$draft" = false ]; then
+              # A re-run after a later step failed: the same files are fine, anything else is never replaced.
+              gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt --output "$RUNNER_TEMP/published-sums.txt"
+              if cmp -s "$RUNNER_TEMP/published-sums.txt" dist/SHA256SUMS.txt; then
+                echo "$TAG is already published with these files; continuing."
+                exit 0
+              fi
+              echo "::error title=Release::$TAG is already published with other files. A published release is never changed: release a new version (docs/ci.md, Rolling back)."
+              exit 1
+            fi
+            gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/body.md"
+          else
+            gh release create "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+              --title "Dikiz $VERSION" --notes-file "$RUNNER_TEMP/body.md"
+          fi
+          # Published only now, with every file in place: the appcast points at the DMG's URL.
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+
+      - name: Website (the new appcast)
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f reason="release $TAG"
+
+      - name: Homebrew tap checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.HOMEBREW_TAP_REPO || 'haliloncen/homebrew-tap' }}
+          # A deploy key with write access to the tap only (no personal token that expires or reaches other repos).
+          ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+          path: tap
+          fetch-depth: 1
+
+      - name: Homebrew tap (Casks/dikiz.rb, a direct commit)
+        run: |
+          set -euo pipefail
+          result=$(src/scripts/release/write-cask.sh tap --cask dist/dikiz.rb --tap tap --commit "dikiz $VERSION")
+          echo "$result"
+          if [ "$(printf '%s\n' "$result" | head -1)" = updated ]; then
+            git -C tap push origin HEAD
+          fi
+
+  check:
+    name: Check the published release
+    needs: [prepare, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      TAP_REPO: ${{ vars.HOMEBREW_TAP_REPO || 'haliloncen/homebrew-tap' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: The website serves the new appcast
+        run: |
+          for attempt in $(seq 30); do
+            if curl -fsSL "https://dikiz.halil.works/appcast.xml?run=$GITHUB_RUN_ID-$attempt" -o appcast.xml &&
+               grep -q "<sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>" appcast.xml; then
+              echo "https://dikiz.halil.works/appcast.xml has $VERSION"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error title=Appcast::https://dikiz.halil.works/appcast.xml does not show $VERSION after 15 minutes; see the Website workflow."
+          exit 1
+      - name: The tap has the new cask
+        run: |
+          gh api "repos/$TAP_REPO/contents/Casks/dikiz.rb" --jq .content | base64 --decode > dikiz.rb
+          grep -q "^  version \"$VERSION\"$" dikiz.rb || { echo "::error title=Tap::$TAP_REPO's Casks/dikiz.rb is not $VERSION"; exit 1; }
+          echo "$TAP_REPO has dikiz $VERSION"

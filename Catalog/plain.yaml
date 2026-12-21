@@ -1,0 +1,71 @@
+# Catalog for family "plain". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+#
+# How files reach PlainPreview on macOS 27.3 (measured, UTType of the file):
+# - dotfiles and extensionless build files (.gitignore, .env, .npmrc, Dockerfile, Justfile,
+#   Brewfile, Procfile, Caddyfile, Podfile, sdkconfig, credentials, id_rsa, kubeconfig, ...)
+#   resolve to public.data -> PlainPreview (catch-all claim). Thumbnails: the thumbnail agent
+#   never sends public.data, so these keep the system icon.
+# - +x scripts and Mach-O executables without an extension -> public.unix-executable.
+# - LICENSE/README -> public.plain-text, Makefile -> public.make-source: Apple's preview and
+#   text thumbnail win although we claim them.
+# - Unknown extensions (dyn.*) never reach public.data claims: not ours.
+# Routing inside PlainPreview is by content and name (SecretSniff, text/binary sniffing,
+# grammar by file name or #!), not by these entries; filenames here document and label.
+family: plain
+owner: plain
+types:
+  - id: catch-all
+    name: "Yakalayıcı: ikili ve tanınmayan dosyalar"
+    wave: M1
+    extensions: []
+    utis: [public.data, public.unix-executable]
+    dyn: []
+    preview: PlainPreview
+    thumbnail: PlainThumbnail
+    notes: "Sniff 64 KB: secret -> fixed card; text -> coloured text; Mach-O/ELF/PE -> format card + hex; other binary -> magic-byte name + hex dump of the first 64 KB. Thumbnail declines binaries at once. .a/.so/.dylib live in package.yaml."
+  - id: dotfiles
+    name: "Dotfile ve uzantısız metin"
+    wave: M1
+    extensions: []
+    filenames: [".gitignore", ".gitattributes", ".mailmap", ".dockerignore", ".helmignore", ".gdignore", ".npmignore", ".eslintignore", ".prettierignore", ".vscodeignore", ".gcloudignore", ".npmrc", ".nvmrc", ".node-version", ".python-version", ".ruby-version", ".tool-versions", ".clang-format", ".swiftformat", ".vimrc", ".tmux.conf", ".inputrc", ".gemrc", ".psqlrc", ".htaccess", CODEOWNERS, LICENSE, COPYING, NOTICE, AUTHORS, CONTRIBUTORS, README, CHANGELOG, VERSION, TODO]
+    utis: []
+    dyn: []
+    preview: PlainPreview
+    thumbnail: PlainThumbnail
+    notes: "Reached through the catch-all claims (public.data). Ignore-pattern files and CODEOWNERS get pattern colouring, the rest the code grammar by file name. .env* is routed by code.yaml (env) but also resolves to public.data: PlainPreview masks its values (setting maskEnvValues)."
+  - id: build-names
+    name: "Uzantısız yapı dosyaları (Justfile, Brewfile, Procfile, ...)"
+    wave: M1
+    extensions: []
+    filenames: [Appfile, Matchfile, Pluginfile, Gymfile, Snapfile, Scanfile, Deliverfile, Guardfile, Dangerfile, Berksfile, Capfile, Cartfile, Earthfile, Pipfile, PKGBUILD, APKBUILD]
+    utis: []
+    dyn: []
+    preview: PlainPreview
+    thumbnail: PlainThumbnail
+    notes: "Build files: Dockerfile, Makefile, Caddyfile, Podfile, sdkconfig are listed in code.yaml (build-files); on this Mac they resolve to public.data (Makefile: public.make-source) and reach PlainPreview, which colours them with the code grammar by file name."
+  - id: plain-text
+    name: "Düz metin (kodlama düzeltme)"
+    wave: M2
+    extensions: [txt, nfo, diz, mxi, mxif]
+    utis: [public.plain-text, public.utf16-plain-text, public.utf16-external-plain-text, public.utf8-plain-text, com.apple.traditional-mac-plain-text, com.apple.mxi.file]
+    dyn: [dyn.ah62d4rv4ge81k8dy, dyn.ah62d4rv4ge8063xt, dyn.ah62d4rv4ge80k4p4, dyn.ah62d4rv4ge8048dm, dyn.ah62d4rv4ge8048dmq2]
+    preview: PlainPreview
+    thumbnail: PlainThumbnail
+    imports:
+      - id: works.halil.dikiz.nfo
+        description: "NFO info text"
+        conforms_to: [public.plain-text]
+        extensions: [nfo, diz]
+    notes: "Apple keeps the .txt preview and claims the thumbnail too; the claim stays. .nfo/.diz are dyn on a clean Mac: imported so the thumbnail reaches PlainThumbnail; decoded as CP437 when not UTF-8 (DOS box drawing), else the TextCore order (UTF-8, CP1254 Turkish, ...). .asc is not claimed (PGP). public.utf8-plain-text and com.apple.traditional-mac-plain-text have no filename-extension tag (UTType, macOS 27.3; only pasteboard and OSType tags): the claims are dormant, no file has been shown to reach them."
+  - id: secrets
+    name: "Özel anahtarlar ve kimlik dosyaları"
+    wave: M1
+    extensions: []
+    filenames: [id_rsa, id_dsa, id_ecdsa, id_ed25519, kubeconfig, ".htpasswd", ".netrc", ".pgpass", credentials, ".git-credentials"]
+    utis: []
+    dyn: []
+    preview: null
+    thumbnail: null
+    notes: "Not claimed: .key is Keynote, .pem/.crt/.der are public.x509-certificate, .p12 is com.rsa.pkcs-12, .p8/.ppk are dyn. Names above resolve to public.data and reach PlainPreview through the catch-all, where SecretSniff shows only the fixed card (name, location .ssh/.gnupg/.kube/.docker, or content: private key block, PuTTY, kubeconfig credentials, AWS credentials section, npm token) and PlainThumbnail draws nothing."

@@ -1,0 +1,19 @@
+language: ruby
+chips: Ruby | 16 lines
+---
+comment.line«# Synthetic Ruby.»
+storage.type«module» entity.name.type«Greet»
+storage.type«class» entity.name.type«Hello»
+storage.type«attr_reader» constant.other«:name»
+
+storage.type«def» entity.name.function«initialize»
+variable«@name»
+keyword.control«end»
+
+storage.type«def» entity.name.function«to_s»
+string«"Hello, » punctuation.section.embedded«#{» punctuation.section.embedded«}» string«!"»
+keyword.control«end»
+keyword.control«end»
+keyword.control«end»
+
+entity.name.type«Greet» entity.name.type«Hello» support.function«new» string«"World"»

@@ -1,0 +1,155 @@
+# Catalog for family "markdown". Schema: Packages/DikizKit/Sources/CatalogTool/CatalogModel.swift.
+# utis = identifiers seen on this Mac (incl. other apps' declarations) + known aliases;
+# dyn = clean-Mac dynamic ids, one per extension (must equal DynUTI.identifier(forFilenameExtension:)).
+# Imports for thumbnails, MHTML thumbnail, aliases.
+#
+# Thumbnails: measured on macOS 27.3, the thumbnail agent ignores dyn ids, so every extension that resolves
+# to dyn.* on a clean Mac and should get our thumbnail is imported below. Markdown-like variants
+# conform to net.daringfireball.markdown (if our appex is off, Apple renders them as Markdown).
+# Apple's MarkdownThumbnailExtension claims .md too and draws it so far (docs/architecture.md,
+# "Who draws a type").
+family: markdown
+owner: markdown
+types:
+  - id: markdown
+    name: "Markdown"
+    wave: M1
+    extensions: [md, markdown, mdown, mkd]
+    utis: [net.daringfireball.markdown, public.markdown, io.typora.markdown, net.ia.markdown]
+    dyn: [dyn.ah62d4rv4ge8043a, dyn.ah62d4rv4ge8042pwrrwg875s, dyn.ah62d4rv4ge8043dts71a, dyn.ah62d4rv4ge80445e]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.mdown
+        description: "Markdown document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [mdown, mkd]
+      - id: public.markdown
+        description: "Markdown document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: []
+      - id: io.typora.markdown
+        description: "Markdown document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: []
+      - id: net.ia.markdown
+        description: "Markdown document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: []
+    notes: "GFM via cmark-gfm + own HTML walker: frontmatter table, wikilinks, callouts, math (KaTeX), Mermaid fences."
+  - id: mermaid
+    name: "Mermaid dosyası"
+    wave: M2
+    extensions: [mmd, mermaid]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge8045pe, dyn.ah62d4rv4ge8043pwrzu0w3a]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.mermaid
+        description: "Mermaid diagram"
+        conforms_to: [public.plain-text]
+        extensions: [mmd, mermaid]
+    notes: ".mmd is also MultiMarkdown: the first keyword is sniffed; non-Mermaid files go to the Markdown renderer (MMD metadata block shown as a table)."
+  - id: markdown-variants
+    name: "MDX, R Markdown, Quarto"
+    wave: M2
+    extensions: [mdx, rmd, qmd]
+    utis: [com.rstudio.rmarkdown, org.quarto.qmarkdown]
+    dyn: [dyn.ah62d4rv4ge8043d2, dyn.ah62d4rv4ge81e5pe, dyn.ah62d4rv4ge81c5pe]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.mdx
+        description: "MDX document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [mdx]
+      - id: works.halil.dikiz.rmd
+        description: "R Markdown document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [rmd]
+      - id: works.halil.dikiz.qmd
+        description: "Quarto document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [qmd]
+      - id: com.rstudio.rmarkdown
+        description: "R Markdown document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [rmd]
+      - id: org.quarto.qmarkdown
+        description: "Quarto document"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [qmd]
+  - id: jupyter
+    name: "Jupyter defteri"
+    wave: M4
+    extensions: [ipynb]
+    utis: [org.jupyter.ipynb]
+    dyn: [dyn.ah62d4rv4ge80w6d3r3va]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.jupyter.ipynb
+        description: "Jupyter notebook"
+        conforms_to: [public.json]
+        extensions: [ipynb]
+  - id: mhtml
+    name: "MHTML (web arşivi)"
+    wave: M4
+    extensions: [mhtml, mht]
+    utis: [org.ietf.mhtml]
+    dyn: [dyn.ah62d4rv4ge8044dyrz0a, dyn.ah62d4rv4ge8044dy]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: org.ietf.mhtml
+        description: "MHTML web archive"
+        conforms_to: [public.data, public.content]
+        extensions: [mhtml, mht]
+        mime_types: [multipart/related, application/x-mimearchive]
+    notes: "MHTML is rendered by the Markdown appex (WKWebView host): MIME parts inlined as data: URLs, scripts stripped and disabled. macOS does not declare org.ietf.mhtml (on 27.3 only Google Chrome for Testing did), so Dikiz imports it; it gets no system thumbnail."
+  - id: man
+    name: "man sayfaları"
+    wave: M4
+    extensions: [man, mdoc, "1", "5", "8"]
+    utis: []
+    dyn: [dyn.ah62d4rv4ge8042ps, dyn.ah62d4rv4ge8043dtqq, dyn.ah62d4rv4ge8xc, dyn.ah62d4rv4ge8xn, dyn.ah62d4rv4ge8xu]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.man
+        description: "Manual page"
+        conforms_to: [public.plain-text]
+        extensions: [man, mdoc, "1", "5", "8"]
+    notes: "The number extensions are broad: .TH/.Dd is sniffed, other files are shown as text and get no thumbnail of ours."
+  - id: rss-opml
+    name: "RSS/Atom ve OPML"
+    wave: M4
+    extensions: [rss, atom, opml]
+    utis: [public.rss]
+    dyn: [dyn.ah62d4rv4ge81e65x, dyn.ah62d4rv4ge80c7dtry, dyn.ah62d4rv4ge8086drru]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: works.halil.dikiz.feed
+        description: "Atom feed or OPML outline"
+        conforms_to: [public.xml]
+        extensions: [atom, opml]
+  - id: docc
+    name: "DocC öğretici ve rehberleri"
+    wave: M2
+    extensions: [tutorial, guide]
+    utis: [com.apple.documentation.tutorial, com.apple.documentation.guide]
+    dyn: [dyn.ah62d4rv4ge81k7pyr73gw2pq, dyn.ah62d4rv4ge80s7pmqvwu]
+    preview: MarkdownPreview
+    thumbnail: TextThumbnail
+    imports:
+      - id: com.apple.documentation.tutorial
+        description: "DocC tutorial"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [tutorial]
+      - id: com.apple.documentation.guide
+        description: "DocC article"
+        conforms_to: [net.daringfireball.markdown]
+        extensions: [guide]
+    notes: "Xcode declares both as Markdown subtypes; DocC directives become Markdown first (titles, numbered steps, code and image references, choices; MarkdownVariants.preprocessDocC)."

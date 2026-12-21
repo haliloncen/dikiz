@@ -1,0 +1,38 @@
+# Dikiz Demo
+Android app · 4.2.0 (42) · works.halil.dikiz.demo
+
+== Summary ==
+Package: works.halil.dikiz.demo
+Version: 4.2.0
+Version code: 42
+Min SDK: 24 (Android 7.0)
+Target SDK: 35 (Android 15)
+Compile SDK: 35 (Android 15)
+File: demo.apk
+
+== Components ==
+Launcher activity: .MainActivity
+Activities: 1
+Services: 1
+Receivers: 0
+Providers: 0
+
+== Permissions ==
+- android.permission.INTERNET
+- android.permission.CAMERA
+
+== Features ==
+- android.hardware.camera (optional)
+
+== Contents ==
+Files: 12
+DEX files: 1
+File size: 13 KB (13,138 B)
+Native libraries: arm64-v8a (1), x86_64 (1)
+
+== Signing ==
+Schemes: v1 (JAR), v2, v3
+Signed by: Dikiz Fixture
+Organisation: Dikiz Fixtures
+Valid until: 2036-12-16 02:32 UTC
+Signature check: signer as stated in the file, not verified

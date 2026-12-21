@@ -1,0 +1,14 @@
+container: FLAC
+codec: FLAC
+rate: 22050
+channels: 1
+bits: 16
+duration: 0.500
+vendor: Lavf63.16.100
+tag title=Dikiz Sınaması
+tag artist=Synthetic
+tag album=Fixtures
+tag date=2026
+tag genre=Test
+tag encoder=Lavf63.16.100
+picture type=0 mime=image/png 16x16 bytes=221 desc=

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="App/en.lproj/Localizable.strings" source-language="en" target-language="tr" datatype="plaintext">
+    <body>
+      <trans-unit id="greeting" xml:space="preserve">
+        <source>Hello, %@!</source>
+        <target state="translated">Merhaba, %@!</target>
+        <note>Shown on launch</note>
+      </trans-unit>
+      <trans-unit id="farewell">
+        <source>Goodbye</source>
+        <target state="needs-review-translation">Hoşça kal</target>
+      </trans-unit>
+      <trans-unit id="untranslated">
+        <source>Not yet</source>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="App/en.lproj/InfoPlist.strings" source-language="en" target-language="tr" datatype="plaintext">
+    <body>
+      <trans-unit id="CFBundleDisplayName">
+        <source>Dikiz</source>
+        <target>Dikiz</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

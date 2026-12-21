@@ -1,0 +1,28 @@
+language: diff
+chips: Diff | 23 lines | 1 file | +1 −2
+## Changed files
+query.sql
+---
+
+
+
+
+
+markup.deleted«- drop the comment»
+markup.deleted«- count once»
+meta.diff.header«---»
+
+
+
+meta.diff.header«diff --git a/query.sql b/query.sql»
+meta.diff.header«index 1111111..2222222 100644»
+meta.diff.header«--- a/query.sql»
+meta.diff.header«+++ b/query.sql»
+meta.diff.range«@@ -1,3 +1,2 @@»
+
+meta.diff.header«--- the old comment»
+markup.deleted«-from old_table;»
+markup.inserted«+from new_table;»
+markup.deleted«-- »
+
+

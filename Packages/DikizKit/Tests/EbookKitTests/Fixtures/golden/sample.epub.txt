@@ -1,0 +1,33 @@
+The Synthetic Voyage
+EPUB book
+Authors: Ada Example, Bo Sample
+Publisher: Fixture Press
+Language: en
+Published: 2026-05-04
+Identifier: urn:uuid:00000000-0000-4000-8000-000000000001
+Chapters: 4
+Format: EPUB 3.0
+[Contents]
+Chapter One: Departure
+  The harbour
+Chapter Two
+[cover 60x90]
+---
+# Chapter One: Departure
+The ship left the harbour at dawn — quietly, with no fanfare. The ship left the harbour at dawn — quietly, with no fanfare. The ship left the harbour at dawn — quietly, with no fanfare. The ship left the harbour at dawn — quietly, with no fanfare. The ship left the harbour at dawn — quietly, with no fanfare. The ship left the harbour at dawn — quietly, with no fanfare.
+The captain said “steady” and the crew answered… Price: 5€ &unknownentity; ☺ ☃
+## The harbour
+• Ropes
+• Sails
+  1. Main
+  2. Jib
+> All hands on deck.
+      knots = 12
+      heading = 270
+[image 80x50 Map of the bay]
+Day │ Miles
+1   │ 80
+Read the next chapter or a link that is never loaded.
+[image unavailable remote image]
+Line one
+Line two

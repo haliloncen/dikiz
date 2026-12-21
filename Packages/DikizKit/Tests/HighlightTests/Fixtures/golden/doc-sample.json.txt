@@ -1,0 +1,11 @@
+language: json
+chips: JSON | 8 lines
+---
+
+support.type.property-name«"name"» string«"synthetic"»
+support.type.property-name«"version"» constant.numeric«3»
+support.type.property-name«"enabled"» constant.language«true»
+support.type.property-name«"ratio"» constant.numeric«0.75»
+support.type.property-name«"tags"» string«"a"» string«"b"»
+support.type.property-name«"nested"» support.type.property-name«"empty"» constant.language«null»
+

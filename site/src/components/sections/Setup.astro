@@ -1,0 +1,24 @@
+---
+// Three numbered setup steps from installing to the first preview; the last one links to the docs.
+import T from '../T.astro';
+import { guideHref } from '../../data/docs';
+const { lang } = Astro.locals.wording;
+---
+<section id="setup" class="band" aria-labelledby="setup-title">
+  <div class="wrap">
+    <div class="band-head rise">
+      <p class="kicker"><T path="setup.label" caps /></p>
+      <h2 class="section-title" id="setup-title"><T path="setup.title" /></h2>
+    </div>
+    <ol class="steps" data-cascade="3">
+      {['s1', 's2', 's3'].map((s, i) => (
+        <li class="step card rise">
+          <span class="step-n" aria-hidden="true">{i + 1}</span>
+          <h3><T path={`setup.${s}t`} /></h3>
+          <p><T path={`setup.${s}d`} markup /></p>
+        </li>
+      ))}
+    </ol>
+    <p class="band-more rise"><a class="onward" href={guideHref(lang, 'enable-extensions')}><T path="setup.docs" /></a></p>
+  </div>
+</section>

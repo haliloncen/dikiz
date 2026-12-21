@@ -1,0 +1,5 @@
+module COpenEXR {
+    header "openexr.h"
+    header "dikiz_exr.h"
+    export *
+}

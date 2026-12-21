@@ -1,0 +1,37 @@
+/* FolderKit: it. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"%@ file" = "File %@";
+"Folder" = "Cartella";
+"Document" = "Documento";
+"Symbolic link" = "Link simbolico";
+"Special file" = "File speciale";
+"Not a folder" = "Non è una cartella";
+"Not downloaded from iCloud" = "Non scaricato da iCloud";
+"This folder cannot be read" = "Impossibile leggere questa cartella";
+"Name" = "Nome";
+"Size" = "Dimensione";
+"Kind" = "Tipo";
+"Date Modified" = "Data di modifica";
+"%d items##one" = "%d elemento";
+"%d items##many" = "%d elementi";
+"%d items##other" = "%d elementi";
+"at least %d items##one" = "almeno %d elemento";
+"at least %d items##many" = "almeno %d elementi";
+"at least %d items##other" = "almeno %d elementi";
+"%d folders##one" = "%d cartella";
+"%d folders##many" = "%d cartelle";
+"%d folders##other" = "%d cartelle";
+"%d files##one" = "%d file";
+"%d files##many" = "%d file";
+"%d files##other" = "%d file";
+"at least %@" = "almeno %@";
+"Folder sizes are not counted here" = "Le dimensioni delle cartelle non sono calcolate qui";
+"calculating…" = "calcolo…";
+"Showing %d of %d items" = "%d di %d elementi mostrati";
+"Showing the first %d items" = "Vengono mostrati i primi %d elementi";
+"Show hidden files (%d)" = "Mostra file nascosti (%d)";
+"Empty folder" = "Cartella vuota";
+"Only hidden files" = "Solo file nascosti";
+"%@ in %d files##one" = "%@ in %d file";
+"%@ in %d files##many" = "%@ in %d file";
+"%@ in %d files##other" = "%@ in %d file";

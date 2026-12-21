@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://dk1synthetic0002"]
+
+[resource]
+bg_color = Color(0.2, 0.4, 0.8, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6

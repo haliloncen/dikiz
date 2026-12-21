@@ -1,0 +1,13 @@
+language: lua
+chips: Lua | 10 lines
+---
+comment.line«-- Synthetic Lua.»
+storage.type«local»
+
+storage.type«function» entity.name.function«M.fib»
+keyword.control«if» constant.numeric«2» keyword.control«then» keyword.control«return» keyword.control«end»
+keyword.control«return» support.function«fib» constant.numeric«1» support.function«fib» constant.numeric«2»
+keyword.control«end»
+
+support.function.builtin«print» support.function«format» string«"%d"» support.function«fib» constant.numeric«10»
+keyword.control«return»

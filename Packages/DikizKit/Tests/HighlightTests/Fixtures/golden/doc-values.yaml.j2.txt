@@ -1,0 +1,13 @@
+language: jinja+yaml
+chips: Jinja (yaml) | 10 lines
+---
+comment.line«# Rendered by Ansible.»
+support.type.property-name«replicas» punctuation«:» punctuation.section.embedded«{{» support.function«default» constant.numeric«2» punctuation.section.embedded«}}»
+punctuation.section.embedded«{%» keyword«if» punctuation.section.embedded«%}»
+support.type.property-name«tls» punctuation«:»
+support.type.property-name«secretName» punctuation«:» punctuation.section.embedded«{{» punctuation.section.embedded«}}»
+punctuation.section.embedded«{%» keyword«endif» punctuation.section.embedded«%}»
+support.type.property-name«hosts» punctuation«:»
+punctuation.section.embedded«{%» keyword«for» keyword«in» punctuation.section.embedded«%}»
+punctuation.definition.list«  -» punctuation.section.embedded«{{» punctuation.section.embedded«}}»
+punctuation.section.embedded«{%» keyword«endfor» punctuation.section.embedded«%}»

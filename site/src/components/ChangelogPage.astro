@@ -1,0 +1,47 @@
+---
+// Release history. Version 1.0.0 is the first entry: what it brings, by family, with counts computed from
+// src/data/types.json (the types the app shows), and what the catalog keeps for later.
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import T from './T.astro';
+import { families, released } from '../data/families.mjs';
+import { fileTypes } from '../data/types';
+import { perLanguage, featureHref, pageHref } from '../data/pages';
+import { releasesHref } from '../config.mjs';
+
+const { phrase, lang } = Astro.locals.wording;
+const path = pageHref(lang, 'changelog/');
+const rows = (['first', 'later'] as const).map((when) => {
+  const types = fileTypes.filter((type) => released(type) === (when === 'first'));
+  return { when, count: types.length, families: families.filter((f) => types.some((type) => type.family === f)) };
+}).filter((r) => r.count);
+---
+<Base title={phrase('changelog.pageTitle')} description={phrase('changelog.intro')} path={path}>
+  <Header current={path} versions={perLanguage((code) => pageHref(code, 'changelog/'))} />
+  <main id="main" class="page wrap">
+    <header class="feat-head">
+      <h1 class="feat-title"><T path="changelog.title" /></h1>
+      <p class="intro"><T path="changelog.intro" /></p>
+    </header>
+    <article class="release card" aria-labelledby="v1-0-0">
+      <h2 id="v1-0-0"><T path="changelog.release" /></h2>
+      <p><T path="changelog.releaseBody" /></p>
+      <ul class="waves">
+        {rows.map((r) => (
+          <li>
+            <span class={`wave ${r.when}`}><T path={`types.when.${r.when}`} /></span>
+            <span class="wave-c"><T path="changelog.count" fill={{ count: r.count }} /></span>
+            <span class="wave-f">{r.families.map((f, j) => <Fragment>{j > 0 && ', '}<a href={featureHref(lang, f)}><T path={`families.${f}.name`} /></a></Fragment>)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="band-more"><a class="onward" href={releasesHref}><T path="changelog.notes" /></a></p>
+    </article>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/pages';
+  </script>
+</Base>

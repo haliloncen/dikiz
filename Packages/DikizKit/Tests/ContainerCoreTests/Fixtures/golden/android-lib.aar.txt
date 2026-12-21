@@ -1,0 +1,13 @@
+kind=zip format=AAR (ZIP) depth=0
+files=3 total=164 packed=121
+summary Android library (AAR)
+  Package: test.dikiz.lib
+  Version: 1.1
+  JAR files: 1
+- AndroidManifest.xml [file] size=142 packed=111 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 142B «<?xml version="1.0"?><manifest x»
+- classes.jar [file] size=22 packed=8 method=deflate mode=644 date=2023-11-14 22:13
+    nested: kind=zip format=JAR (ZIP) depth=1
+      files=0 total=0 packed=0
+- R.txt [file] size=0 packed=2 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 0B «»

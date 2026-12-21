@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "Čeština",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Quick Look pro všechno, co Finder neumí ukázat",
+    "description": "{app} je malá bezplatná aplikace pro Mac, která naučí Quick Look a miniatury ve Finderu soubory, které macOS zobrazuje špatně nebo vůbec: Markdown, kód ve více než 60 jazycích, soubory pro 3D tisk, archivy, data, písma, e-knihy, diagramy a další. V sandboxu, s otevřeným zdrojovým kódem.",
+    "shareImage": "Ikona {app}, oko s klíčovou dírkou místo zornice, vedle okna Quick Look s poznámkou v Markdownu."
+  },
+  "bar": {
+    "toContent": "Přejít na obsah",
+    "toHome": "Domovská stránka {app}",
+    "families": "Funkce",
+    "types": "Typy souborů",
+    "docs": "Dokumentace",
+    "questions": "Otázky",
+    "get": "Stáhnout",
+    "look": "Vzhled",
+    "lookSystem": "Podle systému",
+    "lookNight": "Tmavý",
+    "lookDay": "Světlý",
+    "language": "Jazyk",
+    "readIn": "Číst web v jazyce",
+    "inEnglish": "Tato stránka zatím nemá verzi v jazyce {language}, proto se zobrazuje anglicky."
+  },
+  "hero": {
+    "label": "Quick Look pro macOS {macos} a novější",
+    "title": "Quick Look pro všechno, co Finder neumí ukázat",
+    "intro": "Vyberte soubor ve Finderu a stiskněte mezerník. {app} ukáže Markdown s tabulkami a rámečky, kód barevně, 3D tisky s podložkami a filamenty a archivy i s tím, co je uvnitř: {types} druhů souborů a {extensions} přípon, bez otevírání další aplikace.",
+    "download": "Stáhnout pro Mac",
+    "docs": "Přečíst dokumentaci",
+    "free": "Zdarma a s otevřeným kódem",
+    "private": "V sandboxu: vaše soubory nikdy neopustí váš Mac",
+    "macos": "macOS {macos} nebo novější",
+    "demoLabel": "Ukázky Quick Look",
+    "filesLabel": "Soubory v okně Finderu"
+  },
+  "film": {
+    "play": "Pustit video",
+    "playLabel": "Přehrát video o {app} (načítá se z YouTube)",
+    "note": "Video se přehrává z YouTube bez cookies. Dokud nestisknete Přehrát, nic se z YouTube nenačte.",
+    "english": "Je v angličtině.",
+    "frameTitle": "{app} za minutu"
+  },
+  "demo": {
+    "plate": "Podložka {n}",
+    "plateLabel": "Tisková podložka se třemi objekty v grafitové, oranžové a modrozelené barvě",
+    "objects": "Objekty: {n}",
+    "toolpathLabel": "Jedna vrstva dráhy nástroje: stěny kolem držáku a jeho otvoru, mezi nimi diagonální výplň",
+    "layer": "Vrstva {n} z {total}",
+    "items": "Soubory: {n}",
+    "masked": "skrytá hodnota",
+    "show": "Zobrazit hodnoty",
+    "envNote": "Hodnoty zůstanou skryté, dokud o ně nepožádáte.",
+    "secretTitle": "Soukromý klíč: obsah se nezobrazuje",
+    "secretBody": "{app} nikdy nezobrazuje ani nevykresluje klíče a přihlašovací údaje. Toto nelze vypnout."
+  },
+  "families": {
+    "label": "Rodiny souborů",
+    "title": "Devět skupin souborů, jeden stisk mezerníku",
+    "intro": "Stojí za nimi dvanáct rozšíření, jedno pro každou rodinu souborů, takže kterékoli z nich můžete vypnout v Nastavení systému a zbytek ponechat.",
+    "kinds": "Druhy souborů: {count}",
+    "markdown": {
+      "name": "Markdown a dokumenty",
+      "short": "Frontmatter, wikiodkazy, rámečky, tabulky, Mermaid a matematika, k tomu notebooky, LaTeX a titulky."
+    },
+    "code": {
+      "name": "Kód a konfigurace",
+      "short": "Více než 60 jazyků barevně a s čísly řádků, od TSX po GDScript a od YAML po Dockerfile."
+    },
+    "3d-printing": {
+      "name": "3D tisk a CAD",
+      "short": "Podložky a filamenty z 3MF, dráhy nástroje z G-code a STL z úhlu, ze kterého je díl vidět."
+    },
+    "archives": {
+      "name": "Archivy, aplikace a balíčky",
+      "short": "Co je uvnitř souborů zip, tar, 7z, rar, pkg, dmg, ipa a apk a co je aplikace nebo binární soubor zač."
+    },
+    "data": {
+      "name": "Data a tabulky",
+      "short": "CSV jako tabulka, seznamy vlastností jako strom, schémata SQLite, soubory HAR a lokalizační soubory."
+    },
+    "media": {
+      "name": "Média a design",
+      "short": "Webová písma, EXR, obaly alb, MIDI, WebM a náhledy uložené v designových souborech."
+    },
+    "books": {
+      "name": "E-knihy a komiksy",
+      "short": "Obálky a stránky EPUB, komiksové archivy a soubory OpenDocument."
+    },
+    "diagrams": {
+      "name": "Diagramy",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie a SVG vykreslené jako diagramy."
+    },
+    "text": {
+      "name": "Text, složky a zbytek",
+      "short": "Logy, diffy, tečkové soubory, soubory bez přípony, složky a staré kódování přečtené správně."
+    }
+  },
+  "highlights": {
+    "label": "V každém náhledu",
+    "title": "Co {app} slibuje pro každý soubor",
+    "space": {
+      "t": "Quick Look a panel náhledu",
+      "d": "Náhledy se otevírají po stisku mezerníku a v panelu náhledu ve Finderu, ve světlém nebo tmavém vzhledu vašeho Macu."
+    },
+    "thumbs": {
+      "t": "Miniatury, které se dají číst",
+      "d": "Ikony textu, kódu a Markdownu ve Finderu ukazují své první řádky barevně, takže soubory rozeznáte na první pohled."
+    },
+    "secrets": {
+      "t": "Tajemství zůstanou tajná",
+      "d": "Soukromé klíče, kubeconfig a soubory s přihlašovacími údaji se v náhledech a ikonách {app} nikdy nezobrazují ani nevykreslují. Hodnoty v souborech .env a v Kubernetes Secrets zůstanou skryté, dokud o ně nepožádáte."
+    },
+    "offline": {
+      "t": "V sandboxu, vaše soubory zůstávají na vašem Macu",
+      "d": "Každé rozšíření běží v sandboxu Apple a nikdy nic nenačítá z internetu. Nic ze souboru se nikdy nespouští a vaše soubory nikdy neopustí váš Mac."
+    },
+    "encodings": {
+      "t": "Staré kódování přečtené správně",
+      "d": "Turecký, západoevropský a Mac Roman text ze starých souborů z Windows a Macu ukazuje skutečná písmena, ne otazníky."
+    },
+    "big": {
+      "t": "Velké soubory zůstávají rychlé",
+      "d": "Velké logy, soubory JSON a archivy hned ukážou svou první část s poznámkou, kolik z nich je vidět."
+    }
+  },
+  "setup": {
+    "label": "Nastavení",
+    "title": "Tři kroky k prvnímu náhledu",
+    "s1t": "Nainstalujte",
+    "s1d": "Přesuňte {app} do složky <b>Aplikace</b>.",
+    "s2t": "Jednou ji otevřete",
+    "s2d": "macOS najde rozšíření aplikace při jejím prvním otevření. Potom aplikaci potřebujete jen ke změně nastavení.",
+    "s3t": "Zapněte rozšíření",
+    "s3d": "V Nastavení systému otevřete <b>Obecné</b>, pak <b>Položky při přihlášení a rozšíření</b>, pak <b>Quick Look</b> a zapněte položky {app}.",
+    "docs": "Jak je zapnout, krok za krokem"
+  },
+  "download": {
+    "label": "Stáhnout",
+    "heading": "Získejte {app}",
+    "lede": "{app} je zdarma. Stáhněte obraz disku nebo ho nainstalujte přes Homebrew; v obou případech se aktualizuje sám.",
+    "needs": "Vyžaduje Mac s čipem Apple a macOS {macos} nebo novější.",
+    "disk": {
+      "name": "Obraz disku (DMG)",
+      "button": "Stáhnout {app} {version}",
+      "how": "Společnost Apple ho notarizovala a obraz nese podpis Developer ID. Otevřete ho a přesuňte {app} do složky Aplikace.",
+      "all": "Všechny verze a jejich kontrolní součty na GitHubu"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "Nainstaluje {app} z jeho vlastního tapu. {app} se aktualizuje sám, takže ho <code>brew upgrade</code> vynechá, pokud nepřidáte <code>--greedy</code>."
+    },
+    "copy": {
+      "button": "Kopírovat",
+      "done": "Zkopírováno",
+      "label": "Zkopírovat příkaz pro Homebrew"
+    },
+    "more": {
+      "guide": "Návod k instalaci",
+      "updates": "Jak fungují aktualizace",
+      "changelog": "Co přinese první verze",
+      "source": "Zdrojový kód na GitHubu"
+    }
+  },
+  "faq": {
+    "title": "Otázky",
+    "more": "Zbytek najdete v dokumentaci",
+    "trouble": "Řešení potíží",
+    "free": {
+      "q": "Stojí něco?",
+      "a": "Ne. {app} je bezplatná aplikace s otevřeným kódem pod licencí {licence}."
+    },
+    "macos": {
+      "q": "Na kterých Macích běží?",
+      "a": "Na každém Macu s čipem Apple a macOS {macos} nebo novějším. Od macOS 15 se staré zásuvné moduly Quick Look už nenačítají; {app} stojí na novějších rozšířeních, která je nahradila."
+    },
+    "apple": {
+      "q": "Nahrazuje vlastní náhledy od Apple?",
+      "a": "Jen tam, kde to dělá lépe. Fotky, PDF, dokumenty Office, video a další soubory, které macOS už zobrazuje dobře, zůstávají beze změny. Pro několik typů má macOS i vlastní náhled, například pro Markdown, JSON a prostý text; který z nich Finder použije, rozhoduje macOS, a diagnostika aplikace ukáže, který odpověděl."
+    },
+    "privacy": {
+      "q": "Čte moje soubory nebo něco odesílá?",
+      "a": "Soubor čte jen proto, aby nakreslil jeho náhled, v sandboxu Applu, a náhledy nikdy nic nenačítají ze sítě. Samotná aplikace jen hledá aktualizace. Nic nesbírá, nemá žádnou analytiku a nikdy nezaznamenává cesty ani obsah."
+    },
+    "enable": {
+      "q": "Proč musím rozšíření zapnout?",
+      "a": "macOS se vás zeptá, než spustí rozšíření Quick Look nějaké aplikace. Zapněte je jednou v Nastavení systému › Obecné › Položky při přihlášení a rozšíření › Quick Look."
+    },
+    "others": {
+      "q": "Používám jinou aplikaci pro Quick Look. Nebudou se tlouct?",
+      "a": "Mohou: když dvě rozšíření chtějí stejný typ, macOS vybere jedno. Ve stejném seznamu Quick Look v Nastavení systému vypněte rozšíření druhé aplikace pro typy, které má zobrazovat {app}."
+    },
+    "thumbs": {
+      "q": "Proč se miniatura po změně nastavení nezmění?",
+      "a": "Miniatury jsou neutrální karta, která se neřídí nastavením, a Finder si ponechává ty, které už vykreslil. Chcete-li je vykreslit znovu, spusťte v Terminálu <code>qlmanage -r cache</code>."
+    },
+    "name": {
+      "q": "Co znamená název?",
+      "a": "<i>{app}</i> je turecky rychlý pohled škvírou, a přesně k tomu Quick Look slouží."
+    }
+  },
+  "features": {
+    "label": "Funkce",
+    "pageTitle": "{title} · {app}",
+    "trail": "Umístění stránky",
+    "count": "Druhy souborů: {types}, přípony a názvy souborů: {extensions}",
+    "types": "Podporované soubory",
+    "wavesNote": "1.0 označuje typy, které ukazuje první verze; Později ty, které jsou naplánované po ní.",
+    "allTypes": "Všechny typy souborů na jedné stránce",
+    "others": "Další rodiny",
+    "markdown": {
+      "title": "Markdown a dokumenty",
+      "intro": "Poznámky vypadají jako poznámky. {app} vykresluje Markdown tak jako váš editor, včetně částí, které jiné náhledy nechávají surové.",
+      "p1t": "Frontmatter jako tabulka",
+      "p1d": "Frontmatter v YAML se stane úhlednou tabulkou s názvem, štítky a daty místo nadpisu z pomlček.",
+      "p2t": "Wikiodkazy a rámečky",
+      "p2d": "[[Wikiodkazy]] se změní na štítky a rámečky [!NOTE] na barevná pole, jako v Obsidianu.",
+      "p3t": "Tabulky, kód, matematika a Mermaid",
+      "p3d": "Tabulky dostanou mřížku, bloky kódu barvy, matematika se vysází a diagramy Mermaid se vykreslí, to vše přímo v náhledu.",
+      "p4t": "Víc než .md",
+      "p4d": "MDX, R Markdown, Quarto, notebooky Jupyter, LaTeX, manuálové stránky, titulky, kanály RSS a uložené webové stránky (MHTML).",
+      "shot": "Poznámka v Markdownu v Quick Look s tabulkou frontmatter, rámečkem a tabulkou"
+    },
+    "code": {
+      "title": "Kód a konfigurace",
+      "intro": "Zdrojový kód barevně a s čísly řádků ve více než 60 jazycích, včetně těch, které macOS považuje za něco jiného.",
+      "p1t": "Více než 60 jazyků",
+      "p1d": "Od Swiftu, Pythonu a Go po TSX, Vue, Svelte a Astro, k tomu shadery, Terraform, GraphQL a šablonovací jazyky.",
+      "p2t": "I pro vývojáře her",
+      "p2d": "GDScript a scény a zdroje Godotu (.tscn, .tres, .godot) jsou obarvené a dobře se čtou.",
+      "p3t": "Konfigurace, které rozumíte",
+      "p3d": "YAML pro Kubernetes a Compose, TOML, INI, Dockerfile, Makefile, Caddyfile, lock soubory a zdrojové mapy.",
+      "p4t": "TypeScript, ne video",
+      "p4d": "macOS považuje soubory .ts za video. {app} se podívá dovnitř a zobrazí TypeScript jako kód. Hodnoty v souborech .env zůstanou skryté, dokud o ně nepožádáte.",
+      "shot": "Soubor GDScript v Quick Look s čísly řádků a barvami"
+    },
+    "3d-printing": {
+      "title": "3D tisk a CAD",
+      "intro": "Podívejte se, co se chystáte tisknout: podložky, filamenty, dráhy nástroje a modely, přímo z Finderu.",
+      "p1t": "3MF s podložkami a filamenty",
+      "p1d": "Každá podložka projektu z Bambu Studia, OrcaSliceru nebo PrusaSliceru s barvami filamentů a nastavením tisku.",
+      "p2t": "Dráhy nástroje z G-code",
+      "p2d": "G-code a binární G-code vykreslí dráhy nástroje vrstvu po vrstvě, s dobou tisku, filamentem a slicerem, který je vytvořil.",
+      "p3t": "Modely ze správného úhlu",
+      "p3d": "STL, OBJ a PLY jsou vidět shora a z boku, takže plochý díl vypadá jako díl, ne jako čára. Také glTF a GLB.",
+      "p4t": "CAD na první pohled",
+      "p4d": "Souhrn souborů STEP, zdrojový kód OpenSCAD, náhledy uložené v souborech SolidWorks, FreeCAD a Blender a výkresy DXF a HP-GL.",
+      "shot": "Projekt 3MF v Quick Look s tiskovou podložkou a jejími filamenty"
+    },
+    "archives": {
+      "title": "Archivy, aplikace a balíčky",
+      "intro": "Podívejte se dovnitř dřív, než rozbalíte. {app} vypíše, co archiv nebo balíček obsahuje, aniž by na disk zapsala jediný bajt.",
+      "p1t": "Všechny běžné archivy",
+      "p1d": "zip, tar a jeho komprimovaní příbuzní, 7z, rar, samostatné soubory gzip, xz a zstd a vývojářské balíčky jako jar, wheel a crate.",
+      "p2t": "Instalátory a obrazy disků",
+      "p2d": "Co pkg instaluje, co je na dmg nebo ISO a co obsahují balíčky deb a rpm.",
+      "p3t": "Aplikace a binární soubory",
+      "p3d": "Název, verze, ikona a podpis aplikací a souborů ipa a apk; architektury a knihovny binárních souborů Mach-O.",
+      "p4t": "Bezpečné už z principu",
+      "p4d": "Nic se nerozbaluje ani nespouští. Podivné cesty a zip bomby jsou označeny a archivy v archivech se otevírají nejvýš do dvou úrovní.",
+      "shot": "Archiv zip v Quick Look se seznamem složek a souborů"
+    },
+    "data": {
+      "title": "Data a tabulky",
+      "intro": "Data, která se dají číst: tabulky jako tabulky a stromy jako stromy.",
+      "p1t": "CSV a TSV",
+      "p1d": "Soubory s oddělovači se stanou tabulkou se záhlavím, ať je oddělovač jakýkoli.",
+      "p2t": "Seznamy vlastností",
+      "p2d": "Binární a XML seznamy vlastností, entitlements a manifesty soukromí jako čitelný strom.",
+      "p3t": "SQLite, HAR a stav Terraformu",
+      "p3d": "Tabulky databáze SQLite, požadavky v souboru HAR a prostředky ve stavu Terraformu. Cookies a tajné údaje jsou maskované.",
+      "p4t": "Lokalizační soubory",
+      "p4d": "Soubory strings, katalogy řetězců, soubory PO, XLIFF a ARB ukazují každý klíč s jeho překlady.",
+      "shot": "Soubor CSV v Quick Look zobrazený jako tabulka"
+    },
+    "media": {
+      "title": "Média a design",
+      "intro": "Soubory, které macOS ukazuje jako prázdnou ikonu: webová písma, obrázky ve filmové kvalitě, obaly alb a designové dokumenty.",
+      "p1t": "Písma",
+      "p1d": "Písma WOFF a WOFF2 ukazují svá písmena jako každé jiné písmo.",
+      "p2t": "Obrázky, které macOS vynechává",
+      "p2d": "OpenEXR s kompresí DWA a vrstvami, QOI, APNG, PCX, EPS a další.",
+      "p3t": "Zvuk a video",
+      "p3d": "Obaly a tagy souborů FLAC, Ogg a Opus, noty souborů MIDI a video WebM.",
+      "p4t": "Designové soubory",
+      "p4d": "Náhled uložený v souborech Sketch, Krita, Procreate, Aseprite, XMind, Adobe XD a InDesign.",
+      "shot": "Písmo WOFF2 v Quick Look ukazující svá písmena"
+    },
+    "books": {
+      "title": "E-knihy a komiksy",
+      "intro": "Obálky a první stránky knih a komiksů na vašem disku.",
+      "p1t": "EPUB",
+      "p1d": "Obálka, název a autor a první stránky knihy.",
+      "p2t": "Komiksové archivy",
+      "p2d": "Soubory CBZ, CBR a CB7 ukážou obálku a nechají vás listovat stránkami.",
+      "p3t": "OpenDocument",
+      "p3d": "Textové dokumenty, tabulky, prezentace a kresby z LibreOffice a dalších aplikací.",
+      "p4t": "MOBI, AZW3 a FB2",
+      "p4d": "Soubory Kindle a FictionBook přijdou v pozdější verzi.",
+      "shot": "Kniha EPUB v Quick Look ukazující obálku"
+    },
+    "diagrams": {
+      "title": "Diagramy",
+      "intro": "Diagramy vykreslené jako diagramy, ne jako kód nebo XML, které za nimi stojí.",
+      "p1t": "draw.io a Excalidraw",
+      "p1d": "Vaše diagramy a náčrty tak, jak jste je nakreslili, stránku po stránce.",
+      "p2t": "Graphviz a Mermaid",
+      "p2d": "Grafy DOT a diagramy Mermaid se rozvrhnou a vykreslí přímo v náhledu, bez sítě.",
+      "p3t": "Lottie a Rive",
+      "p3d": "Animace se přehrávají přímo v náhledu.",
+      "p4t": "SVG a SVGZ",
+      "p4d": "Vektorové kresby, komprimované i nekomprimované, s rozměry a šachovnicí za průhlednými částmi.",
+      "shot": "Diagram draw.io v Quick Look"
+    },
+    "text": {
+      "title": "Text, složky a zbytek",
+      "intro": "Všechno ostatní, co Finder ukazuje jako prázdnou stránku: logy, diffy, tečkové soubory, soubory bez přípony a složky.",
+      "p1t": "Logy a diffy",
+      "p1d": "Logy se otevírají na konci, kde jsou novinky. Diffy a záplaty ukazují přidané a odebrané řádky barevně.",
+      "p2t": "Soubory bez přípony",
+      "p2d": "Dockerfile, LICENSE, .gitignore a skripty bez přípony: {app} se podívá dovnitř, text ukáže jako text a binární soubory jako hexadecimální výpis.",
+      "p3t": "Staré kódování",
+      "p3d": "Text uložený v kódování Windows Turkish, západoevropském nebo Mac Roman se čte správně, stejně jako UTF-16 bez značky pořadí bajtů.",
+      "p4t": "Složky a tajné údaje",
+      "p4d": "Složka ukáže svůj obsah a celkovou velikost. Soukromé klíče a přihlašovací údaje jsou rozpoznány a nikdy se nezobrazí.",
+      "shot": "Složka v Quick Look se seznamem obsahu a velikostí"
+    }
+  },
+  "types": {
+    "type": "Typ",
+    "extensions": "Přípony a názvy",
+    "wave": "Verze",
+    "when": {
+      "first": "1.0",
+      "later": "Později"
+    },
+    "tokens": {
+      "binary": "binární soubory bez přípony",
+      "text": "textové soubory bez přípony",
+      "folder": "jakákoli složka",
+      "code": "jakýkoli jiný soubor, který macOS považuje za zdrojový kód nebo skript"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Diagramy Mermaid",
+      "markdown-variants": "MDX, R Markdown a Quarto",
+      "jupyter": "Notebooky Jupyter",
+      "latex": "LaTeX a BibTeX",
+      "man": "Manuálové stránky",
+      "subtitles": "Titulky",
+      "rss-opml": "RSS, Atom a OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX a JSX",
+      "code-python": "Python",
+      "code-shell": "Shellové skripty",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C a Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy a C#",
+      "code-systems": "Go, Rust, Zig a Dart",
+      "code-scripting": "PHP, Ruby, Lua a Perl",
+      "code-css": "CSS, SCSS, Sass a Less",
+      "code-vue-astro": "Vue, Svelte a Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Scény a zdroje Godotu",
+      "shaders": "Shadery pro Godot a GPU",
+      "code-hcl": "Terraform a HCL",
+      "code-templates": "Šablonovací jazyky (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma a Protobuf",
+      "code-longtail": "Další jazyky (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell a další)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Zdrojové mapy",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf a properties",
+      "xml": "XML",
+      "plist": "Seznamy vlastností a entitlements",
+      "lockfiles": "Lock soubory",
+      "env": "Soubory .env (skryté hodnoty)",
+      "logs": "Soubory logů",
+      "diff": "Diffy a záplaty",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle a CMake",
+      "dotfiles": "Tečkové soubory a text bez přípony",
+      "plain-text": "Prostý text (s rozpoznáním kódování)",
+      "catch-all": "Neznámé a binární soubory",
+      "csv-tsv": "CSV, TSV a další tabulky s oddělovači",
+      "localisation": "Lokalizační soubory",
+      "sqlite": "Databáze SQLite",
+      "har-tfstate": "HAR a stav Terraformu",
+      "3mf": "Projekty 3MF",
+      "gcode": "G-code",
+      "bgcode": "Binární G-code a UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ a PLY",
+      "gltf": "glTF a GLB",
+      "step": "STEP (souhrn)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "Soubory plotterů HP-GL",
+      "zip": "ZIP",
+      "tar": "tar a komprimovaný tar",
+      "compressed-single": "Samostatné komprimované soubory (gzip, bzip2, xz, zstd, Brotli a další)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Vývojářské balíčky (wheel, gem, crate, VSIX a další)",
+      "apple-archives": "Archivy Apple a obrazy softwaru",
+      "pkg": "Instalační balíčky macOS",
+      "dmg": "Obrazy disků (DMG)",
+      "iso": "ISO a surové obrazy disků",
+      "deb-rpm": "Balíčky deb a rpm",
+      "ipa": "Aplikace pro iOS (IPA)",
+      "apk": "Balíčky pro Android",
+      "mac-bundles": "Balíky macOS (aplikace, frameworky, zásuvné moduly)",
+      "xcarchive": "Archivy Xcode",
+      "xcodeproj": "Projekty Xcode",
+      "binaries": "Mach-O, dSYM a další binární soubory",
+      "torrent": "Soubory torrent",
+      "profiles-vpn": "Konfigurační profily a soubory VPN",
+      "vm-bundles": "Balíky a appliance virtuálních počítačů",
+      "wasm": "WebAssembly",
+      "pkpass": "Karty pro Wallet",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP a PSB",
+      "exr": "OpenEXR (DWA a více vrstev)",
+      "eps": "EPS a PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate a Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign a OmniGraffle",
+      "woff": "Písma WOFF a WOFF2",
+      "flac-ogg": "FLAC, Ogg a Opus",
+      "midi": "MIDI",
+      "tracker": "Trackerové moduly",
+      "webm": "Zvuk WebM a Matroska",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF a RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3 a FB2",
+      "comics": "Komiksové archivy",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie a Rive",
+      "secrets": "Soukromé klíče a přihlašovací údaje (nikdy se nezobrazí)",
+      "folder": "Složky",
+      "mhtml": "Webové archivy MHTML",
+      "apple-dev-text": "Textové soubory Xcode (xcconfig, mapy modulů, seznamy souborů)",
+      "build-names": "Další soubory sestavení podle názvu (PKGBUILD, Pipfile, soubory Fastlane a další)",
+      "chess-pgn": "Šachové partie (PGN)",
+      "code-generic": "Další zdrojový kód a skripty, které macOS zná",
+      "code-system-languages": "Jazyky, které macOS zná (Pascal, Ada, Fortran, NASM, AppleScript a další)",
+      "diagnostic-reports": "Diagnostická hlášení macOS (crash, hang, spin, panic)",
+      "docc": "Výukové lekce a průvodci DocC",
+      "go-module-files": "Soubory modulů Go (.mod, .sum, .work)",
+      "jar-class": "Archivy Java a soubory class",
+      "lex-yacc": "Lex a Yacc",
+      "playlists": "Seznamy skladeb M3U a HLS"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Historie změn · {app}",
+    "title": "Historie změn",
+    "intro": "Co se změnilo v každé verzi {app}.",
+    "release": "Verze {version}",
+    "releaseBody": "První veřejná verze: náhledy Quick Look a miniatury Finderu pro druhy souborů níže, aplikace nastavení s Diagnostikou a Vyzkoušet soubor a aktualizace, které se instalují samy.",
+    "count": "Druhy souborů: {count}",
+    "notes": "Poznámky k verzi a stažení na GitHubu"
+  },
+  "about": {
+    "pageTitle": "O aplikaci · {app}",
+    "title": "O aplikaci {app}",
+    "intro": "{app} je malá aplikace pro Mac, díky které Quick Look a miniatury ve Finderu fungují se soubory, které mají vývojáři, tvůrci a autoři.",
+    "what": {
+      "t": "Co to je",
+      "d": "Aplikace nastavení s rozšířeními Quick Look pro náhledy a miniatury, jedním pro každou rodinu souborů. V aplikaci zapínáte a vypínáte rodiny, volíte motiv a velikost písma kódu, vyzkoušíte soubor a vidíte, které rozšíření odpovídá za který typ."
+    },
+    "name": {
+      "t": "Název",
+      "d": "<i>{app}</i> je turecky rychlý pohled."
+    },
+    "privacy": {
+      "t": "Vaše soubory zůstanou vaše",
+      "d": "Náhledy nic nenačítají ze sítě; samotná aplikace jen hledá aktualizace. Žádná analytika, žádné záznamy cest ani obsahu. Každé rozšíření běží v sandboxu Applu a nic ze souboru se nikdy nespouští."
+    },
+    "made": {
+      "t": "Kdo ji vytváří",
+      "d": "Halil Öncen, softwarový vývojář, ji vytvořil nejprve pro vlastní soubory: poznámky v Markdownu, projekty v Godotu, 3D tisky a konfigurace pro Kubernetes."
+    },
+    "licence": {
+      "t": "Licence",
+      "d": "Zdrojový kód, včetně souborů převzatých ze Zembilu, jiné aplikace téhož autora, je pod licencí {licence}. Části od jiných autorů si ponechávají vlastní svobodné licence; aplikace je všechny uvádí v sekci O aplikaci. Název a ikona licencí pokryté nejsou."
+    },
+    "more": "Soukromí a zabezpečení podrobně",
+    "source": "Zdrojový kód na GitHubu",
+    "trademarks": "Název a ikona: poznámky k ochranné známce"
+  },
+  "closing": {
+    "pitch": "Quick Look pro všechno, co Finder neumí ukázat.",
+    "links": {
+      "label": "Další",
+      "guide": "Dokumentace",
+      "types": "Typy souborů",
+      "changelog": "Historie změn",
+      "about": "O aplikaci",
+      "source": "Zdrojový kód"
+    },
+    "terms": "Zdarma a s otevřeným kódem pod licencí {licence}. Na název a ikonu se licence nevztahuje.",
+    "byline": "Vytvořil",
+    "upward": "Zpět nahoru"
+  },
+  "notFound": {
+    "title": "Tady není do čeho nahlédnout",
+    "body": "Tato stránka neexistuje nebo byla přesunuta.",
+    "home": "Přejít na domovskou stránku",
+    "docs": "Přečíst dokumentaci"
+  },
+  "guide": {
+    "title": "Dokumentace {app}",
+    "pageTitle": "{title} – Průvodce {app}",
+    "home": "Dokumentace",
+    "pages": "Dokumentace",
+    "menu": "Nabídka",
+    "find": "Hledat",
+    "findLabel": "Najít stránku v dokumentaci",
+    "findHint": "Klávesová zkratka: /",
+    "nothing": "Žádná stránka nezmiňuje „{query}“.",
+    "listed": "Nalezené stránky: {count}",
+    "outline": "Na této stránce",
+    "trail": "Umístění stránky",
+    "earlier": "Předchozí",
+    "later": "Další",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno",
+    "copyCode": "Kopírovat tento kód",
+    "note": "Poznámka",
+    "tip": "Tip",
+    "warning": "Upozornění",
+    "draft": "Koncept: tato stránka ještě není hotová.",
+    "sections": {
+      "start": "Začínáme",
+      "files": "Typy souborů",
+      "app": "Aplikace",
+      "help": "Nápověda"
+    }
+  }
+}

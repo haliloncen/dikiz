@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "한국어",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Finder가 보여 주지 못하는 모든 파일을 위한 훑어보기",
+    "description": "{app} 앱은 macOS가 제대로 보여 주지 못하거나 아예 보여 주지 않는 파일을 훑어보기(Quick Look)와 Finder 썸네일에서 볼 수 있게 해 주는 작은 무료 Mac 앱입니다. Markdown, 60개 이상 언어의 코드, 3D 프린팅 파일, 압축 파일, 데이터, 서체, 전자책, 다이어그램 등을 지원합니다. 샌드박스, 오픈 소스.",
+    "shareImage": "눈동자가 열쇠 구멍인 눈 모양의 {app} 아이콘과, Markdown 메모를 보여 주는 훑어보기 윈도우."
+  },
+  "bar": {
+    "toContent": "본문으로 건너뛰기",
+    "toHome": "{app} 홈",
+    "families": "기능",
+    "types": "파일 유형",
+    "docs": "문서",
+    "questions": "자주 묻는 질문",
+    "get": "다운로드",
+    "look": "화면 모드",
+    "lookSystem": "시스템과 동일",
+    "lookNight": "다크",
+    "lookDay": "라이트",
+    "language": "언어",
+    "readIn": "사이트 언어",
+    "inEnglish": "이 페이지는 아직 {language} 버전이 없어 영어로 표시됩니다."
+  },
+  "hero": {
+    "label": "macOS {macos} 이상을 위한 훑어보기",
+    "title": "Finder가 보여 주지 못하는 모든 파일을 위한 훑어보기",
+    "intro": "Finder에서 파일을 선택하고 스페이스 바를 누르세요. {app} 앱은 Markdown을 표와 콜아웃까지, 코드를 색상으로, 3D 프린트를 플레이트와 필라멘트까지, 압축 파일을 그 안의 내용까지 보여 줍니다. 다른 앱을 열지 않고도 {types}가지 파일 유형과 {extensions}개의 확장자를 볼 수 있습니다.",
+    "download": "Mac용 다운로드",
+    "docs": "문서 읽기",
+    "free": "무료 오픈 소스",
+    "private": "샌드박스: 파일은 Mac 밖으로 나가지 않음",
+    "macos": "macOS {macos} 이상",
+    "demoLabel": "훑어보기 예시",
+    "filesLabel": "Finder 윈도우의 파일"
+  },
+  "film": {
+    "play": "영상 보기",
+    "playLabel": "{app} 소개 영상 재생(YouTube에서 불러옴)",
+    "note": "영상은 쿠키 없이 YouTube에서 재생됩니다. 재생을 누르기 전에는 YouTube에서 아무것도 불러오지 않습니다.",
+    "english": "영상은 영어입니다.",
+    "frameTitle": "1분 만에 보는 {app}"
+  },
+  "demo": {
+    "plate": "플레이트 {n}",
+    "plateLabel": "차콜, 주황, 청록색 객체 세 개가 놓인 빌드 플레이트",
+    "objects": "객체 {n}개",
+    "toolpathLabel": "툴패스의 한 레이어: 브래킷과 그 구멍을 둘러싼 벽, 그 사이의 대각선 인필",
+    "layer": "레이어 {n}/{total}",
+    "items": "파일 {n}개",
+    "masked": "숨겨진 값",
+    "show": "값 보기",
+    "envNote": "요청하기 전까지 값은 숨겨져 있습니다.",
+    "secretTitle": "개인 키: 내용을 표시하지 않음",
+    "secretBody": "{app} 앱은 키와 자격 증명을 절대 표시하거나 그리지 않습니다. 이 기능은 끌 수 없습니다."
+  },
+  "families": {
+    "label": "파일 계열",
+    "title": "아홉 가지 파일 그룹, 스페이스 바 한 번",
+    "intro": "그 뒤에는 파일 계열마다 하나씩 열두 개의 확장 프로그램이 있으므로, 시스템 설정에서 원하는 것만 끄고 나머지는 그대로 쓸 수 있습니다.",
+    "kinds": "{count}가지 파일 유형",
+    "markdown": {
+      "name": "Markdown과 문서",
+      "short": "프런트매터, 위키링크, 콜아웃, 표, Mermaid와 수식, 그리고 노트북, LaTeX, 자막까지."
+    },
+    "code": {
+      "name": "코드와 설정 파일",
+      "short": "60개 이상의 언어를 줄 번호와 함께 색상으로. TSX부터 GDScript까지, YAML부터 Dockerfile까지."
+    },
+    "3d-printing": {
+      "name": "3D 프린팅과 CAD",
+      "short": "3MF 플레이트와 필라멘트, G-code 툴패스, 부품이 잘 보이는 각도에서 본 STL."
+    },
+    "archives": {
+      "name": "압축 파일, 앱, 패키지",
+      "short": "zip, tar, 7z, rar, pkg, dmg, ipa, apk 파일의 내용, 그리고 앱이나 바이너리의 정체."
+    },
+    "data": {
+      "name": "데이터와 표",
+      "short": "CSV는 표로, 속성 목록은 트리로. SQLite 스키마, HAR 파일, 현지화 파일도."
+    },
+    "media": {
+      "name": "미디어와 디자인",
+      "short": "웹 서체, EXR, 오디오 커버, MIDI, WebM, 디자인 파일 안에 저장된 미리보기."
+    },
+    "books": {
+      "name": "전자책과 만화",
+      "short": "EPUB 표지와 페이지, 만화책 압축 파일, OpenDocument 파일."
+    },
+    "diagrams": {
+      "name": "다이어그램",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie, SVG를 다이어그램으로 그려서."
+    },
+    "text": {
+      "name": "텍스트, 폴더, 그 밖의 파일",
+      "short": "로그, diff, dotfile, 확장자 없는 파일, 폴더. 오래된 인코딩도 제대로 읽습니다."
+    }
+  },
+  "highlights": {
+    "label": "모든 미리보기에서",
+    "title": "{app} 앱이 모든 파일에 약속하는 것",
+    "space": {
+      "t": "훑어보기와 미리보기 패널",
+      "d": "스페이스 바를 누를 때도, Finder의 미리보기 패널에서도, Mac의 라이트 또는 다크 모드에 맞춰 미리보기가 열립니다."
+    },
+    "thumbs": {
+      "t": "읽을 수 있는 썸네일",
+      "d": "텍스트, 코드, Markdown의 Finder 아이콘에 첫 몇 줄이 색상으로 표시되어 한눈에 파일을 구별할 수 있습니다."
+    },
+    "secrets": {
+      "t": "비밀은 비밀로",
+      "d": "개인 키, kubeconfig, 자격 증명 파일은 {app}의 미리보기와 아이콘에 절대 표시하거나 그리지 않습니다. .env 파일과 Kubernetes Secret의 값은 요청하기 전까지 숨겨져 있습니다."
+    },
+    "offline": {
+      "t": "샌드박스, 파일은 Mac 안에 그대로",
+      "d": "모든 확장 프로그램은 Apple의 샌드박스 안에서 실행되며, 인터넷에서 아무것도 불러오지 않습니다. 파일 안의 어떤 것도 실행되지 않으며, 파일은 Mac 밖으로 나가지 않습니다."
+    },
+    "encodings": {
+      "t": "오래된 인코딩도 제대로",
+      "d": "오래된 Windows와 Mac 파일의 터키어, 서유럽어, Mac Roman 텍스트도 물음표가 아닌 원래 글자로 보입니다."
+    },
+    "big": {
+      "t": "큰 파일도 빠르게",
+      "d": "큰 로그, JSON 파일, 압축 파일은 앞부분을 바로 보여 주고, 얼마나 보여 주는지 함께 알려 줍니다."
+    }
+  },
+  "setup": {
+    "label": "설정",
+    "title": "첫 미리보기까지 세 단계",
+    "s1t": "설치하기",
+    "s1d": "{app} 앱을 <b>응용 프로그램</b> 폴더로 옮깁니다.",
+    "s2t": "한 번 열기",
+    "s2d": "macOS는 앱을 처음 열 때 앱의 확장 프로그램을 찾습니다. 그 뒤로는 설정을 바꿀 때만 앱을 열면 됩니다.",
+    "s3t": "확장 프로그램 켜기",
+    "s3d": "시스템 설정에서 <b>일반</b>, <b>로그인 항목 및 확장 프로그램</b>, <b>훑어보기</b>를 차례로 열고 {app} 항목을 켭니다.",
+    "docs": "켜는 방법을 단계별로 보기"
+  },
+  "download": {
+    "label": "다운로드",
+    "heading": "{app} 받기",
+    "lede": "{app} 앱은 무료입니다. 디스크 이미지를 다운로드하거나 Homebrew로 설치하세요. 어느 쪽이든 앱이 스스로 최신 상태를 유지합니다.",
+    "needs": "Apple 실리콘 Mac과 macOS {macos} 이상이 필요합니다.",
+    "disk": {
+      "name": "디스크 이미지(DMG)",
+      "button": "{app} {version} 다운로드",
+      "how": "Apple의 공증을 마쳤고 Developer ID 서명이 들어 있습니다. 이미지를 열고 {app} 앱을 응용 프로그램으로 옮기세요.",
+      "all": "GitHub에서 모든 버전과 체크섬 보기"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "전용 tap에서 {app} 앱을 설치합니다. {app} 앱은 스스로 업데이트하므로, <code>--greedy</code>를 붙이지 않으면 <code>brew upgrade</code>가 건너뜁니다."
+    },
+    "copy": {
+      "button": "복사",
+      "done": "복사됨",
+      "label": "Homebrew 명령어 복사"
+    },
+    "more": {
+      "guide": "설치 안내",
+      "updates": "업데이트가 작동하는 방식",
+      "changelog": "첫 버전에 담길 내용",
+      "source": "GitHub의 소스 코드"
+    }
+  },
+  "faq": {
+    "title": "질문",
+    "more": "나머지는 문서에서 확인하세요",
+    "trouble": "문제 해결",
+    "free": {
+      "q": "비용이 드나요?",
+      "a": "아니요. {app} 앱은 {licence} 라이선스의 무료 오픈 소스입니다."
+    },
+    "macos": {
+      "q": "어떤 Mac에서 실행되나요?",
+      "a": "macOS {macos} 이상이 설치된 모든 Apple 실리콘 Mac에서 실행됩니다. macOS 15부터 예전 훑어보기 플러그인은 더 이상 로드되지 않습니다. {app} 앱은 이를 대체한 새로운 확장 프로그램 방식으로 만들어졌습니다."
+    },
+    "apple": {
+      "q": "Apple의 기본 미리보기를 대체하나요?",
+      "a": "더 잘 보여 줄 수 있을 때만 그렇습니다. 사진, PDF, Office 문서, 비디오 등 macOS가 이미 잘 보여 주는 파일은 건드리지 않습니다. Markdown, JSON, 일반 텍스트 같은 몇몇 유형은 macOS에도 자체 미리보기가 있으며, Finder가 어느 쪽을 쓸지는 macOS가 정합니다. 어느 쪽이 응답했는지는 앱의 진단에서 확인할 수 있습니다."
+    },
+    "privacy": {
+      "q": "내 파일을 읽거나 무언가를 보내나요?",
+      "a": "미리보기를 그릴 때만 Apple의 샌드박스 안에서 파일을 읽으며, 미리보기는 네트워크에서 아무것도 불러오지 않습니다. 앱 자체는 업데이트만 확인합니다. 아무것도 수집하지 않고, 분석 기능도 없으며, 경로나 내용을 기록하지도 않습니다."
+    },
+    "enable": {
+      "q": "왜 확장 프로그램을 직접 켜야 하나요?",
+      "a": "macOS는 앱의 훑어보기 확장 프로그램을 실행하기 전에 사용자에게 묻습니다. 시스템 설정 › 일반 › 로그인 항목 및 확장 프로그램 › 훑어보기에서 한 번만 켜면 됩니다."
+    },
+    "others": {
+      "q": "다른 훑어보기 앱을 쓰고 있습니다. 서로 충돌하나요?",
+      "a": "그럴 수 있습니다. 두 확장 프로그램이 같은 유형을 원하면 macOS가 하나를 고릅니다. 시스템 설정의 같은 훑어보기 목록에서, {app} 앱으로 보고 싶은 유형에 대해 다른 앱의 확장 프로그램을 끄세요."
+    },
+    "thumbs": {
+      "q": "설정을 바꿨는데 썸네일이 그대로인 이유는 무엇인가요?",
+      "a": "썸네일은 설정을 따르지 않는 중립적인 카드이고, Finder는 이미 그린 썸네일을 보관합니다. 다시 그리게 하려면 터미널에서 <code>qlmanage -r cache</code>를 실행하세요."
+    },
+    "name": {
+      "q": "이름은 무슨 뜻인가요?",
+      "a": "이 이름(<i>{app}</i>)은 터키어로 '틈새로 슬쩍 엿보기'라는 뜻이며, 바로 훑어보기가 하는 일입니다."
+    }
+  },
+  "features": {
+    "label": "기능",
+    "pageTitle": "{title} · {app}",
+    "trail": "이 페이지의 위치",
+    "count": "{types}가지 파일 유형, {extensions}개의 확장자와 파일 이름",
+    "types": "지원하는 파일",
+    "wavesNote": "'1.0'은 첫 버전이 보여 주는 유형이고, '이후'는 그 뒤에 계획된 유형입니다.",
+    "allTypes": "모든 파일 유형을 한 페이지에서",
+    "others": "다른 계열",
+    "markdown": {
+      "title": "Markdown과 문서",
+      "intro": "메모는 메모답게. {app} 앱은 Markdown을 편집기에서 보던 그대로 그리며, 다른 미리보기가 날것으로 두는 부분까지 다듬습니다.",
+      "p1t": "프런트매터를 표로",
+      "p1d": "YAML 프런트매터가 대시로 된 제목 대신 제목, 태그, 날짜를 담은 깔끔한 표가 됩니다.",
+      "p2t": "위키링크와 콜아웃",
+      "p2d": "Obsidian에서처럼 [[위키링크]]는 칩이 되고, [!NOTE] 콜아웃은 색이 있는 상자가 됩니다.",
+      "p3t": "표, 코드, 수식, Mermaid",
+      "p3d": "표에는 격자가, 코드 블록에는 색상이 입혀지고, 수식은 조판되며 Mermaid 다이어그램도 그려집니다. 모두 미리보기 안에서.",
+      "p4t": ".md만이 아닙니다",
+      "p4d": "MDX, R Markdown, Quarto, Jupyter 노트북, LaTeX, man 페이지, 자막, RSS 피드, 저장된 웹 페이지(MHTML).",
+      "shot": "프런트매터 표, 콜아웃, 표가 있는 Markdown 메모를 보여 주는 훑어보기"
+    },
+    "code": {
+      "title": "코드와 설정 파일",
+      "intro": "60개 이상의 언어로 된 소스 코드를 색상과 줄 번호와 함께. macOS가 다른 것으로 착각하는 언어도 제대로 보여 줍니다.",
+      "p1t": "60개 이상의 언어",
+      "p1d": "Swift, Python, Go부터 TSX, Vue, Svelte, Astro까지. 셰이더, Terraform, GraphQL, 템플릿 언어도.",
+      "p2t": "게임 개발자를 위해서도",
+      "p2d": "GDScript와 Godot 씬 및 리소스(.tscn, .tres, .godot)도 색상이 입혀져 읽기 쉽습니다.",
+      "p3t": "알아보기 쉬운 설정 파일",
+      "p3d": "Kubernetes와 Compose용 YAML, TOML, INI, Dockerfile, Makefile, Caddyfile, 잠금 파일, 소스 맵.",
+      "p4t": "비디오가 아니라 TypeScript",
+      "p4d": "macOS는 .ts 파일을 비디오로 여깁니다. {app} 앱은 내용을 확인해 TypeScript를 코드로 보여 줍니다. .env 파일의 값은 요청하기 전까지 숨겨져 있습니다.",
+      "shot": "줄 번호와 색상이 있는 GDScript 파일을 보여 주는 훑어보기"
+    },
+    "3d-printing": {
+      "title": "3D 프린팅과 CAD",
+      "intro": "출력하려는 것을 미리 확인하세요. 플레이트, 필라멘트, 툴패스, 모델을 Finder에서 바로.",
+      "p1t": "플레이트와 필라멘트가 있는 3MF",
+      "p1d": "Bambu Studio, OrcaSlicer, PrusaSlicer 프로젝트의 모든 플레이트를 필라멘트 색상과 출력 설정과 함께 보여 줍니다.",
+      "p2t": "G-code 툴패스",
+      "p2d": "G-code와 바이너리 G-code는 툴패스를 레이어별로 그리고, 출력 시간, 필라멘트, 만든 슬라이서를 보여 줍니다.",
+      "p3t": "알맞은 각도에서 본 모델",
+      "p3d": "STL, OBJ, PLY를 위와 옆에서 보여 주므로 납작한 부품도 선이 아니라 부품으로 보입니다. glTF와 GLB도 지원합니다.",
+      "p4t": "CAD를 한눈에",
+      "p4d": "STEP 파일 요약, OpenSCAD 소스, SolidWorks, FreeCAD, Blender 파일에 저장된 미리보기, DXF와 HP-GL 도면.",
+      "shot": "빌드 플레이트와 필라멘트가 있는 3MF 프로젝트를 보여 주는 훑어보기"
+    },
+    "archives": {
+      "title": "압축 파일, 앱, 패키지",
+      "intro": "풀기 전에 안을 들여다보세요. {app} 앱은 디스크에 한 바이트도 쓰지 않고 압축 파일이나 패키지에 든 것을 나열합니다.",
+      "p1t": "흔히 쓰는 모든 압축 파일",
+      "p1d": "zip, tar와 압축된 tar, 7z, rar, 단일 gzip, xz, zstd 파일, 그리고 jar, wheel, crate 같은 개발자 패키지.",
+      "p2t": "설치 프로그램과 디스크 이미지",
+      "p2d": "pkg가 무엇을 설치하는지, dmg나 ISO에 무엇이 있는지, deb와 rpm 패키지에 무엇이 들었는지.",
+      "p3t": "앱과 바이너리",
+      "p3d": "앱과 ipa, apk 파일의 이름, 버전, 아이콘, 서명. Mach-O 바이너리의 아키텍처와 라이브러리.",
+      "p4t": "처음부터 안전하게",
+      "p4d": "아무것도 풀거나 실행하지 않습니다. 이상한 경로와 zip 폭탄은 표시되며, 압축 파일 안의 압축 파일은 두 단계까지만 엽니다.",
+      "shot": "폴더와 파일을 나열하는 zip 압축 파일을 보여 주는 훑어보기"
+    },
+    "data": {
+      "title": "데이터와 표",
+      "intro": "읽을 수 있는 데이터. 표는 표로, 트리는 트리로.",
+      "p1t": "CSV와 TSV",
+      "p1d": "구분자가 무엇이든 구분자로 나뉜 파일은 머리글 행이 있는 표가 됩니다.",
+      "p2t": "속성 목록",
+      "p2d": "바이너리 및 XML 속성 목록, 엔타이틀먼트, 개인정보 보호 매니페스트를 읽기 쉬운 트리로.",
+      "p3t": "SQLite, HAR, Terraform state",
+      "p3d": "SQLite 데이터베이스의 테이블, HAR 파일의 요청, Terraform state의 리소스. 쿠키와 비밀 값은 가려집니다.",
+      "p4t": "현지화 파일",
+      "p4d": "Strings 파일, String Catalog, PO, XLIFF, ARB 파일은 각 키를 번역과 함께 보여 줍니다.",
+      "shot": "표로 표시된 CSV 파일을 보여 주는 훑어보기"
+    },
+    "media": {
+      "title": "미디어와 디자인",
+      "intro": "macOS가 빈 아이콘으로 보여 주는 파일들: 웹 서체, 영화 제작용 이미지, 오디오 커버, 디자인 문서.",
+      "p1t": "서체",
+      "p1d": "WOFF와 WOFF2 서체도 다른 서체처럼 글자를 보여 줍니다.",
+      "p2t": "macOS가 건너뛰는 이미지",
+      "p2d": "DWA 압축과 레이어가 있는 OpenEXR, QOI, APNG, PCX, EPS 등.",
+      "p3t": "사운드와 비디오",
+      "p3d": "FLAC, Ogg, Opus 파일의 커버와 태그, MIDI 파일의 음표, WebM 비디오.",
+      "p4t": "디자인 파일",
+      "p4d": "Sketch, Krita, Procreate, Aseprite, XMind, Adobe XD, InDesign 파일 안에 저장된 미리보기.",
+      "shot": "글자를 보여 주는 WOFF2 서체의 훑어보기"
+    },
+    "books": {
+      "title": "전자책과 만화",
+      "intro": "디스크에 있는 책과 만화의 표지와 첫 페이지.",
+      "p1t": "EPUB",
+      "p1d": "표지, 제목, 저자, 그리고 책의 첫 페이지.",
+      "p2t": "만화책 압축 파일",
+      "p2d": "CBZ, CBR, CB7 파일은 표지를 보여 주고 페이지를 넘겨 볼 수 있습니다.",
+      "p3t": "OpenDocument",
+      "p3d": "LibreOffice 등의 앱에서 만든 텍스트 문서, 스프레드시트, 프레젠테이션, 그림.",
+      "p4t": "MOBI, AZW3, FB2",
+      "p4d": "Kindle과 FictionBook 파일은 이후 버전에서 지원합니다.",
+      "shot": "표지를 보여 주는 EPUB 책의 훑어보기"
+    },
+    "diagrams": {
+      "title": "다이어그램",
+      "intro": "다이어그램은 다이어그램으로. 그 뒤의 코드나 XML이 아니라.",
+      "p1t": "draw.io와 Excalidraw",
+      "p1d": "그린 그대로의 다이어그램과 스케치를 페이지별로.",
+      "p2t": "Graphviz와 Mermaid",
+      "p2d": "DOT 그래프와 Mermaid 차트를 네트워크 없이 미리보기 안에서 배치하고 그립니다.",
+      "p3t": "Lottie와 Rive",
+      "p3d": "애니메이션이 미리보기 안에서 바로 재생됩니다.",
+      "p4t": "SVG와 SVGZ",
+      "p4d": "압축 여부와 관계없이 벡터 그림을 크기와 함께, 투명한 부분 뒤에는 체크무늬를 깔아 보여 줍니다.",
+      "shot": "draw.io 다이어그램을 보여 주는 훑어보기"
+    },
+    "text": {
+      "title": "텍스트, 폴더, 그 밖의 파일",
+      "intro": "Finder가 빈 페이지로 보여 주는 나머지 모든 것: 로그, diff, dotfile, 확장자 없는 파일, 폴더.",
+      "p1t": "로그와 diff",
+      "p1d": "로그는 새 소식이 있는 끝부분에서 열립니다. diff와 패치는 추가되고 삭제된 줄을 색상으로 보여 줍니다.",
+      "p2t": "확장자 없는 파일",
+      "p2d": "Dockerfile, LICENSE, .gitignore, 확장자 없는 스크립트. {app} 앱은 내용을 확인해 텍스트는 텍스트로, 바이너리는 16진수 덤프로 보여 줍니다.",
+      "p3t": "오래된 인코딩",
+      "p3d": "Windows 터키어, 서유럽어, Mac Roman으로 저장된 텍스트도, 바이트 순서 표시(BOM)가 없는 UTF-16도 제대로 읽힙니다.",
+      "p4t": "폴더와 비밀 파일",
+      "p4d": "폴더는 내용과 전체 크기를 보여 줍니다. 개인 키와 자격 증명은 알아보고 절대 표시하지 않습니다.",
+      "shot": "내용과 크기를 나열하는 폴더의 훑어보기"
+    }
+  },
+  "types": {
+    "type": "유형",
+    "extensions": "확장자와 이름",
+    "wave": "버전",
+    "when": {
+      "first": "1.0",
+      "later": "이후"
+    },
+    "tokens": {
+      "binary": "확장자 없는 바이너리 파일",
+      "text": "확장자 없는 텍스트 파일",
+      "folder": "모든 폴더",
+      "code": "macOS가 소스 코드나 스크립트로 보는 그 밖의 모든 파일"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Mermaid 다이어그램",
+      "markdown-variants": "MDX, R Markdown, Quarto",
+      "jupyter": "Jupyter 노트북",
+      "latex": "LaTeX와 BibTeX",
+      "man": "man 페이지",
+      "subtitles": "자막",
+      "rss-opml": "RSS, Atom, OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript(.ts, .mts, .cts)",
+      "code-tsx": "TSX와 JSX",
+      "code-python": "Python",
+      "code-shell": "셸 스크립트",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C, Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy, C#",
+      "code-systems": "Go, Rust, Zig, Dart",
+      "code-scripting": "PHP, Ruby, Lua, Perl",
+      "code-css": "CSS, SCSS, Sass, Less",
+      "code-vue-astro": "Vue, Svelte, Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Godot 씬과 리소스",
+      "shaders": "Godot 및 GPU 셰이더",
+      "code-hcl": "Terraform과 HCL",
+      "code-templates": "템플릿 언어(Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma, Protobuf",
+      "code-longtail": "그 밖의 언어(Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell 등)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "소스 맵",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf, properties",
+      "xml": "XML",
+      "plist": "속성 목록과 엔타이틀먼트",
+      "lockfiles": "잠금 파일",
+      "env": ".env 파일(값 숨김)",
+      "logs": "로그 파일",
+      "diff": "diff와 패치",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle, CMake",
+      "dotfiles": "dotfile과 확장자 없는 텍스트",
+      "plain-text": "일반 텍스트(인코딩 자동 감지)",
+      "catch-all": "알 수 없는 파일과 바이너리 파일",
+      "csv-tsv": "CSV, TSV 및 기타 구분자 표",
+      "localisation": "현지화 파일",
+      "sqlite": "SQLite 데이터베이스",
+      "har-tfstate": "HAR와 Terraform state",
+      "3mf": "3MF 프로젝트",
+      "gcode": "G-code",
+      "bgcode": "바이너리 G-code와 UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ와 PLY",
+      "gltf": "glTF와 GLB",
+      "step": "STEP(요약)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "HP-GL 플로터 파일",
+      "zip": "ZIP",
+      "tar": "tar와 압축된 tar",
+      "compressed-single": "단일 압축 파일(gzip, bzip2, xz, zstd, Brotli 등)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "개발자 패키지(wheel, gem, crate, VSIX 등)",
+      "apple-archives": "Apple 아카이브와 소프트웨어 이미지",
+      "pkg": "macOS 설치 패키지",
+      "dmg": "디스크 이미지(DMG)",
+      "iso": "ISO와 raw 디스크 이미지",
+      "deb-rpm": "deb와 rpm 패키지",
+      "ipa": "iOS 앱(IPA)",
+      "apk": "Android 패키지",
+      "mac-bundles": "macOS 번들(앱, 프레임워크, 플러그인)",
+      "xcarchive": "Xcode 아카이브",
+      "xcodeproj": "Xcode 프로젝트",
+      "binaries": "Mach-O, dSYM 및 기타 바이너리",
+      "torrent": "토렌트 파일",
+      "profiles-vpn": "구성 프로파일과 VPN 파일",
+      "vm-bundles": "가상 머신 번들과 어플라이언스",
+      "wasm": "WebAssembly",
+      "pkpass": "지갑 패스",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP, PSB",
+      "exr": "OpenEXR(DWA와 다중 레이어)",
+      "eps": "EPS와 PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate, Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign, OmniGraffle",
+      "woff": "WOFF와 WOFF2 서체",
+      "flac-ogg": "FLAC, Ogg, Opus",
+      "midi": "MIDI",
+      "tracker": "트래커 모듈",
+      "webm": "WebM과 Matroska 오디오",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF, RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3, FB2",
+      "comics": "만화책 압축 파일",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie와 Rive",
+      "secrets": "개인 키와 자격 증명(표시하지 않음)",
+      "folder": "폴더",
+      "mhtml": "MHTML 웹 아카이브",
+      "apple-dev-text": "Xcode 텍스트 파일(xcconfig, 모듈 맵, 파일 목록)",
+      "build-names": "이름으로 알아보는 그 밖의 빌드 파일(PKGBUILD, Pipfile, Fastlane 파일 등)",
+      "chess-pgn": "체스 기보(PGN)",
+      "code-generic": "macOS가 아는 그 밖의 소스 코드와 스크립트",
+      "code-system-languages": "macOS가 아는 언어(Pascal, Ada, Fortran, NASM, AppleScript 등)",
+      "diagnostic-reports": "macOS 진단 보고서(crash, hang, spin, panic)",
+      "docc": "DocC 튜토리얼과 가이드",
+      "go-module-files": "Go 모듈 파일(.mod, .sum, .work)",
+      "jar-class": "Java 아카이브와 class 파일",
+      "lex-yacc": "Lex와 Yacc",
+      "playlists": "M3U 및 HLS 재생 목록"
+    }
+  },
+  "changelog": {
+    "pageTitle": "변경 사항 · {app}",
+    "title": "변경 사항",
+    "intro": "{app} 앱의 각 버전에서 무엇이 바뀌었는지 정리했습니다.",
+    "release": "버전 {version}",
+    "releaseBody": "첫 공개 버전입니다. 아래 파일 유형에 대한 훑어보기 미리보기와 Finder 썸네일, 진단과 파일 테스트가 있는 설정 앱, 그리고 스스로 설치되는 업데이트가 들어 있습니다.",
+    "count": "{count}가지 파일 유형",
+    "notes": "GitHub의 릴리스 노트와 다운로드"
+  },
+  "about": {
+    "pageTitle": "소개 · {app}",
+    "title": "{app} 소개",
+    "intro": "{app} 앱은 개발자, 메이커, 작가가 다루는 파일을 훑어보기와 Finder 썸네일에서 볼 수 있게 해 주는 작은 Mac 앱입니다.",
+    "what": {
+      "t": "어떤 앱인가",
+      "d": "파일 계열마다 하나씩 훑어보기 미리보기와 썸네일 확장 프로그램을 담고 있는 설정 앱입니다. 앱에서 계열을 켜고 끄고, 테마와 코드 서체 크기를 고르고, 파일을 시험해 보고, 어떤 확장 프로그램이 어떤 유형에 응답하는지 볼 수 있습니다."
+    },
+    "name": {
+      "t": "이름",
+      "d": "이 이름(<i>{app}</i>)은 터키어로 '슬쩍 엿보기'라는 뜻입니다."
+    },
+    "privacy": {
+      "t": "내 파일은 나의 것",
+      "d": "미리보기는 네트워크에서 아무것도 불러오지 않으며, 앱 자체는 업데이트만 확인합니다. 분석 없음, 경로나 내용 기록 없음. 모든 확장 프로그램은 Apple의 샌드박스 안에서 실행되며, 파일 안의 어떤 것도 실행되지 않습니다."
+    },
+    "made": {
+      "t": "만든 사람",
+      "d": "소프트웨어 개발자 Halil Öncen이 먼저 자기 파일을 위해 만들었습니다. Markdown 메모, Godot 프로젝트, 3D 프린트, Kubernetes 설정 파일입니다."
+    },
+    "licence": {
+      "t": "라이선스",
+      "d": "소스 코드는 같은 제작자의 다른 앱인 Zembil에서 가져온 파일을 포함해 {licence} 라이선스를 따릅니다. 다른 사람이 만든 부분은 각자의 관대한 라이선스를 따릅니다. 앱의 정보 섹션에 모두 나와 있습니다. 이름과 아이콘은 라이선스에 포함되지 않습니다."
+    },
+    "more": "개인정보 보호 및 보안 자세히 보기",
+    "source": "GitHub의 소스 코드",
+    "trademarks": "이름과 아이콘: 상표 안내"
+  },
+  "closing": {
+    "pitch": "Finder가 보여 주지 못하는 모든 파일을 위한 훑어보기.",
+    "links": {
+      "label": "더 보기",
+      "guide": "문서",
+      "types": "파일 유형",
+      "changelog": "변경 사항",
+      "about": "소개",
+      "source": "소스 코드"
+    },
+    "terms": "{licence} 라이선스의 무료 오픈 소스입니다. 이름과 아이콘은 라이선스에 포함되지 않습니다.",
+    "byline": "만든 사람",
+    "upward": "맨 위로"
+  },
+  "notFound": {
+    "title": "여기에는 엿볼 것이 없습니다",
+    "body": "이 페이지는 없거나 다른 곳으로 옮겨졌습니다.",
+    "home": "홈페이지로 가기",
+    "docs": "문서 읽기"
+  },
+  "guide": {
+    "title": "{app} 문서",
+    "pageTitle": "{title} – {app} 가이드",
+    "home": "문서",
+    "pages": "문서",
+    "menu": "메뉴",
+    "find": "검색",
+    "findLabel": "문서에서 페이지 찾기",
+    "findHint": "단축키: / 키",
+    "nothing": "‘{query}’이(가) 나오는 페이지가 없습니다.",
+    "listed": "찾은 페이지: {count}",
+    "outline": "이 페이지의 내용",
+    "trail": "이 페이지의 위치",
+    "earlier": "이전",
+    "later": "다음",
+    "copy": "복사",
+    "copied": "복사됨",
+    "copyCode": "이 코드 복사",
+    "note": "참고",
+    "tip": "팁",
+    "warning": "경고",
+    "draft": "초안: 이 페이지는 아직 완성되지 않았습니다.",
+    "sections": {
+      "start": "시작하기",
+      "files": "파일 유형",
+      "app": "앱",
+      "help": "도움말"
+    }
+  }
+}

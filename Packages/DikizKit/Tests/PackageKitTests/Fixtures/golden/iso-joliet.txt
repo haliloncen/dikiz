@@ -1,0 +1,21 @@
+# Dikiz Test
+Optical disc image (ISO 9660) · 60 KB
+i Not mounted: Dikiz reads the image metadata only.
+
+== Volume ==
+Volume label: DIKIZ_TEST
+Joliet names: Dikiz Test
+System: DIKIZ
+Publisher: DIKIZ
+Preparer: SYNTH.PY
+Created: 2026-12-19 10:30
+Capacity: 60 KB
+Bootable: yes (El Torito)
+File size: 60 KB (61,440 B)
+
+== Files ==
+Files: 2
+Size: 41 B
+- Docs/
+- Docs/Notes with a long name.txt  13 B
+- Read Me.txt  28 B

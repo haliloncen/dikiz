@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>3XSUL2TZW6.works.halil.dikiz</string>
+	</array>
+	<!-- JavaScriptCore JIT for in-process JS (highlight.js fallback / viz.js). -->
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<!-- Measured on macOS 27.3: WKWebView cannot start its WebContent/GPU helpers in a sandboxed
+	     appex without network.client ("Application does not have permission to communicate with
+	     network resources"). Pages still load nothing: RenderKit.WebPage blocks every request
+	     (CSP default-src 'none' + WKContentRuleList), and Quick Look blocks network by design. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+</dict>
+</plist>

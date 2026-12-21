@@ -1,0 +1,16 @@
+kind=zip format=ZIP depth=0
+files=2 total=375 packed=356
+- level1.tar.gz [file] size=369 packed=348 method=deflate mode=644 date=2023-11-14 22:13
+    nested: kind=tar format=tar + gzip depth=1
+      files=2 total=306 packed=-
+      - level2.zip [file] size=296 mode=644 date=2023-11-14 22:13
+          nested: kind=zip format=ZIP depth=2
+            files=2 total=135 packed=88
+            - level3.zip [file] size=125 packed=76 method=deflate mode=644 date=2023-11-14 22:13
+                nested too deep
+            - two.txt [file] size=10 packed=12 method=deflate mode=644 date=2023-11-14 22:13
+                text UTF-8 10B «level two⏎»
+      - one.txt [file] size=10 mode=644 date=2023-11-14 22:13
+          text UTF-8 10B «level one⏎»
+- outer.txt [file] size=6 packed=8 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 6B «outer⏎»

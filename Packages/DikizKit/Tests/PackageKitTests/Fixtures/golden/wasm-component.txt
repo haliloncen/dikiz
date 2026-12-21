@@ -1,0 +1,26 @@
+# demo-component
+WebAssembly component · wasm v13 · 150 B
+
+== Summary ==
+Core modules: 1
+Components: 0
+Imports: 1
+Exports: 1
+File size: 150 B
+
+== Imports ==
+- wasi:cli/environment@0.2.0  (instance)
+
+== Exports ==
+- run  (func)
+
+== Producers ==
+processed-by: wit-component 0.220.0
+
+== Sections ==
+- core module  8 B
+- type  3 B
+- import  31 B
+- export  9 B
+- custom “component-name”  32 B
+- custom “producers”  47 B

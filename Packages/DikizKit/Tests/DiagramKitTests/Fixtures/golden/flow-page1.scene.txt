@@ -1,0 +1,33 @@
+scene bounds=40,40 661x389 bg=#ffffff elements=14
+note 1 shape drawn approximately
+shape ellipse 40,40 120x60 fill=#d5e8d4 stroke=#82b366 w=1.0
+text "Start" 42,42 116x56 size=12 center/middle color=#000000
+shape rounded-rect 40,160 120x60 fill=#dae8fc stroke=#6c8ebf w=1.0
+text "Read file⏎(bytes)" 42,162 116x56 size=12 center/middle color=#000000
+shape rhombus 50,280 100x80 fill=#fff2cc stroke=#d6b656 w=1.0
+text "Valid?" 52,282 96x76 size=12 center/middle color=#000000
+shape cylinder 260,275 80x90 fill=#f8cecc stroke=#b85450 w=1.0
+shape cylinder-lid 260,285 80x10 fill=- stroke=#b85450 w=1.0
+text "Cache" 262,297 76x66 size=12 center/middle color=#000000
+shape swimlane 420,40 200x200 fill=- stroke=#000000 w=1.0
+shape swimlane-header 420,40 200x23 fill=#ffffff stroke=#000000 w=1.0
+text "Renderer" 422,42 196x19 size=12 center/middle color=#000000
+shape rect 460,100 120x50 fill=#ffffff stroke=#000000 w=1.0
+text "Scene" 462,102 116x46 size=12 center/middle color=#000000
+shape cloud 440,279 121x79 fill=#ffffff stroke=#000000 w=1.0
+text "Cloud" 442,282 116x76 size=12 center/middle color=#000000
+shape approx:mxgraph.aws4.resourceIcon 640,290 60x60 fill=#ed7100 stroke=#ffffff w=1.0
+text "Stencil" 642,292 56x56 size=12 center/middle color=#000000
+text "Türkçe not: ğüşıöç" 42,402 196x26 size=12 left/top color=#000000
+shape edge 100,100 0x60 fill=- stroke=#000000 w=1.0
+shape arrowhead 95,149 10x11 fill=#000000 stroke=#000000 w=1.0
+shape edge 100,220 0x60 fill=- stroke=#000000 w=1.0
+shape arrowhead 95,269 10x11 fill=#000000 stroke=#000000 w=1.0
+shape edge 150,320 110x0 fill=- stroke=#000000 w=1.0 dash
+shape arrowhead 249,315 11x10 fill=#000000 stroke=#000000 w=1.0
+text "yes" 107,282 196x76 size=11 center/middle color=#000000
+shape edge 330,150 143x125 fill=- stroke=#000000 w=1.0
+shape arrowhead 461,150 12x10 fill=- stroke=#000000 w=1.0
+text "render" 289,158 196x76 size=11 center/middle color=#000000
+shape triangle 280,40 60x80 fill=#ffffff stroke=#000000 w=1.0
+text "Wrapped" 282,42 56x76 size=12 center/middle color=#000000

@@ -1,0 +1,9 @@
+<div class="card">
+  {{!-- card header --}}
+  <h3>{{title}}</h3>
+  {{#each items}}
+    <p>{{this.name}} – {{{this.html}}}</p>
+  {{else}}
+    <p>No items</p>
+  {{/each}}
+</div>

@@ -1,0 +1,13 @@
+kind=tar format=tar depth=0
+files=4 total=6 packed=-
+warning 1 entry climbs out of the folder with “..” (path traversal).
+warning 1 entry has an absolute path.
+warning 1 link points outside the archive.
+warning 1 file has the setuid/setgid bit.
+- ../escape.txt [file] size=1 mode=644 date=2023-11-14 22:13
+    text UTF-8 1B «x»
+- /etc/abs.txt [file] size=1 mode=644 date=2023-11-14 22:13
+    text UTF-8 1B «x»
+- suid-bin [file] size=4 mode=4755 date=2023-11-14 22:13
+    text UTF-8 4B «ELF»
+- passwd-link [symlink] mode=755 date=2023-11-14 22:13 -> /etc/passwd

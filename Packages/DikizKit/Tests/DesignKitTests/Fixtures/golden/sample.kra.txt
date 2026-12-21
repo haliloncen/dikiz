@@ -1,0 +1,14 @@
+Sunset study
+Krita document
+Size: 2 KB
+Canvas: 96 × 64 px
+Color space: RGBA
+Resolution: 300 ppi
+Layers: 4
+[Layers]
+Ink
+Colors — group
+  Flat
+  Shadow & light (hidden)
+Background
+[image 96x64 Merged image · 96 × 64 px]

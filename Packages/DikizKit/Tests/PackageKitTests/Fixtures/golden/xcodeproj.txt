@@ -1,0 +1,23 @@
+# Demo.xcodeproj
+Xcode project · 3 targets · 2 Swift packages
+
+== Summary ==
+Object version: 77
+Compatibility: Xcode 16.0
+Files: 4
+Regions: en, tr, Base
+Configurations: Debug, Release
+Deployment targets: iOS 17.0, macOS 15.0
+
+== Targets ==
+- Demo  [application]  works.halil.dikiz.demo
+- DemoWidget  [app-extension]  works.halil.dikiz.demo.widget
+- DemoTests  [bundle.unit-test]  works.halil.dikiz.demo.tests
+
+== Swift packages ==
+- https://github.com/jpsim/Yams.git  exactVersion 6.4.1
+- Packages/DikizKit  (local)
+
+== Schemes ==
+- Demo
+- DemoWidget

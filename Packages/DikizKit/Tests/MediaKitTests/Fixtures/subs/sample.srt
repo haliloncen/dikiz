@@ -1,0 +1,14 @@
+1
+00:00:01,000 --> 00:00:03,500
+Merhaba, <i>dünya</i>!
+İkinci satır.
+
+2
+00:00:04,000 --> 00:00:06,250 X1:10 X2:20
+<font color="#ff0000">Kırmızı</font> &amp; mavi
+
+garbage block without times
+
+3
+01:00:00.000 --> 01:00:02.000
+Nokta ile milisaniye

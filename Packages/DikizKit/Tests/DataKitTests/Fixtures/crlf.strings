@@ -1,0 +1,5 @@
+// First comment
+"a" = "One"; // trailing
+/* block */
+"b" = "\UD83D\UDE00";
+// last

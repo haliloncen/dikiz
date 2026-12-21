@@ -1,0 +1,18 @@
+language: php
+chips: PHP | 15 lines
+---
+meta.preprocessor«<?php»
+comment.line«// Synthetic PHP.»
+storage.type«namespace» entity.name.type«App»
+
+storage.modifier«final» storage.type«class» entity.name.type«Cart»
+storage.modifier«private» keyword.operator«array» variable«$items»
+
+storage.modifier«public» storage.type«function» entity.name.function«add» support.type«string» variable«$sku» support.type«int» variable«$qty» constant.numeric«1» support.type«void»
+variable«$this» variable.other.property«items» variable«$sku» variable«$this» variable.other.property«items» variable«$sku» constant.numeric«0» variable«$qty»
+
+
+
+variable«$cart» keyword.operator«new» support.function«Cart»
+variable«$cart» support.function«add» string«'sku-1'»
+storage.type«echo» string«"done» constant.character.escape«\n» string«"»

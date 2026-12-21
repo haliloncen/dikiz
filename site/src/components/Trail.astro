@@ -1,0 +1,18 @@
+---
+// Breadcrumbs: linked ancestors followed by the current page. Each step is either a message key (`path`) or literal text
+// (`text`, plus `lang` when it is not in the page language).
+import T from './T.astro';
+
+interface Step { path?: string; text?: string; lang?: string; href?: string }
+interface Props { label: string; steps: Step[] }
+const { label, steps } = Astro.props;
+---
+<nav class="trail" aria-label={label}>
+  <ol>
+    {steps.map(({ path, text, lang, href }) => (
+      <li lang={lang}>
+        {href ? <a href={href}>{path ? <T path={path} /> : text}</a> : <span aria-current="page">{path ? <T path={path} /> : text}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

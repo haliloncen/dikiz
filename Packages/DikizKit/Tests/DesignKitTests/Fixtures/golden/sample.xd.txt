@@ -1,0 +1,8 @@
+Landing page
+Adobe XD document
+Size: 1 KB
+Artboards: 2
+[Artboards]
+Desktop 1440
+Phone
+[image 100x70 Embedded preview · 100 × 70 px]

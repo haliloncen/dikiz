@@ -1,0 +1,19 @@
+language: svelte
+chips: Svelte | 16 lines
+---
+punctuation«<» entity.name.tag«script» punctuation«>»
+storage.type«let» string«'a'» string«'b'»
+variable.other.property«length»
+punctuation«</» entity.name.tag«script» punctuation«>»
+
+keyword.control«{#if»
+punctuation«<» entity.name.tag«ul» punctuation«>»
+keyword.control«{#each»
+punctuation«<» entity.name.tag«li» punctuation«>» punctuation.section.embedded«{» punctuation.section.embedded«}» punctuation«</» entity.name.tag«li» punctuation«>»
+keyword.control«{/each»
+punctuation«</» entity.name.tag«ul» punctuation«>»
+keyword.control«{/if»
+
+punctuation«<» entity.name.tag«style» punctuation«>»
+entity.name.tag«li» support.type.property-name«color»
+punctuation«</» entity.name.tag«style» punctuation«>»

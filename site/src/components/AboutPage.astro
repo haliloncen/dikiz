@@ -1,0 +1,63 @@
+---
+// About page: author, origin of the name, licence with links to the source and the trademark notes, and the privacy
+// commitments.
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import T from './T.astro';
+import { perLanguage, pageHref } from '../data/pages';
+import { guideHref } from '../data/docs';
+import { licenceSlot, product } from '../config.mjs';
+
+const { phrase, lang } = Astro.locals.wording;
+const path = pageHref(lang, 'about/');
+const year = 2026;
+// The trademark notes live beside the licence in the repository (the name and the icon are not under the Apache 2.0
+// licence). The notice below is the one the Apache License asks to put on a work; the full text is LICENSE (licence.href).
+const trademarks = `${product.repo}/blob/main/TRADEMARKS.md`;
+---
+<Base title={phrase('about.pageTitle')} description={phrase('about.intro')} path={path}>
+  <Header current={path} versions={perLanguage((code) => pageHref(code, 'about/'))} />
+  <main id="main" class="page wrap">
+    <header class="feat-head">
+      <img class="about-icon" src="/img/icon.svg" width="88" height="88" alt="" />
+      <h1 class="feat-title"><T path="about.title" /></h1>
+      <p class="intro"><T path="about.intro" /></p>
+    </header>
+    <div class="about-grid">
+      {['what', 'name', 'privacy', 'made'].map((part) => (
+        <section class="card about-c" aria-labelledby={`ab-${part}`}>
+          <h2 id={`ab-${part}`}><T path={`about.${part}.t`} /></h2>
+          <p><T path={`about.${part}.d`} markup /></p>
+        </section>
+      ))}
+    </div>
+    <section class="licence" aria-labelledby="ab-licence">
+      <h2 id="ab-licence"><T path="about.licence.t" /></h2>
+      <p><T path="about.licence.d" fill={licenceSlot} markup /></p>
+      <p class="licence-links">
+        <a class="onward" href={product.repo}><T path="about.source" /></a>
+        <a class="onward" href={trademarks}><T path="about.trademarks" /></a>
+      </p>
+      <pre class="licence-text" lang="en" tabindex="0">{`Copyright ${year} ${product.author}
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this software except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.`}</pre>
+      <p class="band-more"><a class="onward" href={guideHref(lang, 'privacy-security')}><T path="about.more" /></a></p>
+    </section>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/pages';
+  </script>
+</Base>

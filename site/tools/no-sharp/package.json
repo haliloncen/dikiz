@@ -1,0 +1,7 @@
+{
+  "name": "sharp",
+  "version": "0.35.6-none",
+  "description": "Stands in for Astro's optional image library, so that libvips (LGPL-3.0) is never installed. The site has no images for Astro to process.",
+  "license": "Apache-2.0",
+  "main": "index.js"
+}

@@ -1,0 +1,7 @@
+kind=zip format=ZIP depth=0
+files=2 total=200 packed=12
+warning Entries share the same data (zip-bomb pattern).
+- a.txt [file] size=100 packed=6 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 100B «AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA»
+- b.txt [file] size=100 packed=6 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 100B «AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA»

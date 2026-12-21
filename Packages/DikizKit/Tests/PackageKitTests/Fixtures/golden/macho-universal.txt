@@ -1,0 +1,33 @@
+# Demo
+Universal binary · executable · x86_64, arm64 · 49 KB
+
+== Summary ==
+File type: executable
+Architectures: x86_64, arm64
+Platform: macOS
+Minimum OS: 13.0 (SDK 27.3)
+Load commands: 16
+Flags: NOUNDEFS DYLDLINK TWOLEVEL PIE
+
+== UUID ==
+- x86_64  A6312C7E-15FF-3BF1-BB79-343ADBEF04D3  5.1 KB
+- arm64  10F96722-B9DE-31DF-8845-102858DC2BF0  17 KB
+
+== Linked libraries ==
+- /usr/lib/libSystem.B.dylib
+
+== Segments ==
+- __PAGEZERO 4.0 GB
+- __TEXT 16 KB
+- __LINKEDIT 16 KB
+
+== Code signature ==
+Identifier: works.halil.dikiz.demo
+Signed by: Ad-hoc signature
+Hardened runtime: yes
+CodeDirectory: v20500 · SHA-256 · adhoc, runtime
+
+== Entitlements ==
+- com.apple.security.app-sandbox = true
+- com.apple.security.files.user-selected.read-only = true
+- com.apple.security.network.client = true

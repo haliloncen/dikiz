@@ -1,0 +1,4 @@
+/* RenderKit: vi. A missing key shows in English. */
+
+"Previewed by %@" = "Bản xem trước do %@ tạo";
+"%@ file" = "Tệp %@";

@@ -1,0 +1,11 @@
+# gpt.img
+Raw disk image · 80 KB
+
+== Summary ==
+Partition scheme: GPT
+File size: 80 KB (81,920 B)
+
+== Partitions ==
+- EFI System Partition  EFI System  10 KB
+- Macintosh HD  Apple APFS  20 KB
+- linux-root  Linux filesystem  10 KB

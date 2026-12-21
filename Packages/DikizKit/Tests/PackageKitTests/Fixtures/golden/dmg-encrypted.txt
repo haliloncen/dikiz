@@ -1,0 +1,9 @@
+# encrypted.dmg
+Encrypted disk image · AES · v2
+i The image is encrypted; its contents cannot be listed.
+
+== Summary ==
+Encrypted: yes
+File size: 8.1 KB (8,264 B)
+Block size: 512
+Key bits: 128

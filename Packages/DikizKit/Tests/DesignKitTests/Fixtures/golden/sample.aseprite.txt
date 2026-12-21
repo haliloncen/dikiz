@@ -1,0 +1,17 @@
+sample
+Aseprite sprite
+Size: 2 KB
+Canvas: 16 × 16 px
+Color mode: RGBA
+Frames: 2
+Duration: 220 ms
+Layers: 3
+Tags: 1
+[Layers]
+  Hidden (hidden)
+  Eyes
+Face — group
+Background
+[Tags]
+idle — 1–2
+[image 16x16 pixel-art First frame]

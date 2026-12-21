@@ -1,0 +1,305 @@
+/* Foundation shared by every page of the Dikiz site.
+   The mood is a keyhole view into a dark room with one warm light inside: near-black ground, warm off-white text, amber
+   reserved for the things that matter. Here: design tokens (colour, glass, radii, 4 px spacing, type steps, two easing
+   curves), the light palette that [data-shade='light'] swaps in, the backlight behind the glass, script-specific type
+   and line breaking, and shared parts: buttons, cards, onward links, wave badges, file-type tables, screenshots.
+   Glass itself, and its opaque fallbacks, live in src/styles/surfaces.css. */
+:root {
+  /* San Francisco on Apple systems, the platform UI face elsewhere, then widely installed sans faces */
+  --font: system-ui, -apple-system, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', 'Noto Sans', Ubuntu, Arial, sans-serif;
+  --font-head: 'SF Pro Display', system-ui, -apple-system, 'Segoe UI Variable Display', 'Segoe UI', 'Noto Sans', Ubuntu, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace;
+  /* --settle samples an under-damped spring (ratio .62): it overshoots slightly and returns, for presses and slides.
+     --glide decelerates gently, for fades and entrances. */
+  --settle: linear(0, .082, .267, .484, .686, .85, .966, 1.039, 1.074, 1.084, 1.076, 1.061, 1.043, 1.026, 1.012, 1.003, .997, .994, .993, .994, .995, 1);
+  --glide: cubic-bezier(.2, .85, .3, 1);
+  --bg: #0e0b16;
+  --opaque: #151120;
+  --surface: #1a1527;
+  --surface-2: #221c33;
+  --text: #f6f2ea;
+  --text-soft: rgba(246, 242, 234, .74);
+  --text-faint: rgba(246, 242, 234, .56);
+  --seam: rgba(246, 242, 234, .12);
+  --edge: rgba(246, 242, 234, .09);
+  /* accents: amber marks what matters, violet and teal colour the dark around it */
+  --amber: #ffb547;
+  --amber-2: #ff8f3d;
+  --violet: #8b7bff;
+  --teal: #3cc6a8;
+  --rose: #ff6b7d;
+  --accent: var(--amber);
+  --on-amber: #1e1304;
+  /* backlight strength per glow (alpha of its colour at the centre) */
+  --backlight-amber: 16%;
+  --backlight-violet: 14%;
+  --backlight-teal: 6.16%;
+  --link: #ffc56e;
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7), 0 2px 8px rgba(0, 0, 0, .25);
+  /* glass (chrome) and sheen (cards) share these: a tinted fill, highlights along the top and left, a hairline rim */
+  --glass-fill: rgba(21, 17, 32, .56);
+  --glass-fill-hover: rgba(40, 33, 58, .62);
+  --glass-dense: rgba(21, 17, 32, .88);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .015) 60%);
+  --glass-spec: rgba(255, 255, 255, .30);
+  --glass-spec-side: rgba(255, 255, 255, .08);
+  --glass-spec-low: rgba(255, 255, 255, .05);
+  --glass-edge: rgba(246, 242, 234, .11);
+  --glass-shadow: 0 16px 40px -18px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .2);
+  --glass-glow: rgba(255, 213, 150, .16);
+  --card-fill: color-mix(in oklab, var(--surface) 76%, transparent);
+  --card-sheen: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, 0) 45%);
+  --edge-light: inset 0 1px 0 var(--glass-spec), inset 1px 0 0 var(--glass-spec-side), inset 0 -1px 0 var(--glass-spec-low);
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --r-xs: 8px;
+  --max: 1180px;
+  --gutter: clamp(18px, 4vw, 40px);
+  /* type scale: ratio near 1.2 from the root size, every step rounded to whole pixels (16, 19, 23, 28, 33, 40, 48)
+     so text set at a step sits on the pixel grid */
+  --type-0: 1rem; --type-1: 1.1875rem; --type-2: 1.4375rem; --type-3: 1.75rem; --type-4: 2.0625rem; --type-5: 2.5rem; --type-6: 3rem;
+  /* spacing scale, multiples of 4 px */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+  /* header geometry: --strip-h tall, --strip-gap from the top; scroll targets land just below it */
+  --strip-gap: 10px;
+  --strip-h: 56px;
+  --below-strip: calc(var(--strip-gap) + var(--strip-h) + var(--s5));
+  /* stacking order: the header with its language popover above the docs shelf and its search results */
+  --z-strip: 40;
+  --z-shelf: 30;
+  color-scheme: dark;
+}
+
+[data-shade='light'] {
+  --bg: #f7f3ea;
+  --opaque: #fffdf8;
+  --surface: #fffdf9;
+  --surface-2: #f1ebdf;
+  --text: #1c1727;
+  --text-soft: rgba(28, 23, 39, .74);
+  --text-faint: rgba(28, 23, 39, .6);
+  --seam: rgba(28, 23, 39, .13);
+  --edge: rgba(28, 23, 39, .1);
+  --violet: #5b4ae0;
+  --teal: #11806b;
+  --rose: #c8304a;
+  --accent: #ffb547;
+  --link: #9a5300;
+  --backlight-amber: 17.6%;
+  --backlight-violet: 8.8%;
+  --backlight-teal: 3.92%;
+  --shadow: 0 22px 50px -26px rgba(60, 40, 10, .35), 0 2px 6px rgba(60, 40, 10, .08);
+  /* pale glass disappears on a pale ground, so rims are stronger and shadows tighter */
+  --glass-fill: rgba(255, 253, 248, .62);
+  --glass-fill-hover: rgba(255, 253, 248, .84);
+  --glass-dense: rgba(255, 253, 249, .92);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, .70), rgba(255, 255, 255, .25) 60%);
+  --glass-spec: rgba(255, 255, 255, .95);
+  --glass-spec-side: rgba(255, 255, 255, .5);
+  --glass-spec-low: rgba(28, 23, 39, .06);
+  --glass-edge: rgba(28, 23, 39, .12);
+  --glass-shadow: 0 14px 36px -20px rgba(60, 40, 10, .32), 0 1px 3px rgba(60, 40, 10, .10);
+  --glass-glow: rgba(255, 181, 71, .18);
+  --card-fill: color-mix(in oklab, var(--surface) 84%, transparent);
+  --card-sheen: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 45%);
+  color-scheme: light;
+}
+
+:where(*, *::before, *::after) { box-sizing: border-box; }
+html { scroll-padding-top: var(--below-strip); -webkit-text-size-adjust: none; text-size-adjust: none; }
+[data-movement='full'] { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100dvh;
+  font-family: var(--font); font-size: 1.0625rem; line-height: 1.6;
+  color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: color .35s var(--glide), background-color .35s var(--glide);
+}
+h1, h2, h3 { margin: 0; font-family: var(--font-head); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+
+/* Line breaking in CJK text. The properties inherit, so they are set where a lang attribute starts the language.
+   - Chinese and Japanese: the strict kinsoku set, so no line opens with a small kana, a prolonged-sound mark or a
+     closing bracket.
+   - Korean separates words with spaces; Hangul words are kept whole and wrap at those spaces like Latin words.
+   - Japanese headings and FAQ questions: short lines where a mid-word break is ugly. Chrome's phrase segmentation
+     (auto-phrase) picks the break; without it the fallback breaks only at spaces and punctuation. A run too long for
+     the line may still break anywhere. Chinese headings keep the default CJK breaking: auto-phrase covers Japanese only. */
+[lang|='zh'], [lang|='ja'] { line-break: strict; }
+[lang|='ko'] { word-break: keep-all; overflow-wrap: break-word; }
+[lang|='ja'] :is(h1, h2, h3, summary) { overflow-wrap: anywhere; word-break: auto-phrase; }
+@supports not (word-break: auto-phrase) { [lang|='ja'] :is(h1, h2, h3, summary) { word-break: keep-all; } }
+/* Devanagari stacks vowel signs above and below the letters: taller lines, and no negative tracking on headings */
+:lang(hi) { line-height: 1.75; }
+:lang(hi) :is(h1, h2, h3, .section-title) { letter-spacing: normal; }
+/* Small uppercase labels with open tracking (.kicker, docs section names). Scripts without letter case get them
+   plain. The tokens sit on every element with a lang attribute, so an English label inside a Japanese page keeps its
+   capitals. */
+[lang] { --caps: uppercase; --caps-air: .06em; }
+[lang]:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi)) { --caps: none; --caps-air: 0; }
+
+/* <kbd> looks like a raised keycap; inline <code> uses the mono face slightly smaller than the text. */
+kbd {
+  display: inline-block; min-width: 1.9em; padding: .12em .45em; margin-inline: .08em;
+  border-radius: var(--r-xs);
+  font: 600 .78em/1.35 var(--font); text-align: center;
+  background: var(--surface-2);
+  box-shadow: inset 0 -1.5px 0 var(--seam), inset 0 0 0 1px var(--seam);
+}
+code { font-family: var(--mono); font-size: .88em; }
+
+/* keyboard focus: an amber outline with a small offset; pointer focus shows nothing */
+:focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px; border-radius: var(--r-xs); }
+::selection { background: color-mix(in oklab, var(--amber) 38%, transparent); }
+
+/* Skip link, first in tab order: parked above the viewport and slid into view while it has focus. */
+.skip {
+  position: fixed; z-index: calc(var(--z-strip) + 1); inset: var(--s3) auto auto var(--s4);
+  padding: var(--s2) var(--s4); border-radius: var(--r-sm);
+  color: var(--on-amber); background: var(--amber); font-weight: 650; text-decoration: none;
+  translate: 0 calc(-100% - var(--s4));
+}
+.skip:focus-visible { translate: none; }
+[data-movement='full'] .skip { transition: translate .4s var(--settle); }
+/* Visually hidden text that assistive technology still reads. */
+.spoken-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* The backlight: coloured light under the glass, so the blur has something to soften. An amber pool spills down from
+   above the top edge, violet glows beyond the bottom-right corner and teal beyond the left edge. No extra markup: two
+   fixed pseudo-elements of <body class="backlit">, each larger than the viewport by --bleed on every side so that the
+   drift never uncovers an edge. Every glow is one background layer whose colour already carries its strength (the
+   --backlight-* tokens), so nothing needs an opacity layer. With full motion each half sways out and back once,
+   transform only and paused while the tab is hidden, then rests for good and the page stops repainting. Reduced motion
+   and ?capture keep it at rest from the start. */
+.backlit { --bleed: 8vmax; }
+.backlit::before, .backlit::after { content: ''; position: fixed; z-index: -1; inset: calc(-1 * var(--bleed)); background-repeat: no-repeat; }
+.backlit::before {
+  background-image: radial-gradient(closest-side, color-mix(in oklab, var(--amber) var(--backlight-amber), transparent), transparent);
+  background-size: 90vmax 70vmax;
+  background-position: 50% calc(var(--bleed) - 38vmax);
+  transform-origin: 50% calc(var(--bleed) - 3vmax);
+}
+/* first layer paints on top: teal over violet */
+.backlit::after {
+  background-image:
+    radial-gradient(closest-side, color-mix(in oklab, var(--teal) var(--backlight-teal), transparent), transparent),
+    radial-gradient(closest-side, color-mix(in oklab, var(--violet) var(--backlight-violet), transparent), transparent);
+  background-size: 60vmax 60vmax, 80vmax 80vmax;
+  background-position: left calc(var(--bleed) - 30vmax) top 50%, right calc(var(--bleed) - 30vmax) bottom calc(var(--bleed) - 40vmax);
+}
+.js[data-movement='full'] .backlit::before { animation: 48s ease-in-out 0s 2 alternate sway-warm; }
+.js[data-movement='full'] .backlit::after { animation: 60s ease-in-out 0s 2 alternate sway-cool; }
+.paused .backlit::before, .paused .backlit::after { animation-play-state: paused; }
+@keyframes sway-warm { to { transform: translate(2.5vmax, 2vmax) scale(1.05); } }
+@keyframes sway-cool { to { transform: translate(-3vmax, -2vmax) scale(1.03); } }
+
+/* page frame */
+.wrap { width: calc(100% - 2 * var(--gutter)); max-width: var(--max); margin: 0 auto; }
+main { display: block; }
+section { position: relative; }
+.kicker {
+  display: inline-block;
+  font: 650 13px/1.35 var(--font); letter-spacing: var(--caps-air); text-transform: var(--caps);
+  color: var(--link); text-wrap: balance;
+}
+.kicker::before { content: ''; display: inline-block; vertical-align: .08em; margin-inline-end: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+/* Section headings grow with the viewport from type step 3 to step 6, heavy and tightly leaded (54 px lines at the
+   top step). */
+.section-title { margin-block-start: var(--s4); font-size: clamp(var(--type-3), 1rem + 2.4vw, var(--type-6)); font-weight: 700; line-height: 1.125; letter-spacing: -.02em; }
+.intro { font-size: clamp(17px, 1.6vw, 19.5px); color: var(--text-soft); margin-top: 16px; max-width: 58ch; }
+
+/* .card is a sheen surface, not glass: translucent fill, top highlight and hairline rim, but no backdrop blur, which
+   keeps pages full of cards cheap to paint and their text on a steady ground (opaque fallbacks: surfaces.css).
+   Setting --card-edge recolours the rim; hovered cards use it for amber. */
+.card {
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--card-sheen), var(--card-fill);
+  box-shadow: var(--edge-light), inset 0 0 0 1px var(--card-edge, var(--glass-edge)), var(--shadow);
+}
+
+/* Buttons are pills that rise by a pixel on hover and dip, then spring back, when pressed. Heights: .small (header),
+   default, .big (hero). */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: 44px; padding-inline: var(--s5);
+  border: 0; border-radius: 999px; cursor: pointer;
+  font: 650 1rem/1.1 var(--font); white-space: nowrap; text-decoration: none;
+  color: var(--text);
+  transition: translate .3s var(--glide), scale .45s var(--settle), box-shadow .3s var(--glide), background-color .2s;
+}
+.btn:hover { translate: 0 -1px; }
+.btn:active { scale: .96; }
+/* .primary: the single amber call to action, with a top highlight and a soft halo */
+.btn.primary {
+  color: var(--on-amber);
+  background: linear-gradient(180deg, #ffd27a, var(--amber) 55%, var(--amber-2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 0 0 .5px rgba(160, 80, 0, .25),
+    0 10px 28px -10px color-mix(in oklab, var(--amber-2) 80%, transparent), 0 0 22px -6px color-mix(in oklab, var(--amber) 55%, transparent);
+}
+.btn.primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 0 0 .5px rgba(160, 80, 0, .25),
+    0 14px 32px -10px color-mix(in oklab, var(--amber-2) 85%, transparent), 0 0 30px -4px color-mix(in oklab, var(--amber) 60%, transparent); }
+/* .ghost: a neutral tint when it sits on glass or a card; standing alone it becomes glass instead (.btn.chrome-glass) */
+.btn.ghost:not(.chrome-glass) { background: rgba(127, 127, 127, .12); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.btn.ghost:not(.chrome-glass):hover { background: rgba(127, 127, 127, .2); }
+.btn.big { min-height: 52px; padding-inline: var(--s6); font-size: 1.0625rem; }
+.btn.small { min-height: 36px; padding-inline: var(--s3); font-size: .875rem; gap: 6px; }
+.btn svg { flex: none; }
+
+/* .onward: an amber link with a CSS-generated arrow that nudges forward on hover. */
+.onward { color: var(--link); font-weight: 650; text-decoration: none; }
+.onward::after { content: '→'; display: inline-block; margin-inline-start: .35em; }
+.onward:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+[data-movement='full'] .onward::after { transition: translate .35s var(--settle); }
+.onward:hover::after { translate: .2em 0; }
+.band-more { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s8); margin-top: var(--s6); }
+
+/* .rise blocks fade up the first time they scroll into view (src/scripts/onscreen.ts); without scripts or with reduced
+   motion they are visible from the start. Inside a data-cascade="<columns>" grid each column starts 70 ms after the
+   one to its left (--rise-lag), so a row arrives left to right. */
+.js[data-movement='full'] .rise { opacity: 0; translate: 0 var(--s5); }
+.js[data-movement='full'] .rise.risen {
+  opacity: 1; translate: none;
+  transition: opacity .6s var(--glide) var(--rise-lag, 0ms), translate .8s var(--glide) var(--rise-lag, 0ms);
+}
+[data-cascade='2'] > :nth-child(2n) { --rise-lag: 70ms; }
+[data-cascade='3'] > :nth-child(3n + 2) { --rise-lag: 70ms; }
+[data-cascade='3'] > :nth-child(3n) { --rise-lag: 140ms; }
+
+/* data-movement='still': no animations, and buttons and onward arrows stop moving. */
+[data-movement='still'] *, [data-movement='still'] ::before, [data-movement='still'] ::after { animation: none !important; }
+[data-movement='still'] .btn, [data-movement='still'] .onward::after { transition: none; }
+[data-movement='still'] .btn:is(:hover, :active) { translate: none; scale: none; }
+
+/* ?capture (README, "Screenshots") renders the final state straight away, so a picture can never catch a fade. */
+[data-capture] *, [data-capture] *::before, [data-capture] *::after { animation-name: none !important; transition-property: none !important; }
+[data-capture] .rise { opacity: 1 !important; translate: none !important; }
+
+/* .wave badges: the version that brings a file type, amber for 1.0 and faint for Later */
+.wave { display: inline-block; padding: 3px 9px; border-radius: 999px; font: 650 12.5px/1.3 var(--font); white-space: nowrap; background: color-mix(in oklab, var(--c, var(--amber)) 18%, transparent); color: color-mix(in oklab, var(--c, var(--amber)) 70%, var(--text)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c, var(--amber)) 30%, transparent); }
+.wave.first { --c: var(--amber); }
+.wave.later { --c: var(--text-faint); }
+
+/* File-type tables (feature pages and the docs), one type per row. Cell padding comes from the spacing scale and the
+   text is a notch below body size, so long tables read quietly. The name column has a minimum width, extensions are
+   small monospace chips, and the wave column shrinks to its badge. Inside docs articles src/styles/docs.css tightens
+   the spacing further. */
+.types table { inline-size: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+.types :is(th, td) { padding: var(--s2) var(--s4); text-align: start; vertical-align: top; border-block-end: 1px solid var(--seam); }
+.types tbody > tr:last-child > * { border-block-end: none; }
+.types thead th { color: var(--text-soft); font-weight: 600; white-space: nowrap; background: color-mix(in oklab, var(--surface-2) 60%, transparent); }
+.types tbody th { min-width: 11em; color: var(--text); font-weight: 600; }
+.types .exts code { display: inline-block; margin-block: 1px; padding: .08em .4em; border-radius: 6px; font-size: .86em; white-space: nowrap; background: color-mix(in oklab, var(--surface-2) 80%, transparent); }
+.types .tok { color: var(--text-soft); font-style: italic; }
+.types td:last-child { width: 1%; }
+
+/* .shot: screenshot figures; the image attributes carry half the file's pixel size (2x captures) */
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--edge), var(--shadow); }
+.shot figcaption { margin-top: 10px; font-size: 14px; color: var(--text-faint); text-align: center; }

@@ -1,0 +1,20 @@
+language: go
+chips: Go | 17 lines
+---
+storage.type«package»
+
+storage.type«import» string«"fmt"»
+
+comment.line«// Shape has an area.»
+storage.type«type» entity.name.type«Shape» storage.type«interface» support.function«Area» support.type«float64»
+
+storage.type«type» entity.name.type«Rect» storage.type«struct» entity.name.type«W» entity.name.type«H» support.type«float64»
+
+storage.type«func» entity.name.function«Area» support.type«float64» keyword.control«return» entity.name.type«W» entity.name.type«H»
+
+storage.type«func» entity.name.function«main»
+entity.name.type«Shape» entity.name.type«Rect» constant.numeric«2» constant.numeric«3»
+keyword.control«for» keyword.control«range»
+support.function«Printf» string«"%.1f» constant.character.escape«\n» string«"» support.function«Area»
+
+

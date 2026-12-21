@@ -1,0 +1,13 @@
+kind=zip format=XPI (ZIP) depth=0
+files=2 total=215 packed=160
+summary Firefox add-on
+  Manifest: v3
+  Name: Dikiz Demo
+  Version: 1.0.4
+  Description: Demo add-on
+  Identifier: demo@dikiz.test
+  Permissions: storage, tabs
+- manifest.json [file] size=198 packed=141 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 198B «{"manifest_version": 3, "name": »
+- background.js [file] size=17 packed=19 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 17B «console.log('x')⏎»

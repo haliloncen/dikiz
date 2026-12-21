@@ -1,0 +1,38 @@
+language: yaml
+chips: YAML | 35 lines | GitHub Actions
+---
+support.type.property-name«name» punctuation«:»
+support.type.property-name«description» punctuation«:»
+support.type.property-name«on» punctuation«:»
+support.type.property-name«push» punctuation«:»
+support.type.property-name«branches» punctuation«:» punctuation«[» punctuation«,» string«'release/**'» punctuation«,» punctuation«]»
+support.type.property-name«workflow_dispatch» punctuation«:» punctuation«{}»
+support.type.property-name«env» punctuation«:»
+support.type.property-name«NODE» punctuation«:» constant.numeric«22»
+support.type.property-name«VERSION» punctuation«:»
+support.type.property-name«DEBUG» punctuation«:» constant.language«yes»
+support.type.property-name«NOTE» punctuation«:» comment.line«# a comment, isn't it»
+support.type.property-name«SAME#hash» punctuation«:»
+support.type.property-name«jobs» punctuation«:»
+support.type.property-name«build» punctuation«:»
+support.type.property-name«runs-on» punctuation«:»
+support.type.property-name«steps» punctuation«:»
+punctuation.definition.list«- » support.type.property-name«uses» punctuation«:»
+punctuation.definition.list«- » support.type.property-name«name» punctuation«:»
+support.type.property-name«run» punctuation«:» keyword.operator«|»
+string«          echo "it's»
+
+string«          'open»
+support.type.property-name«shell» punctuation«:»
+punctuation.definition.list«- » support.type.property-name«run» punctuation«:» keyword.operator«>-»
+string«          don't: fold»
+support.type.property-name«if» punctuation«:» string«"github.ref == 'refs/heads/main'"»
+punctuation.definition.list«      -» string«'quoted item'»
+punctuation.definition.list«- - » support.type.property-name«nested» punctuation«:» string«"two»
+string«            lines"»
+support.type.property-name«after» punctuation«:» constant.numeric«1.5e3»
+support.type.property-name«anchors» punctuation«:»
+support.type.property-name«base» punctuation«:» variable«&base»
+support.type.property-name«copy» punctuation«:» variable«*base»
+support.type.property-name«text» punctuation«:» support.type«!custom » string«'tagged'»
+support.type.property-name«last» punctuation«:» constant.language«null»

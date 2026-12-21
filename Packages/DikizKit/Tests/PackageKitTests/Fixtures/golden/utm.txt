@@ -1,0 +1,26 @@
+# Dikiz Debian
+UTM virtual machine · QEMU · aarch64 · 4.0 GB
+
+== Summary ==
+Backend: QEMU
+Architecture: aarch64
+CPU cores: 4
+Memory: 4.0 GB
+Machine: virt
+Version: config v4
+Guest OS: debian
+
+== Notes ==
+```
+Synthetic VM for tests.
+```
+
+== Drives ==
+- 7E1B6A42-0000-4000-8000-0000000000AA.qcow2  Disk · VirtIO  512 B (capacity 64 GB)
+- (empty)  CD · USB · read-only
+
+== Network ==
+- Shared · virtio-net-pci
+
+== Display ==
+- virtio-ramfb-gl

@@ -1,0 +1,20 @@
+language: gdscript
+chips: GDScript | 17 lines
+---
+storage.type«class_name» entity.name.type«Player»
+storage.type«extends» entity.name.type«CharacterBody2D»
+
+storage.type«signal» entity.name.function«died» support.type«String»
+
+storage.modifier.attribute«@export» storage.type«var» support.type«float» constant.numeric«220.0»
+storage.modifier.attribute«@onready» storage.type«var» entity.name.type«Sprite2D» variable«$Sprite2D»
+
+storage.type«const» constant.other«JUMP» constant.numeric«400.0»
+
+storage.type«func» entity.name.function«_physics_process» support.type«float» keyword.operator«->» support.type«void»
+comment.line«# Horizontal movement.»
+storage.type«var» entity.name.type«Input» support.function«get_axis» string«"ui_left"» string«"ui_right"»
+variable.other.property«x»
+keyword.control«if» support.function«is_on_floor» keyword.operator«and» entity.name.type«Input» support.function«is_action_just_pressed» string«"ui_accept"»
+variable.other.property«y» constant.other«JUMP»
+support.function«move_and_slide»

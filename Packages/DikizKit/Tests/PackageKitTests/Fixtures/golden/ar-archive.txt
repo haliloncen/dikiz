@@ -1,0 +1,11 @@
+# libdikiz.a
+Static library · ar · 1 member
+
+== Summary ==
+Members: 1
+File size: 704 B
+Symbol table: yes
+Architectures: arm64
+
+== Members ==
+- dikiz.o  512 B

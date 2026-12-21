@@ -1,0 +1,7 @@
+format: SubRip
+cues: 3
+skipped: 1
+duration: 01:00:02.000
+#1 00:00:01.000 --> 00:00:03.500 | Merhaba, dünya! / İkinci satır.
+#2 00:00:04.000 --> 00:00:06.250 | Kırmızı & mavi
+#3 01:00:00.000 --> 01:00:02.000 | Nokta ile milisaniye

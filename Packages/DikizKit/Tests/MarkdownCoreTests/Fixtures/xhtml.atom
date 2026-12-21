@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<a:feed xmlns:a="http://www.w3.org/2005/Atom" xmlns:x="http://www.w3.org/1999/xhtml">
+  <a:title type="text">Prefixed feed</a:title>
+  <a:updated>2026-12-19T05:00:00Z</a:updated>
+  <a:entry>
+    <a:title type="xhtml"><x:div>Hello <x:b>bold</x:b> world</x:div></a:title>
+    <a:source>
+      <a:title>Title of the source feed</a:title>
+      <a:link href="https://example.net/"/>
+      <a:author><a:name>Source Author</a:name></a:author>
+    </a:source>
+    <a:author><a:name>Entry Author</a:name><a:uri>https://example.org/me</a:uri></a:author>
+    <a:link href="https://example.org/e1"/>
+    <a:content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Para one with 1 &lt; 2.</p><p>Two</p></div></a:content>
+  </a:entry>
+</a:feed>

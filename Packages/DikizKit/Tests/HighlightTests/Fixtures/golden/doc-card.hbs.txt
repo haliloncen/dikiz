@@ -1,0 +1,12 @@
+language: handlebars+html
+chips: Handlebars (html) | 9 lines
+---
+punctuation«<» entity.name.tag«div» entity.other.attribute-name«class» string«"card"» punctuation«>»
+comment.block«{{!-- card header --}}»
+punctuation«<» entity.name.tag«h3» punctuation«>» punctuation.section.embedded«{{» punctuation.section.embedded«}}» punctuation«</» entity.name.tag«h3» punctuation«>»
+punctuation.section.embedded«{{#» keyword«each» punctuation.section.embedded«}}»
+punctuation«<» entity.name.tag«p» punctuation«>» punctuation.section.embedded«{{» keyword«this» punctuation.section.embedded«}}» punctuation.section.embedded«{{{» keyword«this» punctuation.section.embedded«}}}» punctuation«</» entity.name.tag«p» punctuation«>»
+punctuation.section.embedded«{{» keyword«else» punctuation.section.embedded«}}»
+punctuation«<» entity.name.tag«p» punctuation«>» punctuation«</» entity.name.tag«p» punctuation«>»
+punctuation.section.embedded«{{/» keyword«each» punctuation.section.embedded«}}»
+punctuation«</» entity.name.tag«div» punctuation«>»

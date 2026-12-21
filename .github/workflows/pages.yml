@@ -1,0 +1,121 @@
+# Builds the website in site/ and publishes it with GitHub Pages at https://dikiz.halil.works, together with the update
+# feed of the release channel at /appcast.xml (docs/ci.md, "Where the appcast lives"): the appcast.xml of the GitHub
+# release marked Latest, fetched at build time, so that a site change never drops the feed and a release never needs a
+# commit. Runs on pushes to main that touch the site, when release.yml has published a release, and by hand.
+# Repository settings: Pages → Source: GitHub Actions; custom domain dikiz.halil.works, added only after its DNS record
+# exists (docs/ci.md, One-time setup). site/public/CNAME (the site's own file) names the same domain; with an Actions
+# deployment GitHub takes the domain from the settings, and the step "Custom domain" keeps the two in agreement.
+# Adapted from Zembil (.github/workflows/pages.yml).
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+      - 'scripts/release/fetch-appcast.sh'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Why it runs (release.yml names the release)'
+        required: false
+        type: string
+
+permissions: {}
+
+# A running deploy always finishes; of the runs waiting behind it GitHub keeps only the newest (newest site, newest feed).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read          # configure-pages reads the Pages settings
+    env:
+      SITE_DOMAIN: dikiz.halil.works
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Why
+        env:
+          REASON: ${{ inputs.reason }}
+        run: |
+          echo "Website for ${GITHUB_SHA::12}${REASON:+ ($REASON)}"
+          if [ ! -f site/package.json ]; then
+            echo "::error title=Website::There is no site/package.json on this branch (docs/ci.md)."
+            exit 1
+          fi
+
+      - name: Custom domain (site/public/CNAME)
+        run: |
+          if [ ! -f site/public/CNAME ]; then
+            echo "::warning title=CNAME::site/public/CNAME is missing; the Pages settings alone name $SITE_DOMAIN (docs/ci.md)."
+          elif [ "$(tr -d '[:space:]' < site/public/CNAME)" != "$SITE_DOMAIN" ]; then
+            echo "::error title=CNAME::site/public/CNAME says '$(tr -d '[:space:]' < site/public/CNAME)', not $SITE_DOMAIN."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        working-directory: site
+        run: npm ci
+
+      - name: Translations (check:i18n)
+        working-directory: site
+        run: npm run check:i18n
+
+      - name: Build
+        working-directory: site
+        run: npm run build
+
+      - name: Static tests
+        working-directory: site
+        run: npm test
+
+      # The feed goes in after the tests: they check the pages, the feed is checked by fetch-appcast.sh itself (a
+      # Sparkle appcast whose newest item is that release, with an EdDSA signature). No published release yet: no feed.
+      # An appcast.xml the site build brought along (a committed site/public/appcast.xml) would be served silently before
+      # the first release and overwritten after it; the feed comes only from the release.
+      - name: Update feed (/appcast.xml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -e site/dist/appcast.xml ]; then
+            echo "::error title=Appcast::The site build made its own appcast.xml (site/public/appcast.xml?). Remove it: /appcast.xml comes only from the latest release (docs/ci.md, Where the appcast lives)."
+            exit 1
+          fi
+          scripts/release/fetch-appcast.sh --repo "$GITHUB_REPOSITORY" --out site/dist/appcast.xml
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

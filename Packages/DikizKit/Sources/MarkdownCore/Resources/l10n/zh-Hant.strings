@@ -1,0 +1,34 @@
+/* MarkdownCore: zh-Hant. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"loading" = "正在載入預覽⋯";
+"imageUnavailable" = "預覽中無法使用影像";
+"remoteImageBlocked" = "遠端影像（未載入）";
+"frontmatter" = "前置資料";
+"invalidFrontmatter" = "無法讀取前置資料";
+"truncated" = "顯示 %2$@ 中的前 %1$@。";
+"diagramFailed" = "無法繪製圖表；顯示其原始碼。";
+"mathFailed" = "無法排版公式";
+"notebook" = "筆記本";
+"cellsCount##other" = "%d 個儲存格";
+"outputOmitted" = "已省略輸出（太大）";
+"htmlOutputSanitised" = "HTML 輸出（已移除腳本）";
+"widgetOutput" = "互動式小工具（未顯示）";
+"feedItems##other" = "%d 個項目";
+"outlineItems##other" = "%d 個大綱";
+"emptyDocument" = "空白文件";
+"manualPage" = "手冊頁面";
+"webArchive" = "網頁封存";
+"scriptsRemoved" = "腳本和遠端內容已停用。";
+"secretTitle" = "密鑰檔案";
+"secretSubtitle" = "不顯示內容。";
+"tooLarge" = "檔案太大，無法預覽（%@）。";
+"notRoff" = "不是 roff 手冊頁面；以文字顯示。";
+"attachment" = "附件";
+"embed" = "內嵌備忘錄";
+"untitled" = "未命名";
+"mermaidDiagram" = "Mermaid 圖表";
+"mermaidSource" = "原始碼";
+"binaryFile" = "二進位檔：不以文字顯示。";
+"doccStep" = "第 %d 步";
+"doccMinutes##other" = "%d 分鐘";
+"doccAssessments" = "檢查你的理解程度";

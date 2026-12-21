@@ -1,0 +1,3 @@
+# owners
+*.swift @dikiz/maintainers
+/docs/ @writer

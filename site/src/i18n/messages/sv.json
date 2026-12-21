@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "Svenska",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Quick Look för allt som Finder inte kan visa",
+    "description": "{app} är en liten, gratis Mac-app som lär Quick Look och miniatyrerna i Finder att visa filer som macOS visar dåligt eller inte alls: Markdown, kod i över 60 språk, 3D-utskriftsfiler, arkiv, data, typsnitt, e-böcker, diagram och mer. Sandlåda, öppen källkod.",
+    "shareImage": "Symbolen för {app}, ett öga med ett nyckelhål som pupill, bredvid ett Quick Look-fönster som visar en Markdown-anteckning."
+  },
+  "bar": {
+    "toContent": "Hoppa till innehållet",
+    "toHome": "Startsida för {app}",
+    "families": "Funktioner",
+    "types": "Filtyper",
+    "docs": "Dokumentation",
+    "questions": "Vanliga frågor",
+    "get": "Hämta",
+    "look": "Utseende",
+    "lookSystem": "Som systemet",
+    "lookNight": "Mörkt",
+    "lookDay": "Ljust",
+    "language": "Språk",
+    "readIn": "Läs webbplatsen på",
+    "inEnglish": "Den här sidan finns inte på {language} än, så den visas på engelska."
+  },
+  "hero": {
+    "label": "Quick Look för macOS {macos} och senare",
+    "title": "Quick Look för allt som Finder inte kan visa",
+    "intro": "Markera en fil i Finder och tryck på mellanslag. {app} visar Markdown med tabeller och inforutor, kod i färg, 3D-utskrifter med byggplattor och filament, och arkiv med vad de innehåller: {types} sorters filer och {extensions} filändelser, utan att öppna någon annan app.",
+    "download": "Hämta för Mac",
+    "docs": "Läs dokumentationen",
+    "free": "Gratis och öppen källkod",
+    "private": "I en sandlåda: dina filer lämnar aldrig din Mac",
+    "macos": "macOS {macos} eller senare",
+    "demoLabel": "Exempel på Quick Look",
+    "filesLabel": "Filer i ett Finder-fönster"
+  },
+  "film": {
+    "play": "Se filmen",
+    "playLabel": "Spela filmen om {app} (den hämtas från YouTube)",
+    "note": "Filmen spelas från YouTube utan cookies. Inget hämtas från YouTube förrän du trycker på Spela.",
+    "english": "Den är på engelska.",
+    "frameTitle": "{app} på en minut"
+  },
+  "demo": {
+    "plate": "Platta {n}",
+    "plateLabel": "En byggplatta med tre objekt i grafit, orange och blågrönt",
+    "objects": "{n} objekt",
+    "toolpathLabel": "Ett lager av en verktygsbana: väggar runt ett fäste och dess hål, med diagonal utfyllnad mellan dem",
+    "layer": "Lager {n} av {total}",
+    "items": "{n} filer",
+    "masked": "dolt värde",
+    "show": "Visa värden",
+    "envNote": "Värdena är dolda tills du ber om dem.",
+    "secretTitle": "Privat nyckel: innehållet visas inte",
+    "secretBody": "{app} visar eller ritar aldrig nycklar och inloggningsuppgifter. Det går inte att stänga av."
+  },
+  "families": {
+    "label": "Filfamiljer",
+    "title": "Nio filgrupper, ett tryck på mellanslag",
+    "intro": "Bakom dem finns tolv tillägg, ett för varje filfamilj, så du kan stänga av vilket som helst i Systeminställningar och behålla resten.",
+    "kinds": "{count} sorters filer",
+    "markdown": {
+      "name": "Markdown och dokument",
+      "short": "Frontmatter, wikilänkar, inforutor, tabeller, Mermaid och matematik, plus anteckningsböcker, LaTeX och undertexter."
+    },
+    "code": {
+      "name": "Kod och konfiguration",
+      "short": "Över 60 språk i färg med radnummer, från TSX till GDScript och från YAML till Dockerfile."
+    },
+    "3d-printing": {
+      "name": "3D-utskrift och CAD",
+      "short": "3MF-plattor och filament, G-code-verktygsbanor och STL sett från en vinkel som visar detaljen."
+    },
+    "archives": {
+      "name": "Arkiv, appar och paket",
+      "short": "Vad som finns i zip-, tar-, 7z-, rar-, pkg-, dmg-, ipa- och apk-filer, och vad en app eller binärfil är."
+    },
+    "data": {
+      "name": "Data och tabeller",
+      "short": "CSV som tabell, egenskapslistor som träd, SQLite-scheman, HAR-filer och lokaliseringsfiler."
+    },
+    "media": {
+      "name": "Media och design",
+      "short": "Webbtypsnitt, EXR, skivomslag, MIDI, WebM och förhandsvisningarna som sparats i designfiler."
+    },
+    "books": {
+      "name": "E-böcker och serier",
+      "short": "EPUB-omslag och sidor, seriearkiv och OpenDocument-filer."
+    },
+    "diagrams": {
+      "name": "Diagram",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie och SVG, ritade som diagram."
+    },
+    "text": {
+      "name": "Text, mappar och resten",
+      "short": "Loggar, diffar, punktfiler, filer utan filändelse, mappar och gamla teckenkodningar som läses rätt."
+    }
+  },
+  "highlights": {
+    "label": "I varje förhandsvisning",
+    "title": "Vad {app} lovar för varje fil",
+    "space": {
+      "t": "Quick Look och förhandsvisningspanelen",
+      "d": "Förhandsvisningar öppnas när du trycker på mellanslag och i förhandsvisningspanelen i Finder, i ljust eller mörkt utseende som din Mac."
+    },
+    "thumbs": {
+      "t": "Miniatyrer du kan läsa",
+      "d": "Finder-symboler för text, kod och Markdown visar sina första rader i färg, så att du ser skillnad på filerna direkt."
+    },
+    "secrets": {
+      "t": "Hemligheter förblir hemliga",
+      "d": "Privata nycklar, kubeconfig och filer med inloggningsuppgifter visas eller ritas aldrig i förhandsvisningar och symboler från {app}. Värden i .env-filer och Kubernetes-Secrets är dolda tills du ber om dem."
+    },
+    "offline": {
+      "t": "Sandlåda, dina filer stannar på din Mac",
+      "d": "Varje tillägg körs i Apples sandlåda och läser aldrig in något från internet. Inget i en fil körs någonsin, och dina filer lämnar aldrig din Mac."
+    },
+    "encodings": {
+      "t": "Gamla teckenkodningar läses rätt",
+      "d": "Turkisk, västeuropeisk och Mac Roman-text från gamla Windows- och Mac-filer visar sina riktiga bokstäver, inte frågetecken."
+    },
+    "big": {
+      "t": "Stora filer förblir snabba",
+      "d": "Stora loggar, JSON-filer och arkiv visar sin första del direkt, med en notis om hur mycket som visas."
+    }
+  },
+  "setup": {
+    "label": "Kom igång",
+    "title": "Tre steg till den första förhandsvisningen",
+    "s1t": "Installera",
+    "s1d": "Flytta {app} till mappen <b>Program</b>.",
+    "s2t": "Öppna den en gång",
+    "s2d": "macOS hittar appens tillägg första gången den öppnas. Efter det behöver du bara appen för att ändra dess inställningar.",
+    "s3t": "Slå på tilläggen",
+    "s3d": "Öppna <b>Allmänt</b> i Systeminställningar, sedan <b>Inloggningsobjekt och tillägg</b> och sedan <b>Quick Look</b>, och slå på objekten för {app}.",
+    "docs": "Så slår du på dem, steg för steg"
+  },
+  "download": {
+    "label": "Hämta",
+    "heading": "Hämta {app}",
+    "lede": "{app} är gratis. Hämta skivavbilden eller installera med Homebrew; hur du än gör håller appen sig själv uppdaterad.",
+    "needs": "Kräver en Mac med Apple-chip och macOS {macos} eller senare.",
+    "disk": {
+      "name": "Skivavbild (DMG)",
+      "button": "Hämta {app} {version}",
+      "how": "Apple har notariserat den, och den bär en Developer ID-signatur. Öppna skivavbilden och flytta {app} till Program.",
+      "all": "Alla versioner och deras kontrollsummor på GitHub"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "Installerar {app} från sin egen tap. {app} uppdaterar sig själv, så <code>brew upgrade</code> låter den vara om du inte lägger till <code>--greedy</code>."
+    },
+    "copy": {
+      "button": "Kopiera",
+      "done": "Kopierat",
+      "label": "Kopiera Homebrew-kommandot"
+    },
+    "more": {
+      "guide": "Installationsguide",
+      "updates": "Så fungerar uppdateringar",
+      "changelog": "Vad den första versionen innehåller",
+      "source": "Källkod på GitHub"
+    }
+  },
+  "faq": {
+    "title": "Frågor",
+    "more": "Resten hittar du i dokumentationen",
+    "trouble": "Felsökning",
+    "free": {
+      "q": "Kostar det något?",
+      "a": "Nej. {app} är gratis och öppen källkod under licensen {licence}."
+    },
+    "macos": {
+      "q": "Vilka Mac-datorer fungerar den på?",
+      "a": "Alla Mac-datorer med Apple-chip och macOS {macos} eller senare. Sedan macOS 15 läses de gamla Quick Look-insticksprogrammen inte längre in; {app} bygger på de nyare tilläggen som ersatte dem."
+    },
+    "apple": {
+      "q": "Ersätter den Apples egna förhandsvisningar?",
+      "a": "Bara där den gör det bättre. Bilder, PDF:er, Office-dokument, video och andra filer som macOS redan visar bra lämnas i fred. För några typer har macOS också en egen förhandsvisning, till exempel Markdown, JSON och vanlig text; vilken Finder använder bestämmer macOS, och appens diagnostik visar vilken som svarade."
+    },
+    "privacy": {
+      "q": "Läser den mina filer eller skickar något?",
+      "a": "Den läser en fil bara för att rita dess förhandsvisning, i Apples sandlåda, och förhandsvisningar hämtar aldrig något från nätverket. Själva appen söker bara efter uppdateringar. Den samlar inget, har ingen analys och loggar aldrig sökvägar eller innehåll."
+    },
+    "enable": {
+      "q": "Varför måste jag slå på tilläggen?",
+      "a": "macOS frågar dig innan en apps Quick Look-tillägg körs. Slå på dem en gång i Systeminställningar › Allmänt › Inloggningsobjekt och tillägg › Quick Look."
+    },
+    "others": {
+      "q": "Jag använder en annan Quick Look-app. Krockar de?",
+      "a": "Det kan de: när två tillägg vill ha samma typ väljer macOS ett av dem. Stäng av den andra appens tillägg i samma Quick Look-lista i Systeminställningar för de typer du vill att {app} ska visa."
+    },
+    "thumbs": {
+      "q": "Varför ser en miniatyr likadan ut efter att jag ändrat en inställning?",
+      "a": "Miniatyrer är ett neutralt kort som inte följer inställningarna, och Finder sparar dem den redan har ritat. Kör <code>qlmanage -r cache</code> i Terminal för att få dem ritade på nytt."
+    },
+    "name": {
+      "q": "Vad betyder namnet?",
+      "a": "<i>{app}</i> är turkiska för en snabb titt genom en springa, och det är precis vad Quick Look är till för."
+    }
+  },
+  "features": {
+    "label": "Funktioner",
+    "pageTitle": "{title} · {app}",
+    "trail": "Var sidan finns",
+    "count": "{types} sorters filer, {extensions} filändelser och filnamn",
+    "types": "Filer som stöds",
+    "wavesNote": "1.0 markerar typerna som den första versionen visar; Senare de som är planerade efter den.",
+    "allTypes": "Alla filtyper på en sida",
+    "others": "Andra familjer",
+    "markdown": {
+      "title": "Markdown och dokument",
+      "intro": "Anteckningar ser ut som anteckningar. {app} ritar Markdown som din redigerare gör, även de delar som andra förhandsvisningar lämnar råa.",
+      "p1t": "Frontmatter som tabell",
+      "p1d": "YAML-frontmatter blir en prydlig tabell med titel, taggar och datum i stället för en rubrik av bindestreck.",
+      "p2t": "Wikilänkar och inforutor",
+      "p2d": "[[Wikilänkar]] blir etiketter och [!NOTE]-rutor blir färgade rutor, som i Obsidian.",
+      "p3t": "Tabeller, kod, matematik och Mermaid",
+      "p3d": "Tabeller får sitt rutnät, kodblock sina färger, matematik sätts och Mermaid-diagram ritas, allt i förhandsvisningen.",
+      "p4t": "Mer än .md",
+      "p4d": "MDX, R Markdown, Quarto, Jupyter-anteckningsböcker, LaTeX, man-sidor, undertexter, RSS-flöden och sparade webbsidor (MHTML).",
+      "shot": "En Markdown-anteckning i Quick Look med en frontmatter-tabell, en inforuta och en tabell"
+    },
+    "code": {
+      "title": "Kod och konfiguration",
+      "intro": "Källkod i färg och med radnummer, i över 60 språk, även de som macOS tar för något annat.",
+      "p1t": "Över 60 språk",
+      "p1d": "Från Swift, Python och Go till TSX, Vue, Svelte och Astro, plus shaders, Terraform, GraphQL och mallspråk.",
+      "p2t": "Gjord även för spelutvecklare",
+      "p2d": "GDScript samt Godot-scener och resurser (.tscn, .tres, .godot) färgas och blir lätta att läsa.",
+      "p3t": "Konfiguration som går att förstå",
+      "p3d": "YAML för Kubernetes och Compose, TOML, INI, Dockerfile, Makefile, Caddyfile, låsfiler och källkartor.",
+      "p4t": "TypeScript, inte video",
+      "p4d": "macOS tror att .ts-filer är video. {app} tittar inuti och visar TypeScript som kod. Värden i .env-filer är dolda tills du ber om dem.",
+      "shot": "En GDScript-fil i Quick Look med radnummer och färger"
+    },
+    "3d-printing": {
+      "title": "3D-utskrift och CAD",
+      "intro": "Se vad du ska skriva ut: plattor, filament, verktygsbanor och modeller, direkt från Finder.",
+      "p1t": "3MF med plattor och filament",
+      "p1d": "Varje platta i ett Bambu Studio-, OrcaSlicer- eller PrusaSlicer-projekt, med filamentfärger och utskriftsinställningar.",
+      "p2t": "G-code-verktygsbanor",
+      "p2d": "G-code och binär G-code ritar sina verktygsbanor lager för lager, med utskriftstid, filament och vilken slicer som skapade dem.",
+      "p3t": "Modeller sedda från rätt vinkel",
+      "p3d": "STL, OBJ och PLY visas ovanifrån och från sidan, så att en platt detalj ser ut som en detalj och inte som ett streck. Även glTF och GLB.",
+      "p4t": "CAD i en blick",
+      "p4d": "En sammanfattning av STEP-filer, OpenSCAD-källkod, förhandsvisningarna som sparats i SolidWorks-, FreeCAD- och Blender-filer samt DXF- och HP-GL-ritningar.",
+      "shot": "Ett 3MF-projekt i Quick Look med en byggplatta och dess filament"
+    },
+    "archives": {
+      "title": "Arkiv, appar och paket",
+      "intro": "Titta inuti innan du packar upp. {app} listar vad ett arkiv eller paket innehåller utan att skriva en enda byte till disken.",
+      "p1t": "Alla vanliga arkiv",
+      "p1d": "zip, tar och dess komprimerade släktingar, 7z, rar, enskilda gzip-, xz- och zstd-filer samt utvecklarpaket som jar, wheel och crate.",
+      "p2t": "Installerare och skivavbilder",
+      "p2d": "Vad ett pkg installerar, vad som finns på en dmg eller ISO, och vad deb- och rpm-paket innehåller.",
+      "p3t": "Appar och binärfiler",
+      "p3d": "Namn, version, symbol och signatur för appar samt ipa- och apk-filer; arkitekturer och bibliotek för Mach-O-binärfiler.",
+      "p4t": "Säker från grunden",
+      "p4d": "Inget packas upp eller körs. Konstiga sökvägar och zip-bomber flaggas, och arkiv i arkiv stannar vid två nivåer.",
+      "shot": "Ett zip-arkiv i Quick Look som listar sina mappar och filer"
+    },
+    "data": {
+      "title": "Data och tabeller",
+      "intro": "Data du kan läsa: tabeller som tabeller och träd som träd.",
+      "p1t": "CSV och TSV",
+      "p1d": "Avgränsade filer blir en tabell med rubrikrad, oavsett avgränsare.",
+      "p2t": "Egenskapslistor",
+      "p2d": "Binära egenskapslistor och XML-egenskapslistor, entitlements och integritetsmanifest som ett läsbart träd.",
+      "p3t": "SQLite, HAR och Terraform-state",
+      "p3d": "Tabellerna i en SQLite-databas, förfrågningarna i en HAR-fil och resurserna i ett Terraform-state. Cookies och hemligheter maskeras.",
+      "p4t": "Lokaliseringsfiler",
+      "p4d": "Strings-filer, strängkataloger, PO-, XLIFF- och ARB-filer visar varje nyckel med dess översättningar.",
+      "shot": "En CSV-fil i Quick Look som visas som en tabell"
+    },
+    "media": {
+      "title": "Media och design",
+      "intro": "Filerna som macOS visar som en tom symbol: webbtypsnitt, bilder i filmkvalitet, skivomslag och designdokument.",
+      "p1t": "Typsnitt",
+      "p1d": "WOFF- och WOFF2-typsnitt visar sina bokstäver, precis som andra typsnitt.",
+      "p2t": "Bilder som macOS hoppar över",
+      "p2d": "OpenEXR med DWA-komprimering och lager, QOI, APNG, PCX, EPS med flera.",
+      "p3t": "Ljud och video",
+      "p3d": "Omslag och taggar i FLAC-, Ogg- och Opus-filer, noterna i MIDI-filer och WebM-video.",
+      "p4t": "Designfiler",
+      "p4d": "Förhandsvisningen som sparats i Sketch-, Krita-, Procreate-, Aseprite-, XMind-, Adobe XD- och InDesign-filer.",
+      "shot": "Ett WOFF2-typsnitt i Quick Look som visar sina bokstäver"
+    },
+    "books": {
+      "title": "E-böcker och serier",
+      "intro": "Omslagen och de första sidorna i böckerna och serierna på din disk.",
+      "p1t": "EPUB",
+      "p1d": "Omslaget, titeln och författaren, och bokens första sidor.",
+      "p2t": "Seriearkiv",
+      "p2d": "CBZ-, CBR- och CB7-filer visar sitt omslag och låter dig bläddra bland sidorna.",
+      "p3t": "OpenDocument",
+      "p3d": "Textdokument, kalkylblad, presentationer och teckningar från LibreOffice och andra appar.",
+      "p4t": "MOBI, AZW3 och FB2",
+      "p4d": "Kindle- och FictionBook-filer kommer i en senare version.",
+      "shot": "En EPUB-bok i Quick Look som visar sitt omslag"
+    },
+    "diagrams": {
+      "title": "Diagram",
+      "intro": "Diagram ritade som diagram, inte som koden eller XML:en bakom dem.",
+      "p1t": "draw.io och Excalidraw",
+      "p1d": "Dina diagram och skisser som du ritade dem, sida för sida.",
+      "p2t": "Graphviz och Mermaid",
+      "p2d": "DOT-grafer och Mermaid-diagram ordnas och ritas i förhandsvisningen, utan nätverk.",
+      "p3t": "Lottie och Rive",
+      "p3d": "Animationer spelas direkt i förhandsvisningen.",
+      "p4t": "SVG och SVGZ",
+      "p4d": "Vektorteckningar, komprimerade eller inte, med sin storlek och ett schackrutigt mönster bakom de genomskinliga delarna.",
+      "shot": "Ett draw.io-diagram i Quick Look"
+    },
+    "text": {
+      "title": "Text, mappar och resten",
+      "intro": "Allt annat som Finder visar som en tom sida: loggar, diffar, punktfiler, filer utan filändelse och mappar.",
+      "p1t": "Loggar och diffar",
+      "p1d": "Loggar öppnas vid slutet, där nyheterna finns. Diffar och patchar visar tillagda och borttagna rader i färg.",
+      "p2t": "Filer utan filändelse",
+      "p2d": "Dockerfile, LICENSE, .gitignore och skript utan filändelse: {app} tittar inuti och visar text som text och binärfiler som en hexdump.",
+      "p3t": "Gamla teckenkodningar",
+      "p3d": "Text som sparats som Windows-turkiska, västeuropeisk eller Mac Roman läses rätt, och det gör även UTF-16 utan byteordningsmarkering.",
+      "p4t": "Mappar och hemligheter",
+      "p4d": "En mapp visar sitt innehåll och sin totala storlek. Privata nycklar och inloggningsuppgifter känns igen och visas aldrig.",
+      "shot": "En mapp i Quick Look som listar sitt innehåll och sin storlek"
+    }
+  },
+  "types": {
+    "type": "Typ",
+    "extensions": "Filändelser och namn",
+    "wave": "Version",
+    "when": {
+      "first": "1.0",
+      "later": "Senare"
+    },
+    "tokens": {
+      "binary": "binärfiler utan filändelse",
+      "text": "textfiler utan filändelse",
+      "folder": "alla mappar",
+      "code": "alla andra filer som macOS räknar som källkod eller skript"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Mermaid-diagram",
+      "markdown-variants": "MDX, R Markdown och Quarto",
+      "jupyter": "Jupyter-anteckningsböcker",
+      "latex": "LaTeX och BibTeX",
+      "man": "man-sidor",
+      "subtitles": "Undertexter",
+      "rss-opml": "RSS, Atom och OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX och JSX",
+      "code-python": "Python",
+      "code-shell": "Skalskript",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C och Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy och C#",
+      "code-systems": "Go, Rust, Zig och Dart",
+      "code-scripting": "PHP, Ruby, Lua och Perl",
+      "code-css": "CSS, SCSS, Sass och Less",
+      "code-vue-astro": "Vue, Svelte och Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Godot-scener och resurser",
+      "shaders": "Godot- och GPU-shaders",
+      "code-hcl": "Terraform och HCL",
+      "code-templates": "Mallspråk (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma och Protobuf",
+      "code-longtail": "Fler språk (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell med flera)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Källkartor",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf och properties",
+      "xml": "XML",
+      "plist": "Egenskapslistor och entitlements",
+      "lockfiles": "Låsfiler",
+      "env": ".env-filer (dolda värden)",
+      "logs": "Loggfiler",
+      "diff": "Diffar och patchar",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle och CMake",
+      "dotfiles": "Punktfiler och text utan filändelse",
+      "plain-text": "Vanlig text (teckenkodningen känns igen)",
+      "catch-all": "Okända filer och binärfiler",
+      "csv-tsv": "CSV, TSV och andra avgränsade tabeller",
+      "localisation": "Lokaliseringsfiler",
+      "sqlite": "SQLite-databaser",
+      "har-tfstate": "HAR och Terraform-state",
+      "3mf": "3MF-projekt",
+      "gcode": "G-code",
+      "bgcode": "Binär G-code och UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ och PLY",
+      "gltf": "glTF och GLB",
+      "step": "STEP (sammanfattning)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "HP-GL-plotterfiler",
+      "zip": "ZIP",
+      "tar": "tar och komprimerad tar",
+      "compressed-single": "Enskilda komprimerade filer (gzip, bzip2, xz, zstd, Brotli med flera)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Utvecklarpaket (wheel, gem, crate, VSIX med flera)",
+      "apple-archives": "Apple-arkiv och programvaruavbilder",
+      "pkg": "Installationspaket för macOS",
+      "dmg": "Skivavbilder (DMG)",
+      "iso": "ISO och råa skivavbilder",
+      "deb-rpm": "deb- och rpm-paket",
+      "ipa": "iOS-appar (IPA)",
+      "apk": "Android-paket",
+      "mac-bundles": "macOS-paket (appar, ramverk, insticksprogram)",
+      "xcarchive": "Xcode-arkiv",
+      "xcodeproj": "Xcode-projekt",
+      "binaries": "Mach-O, dSYM och andra binärfiler",
+      "torrent": "Torrentfiler",
+      "profiles-vpn": "Konfigurationsprofiler och VPN-filer",
+      "vm-bundles": "Paket och appliances för virtuella maskiner",
+      "wasm": "WebAssembly",
+      "pkpass": "Wallet-kort",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP och PSB",
+      "exr": "OpenEXR (DWA och flera lager)",
+      "eps": "EPS och PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate och Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign och OmniGraffle",
+      "woff": "WOFF- och WOFF2-typsnitt",
+      "flac-ogg": "FLAC, Ogg och Opus",
+      "midi": "MIDI",
+      "tracker": "Trackermoduler",
+      "webm": "WebM- och Matroska-ljud",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF och RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3 och FB2",
+      "comics": "Seriearkiv",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie och Rive",
+      "secrets": "Privata nycklar och inloggningsuppgifter (visas aldrig)",
+      "folder": "Mappar",
+      "mhtml": "MHTML-webbarkiv",
+      "apple-dev-text": "Xcode-textfiler (xcconfig, module maps, fillistor)",
+      "build-names": "Fler byggfiler efter namn (PKGBUILD, Pipfile, Fastlane-filer och andra)",
+      "chess-pgn": "Schackpartier (PGN)",
+      "code-generic": "Annan källkod och andra skript som macOS känner till",
+      "code-system-languages": "Språk som macOS känner till (Pascal, Ada, Fortran, NASM, AppleScript och andra)",
+      "diagnostic-reports": "Diagnostikrapporter från macOS (crash, hang, spin, panic)",
+      "docc": "DocC-handledningar och -guider",
+      "go-module-files": "Go-modulfiler (.mod, .sum, .work)",
+      "jar-class": "Java-arkiv och class-filer",
+      "lex-yacc": "Lex och Yacc",
+      "playlists": "M3U- och HLS-spellistor"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Versionshistorik · {app}",
+    "title": "Versionshistorik",
+    "intro": "Vad som ändrats i varje version av {app}.",
+    "release": "Version {version}",
+    "releaseBody": "Den första offentliga versionen: Quick Look-förhandsvisningar och Finder-miniatyrer för filsorterna nedan, en inställningsapp med Diagnostik och Testa en fil, och uppdateringar som installerar sig själva.",
+    "count": "{count} sorters filer",
+    "notes": "Versionsinformation och hämtningar på GitHub"
+  },
+  "about": {
+    "pageTitle": "Om · {app}",
+    "title": "Om {app}",
+    "intro": "{app} är en liten Mac-app som får Quick Look och miniatyrerna i Finder att fungera för filerna som utvecklare, tillverkare och skribenter har.",
+    "what": {
+      "t": "Vad det är",
+      "d": "En inställningsapp med Quick Look-tillägg för förhandsvisningar och miniatyrer, ett per filfamilj. I appen slår du på och av familjer, väljer ett tema och en textstorlek för kod, provar en fil och ser vilket tillägg som svarar för vilken typ."
+    },
+    "name": {
+      "t": "Namnet",
+      "d": "<i>{app}</i> är turkiska för en snabb titt."
+    },
+    "privacy": {
+      "t": "Dina filer förblir dina",
+      "d": "Förhandsvisningar hämtar inget från nätverket; själva appen söker bara efter uppdateringar. Ingen analys, inga loggar över sökvägar eller innehåll. Varje tillägg körs i Apples sandlåda, och inget i en fil körs någonsin."
+    },
+    "made": {
+      "t": "Vem som gör den",
+      "d": "Halil Öncen, mjukvaruutvecklare, gjorde den först för sina egna filer: Markdown-anteckningar, Godot-projekt, 3D-utskrifter och Kubernetes-konfigurationer."
+    },
+    "licence": {
+      "t": "Licens",
+      "d": "Källkoden, även filerna som kommer från Zembil, en annan app av samma upphovsperson, är under licensen {licence}. Delar från andra behåller sina egna tillåtande licenser; appen listar dem alla under Om. Namnet och symbolen omfattas inte av licensen."
+    },
+    "more": "Integritet och säkerhet i detalj",
+    "source": "Källkod på GitHub",
+    "trademarks": "Namnet och symbolen: om varumärket"
+  },
+  "closing": {
+    "pitch": "Quick Look för allt som Finder inte kan visa.",
+    "links": {
+      "label": "Mer",
+      "guide": "Dokumentation",
+      "types": "Filtyper",
+      "changelog": "Versionshistorik",
+      "about": "Om",
+      "source": "Källkod"
+    },
+    "terms": "Gratis och öppen källkod under licensen {licence}. Namnet och symbolen omfattas inte av licensen.",
+    "byline": "Gjord av",
+    "upward": "Till toppen"
+  },
+  "notFound": {
+    "title": "Inget att kika på här",
+    "body": "Den här sidan finns inte, eller så har den flyttats.",
+    "home": "Gå till startsidan",
+    "docs": "Läs dokumentationen"
+  },
+  "guide": {
+    "title": "Dokumentation för {app}",
+    "pageTitle": "{title} – Guide till {app}",
+    "home": "Dokumentation",
+    "pages": "Dokumentation",
+    "menu": "Meny",
+    "find": "Sök",
+    "findLabel": "Hitta en sida i dokumentationen",
+    "findHint": "Kortkommando: /",
+    "nothing": "Ingen sida nämner ”{query}”.",
+    "listed": "Hittade sidor: {count}",
+    "outline": "På den här sidan",
+    "trail": "Var sidan finns",
+    "earlier": "Föregående",
+    "later": "Nästa",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "copyCode": "Kopiera den här koden",
+    "note": "Obs",
+    "tip": "Tips",
+    "warning": "Varning",
+    "draft": "Utkast: sidan är inte klar än.",
+    "sections": {
+      "start": "Kom igång",
+      "files": "Filtyper",
+      "app": "Appen",
+      "help": "Hjälp"
+    }
+  }
+}

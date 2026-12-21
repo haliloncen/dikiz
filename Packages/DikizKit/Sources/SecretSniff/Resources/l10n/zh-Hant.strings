@@ -1,0 +1,13 @@
+/* SecretSniff: zh-Hant. Filled by scripts/l10n-merge.py from the translators' files; a missing key shows in English. */
+
+"Secret key file" = "密鑰檔案";
+"Content is not shown." = "不顯示內容。";
+"File name" = "檔名";
+"Location" = "位置";
+"Private key block" = "私密金鑰區塊";
+"PuTTY key file" = "PuTTY 密鑰檔案";
+"kubeconfig credentials" = "kubeconfig 憑證";
+"AWS credentials" = "AWS 憑證";
+"npm auth token" = "npm 認證權杖";
+"Binary key file" = "二進位密鑰檔案";
+"Credentials in the content" = "內容中的憑證";

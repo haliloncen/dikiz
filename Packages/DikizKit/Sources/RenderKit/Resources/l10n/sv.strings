@@ -1,0 +1,4 @@
+/* RenderKit: sv. A missing key shows in English. */
+
+"Previewed by %@" = "Förhandsvisas av %@";
+"%@ file" = "%@-fil";

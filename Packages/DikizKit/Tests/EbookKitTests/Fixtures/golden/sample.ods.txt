@@ -1,0 +1,24 @@
+Budget 2026
+OpenDocument spreadsheet
+Sheets: 2
+Author: Synthetic Author
+Cells: 9
+Created: 2026-11-02 10:15
+Modified: 2026-12-01 08:05
+Generator: LibreOffice 24.8.4.2
+[Outline]
+Budget
+Empty notes
+[thumbnail 99x70]
+---
+--- Sheet Budget ---
+  │ A     │ B    │ C │ D │ E
+1 │ Item  │ Cost │   │   │
+2 │ Paper │ 12.5 │   │   │
+3 │       │      │   │   │
+4 │       │      │   │   │
+5 │ Ink   │ 30   │   │   │ note second line
+6 │ same  │      │   │   │
+7 │ same  │      │   │   │
+8 │ same  │      │   │   │
+--- Sheet Empty notes ---

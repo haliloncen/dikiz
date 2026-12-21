@@ -1,0 +1,9 @@
+language: erb+html
+chips: ERB (html) | 6 lines
+---
+comment.block«<%# Users list %>»
+punctuation«<» entity.name.tag«ul» punctuation«>»
+punctuation.section.embedded«<%» variable«@users» support.function«each» keyword.control«do» punctuation.section.embedded«%>»
+punctuation«<» entity.name.tag«li» punctuation«>» punctuation.section.embedded«<%=» support.function«name» support.function«user_path» punctuation.section.embedded«%>» punctuation«</» entity.name.tag«li» punctuation«>»
+punctuation.section.embedded«<%» keyword.control«end» punctuation.section.embedded«%>»
+punctuation«</» entity.name.tag«ul» punctuation«>»

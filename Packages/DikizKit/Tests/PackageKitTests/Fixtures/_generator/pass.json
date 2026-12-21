@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.works.halil.dikiz.demo",
+  "serialNumber": "DKZ-0001",
+  "teamIdentifier": "TESTTEAM01",
+  "organizationName": "Dikiz Air",
+  "description": "Synthetic boarding pass",
+  "logoText": "Dikiz Air",
+  "foregroundColor": "rgb(255, 255, 255)",
+  "backgroundColor": "rgb(32, 74, 135)",
+  "labelColor": "rgb(190, 210, 240)",
+  "relevantDate": "2027-01-15T08:30+03:00",
+  "boardingPass": {
+    "transitType": "PKTransitTypeAir",
+    "headerFields": [{"key": "gate", "label": "GATE", "value": "B12"}],
+    "primaryFields": [
+      {"key": "from", "label": "ISTANBUL", "value": "IST"},
+      {"key": "to", "label": "IZMIR", "value": "ADB"}
+    ],
+    "secondaryFields": [{"key": "pax", "label": "PASSENGER", "value": "Test Traveller"}],
+    "auxiliaryFields": [
+      {"key": "seat", "label": "SEAT", "value": "14C"},
+      {"key": "boards", "label": "BOARDS", "value": "08:05"}
+    ],
+    "backFields": [{"key": "terms", "label": "TERMS", "value": "Synthetic test data."}]
+  },
+  "barcodes": [{"format": "PKBarcodeFormatQR", "message": "DKZ-0001-TEST", "messageEncoding": "iso-8859-1", "altText": "DKZ-0001"}]
+}

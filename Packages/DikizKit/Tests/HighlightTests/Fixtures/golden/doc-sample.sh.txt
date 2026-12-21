@@ -1,0 +1,15 @@
+language: shell
+chips: Shell | 12 lines
+---
+comment.line«#!/usr/bin/env bash»
+support.function.builtin«set»
+
+comment.line«# Build every target.»
+variable«targets» string«"ios"» string«"android"»
+keyword.control«for» keyword.control«in» string«"» punctuation.section.embedded«${» variable«targets[@]» punctuation.section.embedded«}» string«"» keyword.control«do»
+keyword.control«if» string«"build/» variable«$t» string«"» keyword.control«then»
+support.function.builtin«echo» string«"skip » variable«$t» string«"»
+keyword.control«else»
+string«"build/» variable«$t» string«"» support.function.builtin«printf» string«'built %s\n'» string«"» variable«$t» string«"»
+keyword.control«fi»
+keyword.control«done»

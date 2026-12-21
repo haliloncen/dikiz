@@ -1,0 +1,11 @@
+language: conf
+chips: Config | 8 lines
+---
+keyword«server» punctuation«{»
+keyword«listen» constant.numeric«80» punctuation«;»
+keyword«server_name» punctuation«;»
+keyword«location» punctuation«{»
+keyword«proxy_pass» constant.other«127.0.0.1» constant.numeric«3000» punctuation«;»
+keyword«proxy_set_header» variable«$host» punctuation«;»
+punctuation«}»
+punctuation«}»

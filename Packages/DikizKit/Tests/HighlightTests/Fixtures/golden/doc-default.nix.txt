@@ -1,0 +1,13 @@
+language: nix
+chips: Nix | 10 lines
+---
+keyword.operator«?» keyword«import» string.other«<nixpkgs>»
+
+keyword«let»
+support.type.property-name«version» keyword.operator«=» string«"1.2.0"»
+keyword«in»
+support.type.property-name«pname» keyword.operator«=» string«"demo"»
+keyword«inherit»
+support.type.property-name«src» keyword.operator«=» string.other«./.»
+support.type.property-name«buildInputs» keyword.operator«=» keyword«with»
+

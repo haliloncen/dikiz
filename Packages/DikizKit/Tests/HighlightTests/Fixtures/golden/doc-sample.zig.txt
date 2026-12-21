@@ -1,0 +1,12 @@
+language: zig
+chips: Zig | 9 lines
+---
+storage.type«const» support.function.builtin«@import» string«"std"»
+
+storage.type«pub» storage.type«fn» support.function«add» support.type«i32» support.type«i32» support.type«i32»
+keyword.control«return»
+
+
+storage.type«test» string«"add"»
+keyword.control«try» variable.other.property«testing» support.function«expectEqual» support.function.builtin«@as» support.type«i32» constant.numeric«3» support.function«add» constant.numeric«1» constant.numeric«2»
+

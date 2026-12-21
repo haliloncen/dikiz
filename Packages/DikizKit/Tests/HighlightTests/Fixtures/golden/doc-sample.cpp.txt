@@ -1,0 +1,20 @@
+language: cpp
+chips: C++ | 17 lines
+---
+meta.preprocessor«#include» string«<iostream>»
+meta.preprocessor«#include» string«<vector>»
+
+storage.type«template» storage.type«typename» entity.name.type«T»
+storage.type«class» entity.name.type«Stack»
+storage.modifier«public»
+storage.type«void» support.function«push» storage.modifier«const» entity.name.type«T» support.function«push_back»
+storage.type«bool» support.function«empty» storage.modifier«const» storage.modifier«noexcept» keyword.control«return» support.function«empty»
+storage.modifier«private»
+entity.name.namespace«std» entity.name.type«T»
+
+
+storage.type«int» support.function«main»
+entity.name.type«Stack» storage.type«int»
+support.function«push» constant.numeric«42»
+entity.name.namespace«std» string«"empty: "» entity.name.namespace«std» support.function«empty» constant.character«'\n'»
+

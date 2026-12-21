@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "Nederlands",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Quick Look voor alles wat de Finder niet kan tonen",
+    "description": "{app} is een kleine, gratis Mac-app die Quick Look en de miniaturen in de Finder de bestanden leert die macOS slecht of helemaal niet toont: Markdown, code in meer dan 60 talen, 3D-printbestanden, archieven, data, lettertypen, e-books, diagrammen en meer. In een sandbox, open source.",
+    "shareImage": "Het symbool van {app}, een oog met een sleutelgat als pupil, naast een Quick Look-venster met een Markdown-notitie."
+  },
+  "bar": {
+    "toContent": "Naar de inhoud",
+    "toHome": "Startpagina van {app}",
+    "families": "Functies",
+    "types": "Bestandstypen",
+    "docs": "Documentatie",
+    "questions": "Vragen",
+    "get": "Download",
+    "look": "Weergave",
+    "lookSystem": "Zoals het systeem",
+    "lookNight": "Donker",
+    "lookDay": "Licht",
+    "language": "Taal",
+    "readIn": "Lees deze site in het",
+    "inEnglish": "Deze pagina bestaat nog niet in het {language}, daarom zie je de Engelse versie."
+  },
+  "hero": {
+    "label": "Quick Look voor macOS {macos} en nieuwer",
+    "title": "Quick Look voor alles wat de Finder niet kan tonen",
+    "intro": "Selecteer een bestand in de Finder en druk op de spatiebalk. {app} toont Markdown met tabellen en kaders, code in kleur, 3D-prints met hun printplaten en filamenten, en archieven met wat erin zit: {types} soorten bestanden en {extensions} extensies, zonder een andere app te openen.",
+    "download": "Download voor Mac",
+    "docs": "Lees de documentatie",
+    "free": "Gratis en open source",
+    "private": "In een sandbox: je bestanden verlaten je Mac nooit",
+    "macos": "macOS {macos} of nieuwer",
+    "demoLabel": "Quick Look-voorbeelden",
+    "filesLabel": "Bestanden in een Finder-venster"
+  },
+  "film": {
+    "play": "Bekijk de film",
+    "playLabel": "Speel de film over {app} af (hij laadt van YouTube)",
+    "note": "De film speelt zonder cookies van YouTube af. Er wordt niets van YouTube geladen tot je op Afspelen drukt.",
+    "english": "Hij is in het Engels.",
+    "frameTitle": "{app} in één minuut"
+  },
+  "demo": {
+    "plate": "Plaat {n}",
+    "plateLabel": "Een printplaat met drie objecten in antraciet, oranje en petrol",
+    "objects": "{n} objecten",
+    "toolpathLabel": "Eén laag van een printpad: wanden rond een beugel en het gat erin, met diagonale vulling ertussen",
+    "layer": "Laag {n} van {total}",
+    "items": "{n} bestanden",
+    "masked": "verborgen waarde",
+    "show": "Toon waarden",
+    "envNote": "Waarden blijven verborgen tot je erom vraagt.",
+    "secretTitle": "Privésleutel: inhoud niet getoond",
+    "secretBody": "{app} toont of tekent nooit sleutels en inloggegevens. Dit kan niet worden uitgeschakeld."
+  },
+  "families": {
+    "label": "Bestandsfamilies",
+    "title": "Negen bestandsgroepen, één druk op de spatiebalk",
+    "intro": "Daarachter zitten twaalf extensies, één per bestandsfamilie, dus je kunt elke extensie uitschakelen in Systeeminstellingen en de rest houden.",
+    "kinds": "{count} soorten bestanden",
+    "markdown": {
+      "name": "Markdown en documenten",
+      "short": "Frontmatter, wikilinks, kaders, tabellen, Mermaid en formules, plus notebooks, LaTeX en ondertitels."
+    },
+    "code": {
+      "name": "Code en configuratie",
+      "short": "Meer dan 60 talen in kleur met regelnummers, van TSX tot GDScript en van YAML tot Dockerfile."
+    },
+    "3d-printing": {
+      "name": "3D-printen en CAD",
+      "short": "3MF-platen en filamenten, G-code-printpaden en STL vanuit een hoek die het onderdeel laat zien."
+    },
+    "archives": {
+      "name": "Archieven, apps en pakketten",
+      "short": "Wat er in zip-, tar-, 7z-, rar-, pkg-, dmg-, ipa- en apk-bestanden zit, en wat een app of binary is."
+    },
+    "data": {
+      "name": "Data en tabellen",
+      "short": "CSV als tabel, property lists als boom, SQLite-schema’s, HAR-bestanden en lokalisatiebestanden."
+    },
+    "media": {
+      "name": "Media en ontwerp",
+      "short": "Weblettertypen, EXR, albumhoezen, MIDI, WebM en de voorvertoningen die in ontwerpbestanden zijn bewaard."
+    },
+    "books": {
+      "name": "E-books en strips",
+      "short": "EPUB-omslagen en -pagina’s, striparchieven en OpenDocument-bestanden."
+    },
+    "diagrams": {
+      "name": "Diagrammen",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie en SVG, getekend als diagrammen."
+    },
+    "text": {
+      "name": "Tekst, mappen en de rest",
+      "short": "Logs, diffs, dotfiles, bestanden zonder extensie, mappen en oude tekensets goed gelezen."
+    }
+  },
+  "highlights": {
+    "label": "In elke voorvertoning",
+    "title": "Wat {app} belooft voor elk bestand",
+    "space": {
+      "t": "Quick Look en het voorvertoningspaneel",
+      "d": "Voorvertoningen openen als je op de spatiebalk drukt en in het voorvertoningspaneel van de Finder, in de lichte of donkere weergave van je Mac."
+    },
+    "thumbs": {
+      "t": "Miniaturen die je kunt lezen",
+      "d": "Finder-symbolen van tekst, code en Markdown tonen hun eerste regels in kleur, zodat je bestanden in één oogopslag uit elkaar houdt."
+    },
+    "secrets": {
+      "t": "Geheimen blijven geheim",
+      "d": "Privésleutels, kubeconfig en bestanden met inloggegevens worden in de voorvertoningen en symbolen van {app} nooit getoond of getekend. Waarden in .env-bestanden en Kubernetes-Secrets blijven verborgen tot je erom vraagt."
+    },
+    "offline": {
+      "t": "In een sandbox, je bestanden blijven op je Mac",
+      "d": "Elke extensie draait in de sandbox van Apple en laadt nooit iets van internet. Niets in een bestand wordt ooit uitgevoerd, en je bestanden verlaten je Mac nooit."
+    },
+    "encodings": {
+      "t": "Oude tekensets goed gelezen",
+      "d": "Turkse, West-Europese en Mac Roman-tekst uit oude Windows- en Mac-bestanden toont de echte letters, geen vraagtekens."
+    },
+    "big": {
+      "t": "Grote bestanden blijven snel",
+      "d": "Grote logs, JSON-bestanden en archieven tonen meteen hun eerste deel, met een melding hoeveel er te zien is."
+    }
+  },
+  "setup": {
+    "label": "Instellen",
+    "title": "Drie stappen naar de eerste voorvertoning",
+    "s1t": "Installeren",
+    "s1d": "Zet {app} in je map <b>Programma’s</b>.",
+    "s2t": "Eén keer openen",
+    "s2d": "macOS vindt de extensies van de app de eerste keer dat je hem opent. Daarna heb je de app alleen nog nodig om de instellingen te wijzigen.",
+    "s3t": "Extensies inschakelen",
+    "s3d": "Open in Systeeminstellingen <b>Algemeen</b>, dan <b>Inlogonderdelen en extensies</b>, dan <b>Quick Look</b>, en schakel de onderdelen van {app} in.",
+    "docs": "Stap voor stap inschakelen"
+  },
+  "download": {
+    "label": "Download",
+    "heading": "{app} downloaden",
+    "lede": "{app} is gratis. Download de schijfkopie of installeer de app met Homebrew; hoe dan ook houdt hij zichzelf bij.",
+    "needs": "Vereist een Mac met Apple silicon en macOS {macos} of nieuwer.",
+    "disk": {
+      "name": "Schijfkopie (DMG)",
+      "button": "{app} {version} downloaden",
+      "how": "Apple heeft de schijfkopie genotariseerd en er staat een Developer ID-handtekening op. Open hem en zet {app} in Programma’s.",
+      "all": "Alle versies met hun controlesommen op GitHub"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "Installeert {app} uit zijn eigen tap. {app} werkt zichzelf bij, dus <code>brew upgrade</code> laat hem met rust, tenzij je <code>--greedy</code> toevoegt."
+    },
+    "copy": {
+      "button": "Kopieer",
+      "done": "Gekopieerd",
+      "label": "Kopieer de Homebrew-opdracht"
+    },
+    "more": {
+      "guide": "Installatiehandleiding",
+      "updates": "Hoe updates werken",
+      "changelog": "Wat de eerste versie brengt",
+      "source": "Broncode op GitHub"
+    }
+  },
+  "faq": {
+    "title": "Vragen",
+    "more": "De rest staat in de documentatie",
+    "trouble": "Problemen oplossen",
+    "free": {
+      "q": "Kost het iets?",
+      "a": "Nee. {app} is gratis en open source onder de licentie {licence}."
+    },
+    "macos": {
+      "q": "Op welke Macs werkt het?",
+      "a": "Op elke Mac met Apple silicon en macOS {macos} of nieuwer. Sinds macOS 15 worden de oude Quick Look-plug-ins niet meer geladen; {app} is gebouwd op de nieuwere extensies die ze hebben vervangen."
+    },
+    "apple": {
+      "q": "Vervangt het de voorvertoningen van Apple?",
+      "a": "Alleen waar het beter is. Foto’s, pdf’s, Office-documenten, video en andere bestanden die macOS al goed toont, blijven ongemoeid. Voor een paar typen heeft macOS ook een eigen voorvertoning, zoals Markdown, JSON en platte tekst; welke de Finder gebruikt, bepaalt macOS, en de diagnose in de app laat zien welke antwoordde."
+    },
+    "privacy": {
+      "q": "Leest het mijn bestanden of verstuurt het iets?",
+      "a": "Hij leest een bestand alleen om de voorvertoning te tekenen, in de sandbox van Apple, en voorvertoningen laden nooit iets van het netwerk. De app zelf zoekt alleen naar updates. Hij verzamelt niets, heeft geen analyse en legt nooit paden of inhoud vast."
+    },
+    "enable": {
+      "q": "Waarom moet ik de extensies inschakelen?",
+      "a": "macOS vraagt het je voordat de Quick Look-extensies van een app draaien. Schakel ze één keer in via Systeeminstellingen › Algemeen › Inlogonderdelen en extensies › Quick Look."
+    },
+    "others": {
+      "q": "Ik gebruik een andere Quick Look-app. Zitten ze elkaar in de weg?",
+      "a": "Dat kan: als twee extensies hetzelfde type willen, kiest macOS er één. Schakel in dezelfde Quick Look-lijst in Systeeminstellingen de extensies van de andere app uit voor de typen die {app} moet tonen."
+    },
+    "thumbs": {
+      "q": "Waarom blijft een miniatuur hetzelfde nadat ik een instelling heb gewijzigd?",
+      "a": "Miniaturen zijn een neutrale kaart die de instellingen niet volgt, en de Finder bewaart de miniaturen die hij al heeft getekend. Voer <code>qlmanage -r cache</code> uit in Terminal om ze opnieuw te laten tekenen."
+    },
+    "name": {
+      "q": "Wat betekent de naam?",
+      "a": "<i>{app}</i> is Turks voor een snelle blik door een kier, en daar is Quick Look precies voor."
+    }
+  },
+  "features": {
+    "label": "Functies",
+    "pageTitle": "{title} · {app}",
+    "trail": "Plaats van deze pagina",
+    "count": "{types} soorten bestanden, {extensions} extensies en bestandsnamen",
+    "types": "Ondersteunde bestanden",
+    "wavesNote": "1.0 markeert de typen die de eerste versie toont; Later de typen die daarna gepland zijn.",
+    "allTypes": "Alle bestandstypen op één pagina",
+    "others": "Andere families",
+    "markdown": {
+      "title": "Markdown en documenten",
+      "intro": "Notities zien eruit als notities. {app} tekent Markdown zoals je editor dat doet, ook de delen die andere voorvertoningen ruw laten.",
+      "p1t": "Frontmatter als tabel",
+      "p1d": "YAML-frontmatter wordt een nette tabel met titel, tags en datums in plaats van een kop van streepjes.",
+      "p2t": "Wikilinks en kaders",
+      "p2d": "[[Wikilinks]] worden labels en [!NOTE]-kaders worden gekleurde blokken, zoals in Obsidian.",
+      "p3t": "Tabellen, code, formules en Mermaid",
+      "p3d": "Tabellen krijgen hun raster, codeblokken hun kleuren, formules worden gezet en Mermaid-diagrammen getekend, allemaal in de voorvertoning.",
+      "p4t": "Meer dan .md",
+      "p4d": "MDX, R Markdown, Quarto, Jupyter-notebooks, LaTeX, man-pagina’s, ondertitels, RSS-feeds en bewaarde webpagina’s (MHTML).",
+      "shot": "Een Markdown-notitie in Quick Look met een frontmatter-tabel, een kader en een tabel"
+    },
+    "code": {
+      "title": "Code en configuratie",
+      "intro": "Broncode in kleur en met regelnummers, in meer dan 60 talen, ook de talen die macOS voor iets anders aanziet.",
+      "p1t": "Meer dan 60 talen",
+      "p1d": "Van Swift, Python en Go tot TSX, Vue, Svelte en Astro, plus shaders, Terraform, GraphQL en templatetalen.",
+      "p2t": "Ook voor gameontwikkelaars",
+      "p2d": "GDScript en Godot-scènes en -resources (.tscn, .tres, .godot) zijn gekleurd en goed leesbaar.",
+      "p3t": "Configuratie die klopt",
+      "p3d": "YAML voor Kubernetes en Compose, TOML, INI, Dockerfile, Makefile, Caddyfile, lockfiles en source maps.",
+      "p4t": "TypeScript, geen video",
+      "p4d": "macOS ziet .ts-bestanden aan voor video. {app} kijkt erin en toont TypeScript als code. Waarden in .env-bestanden blijven verborgen tot je erom vraagt.",
+      "shot": "Een GDScript-bestand in Quick Look met regelnummers en kleuren"
+    },
+    "3d-printing": {
+      "title": "3D-printen en CAD",
+      "intro": "Zie wat je gaat printen: platen, filamenten, printpaden en modellen, rechtstreeks vanuit de Finder.",
+      "p1t": "3MF met platen en filamenten",
+      "p1d": "Elke plaat van een Bambu Studio-, OrcaSlicer- of PrusaSlicer-project, met de filamentkleuren en printinstellingen.",
+      "p2t": "G-code-printpaden",
+      "p2d": "G-code en binaire G-code tekenen hun printpaden laag voor laag, met printtijd, filament en de slicer die ze maakte.",
+      "p3t": "Modellen vanuit de juiste hoek",
+      "p3d": "STL, OBJ en PLY worden van boven en van opzij getoond, zodat een plat onderdeel eruitziet als een onderdeel en niet als een lijn. Ook glTF en GLB.",
+      "p4t": "CAD in één oogopslag",
+      "p4d": "Een samenvatting van STEP-bestanden, OpenSCAD-broncode, de voorvertoningen die in SolidWorks-, FreeCAD- en Blender-bestanden zijn bewaard, en DXF- en HP-GL-tekeningen.",
+      "shot": "Een 3MF-project in Quick Look met een printplaat en de filamenten"
+    },
+    "archives": {
+      "title": "Archieven, apps en pakketten",
+      "intro": "Kijk erin voordat je uitpakt. {app} toont wat een archief of pakket bevat zonder één byte naar de schijf te schrijven.",
+      "p1t": "Alle gangbare archieven",
+      "p1d": "zip, tar en zijn gecomprimeerde verwanten, 7z, rar, losse gzip-, xz- en zstd-bestanden, en ontwikkelaarspakketten zoals jar, wheel en crate.",
+      "p2t": "Installatieprogramma’s en schijfkopieën",
+      "p2d": "Wat een pkg installeert, wat er op een dmg of ISO staat en wat deb- en rpm-pakketten bevatten.",
+      "p3t": "Apps en binaries",
+      "p3d": "Naam, versie, symbool en handtekening van apps en van ipa- en apk-bestanden; de architecturen en bibliotheken van Mach-O-binaries.",
+      "p4t": "Veilig van opzet",
+      "p4d": "Niets wordt uitgepakt of uitgevoerd. Vreemde paden en zipbommen worden gemarkeerd, en archieven in archieven stoppen na twee niveaus.",
+      "shot": "Een zip-archief in Quick Look met de mappen en bestanden erin"
+    },
+    "data": {
+      "title": "Data en tabellen",
+      "intro": "Data die je kunt lezen: tabellen als tabellen en bomen als bomen.",
+      "p1t": "CSV en TSV",
+      "p1d": "Bestanden met scheidingstekens worden een tabel met een kopregel, welk scheidingsteken er ook wordt gebruikt.",
+      "p2t": "Property lists",
+      "p2d": "Binaire en XML-property lists, entitlements en privacymanifesten als een boom die je kunt lezen.",
+      "p3t": "SQLite, HAR en Terraform-state",
+      "p3d": "De tabellen van een SQLite-database, de verzoeken in een HAR-bestand en de resources in een Terraform-state. Cookies en geheimen worden gemaskeerd.",
+      "p4t": "Lokalisatiebestanden",
+      "p4d": "Strings-bestanden, string catalogs en PO-, XLIFF- en ARB-bestanden tonen elke sleutel met de vertalingen.",
+      "shot": "Een CSV-bestand in Quick Look, getoond als tabel"
+    },
+    "media": {
+      "title": "Media en ontwerp",
+      "intro": "De bestanden die macOS als leeg symbool toont: weblettertypen, beelden van filmkwaliteit, albumhoezen en ontwerpdocumenten.",
+      "p1t": "Lettertypen",
+      "p1d": "WOFF- en WOFF2-lettertypen tonen hun letters, net als elk ander lettertype.",
+      "p2t": "Afbeeldingen die macOS overslaat",
+      "p2d": "OpenEXR met DWA-compressie en lagen, QOI, APNG, PCX, EPS en meer.",
+      "p3t": "Geluid en video",
+      "p3d": "Hoezen en tags van FLAC-, Ogg- en Opus-bestanden, de noten van MIDI-bestanden en WebM-video.",
+      "p4t": "Ontwerpbestanden",
+      "p4d": "De voorvertoning die in Sketch-, Krita-, Procreate-, Aseprite-, XMind-, Adobe XD- en InDesign-bestanden is bewaard.",
+      "shot": "Een WOFF2-lettertype in Quick Look met de letters"
+    },
+    "books": {
+      "title": "E-books en strips",
+      "intro": "De omslagen en eerste pagina’s van de boeken en strips op je schijf.",
+      "p1t": "EPUB",
+      "p1d": "Het omslag, de titel en de auteur, en de eerste pagina’s van het boek.",
+      "p2t": "Striparchieven",
+      "p2d": "CBZ-, CBR- en CB7-bestanden tonen hun omslag en laten je door de pagina’s bladeren.",
+      "p3t": "OpenDocument",
+      "p3d": "Tekstdocumenten, spreadsheets, presentaties en tekeningen uit LibreOffice en andere apps.",
+      "p4t": "MOBI, AZW3 en FB2",
+      "p4d": "Kindle- en FictionBook-bestanden komen in een latere versie.",
+      "shot": "Een EPUB-boek in Quick Look met het omslag"
+    },
+    "diagrams": {
+      "title": "Diagrammen",
+      "intro": "Diagrammen getekend als diagrammen, niet als de code of XML erachter.",
+      "p1t": "draw.io en Excalidraw",
+      "p1d": "Je diagrammen en schetsen zoals je ze hebt getekend, pagina voor pagina.",
+      "p2t": "Graphviz en Mermaid",
+      "p2d": "DOT-grafen en Mermaid-diagrammen worden in de voorvertoning opgemaakt en getekend, zonder netwerk.",
+      "p3t": "Lottie en Rive",
+      "p3d": "Animaties spelen direct in de voorvertoning af.",
+      "p4t": "SVG en SVGZ",
+      "p4d": "Vectortekeningen, gecomprimeerd of niet, met hun formaat en een dambord achter de transparante delen.",
+      "shot": "Een draw.io-diagram in Quick Look"
+    },
+    "text": {
+      "title": "Tekst, mappen en de rest",
+      "intro": "Al het andere dat de Finder als lege pagina toont: logs, diffs, dotfiles, bestanden zonder extensie en mappen.",
+      "p1t": "Logs en diffs",
+      "p1d": "Logs openen aan het eind, waar het nieuws staat. Diffs en patches tonen toegevoegde en verwijderde regels in kleur.",
+      "p2t": "Bestanden zonder extensie",
+      "p2d": "Dockerfile, LICENSE, .gitignore en scripts zonder extensie: {app} kijkt erin en toont tekst als tekst en binaire bestanden als hexdump.",
+      "p3t": "Oude tekensets",
+      "p3d": "Tekst die is bewaard als Windows-Turks, West-Europees of Mac Roman wordt goed gelezen, en UTF-16 zonder byte order mark ook.",
+      "p4t": "Mappen en geheimen",
+      "p4d": "Een map toont de inhoud en de totale grootte. Privésleutels en inloggegevens worden herkend en nooit getoond.",
+      "shot": "Een map in Quick Look met de inhoud en de grootte"
+    }
+  },
+  "types": {
+    "type": "Type",
+    "extensions": "Extensies en namen",
+    "wave": "Versie",
+    "when": {
+      "first": "1.0",
+      "later": "Later"
+    },
+    "tokens": {
+      "binary": "binaire bestanden zonder extensie",
+      "text": "tekstbestanden zonder extensie",
+      "folder": "elke map",
+      "code": "elk ander bestand dat macOS als broncode of script ziet"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Mermaid-diagrammen",
+      "markdown-variants": "MDX, R Markdown en Quarto",
+      "jupyter": "Jupyter-notebooks",
+      "latex": "LaTeX en BibTeX",
+      "man": "Man-pagina’s",
+      "subtitles": "Ondertitels",
+      "rss-opml": "RSS, Atom en OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX en JSX",
+      "code-python": "Python",
+      "code-shell": "Shellscripts",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C en Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy en C#",
+      "code-systems": "Go, Rust, Zig en Dart",
+      "code-scripting": "PHP, Ruby, Lua en Perl",
+      "code-css": "CSS, SCSS, Sass en Less",
+      "code-vue-astro": "Vue, Svelte en Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Godot-scènes en -resources",
+      "shaders": "Godot- en GPU-shaders",
+      "code-hcl": "Terraform en HCL",
+      "code-templates": "Templatetalen (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma en Protobuf",
+      "code-longtail": "Meer talen (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell en andere)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Source maps",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf en properties",
+      "xml": "XML",
+      "plist": "Property lists en entitlements",
+      "lockfiles": "Lockfiles",
+      "env": ".env-bestanden (waarden verborgen)",
+      "logs": "Logbestanden",
+      "diff": "Diffs en patches",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle en CMake",
+      "dotfiles": "Dotfiles en tekst zonder extensie",
+      "plain-text": "Platte tekst (tekenset herkend)",
+      "catch-all": "Onbekende en binaire bestanden",
+      "csv-tsv": "CSV, TSV en andere tabellen met scheidingstekens",
+      "localisation": "Lokalisatiebestanden",
+      "sqlite": "SQLite-databases",
+      "har-tfstate": "HAR en Terraform-state",
+      "3mf": "3MF-projecten",
+      "gcode": "G-code",
+      "bgcode": "Binaire G-code en UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ en PLY",
+      "gltf": "glTF en GLB",
+      "step": "STEP (samenvatting)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "HP-GL-plotterbestanden",
+      "zip": "ZIP",
+      "tar": "tar en gecomprimeerde tar",
+      "compressed-single": "Losse gecomprimeerde bestanden (gzip, bzip2, xz, zstd, Brotli en andere)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Ontwikkelaarspakketten (wheel, gem, crate, VSIX en andere)",
+      "apple-archives": "Apple-archieven en software-images",
+      "pkg": "macOS-installatiepakketten",
+      "dmg": "Schijfkopieën (DMG)",
+      "iso": "ISO en ruwe schijfkopieën",
+      "deb-rpm": "deb- en rpm-pakketten",
+      "ipa": "iOS-apps (IPA)",
+      "apk": "Android-pakketten",
+      "mac-bundles": "macOS-bundels (apps, frameworks, plug-ins)",
+      "xcarchive": "Xcode-archieven",
+      "xcodeproj": "Xcode-projecten",
+      "binaries": "Mach-O, dSYM en andere binaries",
+      "torrent": "Torrentbestanden",
+      "profiles-vpn": "Configuratieprofielen en VPN-bestanden",
+      "vm-bundles": "Bundels en appliances van virtuele machines",
+      "wasm": "WebAssembly",
+      "pkpass": "Wallet-passen",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP en PSB",
+      "exr": "OpenEXR (DWA en meerdere lagen)",
+      "eps": "EPS en PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate en Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign en OmniGraffle",
+      "woff": "WOFF- en WOFF2-lettertypen",
+      "flac-ogg": "FLAC, Ogg en Opus",
+      "midi": "MIDI",
+      "tracker": "Trackermodules",
+      "webm": "WebM- en Matroska-audio",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF en RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3 en FB2",
+      "comics": "Striparchieven",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie en Rive",
+      "secrets": "Privésleutels en inloggegevens (nooit getoond)",
+      "folder": "Mappen",
+      "mhtml": "MHTML-webarchieven",
+      "apple-dev-text": "Xcode-tekstbestanden (xcconfig, module maps, bestandslijsten)",
+      "build-names": "Meer buildbestanden op naam (PKGBUILD, Pipfile, Fastlane-bestanden en andere)",
+      "chess-pgn": "Schaakpartijen (PGN)",
+      "code-generic": "Andere broncode en scripts die macOS kent",
+      "code-system-languages": "Talen die macOS kent (Pascal, Ada, Fortran, NASM, AppleScript en andere)",
+      "diagnostic-reports": "Diagnoserapporten van macOS (crash, hang, spin, panic)",
+      "docc": "DocC-tutorials en -handleidingen",
+      "go-module-files": "Go-modulebestanden (.mod, .sum, .work)",
+      "jar-class": "Java-archieven en class-bestanden",
+      "lex-yacc": "Lex en Yacc",
+      "playlists": "M3U- en HLS-afspeellijsten"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Versiegeschiedenis · {app}",
+    "title": "Versiegeschiedenis",
+    "intro": "Wat er in elke versie van {app} is veranderd.",
+    "release": "Versie {version}",
+    "releaseBody": "De eerste openbare versie: Quick Look-voorvertoningen en Finder-miniaturen voor de bestandssoorten hieronder, een instellingenapp met Diagnose en Probeer een bestand, en updates die zichzelf installeren.",
+    "count": "{count} soorten bestanden",
+    "notes": "Release-notities en downloads op GitHub"
+  },
+  "about": {
+    "pageTitle": "Over · {app}",
+    "title": "Over {app}",
+    "intro": "{app} is een kleine Mac-app die Quick Look en de miniaturen in de Finder laat werken voor de bestanden die ontwikkelaars, makers en schrijvers bewaren.",
+    "what": {
+      "t": "Wat het is",
+      "d": "Een instellingenapp met Quick Look-extensies voor voorvertoningen en miniaturen, één per bestandsfamilie. In de app schakel je families in en uit, kies je een thema en een lettergrootte voor code, probeer je een bestand en zie je welke extensie voor welk type antwoordt."
+    },
+    "name": {
+      "t": "De naam",
+      "d": "<i>{app}</i> is Turks voor een snelle blik."
+    },
+    "privacy": {
+      "t": "Je bestanden blijven van jou",
+      "d": "Voorvertoningen laden niets van het netwerk; de app zelf zoekt alleen naar updates. Geen analyse, geen logboeken van paden of inhoud. Elke extensie draait in de sandbox van Apple, en niets in een bestand wordt ooit uitgevoerd."
+    },
+    "made": {
+      "t": "Wie het maakt",
+      "d": "Halil Öncen, softwareontwikkelaar, maakte het eerst voor zijn eigen bestanden: Markdown-notities, Godot-projecten, 3D-prints en Kubernetes-configuraties."
+    },
+    "licence": {
+      "t": "Licentie",
+      "d": "De broncode valt onder de licentie {licence}, ook de bestanden die uit Zembil komen, een andere app van dezelfde maker. Delen van anderen houden hun eigen ruime licenties; de app noemt ze allemaal onder Over. De naam en het symbool vallen niet onder de licentie."
+    },
+    "more": "Privacy en beveiliging in detail",
+    "source": "Broncode op GitHub",
+    "trademarks": "De naam en het symbool: merkopmerkingen"
+  },
+  "closing": {
+    "pitch": "Quick Look voor alles wat de Finder niet kan tonen.",
+    "links": {
+      "label": "Meer",
+      "guide": "Documentatie",
+      "types": "Bestandstypen",
+      "changelog": "Versiegeschiedenis",
+      "about": "Over",
+      "source": "Broncode"
+    },
+    "terms": "Gratis en open source onder de licentie {licence}. De naam en het symbool vallen niet onder de licentie.",
+    "byline": "Gemaakt door",
+    "upward": "Terug naar boven"
+  },
+  "notFound": {
+    "title": "Hier valt niets te zien",
+    "body": "Deze pagina bestaat niet, of is verhuisd.",
+    "home": "Naar de startpagina",
+    "docs": "Lees de documentatie"
+  },
+  "guide": {
+    "title": "Documentatie van {app}",
+    "pageTitle": "{title} – Handleiding van {app}",
+    "home": "Documentatie",
+    "pages": "Documentatie",
+    "menu": "Menu",
+    "find": "Zoek",
+    "findLabel": "Een pagina in de documentatie vinden",
+    "findHint": "Sneltoets: /",
+    "nothing": "Geen enkele pagina noemt ‘{query}’.",
+    "listed": "Gevonden pagina’s: {count}",
+    "outline": "Op deze pagina",
+    "trail": "Plaats van deze pagina",
+    "earlier": "Vorige",
+    "later": "Volgende",
+    "copy": "Kopieer",
+    "copied": "Gekopieerd",
+    "copyCode": "Deze code kopiëren",
+    "note": "Opmerking",
+    "tip": "Tip",
+    "warning": "Waarschuwing",
+    "draft": "Concept: deze pagina is nog niet af.",
+    "sections": {
+      "start": "Aan de slag",
+      "files": "Bestandstypen",
+      "app": "De app",
+      "help": "Hulp"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Demo.dSYM
+Debug symbols bundle · com.apple.xcode.dsym.Demo
+
+== DWARF: Demo ==
+Architectures: x86_64, arm64
+Size: 17 KB
+- x86_64  A6312C7E-15FF-3BF1-BB79-343ADBEF04D3
+- arm64  10F96722-B9DE-31DF-8845-102858DC2BF0

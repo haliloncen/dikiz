@@ -1,0 +1,30 @@
+# Add package products/frameworks here only.
+targets:
+  MarkdownPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: MarkdownPreview
+        PRODUCT_MODULE_NAME: MarkdownPreviewAppex
+        PRODUCT_BUNDLE_IDENTIFIER: works.halil.dikiz.markdown.preview
+        INFOPLIST_FILE: Generated/Info/MarkdownPreview.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/MarkdownPreview/MarkdownPreview.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DikizKit
+        product: Core
+      - package: DikizKit
+        product: RenderKit
+      - package: DikizKit
+        product: TypeCatalog
+      - package: DikizKit
+        product: AppexSupport
+      - package: DikizKit
+        product: MarkdownCore
+      - package: DikizKit
+        product: Highlight
+      - package: DikizKit
+        product: TextCore

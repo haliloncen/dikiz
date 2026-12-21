@@ -1,0 +1,21 @@
+kind=zip format=ZIP depth=0
+files=7 total=15 packed=29
+warning 1 entry climbs out of the folder with “..” (path traversal).
+warning 1 entry has an absolute path.
+warning 1 name contains bidirectional control characters (shown as ⟨U+…⟩).
+warning 1 name contains control characters (shown as ⟨U+…⟩).
+warning 1 duplicate name.
+- ../evil.txt [file] size=1 packed=3 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 1B «x»
+- /abs/path.txt [file] size=1 packed=3 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 1B «x»
+- doc⟨U+202E⟩txt.exe [file] size=1 packed=3 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 1B «x»
+- ctrl⟨U+0001⟩name.txt [file] size=1 packed=3 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 1B «x»
+- dup.txt [file] size=3 packed=5 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 3B «one»
+- dup.txt [file] size=3 packed=5 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 3B «two»
+- ok.txt [file] size=5 packed=7 method=deflate mode=644 date=2023-11-14 22:13
+    text UTF-8 5B «fine⏎»

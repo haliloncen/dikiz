@@ -1,0 +1,6 @@
+format: SubViewer
+cues: 2
+skipped: 0
+duration: 00:00:04.000
+#1 00:00:00.500 --> 00:00:02.000 | SubViewer satırı
+#2 00:00:02.500 --> 00:00:04.000 | İkinci / satır

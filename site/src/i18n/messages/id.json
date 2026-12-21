@@ -1,0 +1,551 @@
+{
+  "_progress": {
+    "name": "Bahasa Indonesia",
+    "status": "complete"
+  },
+  "meta": {
+    "title": "{app} · Quick Look untuk semua yang tidak bisa ditampilkan Finder",
+    "description": "{app} adalah app Mac kecil dan gratis yang mengajari Quick Look dan thumbnail Finder menampilkan file yang ditampilkan macOS dengan buruk atau tidak sama sekali: Markdown, kode dalam 60+ bahasa, file cetak 3D, arsip, data, font, ebook, diagram, dan lainnya. Dalam sandbox, sumber terbuka.",
+    "shareImage": "Ikon {app}, sebuah mata dengan lubang kunci sebagai pupilnya, di samping jendela Quick Look yang menampilkan catatan Markdown."
+  },
+  "bar": {
+    "toContent": "Lewati ke konten",
+    "toHome": "Beranda {app}",
+    "families": "Fitur",
+    "types": "Jenis file",
+    "docs": "Dokumentasi",
+    "questions": "FAQ",
+    "get": "Unduh",
+    "look": "Tampilan",
+    "lookSystem": "Sama dengan sistem",
+    "lookNight": "Gelap",
+    "lookDay": "Terang",
+    "language": "Bahasa",
+    "readIn": "Baca situs ini dalam",
+    "inEnglish": "Halaman ini belum tersedia dalam {language}, jadi ditampilkan dalam bahasa Inggris."
+  },
+  "hero": {
+    "label": "Quick Look untuk macOS {macos} dan yang lebih baru",
+    "title": "Quick Look untuk semua yang tidak bisa ditampilkan Finder",
+    "intro": "Pilih file di Finder lalu tekan Spasi. {app} menampilkan Markdown lengkap dengan tabel dan kotak keterangan, kode berwarna, cetakan 3D dengan pelat dan filamennya, serta arsip beserta isinya: {types} jenis file dan {extensions} ekstensi, tanpa membuka app lain.",
+    "download": "Unduh untuk Mac",
+    "docs": "Baca dokumentasi",
+    "free": "Gratis dan sumber terbuka",
+    "private": "Dalam sandbox: file Anda tidak pernah keluar dari Mac",
+    "macos": "macOS {macos} atau lebih baru",
+    "demoLabel": "Contoh Quick Look",
+    "filesLabel": "File di jendela Finder"
+  },
+  "film": {
+    "play": "Tonton videonya",
+    "playLabel": "Putar video tentang {app} (dimuat dari YouTube)",
+    "note": "Video diputar dari YouTube tanpa cookie. Tidak ada yang dimuat dari YouTube sampai Anda menekan Putar.",
+    "english": "Videonya berbahasa Inggris.",
+    "frameTitle": "{app} dalam satu menit"
+  },
+  "demo": {
+    "plate": "Pelat {n}",
+    "plateLabel": "Pelat cetak dengan tiga objek berwarna arang, oranye, dan hijau kebiruan",
+    "objects": "{n} objek",
+    "toolpathLabel": "Satu lapisan jalur alat: dinding di sekitar braket dan lubangnya, dengan isian diagonal di antaranya",
+    "layer": "Lapisan {n} dari {total}",
+    "items": "{n} file",
+    "masked": "nilai tersembunyi",
+    "show": "Tampilkan nilai",
+    "envNote": "Nilai tetap tersembunyi sampai Anda memintanya.",
+    "secretTitle": "Kunci privat: isi tidak ditampilkan",
+    "secretBody": "{app} tidak pernah menampilkan atau menggambar kunci dan kredensial. Ini tidak bisa dimatikan."
+  },
+  "families": {
+    "label": "Keluarga file",
+    "title": "Sembilan kelompok file, sekali tekan Spasi",
+    "intro": "Di baliknya ada dua belas ekstensi, satu untuk setiap keluarga file, jadi Anda bisa mematikan yang mana saja di Pengaturan Sistem dan tetap memakai sisanya.",
+    "kinds": "{count} jenis file",
+    "markdown": {
+      "name": "Markdown dan dokumen",
+      "short": "Frontmatter, wikilink, kotak keterangan, tabel, Mermaid, dan matematika, ditambah notebook, LaTeX, dan subtitle."
+    },
+    "code": {
+      "name": "Kode dan konfigurasi",
+      "short": "60+ bahasa berwarna dengan nomor baris, dari TSX hingga GDScript dan dari YAML hingga Dockerfile."
+    },
+    "3d-printing": {
+      "name": "Cetak 3D dan CAD",
+      "short": "Pelat dan filamen 3MF, jalur alat G-code, dan STL dilihat dari sudut yang memperlihatkan bendanya."
+    },
+    "archives": {
+      "name": "Arsip, app, dan paket",
+      "short": "Isi file zip, tar, 7z, rar, pkg, dmg, ipa, dan apk, serta keterangan tentang sebuah app atau biner."
+    },
+    "data": {
+      "name": "Data dan tabel",
+      "short": "CSV sebagai tabel, daftar properti sebagai pohon, skema SQLite, file HAR, dan file lokalisasi."
+    },
+    "media": {
+      "name": "Media dan desain",
+      "short": "Font web, EXR, sampul audio, MIDI, WebM, dan pratinjau yang tersimpan di dalam file desain."
+    },
+    "books": {
+      "name": "Ebook dan komik",
+      "short": "Sampul dan halaman EPUB, arsip komik, dan file OpenDocument."
+    },
+    "diagrams": {
+      "name": "Diagram",
+      "short": "draw.io, Excalidraw, Graphviz, Mermaid, Lottie, dan SVG, digambar sebagai diagram."
+    },
+    "text": {
+      "name": "Teks, folder, dan sisanya",
+      "short": "Log, diff, dotfile, file tanpa ekstensi, folder, dan encoding lama yang terbaca dengan benar."
+    }
+  },
+  "highlights": {
+    "label": "Di setiap pratinjau",
+    "title": "Janji {app} untuk setiap file",
+    "space": {
+      "t": "Quick Look dan panel pratinjau",
+      "d": "Pratinjau terbuka saat Anda menekan Spasi dan di panel pratinjau Finder, dengan tampilan terang atau gelap sesuai Mac Anda."
+    },
+    "thumbs": {
+      "t": "Thumbnail yang bisa dibaca",
+      "d": "Ikon Finder untuk teks, kode, dan Markdown menampilkan baris pertamanya dengan warna, jadi Anda bisa membedakan file dalam sekejap."
+    },
+    "secrets": {
+      "t": "Rahasia tetap rahasia",
+      "d": "Kunci privat, kubeconfig, dan file kredensial tidak pernah ditampilkan atau digambar di pratinjau dan ikon {app}. Nilai di file .env dan Kubernetes Secret tetap tersembunyi sampai Anda memintanya."
+    },
+    "offline": {
+      "t": "Dalam sandbox, file Anda tetap di Mac Anda",
+      "d": "Setiap ekstensi berjalan di sandbox Apple dan tidak pernah memuat apa pun dari internet. Tidak ada isi file yang pernah dijalankan, dan file Anda tidak pernah keluar dari Mac Anda."
+    },
+    "encodings": {
+      "t": "Encoding lama terbaca dengan benar",
+      "d": "Teks Turki, Eropa Barat, dan Mac Roman dari file Windows dan Mac lama menampilkan huruf aslinya, bukan tanda tanya."
+    },
+    "big": {
+      "t": "File besar tetap cepat",
+      "d": "Log, file JSON, dan arsip yang besar langsung menampilkan bagian awalnya, dengan catatan berapa banyak yang ditampilkan."
+    }
+  },
+  "setup": {
+    "label": "Penyiapan",
+    "title": "Tiga langkah menuju pratinjau pertama",
+    "s1t": "Instal",
+    "s1d": "Pindahkan {app} ke folder <b>Aplikasi</b>.",
+    "s2t": "Buka sekali",
+    "s2d": "macOS menemukan ekstensi app saat app pertama kali dibuka. Setelah itu, Anda hanya perlu app-nya untuk mengubah pengaturan.",
+    "s3t": "Nyalakan ekstensinya",
+    "s3d": "Di Pengaturan Sistem, buka <b>Umum</b>, lalu <b>Item Masuk &amp; Ekstensi</b>, lalu <b>Quick Look</b>, dan nyalakan item {app}.",
+    "docs": "Cara menyalakannya, langkah demi langkah"
+  },
+  "download": {
+    "label": "Unduh",
+    "heading": "Dapatkan {app}",
+    "lede": "{app} gratis. Unduh image disk atau instal dengan Homebrew; cara mana pun, app ini memperbarui dirinya sendiri.",
+    "needs": "Memerlukan Mac dengan chip Apple dan macOS {macos} atau lebih baru.",
+    "disk": {
+      "name": "Image disk (DMG)",
+      "button": "Unduh {app} {version}",
+      "how": "Apple telah menotarisasinya, dan berkas ini membawa tanda tangan Developer ID. Buka image-nya, lalu pindahkan {app} ke Aplikasi.",
+      "all": "Semua versi dan checksum-nya di GitHub"
+    },
+    "brew": {
+      "name": "Homebrew",
+      "how": "Menginstal {app} dari tap-nya sendiri. {app} memperbarui dirinya sendiri, jadi <code>brew upgrade</code> melewatinya kecuali Anda menambahkan <code>--greedy</code>."
+    },
+    "copy": {
+      "button": "Salin",
+      "done": "Disalin",
+      "label": "Salin perintah Homebrew"
+    },
+    "more": {
+      "guide": "Panduan instalasi",
+      "updates": "Cara kerja pembaruan",
+      "changelog": "Isi versi pertama",
+      "source": "Kode sumber di GitHub"
+    }
+  },
+  "faq": {
+    "title": "Pertanyaan",
+    "more": "Selebihnya bisa dibaca di dokumentasi",
+    "trouble": "Pemecahan masalah",
+    "free": {
+      "q": "Apakah berbayar?",
+      "a": "Tidak. {app} gratis dan sumber terbuka dengan lisensi {licence}."
+    },
+    "macos": {
+      "q": "Berjalan di Mac yang mana?",
+      "a": "Semua Mac dengan chip Apple dan macOS {macos} atau lebih baru. Sejak macOS 15, plug-in Quick Look lama tidak lagi dimuat; {app} dibangun di atas ekstensi baru yang menggantikannya."
+    },
+    "apple": {
+      "q": "Apakah menggantikan pratinjau bawaan Apple?",
+      "a": "Hanya jika hasilnya lebih baik. Foto, PDF, dokumen Office, video, dan file lain yang sudah ditampilkan macOS dengan baik dibiarkan apa adanya. Untuk beberapa jenis, macOS juga punya pratinjau sendiri, seperti Markdown, JSON, dan teks biasa; macOS yang menentukan mana yang dipakai Finder, dan diagnostik app menunjukkan mana yang menjawab."
+    },
+    "privacy": {
+      "q": "Apakah membaca file saya atau mengirim sesuatu?",
+      "a": "File hanya dibaca untuk menggambar pratinjaunya, di dalam sandbox Apple, dan pratinjau tidak pernah memuat apa pun dari jaringan. App-nya sendiri hanya memeriksa pembaruan. Tidak ada yang dikumpulkan, tidak ada analitik, dan jalur maupun isi file tidak pernah dicatat."
+    },
+    "enable": {
+      "q": "Mengapa saya harus menyalakan ekstensinya?",
+      "a": "macOS meminta izin Anda sebelum ekstensi Quick Look sebuah app dijalankan. Nyalakan sekali di Pengaturan Sistem › Umum › Item Masuk &amp; Ekstensi › Quick Look."
+    },
+    "others": {
+      "q": "Saya memakai app Quick Look lain. Apakah akan bentrok?",
+      "a": "Bisa: jika dua ekstensi menginginkan jenis yang sama, macOS memilih salah satunya. Di daftar Quick Look yang sama di Pengaturan Sistem, matikan ekstensi app lain untuk jenis yang ingin ditampilkan oleh {app}."
+    },
+    "thumbs": {
+      "q": "Mengapa thumbnail tidak berubah setelah saya mengubah pengaturan?",
+      "a": "Thumbnail adalah kartu netral yang tidak mengikuti pengaturan, dan Finder menyimpan thumbnail yang sudah digambarnya. Agar digambar ulang, jalankan <code>qlmanage -r cache</code> di Terminal."
+    },
+    "name": {
+      "q": "Apa arti namanya?",
+      "a": "<i>{app}</i> dalam bahasa Turki berarti mengintip sekilas lewat celah, persis kegunaan Quick Look."
+    }
+  },
+  "features": {
+    "label": "Fitur",
+    "pageTitle": "{title} · {app}",
+    "trail": "Letak halaman ini",
+    "count": "{types} jenis file, {extensions} ekstensi dan nama file",
+    "types": "File yang didukung",
+    "wavesNote": "1.0 menandai jenis yang ditampilkan versi pertama; Nanti menandai jenis yang direncanakan setelahnya.",
+    "allTypes": "Semua jenis file dalam satu halaman",
+    "others": "Keluarga lain",
+    "markdown": {
+      "title": "Markdown dan dokumen",
+      "intro": "Catatan tampil seperti catatan. {app} menggambar Markdown seperti editor Anda, termasuk bagian yang dibiarkan mentah oleh pratinjau lain.",
+      "p1t": "Frontmatter sebagai tabel",
+      "p1d": "Frontmatter YAML menjadi tabel rapi berisi judul, tag, dan tanggal, bukan judul yang terbuat dari tanda hubung.",
+      "p2t": "Wikilink dan kotak keterangan",
+      "p2d": "[[Wikilink]] menjadi label, dan kotak [!NOTE] menjadi kotak berwarna, seperti di Obsidian.",
+      "p3t": "Tabel, kode, matematika, dan Mermaid",
+      "p3d": "Tabel mendapat garisnya, blok kode mendapat warnanya, matematika disusun, dan diagram Mermaid digambar, semuanya di dalam pratinjau.",
+      "p4t": "Lebih dari .md",
+      "p4d": "MDX, R Markdown, Quarto, notebook Jupyter, LaTeX, halaman man, subtitle, feed RSS, dan halaman web tersimpan (MHTML).",
+      "shot": "Catatan Markdown di Quick Look dengan tabel frontmatter, kotak keterangan, dan tabel"
+    },
+    "code": {
+      "title": "Kode dan konfigurasi",
+      "intro": "Kode sumber berwarna dan dengan nomor baris, dalam lebih dari 60 bahasa, termasuk yang dikira macOS sebagai hal lain.",
+      "p1t": "60+ bahasa",
+      "p1d": "Dari Swift, Python, dan Go hingga TSX, Vue, Svelte, dan Astro, ditambah shader, Terraform, GraphQL, dan bahasa template.",
+      "p2t": "Juga untuk pengembang game",
+      "p2d": "GDScript serta scene dan resource Godot (.tscn, .tres, .godot) diberi warna dan mudah dibaca.",
+      "p3t": "Konfigurasi yang masuk akal",
+      "p3d": "YAML untuk Kubernetes dan Compose, TOML, INI, Dockerfile, Makefile, Caddyfile, file lock, dan source map.",
+      "p4t": "TypeScript, bukan video",
+      "p4d": "macOS mengira file .ts adalah video. {app} melihat isinya dan menampilkan TypeScript sebagai kode. Nilai di file .env tetap tersembunyi sampai Anda memintanya.",
+      "shot": "File GDScript di Quick Look dengan nomor baris dan warna"
+    },
+    "3d-printing": {
+      "title": "Cetak 3D dan CAD",
+      "intro": "Lihat apa yang akan Anda cetak: pelat, filamen, jalur alat, dan model, langsung dari Finder.",
+      "p1t": "3MF dengan pelat dan filamen",
+      "p1d": "Setiap pelat proyek Bambu Studio, OrcaSlicer, atau PrusaSlicer, dengan warna filamen dan pengaturan cetaknya.",
+      "p2t": "Jalur alat G-code",
+      "p2d": "G-code dan G-code biner menggambar jalur alatnya lapis demi lapis, dengan waktu cetak, filamen, dan slicer yang membuatnya.",
+      "p3t": "Model dari sudut yang tepat",
+      "p3d": "STL, OBJ, dan PLY dilihat dari atas dan dari samping, jadi benda pipih tetap terlihat sebagai benda, bukan garis. Juga glTF dan GLB.",
+      "p4t": "CAD sekilas",
+      "p4d": "Ringkasan file STEP, kode sumber OpenSCAD, pratinjau yang tersimpan di file SolidWorks, FreeCAD, dan Blender, serta gambar DXF dan HP-GL.",
+      "shot": "Proyek 3MF di Quick Look dengan pelat cetak dan filamennya"
+    },
+    "archives": {
+      "title": "Arsip, app, dan paket",
+      "intro": "Lihat isinya sebelum membongkar. {app} menampilkan isi arsip atau paket tanpa menulis satu byte pun ke disk.",
+      "p1t": "Semua arsip umum",
+      "p1d": "zip, tar dan kerabatnya yang terkompresi, 7z, rar, file gzip, xz, dan zstd tunggal, serta paket pengembang seperti jar, wheel, dan crate.",
+      "p2t": "Penginstal dan image disk",
+      "p2d": "Apa yang diinstal sebuah pkg, apa yang ada di dmg atau ISO, dan isi paket deb dan rpm.",
+      "p3t": "App dan biner",
+      "p3d": "Nama, versi, ikon, dan tanda tangan app serta file ipa dan apk; arsitektur dan pustaka biner Mach-O.",
+      "p4t": "Aman sejak dirancang",
+      "p4d": "Tidak ada yang dibongkar atau dijalankan. Jalur aneh dan bom zip ditandai, dan arsip di dalam arsip berhenti di dua tingkat.",
+      "shot": "Arsip zip di Quick Look yang menampilkan folder dan file-nya"
+    },
+    "data": {
+      "title": "Data dan tabel",
+      "intro": "Data yang bisa dibaca: tabel sebagai tabel dan pohon sebagai pohon.",
+      "p1t": "CSV dan TSV",
+      "p1d": "File berpemisah menjadi tabel dengan baris judul, apa pun pemisahnya.",
+      "p2t": "Daftar properti",
+      "p2d": "Daftar properti biner dan XML, entitlement, dan manifes privasi sebagai pohon yang bisa dibaca.",
+      "p3t": "SQLite, HAR, dan state Terraform",
+      "p3d": "Tabel di database SQLite, request di file HAR, dan resource di state Terraform. Cookie dan rahasia disamarkan.",
+      "p4t": "File lokalisasi",
+      "p4d": "File strings, string catalog, PO, XLIFF, dan ARB menampilkan setiap kunci beserta terjemahannya.",
+      "shot": "File CSV di Quick Look yang ditampilkan sebagai tabel"
+    },
+    "media": {
+      "title": "Media dan desain",
+      "intro": "File yang ditampilkan macOS sebagai ikon kosong: font web, gambar berkualitas film, sampul audio, dan dokumen desain.",
+      "p1t": "Font",
+      "p1d": "Font WOFF dan WOFF2 menampilkan hurufnya, seperti font lainnya.",
+      "p2t": "Gambar yang dilewati macOS",
+      "p2d": "OpenEXR dengan kompresi DWA dan lapisan, QOI, APNG, PCX, EPS, dan lainnya.",
+      "p3t": "Suara dan video",
+      "p3d": "Sampul dan tag file FLAC, Ogg, dan Opus, not file MIDI, dan video WebM.",
+      "p4t": "File desain",
+      "p4d": "Pratinjau yang tersimpan di dalam file Sketch, Krita, Procreate, Aseprite, XMind, Adobe XD, dan InDesign.",
+      "shot": "Font WOFF2 di Quick Look yang menampilkan hurufnya"
+    },
+    "books": {
+      "title": "Ebook dan komik",
+      "intro": "Sampul dan halaman pertama buku dan komik di disk Anda.",
+      "p1t": "EPUB",
+      "p1d": "Sampul, judul, dan penulis, serta halaman pertama buku.",
+      "p2t": "Arsip komik",
+      "p2d": "File CBZ, CBR, dan CB7 menampilkan sampulnya dan memungkinkan Anda membalik halaman.",
+      "p3t": "OpenDocument",
+      "p3d": "Dokumen teks, spreadsheet, presentasi, dan gambar dari LibreOffice dan app lainnya.",
+      "p4t": "MOBI, AZW3, dan FB2",
+      "p4d": "File Kindle dan FictionBook hadir di versi berikutnya.",
+      "shot": "Buku EPUB di Quick Look yang menampilkan sampulnya"
+    },
+    "diagrams": {
+      "title": "Diagram",
+      "intro": "Diagram digambar sebagai diagram, bukan sebagai kode atau XML di baliknya.",
+      "p1t": "draw.io dan Excalidraw",
+      "p1d": "Diagram dan sketsa Anda seperti saat digambar, halaman demi halaman.",
+      "p2t": "Graphviz dan Mermaid",
+      "p2d": "Graf DOT dan bagan Mermaid ditata dan digambar di dalam pratinjau, tanpa jaringan.",
+      "p3t": "Lottie dan Rive",
+      "p3d": "Animasi diputar langsung di pratinjau.",
+      "p4t": "SVG dan SVGZ",
+      "p4d": "Gambar vektor, terkompresi atau tidak, dengan ukurannya dan pola papan catur di balik bagian yang transparan.",
+      "shot": "Diagram draw.io di Quick Look"
+    },
+    "text": {
+      "title": "Teks, folder, dan sisanya",
+      "intro": "Semua hal lain yang ditampilkan Finder sebagai halaman kosong: log, diff, dotfile, file tanpa ekstensi, dan folder.",
+      "p1t": "Log dan diff",
+      "p1d": "Log terbuka di bagian akhir, tempat kabar terbaru berada. Diff dan patch menampilkan baris yang ditambah dan dihapus dengan warna.",
+      "p2t": "File tanpa ekstensi",
+      "p2d": "Dockerfile, LICENSE, .gitignore, dan skrip tanpa ekstensi: {app} melihat isinya, menampilkan teks sebagai teks dan biner sebagai hex dump.",
+      "p3t": "Encoding lama",
+      "p3d": "Teks yang disimpan sebagai Windows Turkish, Eropa Barat, atau Mac Roman terbaca dengan benar, begitu juga UTF-16 tanpa byte order mark.",
+      "p4t": "Folder dan rahasia",
+      "p4d": "Folder menampilkan isi dan ukuran totalnya. Kunci privat dan kredensial dikenali dan tidak pernah ditampilkan.",
+      "shot": "Folder di Quick Look yang menampilkan isi dan ukurannya"
+    }
+  },
+  "types": {
+    "type": "Jenis",
+    "extensions": "Ekstensi dan nama",
+    "wave": "Versi",
+    "when": {
+      "first": "1.0",
+      "later": "Nanti"
+    },
+    "tokens": {
+      "binary": "file biner tanpa ekstensi",
+      "text": "file teks tanpa ekstensi",
+      "folder": "folder apa pun",
+      "code": "file lain apa pun yang dianggap macOS sebagai kode sumber atau skrip"
+    },
+    "names": {
+      "markdown": "Markdown",
+      "mermaid": "Diagram Mermaid",
+      "markdown-variants": "MDX, R Markdown, dan Quarto",
+      "jupyter": "Notebook Jupyter",
+      "latex": "LaTeX dan BibTeX",
+      "man": "Halaman man",
+      "subtitles": "Subtitle",
+      "rss-opml": "RSS, Atom, dan OPML",
+      "code-js": "JavaScript",
+      "code-ts": "TypeScript (.ts, .mts, .cts)",
+      "code-tsx": "TSX dan JSX",
+      "code-python": "Python",
+      "code-shell": "Skrip shell",
+      "code-sql": "SQL",
+      "code-swift": "Swift",
+      "code-c-family": "C, C++, Objective-C, dan Arduino",
+      "code-jvm": "Java, Kotlin, Scala, Groovy, dan C#",
+      "code-systems": "Go, Rust, Zig, dan Dart",
+      "code-scripting": "PHP, Ruby, Lua, dan Perl",
+      "code-css": "CSS, SCSS, Sass, dan Less",
+      "code-vue-astro": "Vue, Svelte, dan Astro",
+      "code-gdscript": "GDScript",
+      "godot-resources": "Scene dan resource Godot",
+      "shaders": "Shader Godot dan GPU",
+      "code-hcl": "Terraform dan HCL",
+      "code-templates": "Bahasa template (Helm, Go, Jinja, Handlebars, ERB, EJS, Twig, Mustache, Liquid)",
+      "code-schema": "GraphQL, Prisma, dan Protobuf",
+      "code-longtail": "Bahasa lainnya (Haskell, Elixir, Erlang, OCaml, Clojure, Julia, R, F#, Nix, PowerShell, dan lainnya)",
+      "json": "JSON",
+      "jsonl": "JSON Lines",
+      "sourcemap": "Source map",
+      "yaml": "YAML",
+      "config-ini": "TOML, INI, conf, dan properties",
+      "xml": "XML",
+      "plist": "Daftar properti dan entitlement",
+      "lockfiles": "File lock",
+      "env": "File .env (nilai disembunyikan)",
+      "logs": "File log",
+      "diff": "Diff dan patch",
+      "build-files": "Dockerfile, Makefile, Caddyfile, Gradle, dan CMake",
+      "dotfiles": "Dotfile dan teks tanpa ekstensi",
+      "plain-text": "Teks biasa (encoding dideteksi)",
+      "catch-all": "File tak dikenal dan biner",
+      "csv-tsv": "CSV, TSV, dan tabel berpemisah lainnya",
+      "localisation": "File lokalisasi",
+      "sqlite": "Database SQLite",
+      "har-tfstate": "HAR dan state Terraform",
+      "3mf": "Proyek 3MF",
+      "gcode": "G-code",
+      "bgcode": "G-code biner dan UFP",
+      "stl": "STL",
+      "obj-ply": "OBJ dan PLY",
+      "gltf": "glTF dan GLB",
+      "step": "STEP (ringkasan)",
+      "scad": "OpenSCAD",
+      "solidworks": "SolidWorks",
+      "freecad": "FreeCAD",
+      "blend": "Blender",
+      "dxf": "DXF",
+      "hpgl": "File plotter HP-GL",
+      "zip": "ZIP",
+      "tar": "tar dan tar terkompresi",
+      "compressed-single": "File terkompresi tunggal (gzip, bzip2, xz, zstd, Brotli, dan lainnya)",
+      "7z": "7-Zip",
+      "rar": "RAR",
+      "dev-packages": "Paket pengembang (wheel, gem, crate, VSIX, dan lainnya)",
+      "apple-archives": "Arsip Apple dan image perangkat lunak",
+      "pkg": "Paket penginstal macOS",
+      "dmg": "Image disk (DMG)",
+      "iso": "ISO dan image disk mentah",
+      "deb-rpm": "Paket deb dan rpm",
+      "ipa": "App iOS (IPA)",
+      "apk": "Paket Android",
+      "mac-bundles": "Bundel macOS (app, framework, plug-in)",
+      "xcarchive": "Arsip Xcode",
+      "xcodeproj": "Proyek Xcode",
+      "binaries": "Mach-O, dSYM, dan biner lainnya",
+      "torrent": "File torrent",
+      "profiles-vpn": "Profil konfigurasi dan file VPN",
+      "vm-bundles": "Bundel dan appliance mesin virtual",
+      "wasm": "WebAssembly",
+      "pkpass": "Kartu Wallet",
+      "svg": "SVG",
+      "svgz": "SVGZ",
+      "images-niche": "QOI, APNG, PCX, XBM/XPM, WBMP, dan PSB",
+      "exr": "OpenEXR (DWA dan multi-lapisan)",
+      "eps": "EPS dan PostScript",
+      "design-embedded": "Sketch, Krita, OpenRaster, Procreate, dan Aseprite",
+      "design-embedded-2": "XMind, Adobe XD, InDesign, dan OmniGraffle",
+      "woff": "Font WOFF dan WOFF2",
+      "flac-ogg": "FLAC, Ogg, dan Opus",
+      "midi": "MIDI",
+      "tracker": "Modul tracker",
+      "webm": "Audio WebM dan Matroska",
+      "video-other": "MKV, AVI, WMV, FLV, OGV, MXF, dan RealMedia",
+      "odf": "OpenDocument",
+      "epub": "EPUB",
+      "kindle-fb2": "MOBI, AZW3, dan FB2",
+      "comics": "Arsip komik",
+      "drawio": "draw.io",
+      "excalidraw": "Excalidraw",
+      "graphviz": "Graphviz",
+      "lottie-rive": "Lottie dan Rive",
+      "secrets": "Kunci privat dan kredensial (tidak pernah ditampilkan)",
+      "folder": "Folder",
+      "mhtml": "Arsip web MHTML",
+      "apple-dev-text": "File teks Xcode (xcconfig, module map, daftar file)",
+      "build-names": "File build lain menurut nama (PKGBUILD, Pipfile, file Fastlane, dan lainnya)",
+      "chess-pgn": "Permainan catur (PGN)",
+      "code-generic": "Kode sumber dan skrip lain yang dikenali macOS",
+      "code-system-languages": "Bahasa yang dikenali macOS (Pascal, Ada, Fortran, NASM, AppleScript, dan lainnya)",
+      "diagnostic-reports": "Laporan diagnostik macOS (crash, hang, spin, panic)",
+      "docc": "Tutorial dan panduan DocC",
+      "go-module-files": "File modul Go (.mod, .sum, .work)",
+      "jar-class": "Arsip Java dan file class",
+      "lex-yacc": "Lex dan Yacc",
+      "playlists": "Daftar putar M3U dan HLS"
+    }
+  },
+  "changelog": {
+    "pageTitle": "Catatan perubahan · {app}",
+    "title": "Catatan perubahan",
+    "intro": "Apa yang berubah di setiap versi {app}.",
+    "release": "Versi {version}",
+    "releaseBody": "Versi publik pertama: pratinjau Quick Look dan thumbnail Finder untuk jenis file di bawah, app pengaturan dengan Diagnostik dan Coba File, serta pembaruan yang terinstal sendiri.",
+    "count": "{count} jenis file",
+    "notes": "Catatan rilis dan unduhan di GitHub"
+  },
+  "about": {
+    "pageTitle": "Tentang · {app}",
+    "title": "Tentang {app}",
+    "intro": "{app} adalah app Mac kecil yang membuat Quick Look dan thumbnail Finder berfungsi untuk file yang biasa disimpan pengembang, pembuat, dan penulis.",
+    "what": {
+      "t": "Apa ini",
+      "d": "App pengaturan yang membawa ekstensi pratinjau dan thumbnail Quick Look, satu untuk setiap keluarga file. Di app ini Anda menyalakan dan mematikan keluarga, memilih tema dan ukuran font kode, mencoba file, dan melihat ekstensi mana yang menjawab untuk jenis apa."
+    },
+    "name": {
+      "t": "Namanya",
+      "d": "<i>{app}</i> dalam bahasa Turki berarti mengintip sekilas."
+    },
+    "privacy": {
+      "t": "File Anda tetap milik Anda",
+      "d": "Pratinjau tidak memuat apa pun dari jaringan; app-nya sendiri hanya memeriksa pembaruan. Tanpa analitik, tanpa log jalur atau isi. Setiap ekstensi berjalan di sandbox Apple, dan tidak ada isi file yang pernah dijalankan."
+    },
+    "made": {
+      "t": "Siapa pembuatnya",
+      "d": "Halil Öncen, seorang pengembang perangkat lunak, awalnya membuatnya untuk file miliknya sendiri: catatan Markdown, proyek Godot, cetakan 3D, dan konfigurasi Kubernetes."
+    },
+    "licence": {
+      "t": "Lisensi",
+      "d": "Kode sumbernya, termasuk file yang berasal dari Zembil, app lain dari pembuat yang sama, berlisensi {licence}. Bagian dari pihak lain tetap memakai lisensi permisifnya masing-masing; app mencantumkan semuanya di Tentang. Nama dan ikon tidak termasuk dalam lisensi."
+    },
+    "more": "Privasi dan keamanan selengkapnya",
+    "source": "Kode sumber di GitHub",
+    "trademarks": "Nama dan ikon: catatan merek dagang"
+  },
+  "closing": {
+    "pitch": "Quick Look untuk semua yang tidak bisa ditampilkan Finder.",
+    "links": {
+      "label": "Lainnya",
+      "guide": "Dokumentasi",
+      "types": "Jenis file",
+      "changelog": "Catatan perubahan",
+      "about": "Tentang",
+      "source": "Kode sumber"
+    },
+    "terms": "Gratis dan sumber terbuka dengan lisensi {licence}. Nama dan ikon tidak termasuk dalam lisensi.",
+    "byline": "Dibuat oleh",
+    "upward": "Kembali ke atas"
+  },
+  "notFound": {
+    "title": "Tidak ada yang bisa diintip di sini",
+    "body": "Halaman ini tidak ada, atau sudah dipindahkan.",
+    "home": "Ke beranda",
+    "docs": "Baca dokumentasi"
+  },
+  "guide": {
+    "title": "Dokumentasi {app}",
+    "pageTitle": "{title} – Panduan {app}",
+    "home": "Dokumentasi",
+    "pages": "Dokumentasi",
+    "menu": "Menu",
+    "find": "Cari",
+    "findLabel": "Temukan halaman di dokumentasi",
+    "findHint": "Pintasan: tombol /",
+    "nothing": "Tidak ada halaman yang menyebut “{query}”.",
+    "listed": "Halaman ditemukan: {count}",
+    "outline": "Di halaman ini",
+    "trail": "Letak halaman ini",
+    "earlier": "Sebelumnya",
+    "later": "Berikutnya",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "copyCode": "Salin kode ini",
+    "note": "Catatan",
+    "tip": "Tips",
+    "warning": "Peringatan",
+    "draft": "Draf: halaman ini belum selesai.",
+    "sections": {
+      "start": "Memulai",
+      "files": "Jenis file",
+      "app": "App",
+      "help": "Bantuan"
+    }
+  }
+}

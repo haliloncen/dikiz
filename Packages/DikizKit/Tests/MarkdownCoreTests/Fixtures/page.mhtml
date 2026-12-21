@@ -1,0 +1,79 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://example.com/page.html
+Subject: =?utf-8?Q?Sentetik_Web_Ar=C5=9Fivi?=
+Date: Fri, 19 Dec 2026 05:00:00 +0300
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--dikizTest----"
+
+
+------MultipartBoundary--dikizTest----
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://example.com/page.html
+
+<!DOCTYPE html>
+<html><head><meta charset=3D"utf-8"><title>Sentetik Web Ar=C5=9Fivi</title=
+>
+<link rel=3D"stylesheet" href=3D"https://example.com/style.css">
+<script>document.title =3D "hacked"</script>
+<base href=3D"https://evil.example/">
+</head><body onload=3D"alert(1)">
+<h1 style=3D"background:url(https://example.com/bg.png)">Web ar=C5=9Fivi b=
+a=C5=9Fl=C4=B1=C4=9F=C4=B1</h1>
+<p>=C4=B0lk paragraf: kaydedilmi=C5=9F bir sayfan=C4=B1n metni.</p>
+<p><img src=3D"https://example.com/chart.png" alt=3D"grafik"> <img src=3D"=
+cid:dot@mhtml.test" alt=3D"nokta"></p>
+<p><a href=3D"javascript:alert(3)">k=C3=B6t=C3=BC ba=C4=9Flant=C4=B1</a> <=
+a href=3D"https://example.com/next">iyi ba=C4=9Flant=C4=B1</a></p>
+<iframe src=3D"cid:frame@mhtml.test"></iframe>
+<svg width=3D"20" height=3D"20"><script>alert(4)</script><circle cx=3D"10"=
+ cy=3D"10" r=3D"8" fill=3D"green"/></svg>
+</body></html>
+
+
+------MultipartBoundary--dikizTest----
+Content-Type: text/css; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://example.com/style.css
+
+body{font-family:Georgia,serif;color:#222}
+h1{border-bottom:2px solid #36c}
+.missing{background:url(missing.png)}
+
+
+------MultipartBoundary--dikizTest----
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Location: https://example.com/chart.png
+
+iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAkElEQVR42u3O2wnAMAxD0YzT6Tpx
+J+lXC4EQ8nDU2AYLqu8DuukOtvQHmQYd5+XtmYNe/elgz9MGZY0fbHvOoKLBA40nDKo1cqD0bEGN
+Xh7oPVVQr+UDE88TNNTCgZUnCZrp2YGhZwgS9PDA1ocPknV/YO5jBy11c+DhAwchuj5w8lGDQF0O
+/HzIIFznA1f/AMmrqtCwDRyFAAAAAElFTkSuQmCC
+
+------MultipartBoundary--dikizTest----
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Location: https://example.com/bg.png
+
+iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAIklEQVR42mP4jwMwIHPu2NigSwCF
+kBEhCTRRCCLPKKyuAgCe4I8cjsNUzgAAAABJRU5ErkJggg==
+
+------MultipartBoundary--dikizTest----
+Content-Type: image/png
+Content-ID: <dot@mhtml.test>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAIklEQVR42mP4jwMwIHPu2NigSwCF
+kBEhCTRRCCLPKKyuAgCe4I8cjsNUzgAAAABJRU5ErkJggg==
+
+------MultipartBoundary--dikizTest----
+Content-Type: text/html; charset=utf-8
+Content-ID: <frame@mhtml.test>
+Content-Transfer-Encoding: quoted-printable
+
+<p>frame</p>
+
+------MultipartBoundary--dikizTest------

@@ -1,0 +1,16 @@
+language: glsl
+chips: GLSL | 13 lines
+---
+meta.preprocessor«#version» constant.numeric«330»
+storage.type«in» support.type«vec2»
+storage.type«out» support.type«vec4»
+storage.type«uniform» support.type«sampler2D»
+storage.type«uniform» support.type«vec2»
+
+support.type«void» support.function«main»
+support.type«vec4» support.type«vec4» constant.numeric«0.0»
+keyword.control«for» support.type«int» constant.numeric«2» constant.numeric«2»
+support.function«texture» support.type«vec2» support.type«float» constant.numeric«0.0»
+
+constant.numeric«5.0»
+
