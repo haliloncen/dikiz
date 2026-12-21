@@ -69,7 +69,7 @@ so fork pull requests run it unchanged. A newer push to a pull request cancels t
    literal outside the string tables.
 6. `swift build --build-tests --force-resolved-versions` in `Packages/DikizKit`.
 7. **Tests**: `swift test --skip-build` over every test target but a short skip list (`SWIFT_TEST_SKIP`, a regular
-   expression for `swift test --skip`: three time budgets); see "Which Swift tests run". Then `dikiz-host-tool strings --check` and
+   expression for `swift test --skip`: the time budgets); see "Which Swift tests run". Then `dikiz-host-tool strings --check` and
    `notices --check`: the committed English strings and third-party notices match their sources.
 8. `python3 -m py_compile scripts/release/appcast.py`; `swiftc -typecheck` on `scripts/release/*.swift` and
    `packaging/dmg/background.swift`.
@@ -110,11 +110,15 @@ this-Mac tests passed. Two causes:
   `Offscreen.png` took the bitmap from `bitmapImageRepForCachingDisplay(in:)`, which for a view without a window uses
   the main screen's backing scale: 2 on a Retina Mac, 1 on the runner. Fixed in the code, not in the goldens:
   `Offscreen` draws at a fixed 2x (`Offscreen.defaultScale`), whatever the screens are.
-- **Time budgets on 3 virtual CPUs**, now on the skip list with their reasons in `ci.yml`, unchanged and a local gate:
-  `PlainKitTests.PlainPerfTests` (50 and 150 ms; 71 and 191 ms on the runner), `HighlightTests.PerfTests` (150 ms;
-  164 and 182 ms) and `SecretSniffTests.TextMaskingTests/testEndlessLines` (1 s per format for a megabyte of a
-  repeated secret prefix; 1.02 and 1.14 s). The other tests with a time limit passed on the runner and run there.
-  Run the skipped ones before a release: `swift test --filter 'PerfTests|testEndlessLines'`.
+- **Time budgets on 3 shared virtual CPUs**, now on the skip list with their reasons in `ci.yml`, unchanged and a
+  local gate: every suite named `*PerfTests` or `*PerformanceTests`, plus `TextMaskingTests/testEndlessLines`,
+  `HighlightTests/testTextThumbnailWarmBudget` and `FolderViewTests/testLargeFolderPerformance` (49 of 1207 tests).
+  Measured on the runner: `PlainPerfTests` 71 and 191 ms against 50 and 150, `HighlightTests.PerfTests` 164 and
+  182 ms against 150, `DataKitTests.PerformanceTests` 242 ms against 150 on one run and green on two others,
+  `testEndlessLines` 1.02 and 1.14 s against 1 s. What a shared VM measures depends on its neighbours, so a budget
+  there either fails at random or has to be loosened; neither is a gate. The guards against runaway input
+  (`…IsFast`, `…Quickly`, the bombs) have limits of seconds and run on the runner. Run the skipped ones before a
+  release: `swift test --filter 'Perf|Performance|testEndlessLines|WarmBudget'`.
 
 The window tests no longer read the machine: the settings models ask no `pluginkit` (`ExtensionInventory.noneInstalled`),
 the type predictions use a fixed type tree, the accent is `007AFF` and Increase Contrast and Reduce Transparency are off

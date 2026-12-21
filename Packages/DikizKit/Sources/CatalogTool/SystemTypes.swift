@@ -12,9 +12,10 @@ import Yams
 /// Xcode is another app here: it is not on every Mac.
 ///
 /// `Catalog/system-types.yaml` records which of the catalog's ids macOS declares, and which system types
-/// carry the extensions Dikiz's imports name; `scripts/gen-catalog` rewrites it from `scanDeclarations()`.
-/// The record is one Mac's view (the macOS it names): `--check` and `CatalogToolTests` compare it with the
-/// running Mac only when that runs the same macOS, and only warn otherwise (an update, another Mac).
+/// carry the extensions Dikiz's imports name; `scripts/gen-catalog` rewrites it from `scanDeclarations()` on the
+/// macOS it names, `scripts/gen-catalog --record` on any. The record is one Mac's view (the macOS it names):
+/// `gen-catalog`, `--check` and `CatalogToolTests` compare it with the running Mac only when that runs the same
+/// macOS, and only warn otherwise (an update, another Mac, GitHub's runner).
 ///
 /// The app runs from macOS 26. A type macOS 27 added to CoreTypes is "system" in the record but undeclared
 /// on 26, so importing an id macOS declares is allowed (`CatalogValidator.declarationProblems`):

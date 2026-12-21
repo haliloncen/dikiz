@@ -117,9 +117,13 @@ public enum CatalogGenerator {
     /// Full run. `check` = verify the committed Swift tables and Catalog/system-types.yaml only (no writes).
     /// Both modes scan this Mac's system bundles (`SystemTypes.scanDeclarations`) and fail on a claim that
     /// neither macOS nor Dikiz declares and on an import that carries a system type's extension
-    /// (`CatalogValidator.declarationProblems`). The record is one Mac's macOS: `--check` on another macOS
-    /// (an update, another Mac) warns about a different scan and checks against the record.
-    public static func run(repo: URL, check: Bool) throws -> String {
+    /// (`CatalogValidator.declarationProblems`). The record is one Mac's macOS: on another macOS (an update,
+    /// another Mac, GitHub's runner) both modes warn about a different scan and go by the record, and a run that
+    /// writes leaves the record as it is unless `record` (`--record`) asks to replace it with this Mac's scan.
+    /// Otherwise every build on another macOS rewrote a committed file, and a release build refuses a tree with
+    /// uncommitted changes (scripts/release/release.sh; the first 1.0.0 tag on the runner, macOS 27.0.1 against a
+    /// record from 27.3).
+    public static func run(repo: URL, check: Bool, record: Bool = false) throws -> String {
         let files = try CatalogLoader.load(catalogDir: repo.appendingPathComponent("Catalog"))
         let problems = CatalogValidator.validate(files)
         if !problems.isEmpty { throw GeneratorError.invalid(problems) }
@@ -134,12 +138,13 @@ public enum CatalogGenerator {
         let differences = recorded.map { SystemTypes.differences(recorded: $0, scanned: scanned) } ?? ["missing"]
         let scannedText = SystemTypes.yaml(scanned)
         let currentText = try? String(contentsOf: systemURL, encoding: .utf8)
-        if !check {
+        let otherMacOS = recorded.map { $0.macos != scanned.macos } ?? false
+        if !check && (record || !otherMacOS) {
             if currentText != scannedText { try scannedText.write(to: systemURL, atomically: true, encoding: .utf8) }
-        } else if let recorded, recorded.macos != scanned.macos {
+        } else if let recorded, otherMacOS {
             if !differences.isEmpty {
                 warnings.append("warning: \(SystemTypes.fileName) was scanned on macOS \(recorded.macos ?? "?"), this Mac runs \(scanned.macos ?? "?"): "
-                                + differences.joined(separator: "; ") + " (run scripts/gen-catalog on this macOS to update it)")
+                                + differences.joined(separator: "; ") + " (scripts/gen-catalog --record replaces it with this Mac's scan)")
             }
             used = recorded
         } else if currentText != scannedText {
@@ -178,6 +183,6 @@ public enum CatalogGenerator {
         summary += "Dikiz (host app): \(imports.count) imported types\n"
         summary += "macOS declares \(scanned.types.count) of the catalog's ids (\(SystemTypes.fileName))\n"
         try summary.write(to: repo.appendingPathComponent("Generated/catalog-summary.txt"), atomically: true, encoding: .utf8)
-        return summary
+        return warnings.map { $0 + "\n" }.joined() + summary
     }
 }

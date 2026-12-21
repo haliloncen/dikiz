@@ -107,8 +107,13 @@ jobs:
       # Generated/ is git-ignored: the tests read the appexes' Info.plists gen-catalog writes there (PredictorTests:
       # without them three tests fail on a fresh checkout). After --check, so the committed tables are verified before
       # anything is written; the same run the App step makes later (scripts/gen-project.sh).
+      # The runner is another macOS than the one Catalog/system-types.yaml was scanned on: the run must leave every
+      # committed file as it is, or the release build (the same run, then release.sh) refuses the tree. The first
+      # 1.0.0 tag failed so: gen-catalog rewrote the record on macOS 27.0.1.
       - name: Generated Info.plists (gen-catalog)
-        run: scripts/gen-catalog
+        run: |
+          scripts/gen-catalog
+          git diff --exit-code --stat
 
       # Every user-visible literal is in the string tables (docs/i18n.md), as Zembil's "Language scan" asks.
       - name: Every user-visible string is in the tables (l10n-scan --check)
@@ -129,16 +134,18 @@ jobs:
         # in ThisMac: they read this Mac's pluginkit and type database by design (docs/ci.md, "Which Swift tests run").
         # A test that fails here is reported and fixed, or added to SWIFT_TEST_SKIP (a regular expression for
         # `swift test --skip`) in a reviewed pull request with its reason next to it; never loosened.
-        # The list (first hosted run, 2026-12-21; docs/ci.md, "Which Swift tests run"):
-        # - PlainKitTests.PlainPerfTests and HighlightTests.PerfTests (4 and 3 tests, every one a time budget: first
-        #   content of a preview, warm thumbnail, layout, scrolling while colours arrive; 50 and 150 ms), set for an
-        #   Apple silicon Mac. On the runner's 3 virtual CPUs four of them took 71 to 191 ms. The budgets stay as they are and stay a local gate (swift test --filter PerfTests; green on
-        #   the owner's M3 Max on 2026-12-21, 1079 tests).
-        # - SecretSniffTests.TextMaskingTests/testEndlessLines: masking one megabyte of a repeated secret prefix must
-        #   take less than 1 s per format (a guard against runaway patterns); the runner took 1.02 to 1.14 s. Local gate,
-        #   as above.
+        # The list (2026-12-21; docs/ci.md, "Which Swift tests run"): the time budgets. They are set for an Apple
+        # silicon Mac and are a local gate there (swift test --filter 'Perf|Performance|testEndlessLines|WarmBudget';
+        # green on the owner's M3 Max on 2026-12-21). On the runner's 3 shared virtual CPUs they measure the neighbours:
+        # PlainKitTests.PlainPerfTests 71 and 191 ms against 50 and 150, HighlightTests.PerfTests 164 and 182 ms against
+        # 150, DataKitTests.PerformanceTests 242 ms against 150 on one run and green on two others,
+        # TextMaskingTests/testEndlessLines 1.02 to 1.14 s against 1 s. Skipped here, budgets unchanged:
+        # - every suite named *PerfTests or *PerformanceTests (11 suites, 46 tests);
+        # - SecretSniffTests.TextMaskingTests/testEndlessLines, HighlightTests.HighlightTests/testTextThumbnailWarmBudget
+        #   and FolderKitTests.FolderViewTests/testLargeFolderPerformance (time budgets in other suites).
+        # The guards against runaway input (…IsFast, …Quickly, bombs) have limits of seconds and run here.
         env:
-          SWIFT_TEST_SKIP: '^(PlainKitTests\.PlainPerfTests/|HighlightTests\.PerfTests/|SecretSniffTests\.TextMaskingTests/testEndlessLines)'
+          SWIFT_TEST_SKIP: '^([A-Za-z0-9]+\.[A-Za-z0-9]*(Perf|Performance)Tests/|SecretSniffTests\.TextMaskingTests/testEndlessLines|HighlightTests\.HighlightTests/testTextThumbnailWarmBudget|FolderKitTests\.FolderViewTests/testLargeFolderPerformance)'
         run: |
           skip=()
           if [ -n "$SWIFT_TEST_SKIP" ]; then skip=(--skip "$SWIFT_TEST_SKIP"); fi
