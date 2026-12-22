@@ -82,6 +82,10 @@ public final class CodePalette: @unchecked Sendable {
     public var secondary: NSColor { color(light: NSColor(srgbRed: 0.35, green: 0.39, blue: 0.43, alpha: 1), dark: NSColor(srgbRed: 0.55, green: 0.58, blue: 0.62, alpha: 1)) }
     var insertedLine: NSColor { color(light: NSColor(srgbRed: 0.85, green: 0.97, blue: 0.87, alpha: 1), dark: NSColor(srgbRed: 0.12, green: 0.26, blue: 0.16, alpha: 1)) }
     var deletedLine: NSColor { color(light: NSColor(srgbRed: 1.0, green: 0.92, blue: 0.91, alpha: 1), dark: NSColor(srgbRed: 0.33, green: 0.13, blue: 0.13, alpha: 1)) }
+    /// Closed blocks: the line, the capsule after it and the dots in it.
+    var foldedLine: NSColor { color(light: NSColor(srgbRed: 0.94, green: 0.965, blue: 1.0, alpha: 1), dark: NSColor(srgbRed: 0.085, green: 0.125, blue: 0.19, alpha: 1)) }
+    var foldMark: NSColor { color(light: NSColor(srgbRed: 0.81, green: 0.86, blue: 0.93, alpha: 1), dark: NSColor(srgbRed: 0.22, green: 0.28, blue: 0.37, alpha: 1)) }
+    var foldDots: NSColor { color(light: NSColor(srgbRed: 0.25, green: 0.32, blue: 0.42, alpha: 1), dark: NSColor(srgbRed: 0.76, green: 0.82, blue: 0.9, alpha: 1)) }
     var hunkLine: NSColor { color(light: NSColor(srgbRed: 0.87, green: 0.92, blue: 1.0, alpha: 1), dark: NSColor(srgbRed: 0.12, green: 0.18, blue: 0.3, alpha: 1)) }
 
     // MARK: Attributes

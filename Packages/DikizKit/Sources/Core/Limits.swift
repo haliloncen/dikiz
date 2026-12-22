@@ -13,6 +13,7 @@ public enum Limits {
     public static let textShownBytesWhenHuge = 2 * 1024 * 1024 // > 8 MB: show first 2 MB + band
     public static let longLineNoColour = 4_000              // longer lines are not coloured
     public static let longLineFold = 5_000                  // longer lines are folded in view
+    public static let foldsBeforeFirstScreen = 64 * 1024    // shorter texts look for their blocks at once
     public static let thumbnailTextBytes = 64 * 1024        // thumbnails read at most this much
     public static let thumbnailTextLines = 80
 
