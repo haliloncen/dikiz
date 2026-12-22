@@ -137,7 +137,7 @@ The name is `product.name` in `src/config.mjs`; the messages and the docs say `{
 For each release:
 
 1. Set `product.version` in `src/config.mjs` to the new version, in the pull request that brings the release notes: `release.yml` refuses a tag it does not match. The download buttons lead to the Latest release's page, so they work whatever the number says; the number is what the button, the install section and the changelog show.
-2. Write the changelog entry (`changelog.release` and `changelog.releaseBody` in the messages; the release notes themselves live on GitHub).
+2. Write the changelog entry (a new `<article>` on top of `ChangelogPage.astro` with its own message, as `changelog.folding` for 1.1.0; the release notes themselves live on GitHub).
 3. `npm run build && npm test`.
 
 The film under the hero is the trailer on YouTube (unlisted, `xcP4PvdGHzY`, 1:00, uploaded 2026-12-21), set in `src/data/video.ts`. It replaced the first trailer (`kqm48EDnxbI`, 1:02, now private). Its poster is the film's end card, `public/img/film-poster.webp` (1280×720), with the same picture as `film-poster.jpg` for the structured data. Nothing is fetched from YouTube until a visitor presses Play, and the player comes from `youtube-nocookie.com`. Each homepage also carries JSON-LD (`src/components/StructuredData.astro`): the app as a `SoftwareApplication` (version, price, Apache 2.0 licence, download) and the film as a `VideoObject` (title, length, upload day, poster, embed address). A new film means a new id, poster, `length`, `duration` and `uploaded`; with `youtubeId` empty the film and its `VideoObject` disappear.

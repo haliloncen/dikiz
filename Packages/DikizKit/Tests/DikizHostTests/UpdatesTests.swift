@@ -194,7 +194,7 @@ import Testing
     }
 }
 
-/// Dikiz's permanent identity: `works.halil.dikiz`, its extensions under it, the App Group, version 1.0.0.
+/// Dikiz's permanent identity: `works.halil.dikiz`, its extensions under it, the App Group, version 1.1.0.
 @Suite struct IdentityTests {
     static let root = SourceTree.repoRoot
     /// The identity before 1.0.0, written in two parts so that this file does not name it.
@@ -253,13 +253,13 @@ import Testing
         #expect(offenders.isEmpty, "\(offenders.joined(separator: "\n"))")
     }
 
-    /// 1.0.0; a local build's number is a plain number (a release passes the UTC minute, scripts/release/build-number.sh).
-    @Test func theVersionIs100() throws {
+    /// 1.1.0; a local build's number is a plain number (a release passes the UTC minute, scripts/release/build-number.sh).
+    @Test func theVersionIs110() throws {
         let config = try String(contentsOf: Self.root.appendingPathComponent("Config/Base.xcconfig"), encoding: .utf8)
         func value(_ key: String) -> String? {
             config.split(separator: "\n").first { $0.hasPrefix("\(key) = ") }.map { String($0.dropFirst(key.count + 3)).trimmingCharacters(in: .whitespaces) }
         }
-        #expect(value("MARKETING_VERSION") == "1.0.0")
+        #expect(value("MARKETING_VERSION") == "1.1.0")
         let build = try #require(value("CURRENT_PROJECT_VERSION"))
         #expect(!build.isEmpty && build.allSatisfy(\.isNumber) && build.count < 12, "\(build)")
     }

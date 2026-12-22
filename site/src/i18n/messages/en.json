@@ -156,7 +156,7 @@
     "more": {
       "guide": "Installation guide",
       "updates": "How updates work",
-      "changelog": "What the first version brings",
+      "changelog": "What is new in each version",
       "source": "Source code on GitHub"
     }
   },
@@ -221,7 +221,7 @@
     },
     "code": {
       "title": "Code and config",
-      "intro": "Source code in colour and with line numbers, in more than 60 languages, including the ones macOS mistakes for something else.",
+      "intro": "Source code in colour, with line numbers and blocks that fold, in more than 60 languages, including the ones macOS mistakes for something else.",
       "p1t": "60+ languages",
       "p1d": "From Swift, Python and Go to TSX, Vue, Svelte and Astro, plus shaders, Terraform, GraphQL and template languages.",
       "p2t": "Made for game developers too",
@@ -463,6 +463,7 @@
     "title": "Changelog",
     "intro": "What changed in each version of {app}.",
     "release": "Version {version}",
+    "folding": "Blocks of code and config now fold, as in an editor: click the arrow beside a line number, or the … of a closed block. Hold ⌥ to include the blocks inside it, or close them all with “Fold all”. When you copy across a closed block, its hidden lines come along.",
     "releaseBody": "The first public version: Quick Look previews and Finder thumbnails for the kinds of file below, a settings app with Diagnostics and Try a File, and updates that install themselves.",
     "count": "{count} kinds of file",
     "notes": "Release notes and downloads on GitHub"

@@ -262,7 +262,7 @@ until it keeps 4.5:1 with a 0.1 margin (7:1 under Increase Contrast). The system
 
 - `project.yml` (XcodeGen 2.49.1) includes `App/target.yml` and one `Extensions/<T>/target.yml`
   per extension; `Config/Base.xcconfig` holds `DIKIZ_DISPLAY_NAME`, signing and versions.
-- Version: `MARKETING_VERSION` 1.0.0; `CURRENT_PROJECT_VERSION` is the UTC minute `YYYYMMDDHHMM` in a
+- Version: `MARKETING_VERSION` 1.1.0; `CURRENT_PROJECT_VERSION` is the UTC minute `YYYYMMDDHHMM` in a
   release (`scripts/release/build-number.sh`, passed on xcodebuild's command line) and a small number in
   `Config/Base.xcconfig` for local builds, so Sparkle always offers a release to a local build (docs/updates.md).
 - `Packages/DikizKit/Package.resolved` is SwiftPM's (originHash `9ab91536…`, DikizKit's five pins): `swift build`,

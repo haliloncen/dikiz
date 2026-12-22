@@ -8,7 +8,7 @@ export const product = {
   /** The version the site names (the download button's words, the disk image's name, the changelog, the structured data).
    *  It is bumped in the pull request that brings the release notes; release.yml refuses a tag it does not match
    *  (docs/ci.md, "Cutting a release"). */
-  version: '1.0.0',
+  version: '1.1.0',
   /** Homebrew cask coordinates: `brew install --cask haliloncen/tap/dikiz`. */
   tap: 'haliloncen/tap/dikiz',
   /** The public repository: source, issues and the releases with the disk image. */

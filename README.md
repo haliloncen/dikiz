@@ -30,7 +30,7 @@ Hundreds of file extensions in twelve families, each family an extension you can
 | Family | For example |
 |---|---|
 | **Markdown and documents** | Markdown with tables, maths and Mermaid diagrams, MDX, R Markdown, Quarto, Jupyter notebooks, web archives, man pages, RSS and OPML |
-| **Code and config** | JavaScript, TypeScript, Python, Swift, C and C++, Go, Rust, Kotlin, GDScript and Godot scenes, Terraform, YAML, TOML, JSON, lock files, logs, diffs, `.env` files |
+| **Code and config** | JavaScript, TypeScript, Python, Swift, C and C++, Go, Rust, Kotlin, GDScript and Godot scenes, Terraform, YAML, TOML, JSON, lock files, logs, diffs, `.env` files; blocks fold as in an editor |
 | **3D printing and CAD** | 3MF plates, G-code and binary G-code with a layer slider, STL, OBJ, PLY, glTF, STEP, OpenSCAD, DXF |
 | **Archives** | zip, tar and its compressed forms, 7-Zip, RAR, comic book archives: the contents without unpacking them |
 | **Apps and packages** | installer packages, disk images, iOS and Android apps, Xcode archives and projects, Mach-O binaries, WebAssembly, Wallet passes |
