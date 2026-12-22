@@ -171,7 +171,7 @@ enum FoldScanner {
             for l in shown { string += text.substring(with: index.contentRange(of: l, in: text)) }
             // Like the colourer: such a line is content, its brackets are not looked at.
             guard string.utf16.count <= Limits.longLineNoColour * 8 else {
-                note(content: line, indent: nil)
+                noteContent(line)
                 return
             }
             let before = tokenizer.state
@@ -202,19 +202,19 @@ enum FoldScanner {
             }
             if !style.isDisjoint(with: [.indentation, .indentationIfNothingElse]) {
                 if inString {
-                    note(content: line, indent: nil)
+                    noteContent(line)
                 } else if onlyComment {
                     commentsSince.append((line, indent(of: bytes, start)))
                 } else {
                     let here = indent(of: bytes, start)
                     closeLevels(to: here, at: line, bytes: bytes, start: start)
                     levels.append((here, line, net > 0, isTemplate(bytes, start)))
-                    note(content: line, indent: here)
+                    noteContent(line)
                 }
             }
         }
 
-        private mutating func note(content line: Int, indent: Int?) {
+        private mutating func noteContent(_ line: Int) {
             lastContent = line
             commentsSince.removeAll(keepingCapacity: true)
         }

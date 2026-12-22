@@ -52,7 +52,7 @@ class), `extensionBadge`; `nil` declines and the system keeps its icon.
 | AppexSupport | shared | base classes for every appex |
 | CatalogTool + `gen-catalog` | shared | validates catalogs, writes Swift tables and Info.plists |
 | `qlthumbs`, `qlpreviews`, `dikiz-render` | shared | e2e thumbnail and preview CLIs against the registered build; headless preview/thumbnail renderer |
-| TextCore, Highlight | code | decoding (UTF-8 → CP1254 → CP1252 → MacRoman, BOM, NUL = binary), SwiftHighlight 1.0.0, code view, text thumbnails |
+| TextCore, Highlight | code | decoding (UTF-8 → CP1254 → CP1252 → MacRoman, BOM, NUL = binary), SwiftHighlight 1.0.0, code view (see Code folding), text thumbnails |
 | SecretSniff, PlainKit | plain | secret detection, catch-all preview, plain thumbnails |
 | MarkdownCore | markdown | cmark-gfm (swift-cmark 0.9.0), Yams, Markdown/ipynb/MHTML preview, Markdown thumbnail hook |
 | ContainerCore | archive | `ZipArchive` (Zip64, stored/DEFLATE), archive preview |
@@ -60,6 +60,28 @@ class), `extensionBadge`; `nil` declines and the system keeps its icon.
 
 Static linking: each appex links only the products it needs (largest appex ~5 MB, app
 ~30 MB in Debug). A shared dynamic framework is an option if cold start or size ever demands it.
+
+## Code folding (Highlight)
+
+Blocks close and open as in VS Code: an arrow beside the line number, `{ … }` after a closed line, a click on the
+dots or the arrow, Option-click for the blocks inside, "Fold all" / "Unfold all" in the header.
+
+- **Which blocks.** `FoldScanner.style(for:)` says how a language is read: brackets, tags, `[section]`s,
+  `\begin … \end`, or indentation (with or without a closing `end`, `fi`, `done`). Brackets and tags come from the
+  highlighter's tokens, so those in strings, comments and patterns do not count. A language without an entry folds by
+  brackets. `Fixtures/golden/folds.txt` shows every sample file with all its blocks closed; look at its diff after a
+  grammar change.
+- **The mark** is the block's own end (`},`, `</ul>`, `end`, `*/`), read from its last line. Python and YAML blocks have
+  none. A line that closes one block and opens the next (`} else {`) stays visible.
+- **The text view holds only the lines shown.** `CodeFolding` keeps the whole text and translates offsets; every line
+  number elsewhere (`enumerateLines`, tints, swatches, gutter) is the document's. Hiding paragraphs in TextKit instead
+  (`NSTextContentManagerDelegate.shouldEnumerate`) was measured and dropped: it goes over the hidden ones again and
+  again, 2 to 12 s for "Fold all" in the middle of 1 to 2 MB. Large changes set a new `NSTextStorage` for the same
+  reason: replacing the characters of the old one takes ~1 s per MB.
+- **Copying** gives the file's text, closed blocks included. Hidden values never reach the view or the copy: folding
+  works on the masked text.
+- **Limits.** Up to 64 KB (`Limits.foldsBeforeFirstScreen`) the blocks are looked for before the first screen, in longer
+  files after it (~70 ms per MB). Files over 2 MB, which are coloured while scrolling, have no arrows.
 
 ## Chrome kit (RenderKit/Chrome)
 

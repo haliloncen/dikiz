@@ -98,8 +98,8 @@ final class CodeTextView: NSTextView {
 
 enum CodeTextLayout {
     /// Calls `body(line, fragmentFrameInView, firstLineHeight, fragment)` for each laid-out paragraph that
-    /// intersects `rect` (text view coordinates); `line` is that of the document, also below closed blocks. Starts at the fragment under the top edge, so
-    /// big documents are never laid out from the beginning.
+    /// intersects `rect` (text view coordinates); `line` is the document's, whatever is closed above it.
+    /// Starts at the fragment under the top edge, so big documents are never laid out from the beginning.
     @MainActor
     static func enumerateLines(of textView: NSTextView, in rect: NSRect, index: LineIndex,
                                _ body: (Int, NSRect, CGFloat, NSTextLayoutFragment) -> Void) {
