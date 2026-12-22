@@ -46,8 +46,13 @@ enum WindowTest {
         window.isReleasedWhenClosed = false
         view.frame = CGRect(origin: .zero, size: size)
         window.contentView?.addSubview(view)
-        view.pinScrollers(scrollers)
-        settle(view)
+        // While the first window of a process settles, macOS can find out that there is no trackpad and give every scroll
+        // view the Mac's style.
+        for _ in 0..<3 {
+            view.pinScrollers(scrollers)
+            settle(view)
+            if view.scrollViewsForTesting.allSatisfy({ $0.scrollerStyle == scrollers }) { break }
+        }
         return (view, window)
     }
 
