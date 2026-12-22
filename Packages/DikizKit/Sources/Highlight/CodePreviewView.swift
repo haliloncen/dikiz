@@ -70,6 +70,11 @@ final class CodeTextView: NSTextView {
         }
         super.mouseDown(with: event)
     }
+    /// The mark of a closed block answers the first click in a panel that is not in front.
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool {
+        guard let event, folding?.markedLine(at: convert(event.locationInWindow, from: nil)) != nil else { return super.acceptsFirstMouse(for: event) }
+        return true
+    }
     override func mouseMoved(with event: NSEvent) {
         if folding?.markedLine(at: convert(event.locationInWindow, from: nil)) != nil { NSCursor.pointingHand.set() } else { super.mouseMoved(with: event) }
     }
@@ -230,6 +235,8 @@ final class GutterView: NSView {
     }
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    /// Quick Look's panel moves when its background is dragged; a press here is meant for the arrows.
+    override var mouseDownCanMoveWindow: Bool { !hasArrows }
 
     override func mouseDown(with event: NSEvent) {
         guard let line = foldLine(at: convert(event.locationInWindow, from: nil)) else { return super.mouseDown(with: event) }

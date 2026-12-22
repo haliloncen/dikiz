@@ -248,6 +248,9 @@ final class FoldViewTests: XCTestCase {
                                                      windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
         let root = try XCTUnwrap(window.contentView?.superview)
         XCTAssertTrue(window.contentView?.hitTest(root.convert(event.locationInWindow, from: nil)) === target, "something else is at \(point)")
+        // The panel may be behind another window, and it moves when its background is dragged.
+        XCTAssertTrue(target.acceptsFirstMouse(for: event))
+        XCTAssertFalse(target.mouseDownCanMoveWindow)
         target.mouseDown(with: event)
     }
 
