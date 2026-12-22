@@ -449,8 +449,10 @@ final class ParserTests: XCTestCase {
         func read() throws -> [String] {
             let a = try ThreeMF.load(url: model).model, b = try ThreeMF.load(url: project).model
             let package = try UFP.read(url: ufp)
-            let (meta, tp) = try GCode.readPackaged(package.zip, entry: try XCTUnwrap(package.gcode), minStep: 0.1, deadline: .none)
-            var out = ["\(meta)", "\(tp.xy)", "\(tp.layerStarts)", "\(tp.lines)"]
+            var (meta, tp) = try GCode.readPackaged(package.zip, entry: try XCTUnwrap(package.gcode), minStep: 0.1, deadline: .none)
+            let values = meta.values.sorted { $0.key < $1.key } // a dictionary prints in any order
+            meta.values = [:]
+            var out = ["\(meta)", "\(values)", "\(tp.xy)", "\(tp.layerStarts)", "\(tp.lines)"]
             for m in [a, b] {
                 out += ["\(m.sections)", "\(m.palette)", "\(m.partial)"]
                 for p in m.parts { out += ["\(p.mesh.positions)", "\(p.mesh.indices)"] }

@@ -99,6 +99,22 @@ for u in $mine; do
   one $u &
 done
 wait
+# A time limit means a machine that does nothing else. A test that only ran out of time beside the others runs again by
+# itself, with the same limit; any other failure stays one.
+for f in $logs/*.failed(N); do
+  u=${f:t:r}
+  if grep -aqE 'recorded an issue|Fatal|unexpected signal' "$logs/$u.log"; then continue; fi
+  if grep -aE 'error: -\[' "$logs/$u.log" | grep -avqE '\] : XCTAssertLessThan(OrEqual)? failed'; then continue; fi
+  late=(${(uf)"$(sed -nE 's/.*error: -\[([A-Za-z0-9_]+\.[A-Za-z0-9_]+) ([A-Za-z0-9_]+)\].*/\1\/\2/p' "$logs/$u.log")"})
+  if (( ! ${#late} )); then continue; fi
+  echo "${GITHUB_ACTIONS:+::warning title=Tests::}ran out of time beside the others, again by itself: $late"
+  if swift test --skip-build --ignore-lock --no-parallel --filter "^(${(j:|:)late//./\\.})\$" > "$logs/$u.again.log" 2>&1 \
+    && grep -aqE "Executed ${#late} tests?, with 0 failures" "$logs/$u.again.log"; then
+    rm "$f"
+  else
+    cat "$logs/$u.again.log" >> "$logs/$u.log"
+  fi
+done
 failed=($logs/*.failed(N:t:r))
 for u in $failed; do
   echo "\n== $u"

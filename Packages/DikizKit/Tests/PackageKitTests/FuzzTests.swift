@@ -97,6 +97,9 @@ final class FuzzTests: PackageTestCase {
 
     func testMutatedBundles() throws {
         let box = try Sandbox()
+        // The first preview of a bundle also loads what macOS needs for it, 0.1 s here and over 1 s on GitHub's machine;
+        // the limit is about damaged files.
+        _ = try PackageInspector.inspect(url: fixture("bundles/Demo_app")).report.plainText
         let targets: [(String, String)] = [
             ("bundles/Demo_app", "Contents/Info.plist"), ("bundles/Demo_app", "Contents/MacOS/Demo"), ("bundles/Demo_app", "Contents/Resources/AppIcon.icns"),
             ("xcarchive/Demo_xcarchive", "Info.plist"), ("xcodeproj/Demo_xcodeproj", "project.pbxproj"),
