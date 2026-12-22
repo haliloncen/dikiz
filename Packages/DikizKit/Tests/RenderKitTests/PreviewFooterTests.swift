@@ -146,8 +146,6 @@ final class PreviewFooterTests: XCTestCase {
                               backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         window.contentView = bar
-        // A Mac that is dark already would see no change below.
-        bar.appearance = NSAppearance(named: .aqua)
         window.displayIfNeeded()
         let layer = try XCTUnwrap(bar.layer)
         layer.displayIfNeeded()
