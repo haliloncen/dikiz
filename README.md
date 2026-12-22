@@ -138,7 +138,7 @@ git clone https://github.com/haliloncen/dikiz.git
 cd dikiz
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer   # your Xcode 27
 scripts/gen-catalog                                                # type tables from Catalog/*.yaml
-(cd Packages/DikizKit && swift build --build-tests && swift test --skip-build)   # every test, headless
+scripts/test.sh                                                    # the tests, headless
 scripts/e2e-preview.sh render README.md out.png                    # one preview, nothing installed
 scripts/build.sh Debug                                             # build/out.noindex/Dikiz.app
 ```
