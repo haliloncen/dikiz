@@ -26,10 +26,8 @@ struct PreparedCode: @unchecked Sendable {
 
     /// Reads the whole text (~70 ms per MB), so longer files do it after they are on the screen.
     func findFolds(shouldStop: () -> Bool = { false }) -> [Fold] {
-        var wrapped: [Bool] = []
-        if case let .mapped(_, continuation) = document.lineNumbers { wrapped = continuation }
-        return FoldScanner.folds(text: colourer.text, index: index, language: colourer.language, languageID: document.languageID,
-                                 wrapped: wrapped, shouldStop: shouldStop)
+        FoldScanner.folds(text: colourer.text, index: index, language: colourer.language, languageID: document.languageID,
+                          wrapped: document.continuesLine, shouldStop: shouldStop)
     }
 }
 

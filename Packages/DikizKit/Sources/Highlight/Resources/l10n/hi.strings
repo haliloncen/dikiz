@@ -11,7 +11,7 @@
 "Fold all" = "सभी समेटें";
 "Unfold all" = "सभी खोलें";
 "Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "किसी ब्लॉक को समेटने या खोलने के लिए तीर पर क्लिक करें। Option कुंजी दबाकर क्लिक करने पर उसके अंदर के ब्लॉक भी शामिल होते हैं।";
-"Lines %1$@ to %2$@" = "पंक्ति %1$@ से %2$@";
+"Lines %1$@ to %2$@" = "लाइन %1$@ से %2$@";
 "first %@ checked" = "पहले %@ जाँचे गए";
 "%@ invalid" = "%@ अमान्य";
 "Binary file" = "बाइनरी फ़ाइल";

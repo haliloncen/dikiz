@@ -30,12 +30,16 @@ final class CodeFolding: NSObject {
         self.palette = palette
         self.codeView = codeView
         super.init()
+        // The first lines may have been laid out before their blocks were known, and in a long file one may have scrolled by then.
+        let clip = codeView.enclosingScrollView?.contentView
+        let line = (clip?.bounds.minY ?? 0) > 0 ? topLine() : nil
+        let place = line.flatMap(top(of:)).map { $0 - (clip?.bounds.minY ?? 0) }
         fragments.folding = self
         codeView.textLayoutManager?.delegate = fragments
         codeView.folding = self
-        // The first lines may have been laid out before their blocks were known.
         if let tlm = codeView.textLayoutManager { tlm.invalidateLayout(for: tlm.documentRange) }
         codeView.needsLayout = true
+        if let line, let place, let clip { keep(line, at: place, in: clip, isLaidOut: false) }
     }
 
     func detach() {
@@ -127,31 +131,35 @@ final class CodeFolding: NSObject {
                 tlm.invalidateLayout(for: range)
             }
         }
-        if selection.length > 0 {
-            let start = shownOffset(selected.lowerBound)
-            codeView.setSelectedRange(NSRange(location: start, length: shownOffset(selected.upperBound) - start))
-        }
+        // Also without a selected character: Shift-click and the arrow keys go on from there.
+        let start = shownOffset(selected.lowerBound)
+        codeView.setSelectedRange(NSRange(location: start, length: shownOffset(selected.upperBound) - start))
         tlm.textViewportLayoutController.layoutViewport()
         changed?()
         if let line, let place, let clip {
-            let anchor = state.hiddenRange(containing: line).map { $0.lowerBound - 1 } ?? line
-            let start = shownOffset(index.starts[anchor])
-            if !isSmall, anchor > 0, let location = content.location(tlm.documentRange.location, offsetBy: start) {
-                // In a new storage nothing is laid out. Up to some thousand lines before this one are laid
-                // out now, then all places are exact; for more, TextKit chooses a place near the right one.
-                let hiddenLines = state.hidden.prefix { $0.lowerBound <= anchor }.reduce(0) { $0 + $1.count }
-                if anchor - hiddenLines <= 4_000, let before = NSTextRange(location: tlm.documentRange.location, end: location) {
-                    tlm.ensureLayout(for: before)
-                } else {
-                    codeView.scrollRangeToVisible(NSRange(location: start, length: 0))
-                }
-            }
-            for _ in 0..<4 { // laying out the lines there can still correct their place
-                guard let now = top(of: anchor), scroll(clip, to: now - place) else { break }
-            }
+            keep(state.hiddenRange(containing: line).map { $0.lowerBound - 1 } ?? line, at: place, in: clip, isLaidOut: isSmall)
         }
         codeView.needsDisplay = true
         NSAccessibility.post(element: codeView, notification: .layoutChanged)
+    }
+
+    /// Scrolls a shown line to its place on the screen. `isLaidOut`: the lines before it kept their layout.
+    private func keep(_ line: Int, at place: CGFloat, in clip: NSClipView, isLaidOut: Bool) {
+        guard let codeView, let content = codeView.textContentStorage, let tlm = codeView.textLayoutManager else { return }
+        let start = shownOffset(index.starts[line])
+        if !isLaidOut, line > 0, let location = content.location(tlm.documentRange.location, offsetBy: start) {
+            // Up to some thousand lines before this one are laid out now, then all places are exact; for more,
+            // TextKit chooses a place near the right one.
+            let hiddenLines = state.hidden.prefix { $0.lowerBound <= line }.reduce(0) { $0 + $1.count }
+            if line - hiddenLines <= 4_000, let before = NSTextRange(location: tlm.documentRange.location, end: location) {
+                tlm.ensureLayout(for: before)
+            } else {
+                codeView.scrollRangeToVisible(NSRange(location: start, length: 0))
+            }
+        }
+        for _ in 0..<4 { // laying out the lines there can still correct their place
+            guard let now = top(of: line), scroll(clip, to: now - place) else { break }
+        }
     }
 
     /// Brings the text of the view in line with the state. True when a short piece was edited in place
@@ -213,9 +221,14 @@ final class CodeFolding: NSObject {
     /// Top edge of a shown line in the text view.
     private func top(of line: Int) -> CGFloat? {
         guard let codeView, let tlm = codeView.textLayoutManager, let content = codeView.textContentStorage,
-              let place = content.location(tlm.documentRange.location, offsetBy: shownOffset(index.starts[line])),
-              let fragment = tlm.textLayoutFragment(for: place) else { return nil }
-        return fragment.layoutFragmentFrame.minY + codeView.textContainerOrigin.y
+              let place = content.location(tlm.documentRange.location, offsetBy: shownOffset(index.starts[line])) else { return nil }
+        var top: CGFloat?
+        // `textLayoutFragment(for:)` also returns lines that are not laid out, and those are all at 0.
+        tlm.enumerateTextLayoutFragments(from: place, options: [.ensuresLayout]) { fragment in
+            top = fragment.layoutFragmentFrame.minY + codeView.textContainerOrigin.y
+            return false
+        }
+        return top
     }
 
     /// The first line in the visible part.

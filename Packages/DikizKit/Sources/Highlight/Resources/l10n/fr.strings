@@ -68,9 +68,9 @@
 "%@ parameters##one" = "%@ paramètre";
 "%@ parameters##many" = "%@ paramètres";
 "%@ parameters##other" = "%@ paramètres";
-"%@ long lines wrapped##one" = "%@ longue ligne repliée";
-"%@ long lines wrapped##many" = "%@ longues lignes repliées";
-"%@ long lines wrapped##other" = "%@ longues lignes repliées";
+"%@ long lines wrapped##one" = "%@ longue ligne renvoyée à la ligne";
+"%@ long lines wrapped##many" = "%@ longues lignes renvoyées à la ligne";
+"%@ long lines wrapped##other" = "%@ longues lignes renvoyées à la ligne";
 "Showing first %@ records##one" = "%@ premier enregistrement affiché";
 "Showing first %@ records##many" = "%@ premiers enregistrements affichés";
 "Showing first %@ records##other" = "%@ premiers enregistrements affichés";

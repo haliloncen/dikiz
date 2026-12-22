@@ -106,6 +106,78 @@ final class FoldScannerTests: XCTestCase {
         check("tsx", "return (\n  <div className=\"a\">\n    {x.map(y => <Item key={y}/>)}\n  </div>\n);", close: 2, shows: ["1 return (", "2   <div className=\"a\"> … </div>", "5 );"])
     }
 
+    /// Tags whose attributes stand on the next lines, inside an element of the same name.
+    func testTagsOverSeveralLines() {
+        let cell = "function Cell({ c }) {\n  return (\n    <span className=\"item\">\n      {c.id ? (\n        <b>{c.id}</b>\n      ) : (\n        <span\n          className=\"empty\"\n        >\n          x\n        </span>\n      )}\n      <Tip>y</Tip>\n    </span>\n  );\n}"
+        for language in ["tsx", "javascript"] {
+            XCTAssertEqual(headers(language, cell), [1, 2, 3, 4, 6, 7], language)
+            check(language, cell, close: 1, shows: ["1 function Cell({ c }) { … }"])
+            check(language, cell, close: 3, shows: ["1 function Cell({ c }) {", "2   return (", "3     <span className=\"item\"> … </span>", "15   );", "16 }"])
+            check(language, cell, close: 4, 7, shows: ["1 function Cell({ c }) {", "2   return (", "3     <span className=\"item\">", "4       {c.id ? ( …", "6       ) : (", "7         <span … </span>", "12       )}",
+                                                      "13       <Tip>y</Tip>", "14     </span>", "15   );", "16 }"])
+        }
+        // An attribute that holds a tag, arrows in attributes, tags after text and far to the right.
+        check("tsx", "a = (\n  <Route element={<Page />} on={() => x > 1}>\n    <i>1</i>\n  </Route>\n);", close: 2, shows: ["1 a = (", "2   <Route element={<Page />} on={() => x > 1}> … </Route>", "5 );"])
+        check("tsx", "a = (\n  <p>\n    b · <p>\n      c\n    </p>\n  </p>\n);", close: 2, shows: ["1 a = (", "2   <p> … </p>", "7 );"])
+        let far = String(repeating: " ", count: 40)
+        check("tsx", "a = (\n  <p>\n\(far)<p>\n\(far)  c\n\(far)</p>\n  </p>\n);", close: 2, shows: ["1 a = (", "2   <p> … </p>", "7 );"])
+        check("tsx", "a = (\n  <p>\n    1) one (%\n    {b}\n  </p>\n);", close: 1, shows: ["1 a = ( … );"])
+        check("tsx", "a = (\n\(far)<p>\n\(far)  <b\n\(far)    c\n\(far)  >d</b>\n\(far)</p>\n);", close: 2, shows: ["1 a = (", "2 \(far)<p> … </p>", "7 );"])
+        // Comparisons and generics are no tags.
+        check("tsx", "function f<T>(a: Map<string, T>) {\n  const b = useState<string>();\n  for (let i = 0; i<n; i++) { if (i<m && m>i) g(); }\n  return b;\n}\nx();", close: 1, shows: ["1 function f<T>(a: Map<string, T>) { … }", "6 x();"])
+    }
+
+    func testTagsWithoutAnEnd() {
+        check("xml", "<a>\n  <b\n    c=\"1\"\n    d=\"2\"/>\n  <e\n    f=\"1\"/>\n</a>", close: 2, shows: ["1 <a>", "2   <b … />", "5   <e", "6     f=\"1\"/>", "7 </a>"])
+        check("html", "<p>\n  <input\n    a=\"1\"\n    b=\"2\">\n  c\n</p>", close: 2, shows: ["1 <p>", "2   <input … >", "5   c", "6 </p>"])
+        check("tsx", "a = (\n  <>\n    <Item\n      b={1}\n      c={() => 2}\n    />\n  </>\n);", close: 3, shows: ["1 a = (", "2   <>", "3     <Item … />", "7   </>", "8 );"])
+        check("tsx", "a = (\n  <>\n    <b/>\n  </>\n);", close: 2, shows: ["1 a = (", "2   <> … </>", "5 );"])
+    }
+
+    // MARK: Text that is no code
+
+    /// Lines inside a string that begin with something else than plain text.
+    func testLinesInsideStrings() {
+        check("shell", "usage() {\n  cat <<EOF\nUsage: a\n$HOME {\nEOF\n  exit 1\n}\nusage", close: 1, shows: ["1 usage() { … }", "8 usage"])
+        XCTAssertEqual(headers("shell", "usage() {\n  cat <<EOF\nUsage: a\n  b\nEOF\n  exit 1\n}\n"), [1, 2])
+        let agent = "class Agent:\n    def prompt(self):\n        text = f\"\"\"\n{self.rules}\n\\t a\n\"\"\"\n        return text\n\n    def b(self):\n        pass\nx = 1"
+        check("python", agent, close: 2, shows: ["1 class Agent:", "2     def prompt(self): …", "8 ", "9     def b(self):", "10         pass", "11 x = 1"])
+        XCTAssertEqual(headers("python", agent), [1, 2, 3, 9])
+    }
+
+    /// Ruby's and PHP's grammars do not know here-documents: an apostrophe in one is no quote.
+    func testHeredocs() {
+        let formula = "class Foo < Formula\n  def caveats\n    <<~EOS\n      Don't forget {\n  end\n    EOS\n  end\n\n  test do\n    a\n  end\nend\nx = [\n  1,\n  2\n]"
+        XCTAssertEqual(headers("ruby", formula), [1, 2, 3, 9, 13])
+        check("ruby", formula, close: 2, 9, shows: ["1 class Foo < Formula", "2   def caveats … end", "8 ", "9   test do … end", "12 end", "13 x = [", "14   1,", "15   2", "16 ]"])
+        check("ruby", "f(<<-A, <<-'B')\n  don't\n  A\n  can't\n  B\ndef g\n  1\nend", close: 6, shows: ["1 f(<<-A, <<-'B')", "2   don't", "3   A", "4   can't", "5   B", "6 def g … end"])
+        // No here-documents.
+        check("ruby", "class << self\n  def a\n    b <<c\n    d << E\n  end\nend", close: 2, shows: ["1 class << self", "2   def a … end", "6 end"])
+        check("php", "<?php\nfunction a() {\n  return b(<<<HTML\n    Don't {\n    HTML);\n}\nfunction c() {\n  d();\n}", close: 2, 7, shows: ["1 <?php", "2 function a() { … }", "7 function c() { … }"])
+        check("perl", "sub a {\n  print <<\"END\";\nDon't {\nEND\n}\nsub b {\n  1;\n}", close: 1, 6, shows: ["1 sub a { … }", "6 sub b { … }"])
+    }
+
+    /// The page around PHP code is text.
+    func testPHPPages() {
+        check("php", "<h1>What's new {</h1>\n<?php\nfunction a() {\n  return '<?xml version=\"1.0\"?>';\n}\n?>\n<p>Don't</p>\n<?php if ($a) { ?>\n  <b>it's</b>\n<?php } ?>\n", close: 3, 8,
+              shows: ["1 <h1>What's new {</h1>", "2 <?php", "3 function a() { … }", "6 ?>", "7 <p>Don't</p>", "8 <?php if ($a) { ?> … } ?>"])
+        check("php", "function a() {\n  b();\n}", close: 1, shows: ["1 function a() { … }"])
+    }
+
+    /// Both branches of `#if` may open the same block.
+    func testPreprocessorBranches() {
+        let text = "namespace a {\n#ifdef X\nvoid g() {\n#else\nvoid g(int) {\n#endif\n  b();\n}\nint z() {\n  return 1;\n}\n}  // a"
+        check("cpp", text, close: 9, shows: ["1 namespace a {", "2 #ifdef X", "3 void g() {", "4 #else", "5 void g(int) {", "6 #endif", "7   b();", "8 }", "9 int z() { … }", "12 }  // a"])
+        check("cpp", text, close: 1, shows: ["1 namespace a { … }  // a"])
+        check("c", "#ifdef __cplusplus\nextern \"C\" {\n#endif\nint a(void);\n#ifdef __cplusplus\n}\n#endif\n", close: 2, shows: ["1 #ifdef __cplusplus", "2 extern \"C\" { … }", "7 #endif"])
+    }
+
+    func testTemplateEnds() {
+        let text = "{{- if .a }}\n  a: 1\n{{- range .b }}\n    c: 1\n{{- end }}\n    ports:\n      - 1\n{{- end }}\n"
+        check("yaml", text, close: 3, shows: ["1 {{- if .a }}", "2   a: 1", "3 {{- range .b }} … {{- end }}", "6     ports:", "7       - 1", "8 {{- end }}"])
+        XCTAssertEqual(headers("yaml", text), [1, 3, 6])
+    }
+
     // MARK: Indentation
 
     func testPython() {
@@ -411,6 +483,21 @@ final class FoldViewTests: XCTestCase {
         XCTAssertEqual(view.textView.string, Self.package)
     }
 
+    /// Long lines that were broken up for display are still one line for the blocks, also without line numbers.
+    func testBrokenUpLines() async throws {
+        let long = "Here is the config: { \\\"a\\\": [ " + String(repeating: "1, ", count: 2_500) + "] } and that is all."
+        let (chat, _) = try await open("{\"messages\": [{\"role\": \"user\", \"content\": \"\(long)\"}], \"id\": 1}\n{\"messages\": [], \"id\": 2}\n", "chat.jsonl")
+        let folding = try XCTUnwrap(chat.folding), text = folding.index
+        let first = try XCTUnwrap(folding.state.folds.first), tail = try XCTUnwrap(first.tail)
+        XCTAssertEqual((chat.textView.string as NSString).substring(with: tail).first, "}")
+        XCTAssertEqual((chat.textView.string as NSString).character(at: text.starts[first.hidden.upperBound - 1]), 0x7D, "the record ends with its own brace")
+        // A minified script behind a long licence comment, pretty-printed.
+        let head = "/*\n" + String(repeating: " * licence\n", count: 12) + " */\n"
+        let body = (0..<300).map { "function f\($0)(a){var b=a+1;return b*\($0)}" }.joined()
+        let (script, _) = try await open(head + body + "\n", "lib.min.js")
+        XCTAssertGreaterThan(try XCTUnwrap(script.folding).state.folds.count, 300)
+    }
+
     /// A line longer than any other one appears when its block closes.
     func testWidthOfTheMark() async throws {
         let (view, _) = try await open("f({\n  a,\n}, \"" + String(repeating: "x", count: 60) + "\");\n", "a.js", size: NSSize(width: 300, height: 200))
@@ -454,6 +541,124 @@ final class FoldViewTests: XCTestCase {
         XCTAssertEqual(rows(view).last?.line, last)
         folding.toggleAll()
         XCTAssertEqual(view.textView.string, text)
+    }
+
+    private static func items(_ count: Int) -> String {
+        "{\n" + (0..<count).map { "  \"item\($0)\": {\n    \"id\": \($0),\n    \"tags\": [\n      1\n    ]\n  },\n" }.joined() + "  \"end\": 1\n}\n"
+    }
+
+    /// Lets AppKit lay out and draw what is due.
+    private func turn() { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01)) }
+
+    /// Fold all, scroll in the overview, unfold all: the line at the top stays there. In a short file the text is edited in place.
+    func testPlacesInAShortFile() async throws {
+        for count in [300, 900, 1_500] { // 18, 56 and 95 KB
+            let (view, _) = try await open(Self.items(count), "short.json", size: NSSize(width: 900, height: 500))
+            let folding = try XCTUnwrap(view.folding)
+            for item in [count / 5, count / 2, count * 4 / 5] {
+                view.foldButton?.performClick(nil)
+                turn()
+                XCTAssertTrue(folding.hasClosed)
+                view.scrollView.contentView.scroll(to: NSPoint(x: 0, y: CGFloat(item) * 15 + 4))
+                view.scrollView.reflectScrolledClipView(view.scrollView.contentView)
+                turn()
+                let closed = try XCTUnwrap(rows(view).first)
+                XCTAssertGreaterThan(closed.line, 100)
+                view.foldButton?.performClick(nil)
+                turn()
+                let open = try XCTUnwrap(rows(view).first)
+                XCTAssertEqual(open.line, closed.line, "\(count) items, unfold all")
+                XCTAssertEqual(open.y, closed.y, accuracy: 1)
+                view.foldButton?.performClick(nil)
+                XCTAssertEqual(try XCTUnwrap(rows(view).first).line, closed.line, "\(count) items, fold all")
+                view.foldButton?.performClick(nil)
+            }
+        }
+    }
+
+    /// The blocks of a longer file are found after it is on the screen, and one may have scrolled by then.
+    func testScrollingBeforeTheBlocksAreFound() async throws {
+        let url = try write(Self.items(20_000), "long.json", in: tempDirectory())
+        guard case let .code(prepared) = try CodePreview.load(url: url, catalogEntryID: nil, maskEnvValues: true, mode: .adaptive, fontSize: 12) else { return XCTFail() }
+        XCTAssertNil(prepared.folds)
+        for share in [0.02, 0.4, 0.9] {
+            let view = CodePreviewView(prepared: prepared, showLineNumbers: true)
+            view.frame = NSRect(x: 0, y: 0, width: 900, height: 500)
+            view.layoutSubtreeIfNeeded()
+            view.scrollView.contentView.scroll(to: NSPoint(x: 0, y: view.textView.frame.height * share))
+            view.scrollView.reflectScrolledClipView(view.scrollView.contentView)
+            view.textView.textLayoutManager?.textViewportLayoutController.layoutViewport()
+            XCTAssertNil(view.folding)
+            let before = try XCTUnwrap(rows(view).first)
+            await view.waitForFolds()
+            view.layoutSubtreeIfNeeded()
+            turn()
+            XCTAssertNotNil(view.folding)
+            let after = try XCTUnwrap(rows(view).first)
+            // Not hundreds of lines away; the colours, which arrive meanwhile, can move the text by a part of a line.
+            XCTAssertEqual(Double(after.line), Double(before.line), accuracy: 1)
+        }
+    }
+
+    /// The caret stays at its text, so Shift-click selects from there.
+    func testCaret() async throws {
+        let (view, _) = try await open(Self.items(9_000), "long.json")
+        let folding = try XCTUnwrap(view.folding), text = view.textView.string as NSString
+        view.textView.setSelectedRange(NSRange(location: text.range(of: "\"item20\"").location, length: 0))
+        folding.toggleAll()
+        XCTAssertEqual(view.textView.selectedRange(), NSRange(location: (view.textView.string as NSString).range(of: "\"item20\"").location, length: 0))
+        folding.toggleAll()
+        view.textView.setSelectedRange(NSRange(location: text.length, length: 0))
+        folding.toggleAll()
+        XCTAssertEqual(view.textView.selectedRange(), NSRange(location: (view.textView.string as NSString).length, length: 0))
+    }
+
+    /// Nobody but the gutter keeps the arrows VoiceOver asked for, and it must find them where they are.
+    func testVoiceOverKeepsItsArrows() async throws {
+        let (view, window) = try await open(Self.package, "package.json")
+        let gutter = try XCTUnwrap(view.gutter)
+        weak var second = (gutter.accessibilityChildren() as? [NSAccessibilityElement])?[1]
+        XCTAssertNotNil(second)
+        XCTAssertTrue((gutter.accessibilityChildren() as? [NSAccessibilityElement])?[1] === second)
+        func isOnItsLine(_ line: Int) throws -> Bool {
+            let element = try XCTUnwrap(second), y = try arrow(view, line: line)
+            return element.accessibilityFrame().contains(window.convertPoint(toScreen: gutter.convert(y, to: nil)))
+        }
+        XCTAssertTrue(try isOnItsLine(3))
+        XCTAssertTrue(try XCTUnwrap(second).accessibilityPerformPress())
+        XCTAssertEqual(second?.accessibilityValue() as? Int, 0)
+        window.setContentSize(NSSize(width: 700, height: 300))
+        view.layoutSubtreeIfNeeded()
+        XCTAssertTrue(try isOnItsLine(3))
+    }
+
+    func testGutterKeepsItsTooltip() async throws {
+        let (view, _) = try await open(Self.package, "package.json")
+        let gutter = try XCTUnwrap(view.gutter)
+        gutter.updateTrackingAreas()
+        gutter.updateTrackingAreas()
+        XCTAssertEqual(gutter.trackingAreas.filter { $0.owner === gutter }.count, 1)
+        XCTAssertEqual(gutter.trackingAreas.filter { $0.owner !== gutter }.count, 1, "the tooltip's own")
+    }
+
+    /// Beside "Show values" in Finder's narrow column: the whole button or none.
+    func testFoldAllInANarrowPane() async throws {
+        let (view, window) = try await open("[Interface]\nPrivateKey = ZmFrZWZha2VmYWtlZmFrZWZha2VmYWtlZmFrZWZha2U=\nAddress = 10.0.0.2/32\n", "wg0.conf")
+        let button = try XCTUnwrap(view.foldButton), full = button.frame.width
+        XCTAssertGreaterThan(full, 40)
+        for width in [CGFloat(200), 240, 280, 320, 360, 420, 700] {
+            window.setContentSize(NSSize(width: width, height: 300))
+            view.layoutSubtreeIfNeeded()
+            XCTAssertTrue(button.frame.width == full && button.alphaValue == 1 || button.frame.width == 0 && button.alphaValue == 0, "\(width): \(button.frame.width)")
+            XCTAssertGreaterThan(try XCTUnwrap(view.header.accessories.last).frame.width, 20)
+        }
+        XCTAssertEqual(button.frame.width, full)
+        // The same button afterwards: the keyboard may be on it.
+        button.performClick(nil)
+        XCTAssertTrue(view.foldButton === button && button.window != nil)
+        XCTAssertEqual(button.title, "Unfold all")
+        view.layoutSubtreeIfNeeded()
+        XCTAssertEqual(button.frame.width, button.intrinsicContentSize.width, accuracy: 1)
     }
 
     /// Files over 2 MB are coloured as one scrolls and have no arrows.

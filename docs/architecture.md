@@ -71,6 +71,10 @@ dots or the arrow, Option-click for the blocks inside, "Fold all" / "Unfold all"
   highlighter's tokens, so those in strings, comments and patterns do not count. A language without an entry folds by
   brackets. `Fixtures/golden/folds.txt` shows every sample file with all its blocks closed; look at its diff after a
   grammar change.
+- **What the grammars miss.** The scanner helps where a wrong token would move the end of a block: a tag name at the end
+  of its line and tags after text (JSX), here-documents (Ruby, PHP, Perl), the page around `<?php … ?>`, and `#if` /
+  `#else` branches that open the same block (C family). A line inside a string never opens or ends a block, whatever
+  its first token is. A long line that is shown in pieces counts as one (`CodeDocument.continuesLine`).
 - **The mark** is the block's own end (`},`, `</ul>`, `end`, `*/`), read from its last line. Python and YAML blocks have
   none. A line that closes one block and opens the next (`} else {`) stays visible.
 - **The text view holds only the lines shown.** `CodeFolding` keeps the whole text and translates offsets; every line
@@ -81,7 +85,8 @@ dots or the arrow, Option-click for the blocks inside, "Fold all" / "Unfold all"
 - **Copying** gives the file's text, closed blocks included. Hidden values never reach the view or the copy: folding
   works on the masked text.
 - **Limits.** Up to 64 KB (`Limits.foldsBeforeFirstScreen`) the blocks are looked for before the first screen, in longer
-  files after it (~70 ms per MB). Files over 2 MB, which are coloured while scrolling, have no arrows.
+  files after it (~70 ms per MB). Files over 2 MB, which are coloured while scrolling, have no arrows (over
+  8 MB only the first 2 MB are shown, and those have them).
 
 ## Chrome kit (RenderKit/Chrome)
 

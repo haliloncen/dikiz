@@ -11,7 +11,7 @@
 "Fold all" = "Згорнути все";
 "Unfold all" = "Розгорнути все";
 "Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Клацніть стрілку, щоб згорнути або розгорнути блок. З клавішею Option це стосується й вкладених блоків.";
-"Lines %1$@ to %2$@" = "Рядки %1$@–%2$@";
+"Lines %1$@ to %2$@" = "Рядки з %1$@ по %2$@";
 "first %@ checked" = "перевірено перші %@";
 "%@ invalid" = "з помилкою: %@";
 "Binary file" = "Двійковий файл";

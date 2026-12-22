@@ -104,7 +104,14 @@ enum FoldScanner {
         let style: Style
         let isYAML: Bool
         let isMarkup: Bool
+        /// Tags between brackets, and the other way round (`{list.map(x => <Item/>)}`).
+        let isJSX: Bool
         let foldsTagCase: Bool
+        let isPHP: Bool
+        /// Languages with here-documents their grammars do not know.
+        let hasHeredocs: Bool
+        /// Languages with `#if … #else … #endif`.
+        let hasPreprocessor: Bool
         /// Logical line → its first display line; empty when no line is broken up.
         private var firstDisplayLine: [Int] = []
 
@@ -117,7 +124,16 @@ enum FoldScanner {
         private var stack: [Open] = []
         private var openCount = [0, 0, 0]
         private var nameIDs: [String: Int] = [:]
-        private var pendingTag: (name: String, line: Int)?
+        /// Start tags whose `>` has not come yet, with the number of blocks open around them: an attribute can hold
+        /// another one (`<Route element={<Page/>}>`).
+        private var pendingTags: [(name: String, line: Int, depth: Int)] = []
+        /// `#if`: what was open before it, and the deepest that any of its branches left open.
+        private var branches: [(before: [Open]?, deepest: [Open]?)] = []
+        /// Closing words of the here-documents that begin on the line before or go on.
+        private var heredocs: [String] = []
+        private var stringStates: [String: Bool] = [:]
+        /// PHP: whether the text is code (`<?php … ?>`) or the page around it.
+        private var isInPHP = true
         // Comments
         private var commentLine: Int?
         // Sections
@@ -134,7 +150,12 @@ enum FoldScanner {
             self.style = style
             isYAML = languageID == "yaml" || languageID.hasSuffix("+yaml")
             isMarkup = style.contains(.tags) && !style.contains(.brackets)
-            foldsTagCase = languageID != "xml" && languageID != "tsx" && languageID != "javascript"
+            isJSX = style.isSuperset(of: [.tags, .brackets])
+            foldsTagCase = isMarkup && languageID != "xml"
+            isPHP = languageID == "php"
+            hasHeredocs = isPHP || languageID == "ruby" || languageID == "perl"
+            hasPreprocessor = ["c", "cpp", "objective-c", "csharp", "glsl", "hlsl", "metal", "gdshader", "wgsl"].contains(languageID)
+            if isPHP { isInPHP = text.range(of: "<?").location == NSNotFound }
             if wrapped.contains(true) {
                 for line in 0..<index.count where line >= wrapped.count || !wrapped[line] { firstDisplayLine.append(line) }
             }
@@ -174,11 +195,19 @@ enum FoldScanner {
                 noteContent(line)
                 return
             }
-            let before = tokenizer.state
-            let tokens = tokenizer.tokenize(string)
             string.makeContiguousUTF8()
-            let bytes = Array(string.utf8)
+            var bytes = Array(string.utf8)
+            let before = tokenizer.state
+            if let word = heredocs.first {
+                guard let end = heredocEnd(bytes, word) else { return noteContent(line) }
+                heredocs.removeFirst()
+                guard isPHP else { return noteContent(line) }
+                for i in 0..<end { bytes[i] = 0x20 } // code goes on behind it: `HTML);`
+            }
+            if isPHP { blankPage(&bytes, isInString: isString(before)) }
             let start = bytes.firstIndex { $0 != 0x20 && $0 != 0x09 }
+            let tokens = tokenizer.tokenize(isPHP ? String(decoding: bytes, as: UTF8.self) : isJSX ? forJSX(string, bytes, start) : string)
+            if hasHeredocs { heredocs = heredocStarts(bytes, tokens) }
             let continues = !before.isRoot && before.stateNames.last != "root"
 
             readComment(line, bytes: bytes, tokens: tokens, after: tokenizer.state, string: string)
@@ -189,8 +218,10 @@ enum FoldScanner {
             var end = bytes.count
             while end > start, bytes[end - 1] == 0x20 || bytes[end - 1] == 0x09 { end -= 1 }
             let onlyComment = (firstRole == .comment || firstRole == .lineComment) && (first?.range.upperBound ?? 0) >= end
-            let inString = continues && firstRole == .string && first?.range.lowerBound == 0
+            // A line inside a string can begin with something else: `{name}` in Python, a here-document's closing word.
+            let inString = continues && (firstRole == .string && first?.range.lowerBound == 0 || isString(before))
 
+            if hasPreprocessor, bytes[start] == 0x23, !inString, firstRole != .comment { readDirective(bytes[(start + 1)...]) }
             let depthBefore = stack.count
             // A script's own language may start only with the line after its tag.
             let embedded = before.language !== before.rootLanguage || tokenizer.state.language !== before.rootLanguage
@@ -208,7 +239,9 @@ enum FoldScanner {
                 } else {
                     let here = indent(of: bytes, start)
                     closeLevels(to: here, at: line, bytes: bytes, start: start)
-                    levels.append((here, line, net > 0, isTemplate(bytes, start)))
+                    let template = isTemplate(bytes, start)
+                    // `{{- end }}` closes a block and begins none.
+                    if !(template && firstWord(bytes, start).hasPrefix("end")) { levels.append((here, line, net > 0, template)) }
                     noteContent(line)
                 }
             }
@@ -230,6 +263,123 @@ enum FoldScanner {
             let utf8 = string.utf8, start = index.starts[display(line).lowerBound]
             if utf8.count == string.utf16.count { return start + offset } // ASCII
             return start + string.utf16.distance(from: string.startIndex, to: utf8.index(utf8.startIndex, offsetBy: offset))
+        }
+
+        /// Whether a line that begins in this state begins inside a string.
+        private mutating func isString(_ state: LineState) -> Bool {
+            guard !state.isRoot, let name = state.stateNames.last else { return false }
+            if let known = stringStates[name] { return known }
+            let lower = name.lowercased()
+            let result = ["string", "single", "double", "triple", "heredoc", "multi", "quoted", "backtick", "percent"].contains { lower.contains($0) }
+            stringStates[name] = result
+            return result
+        }
+
+        // MARK: What the grammars do not know
+
+        private static func isLetter(_ b: UInt8) -> Bool { (b | 0x20) >= 0x61 && (b | 0x20) <= 0x7A }
+        private static func isWord(_ b: UInt8) -> Bool { isLetter(b) || b == 0x5F || (b >= 0x30 && b <= 0x39) }
+        /// Also `<Menu.Item`, `<my-tag`, `<a:b`.
+        private static func isTagName(_ b: UInt8) -> Bool { isWord(b) || b == 0x2E || b == 0x2D || b == 0x3A }
+
+        /// The line as the grammar needs it to see its tag: with something after a name at the end (`<div`, its attributes
+        /// on the next lines), and with a comma before a tag that is more than 32 columns to the right.
+        private func forJSX(_ string: String, _ bytes: [UInt8], _ start: Int?) -> String {
+            var name = bytes.count
+            while name > 0, Self.isTagName(bytes[name - 1]) { name -= 1 }
+            let endsInName = name > 0 && name < bytes.count && bytes[name - 1] == 0x3C && Self.isLetter(bytes[name])
+            let isFar = start.map { $0 > 32 && bytes[$0] == 0x3C } ?? false
+            guard endsInName || isFar, let start else { return string }
+            var line = bytes
+            if isFar { line[start - 1] = 0x2C }
+            if endsInName { line.append(0x20) }
+            return String(decoding: line, as: UTF8.self)
+        }
+
+        /// The closing words of the here-documents that begin on this line: `<<~EOS`, `<<-'EOS'`, `<<"EOS"`, `<<EOS`; PHP: `<<<EOS`.
+        private mutating func heredocStarts(_ bytes: [UInt8], _ tokens: [Token]) -> [String] {
+            var words: [String] = []
+            var i = 0
+            while i + 2 < bytes.count {
+                guard bytes[i] == 0x3C, bytes[i + 1] == 0x3C else { i += 1; continue }
+                let mark = i
+                i += 2
+                var isBare = false
+                if isPHP {
+                    guard bytes[i] == 0x3C else { continue }
+                    i += 1
+                    while i < bytes.count, bytes[i] == 0x20 { i += 1 }
+                } else if bytes[i] == 0x7E || bytes[i] == 0x2D { i += 1 } else { isBare = true }
+                if i < bytes.count, bytes[i] == 0x22 || bytes[i] == 0x27 || bytes[i] == 0x60 { i += 1; isBare = false }
+                let from = i
+                while i < bytes.count, Self.isWord(bytes[i]) { i += 1 }
+                guard i - from >= 2, !(bytes[from] >= 0x30 && bytes[from] <= 0x39) else { continue }
+                if isBare, bytes[from..<i].contains(where: { $0 >= 0x61 }) { continue } // `list <<item`
+                let role = tokens.first { $0.range.contains(mark) }.map { self.role($0.scope) }
+                if role != .string, role != .comment, role != .lineComment { words.append(String(decoding: bytes[from..<i], as: UTF8.self)) }
+            }
+            return words
+        }
+
+        /// Where the closing word ends when this line has it.
+        private func heredocEnd(_ bytes: [UInt8], _ word: String) -> Int? {
+            let word = Array(word.utf8)
+            guard let start = bytes.firstIndex(where: { $0 != 0x20 && $0 != 0x09 }), bytes[start...].starts(with: word) else { return nil }
+            let end = start + word.count
+            // In PHP the code goes on after it, elsewhere it is alone.
+            let rest = bytes[end...].first { $0 != 0x20 && $0 != 0x09 }
+            return isPHP ? (end < bytes.count && Self.isWord(bytes[end]) ? nil : end) : rest == nil ? end : nil
+        }
+
+        /// PHP: blanks for the page outside `<?php … ?>`; its apostrophes are no quotes.
+        private mutating func blankPage(_ bytes: inout [UInt8], isInString: Bool) {
+            var quote: UInt8? = isInString ? 0 : nil // 0: one that began on a line before
+            var i = 0
+            while i < bytes.count {
+                let c = bytes[i], next = i + 1 < bytes.count ? bytes[i + 1] : 0
+                if !isInPHP {
+                    if c == 0x3C, next == 0x3F, i + 2 >= bytes.count || !Self.isLetter(bytes[i + 2]) || bytes[(i + 2)...].starts(with: Array("php".utf8)) {
+                        isInPHP = true
+                        for k in i..<min(i + (i + 2 < bytes.count && Self.isLetter(bytes[i + 2]) ? 5 : 2), bytes.count) { bytes[k] = 0x20 }
+                    } else {
+                        bytes[i] = 0x20
+                    }
+                } else if let open = quote {
+                    if c == 0x5C { i += 1 } else if c == open || (open == 0 && (c == 0x22 || c == 0x27)) { quote = nil }
+                } else if c == 0x22 || c == 0x27 {
+                    quote = c
+                } else if c == 0x3F, next == 0x3E {
+                    isInPHP = false
+                    bytes[i] = 0x20
+                }
+                i += 1
+            }
+        }
+
+        /// `#if` / `#else` / `#endif`: both branches may open the same block (`if (a) {` … `#else` … `if (b) {`), so each
+        /// begins with what was open before the first, and the deepest one counts afterwards.
+        private mutating func readDirective(_ rest: ArraySlice<UInt8>) {
+            let word = rest.drop { $0 == 0x20 || $0 == 0x09 }.prefix(while: Self.isLetter)
+            switch String(decoding: word, as: UTF8.self) {
+            case "if", "ifdef", "ifndef":
+                branches.append((stack.count <= Self.deepestBranch ? stack : nil, nil))
+            case "else", "elif", "elifdef", "elifndef":
+                guard let branch = branches.last, let before = branch.before, stack.count <= Self.deepestBranch else { return }
+                if stack.count >= branch.deepest?.count ?? 0 { branches[branches.count - 1].deepest = stack }
+                restore(before)
+            case "endif":
+                if let deepest = branches.popLast()?.deepest, deepest.count > stack.count { restore(deepest) }
+            default: break
+            }
+        }
+
+        /// Keeping the open blocks and putting them back takes time for each of them; real files have some ten.
+        private static let deepestBranch = 500
+
+        private mutating func restore(_ open: [Open]) {
+            for block in stack { openCount[block.id] -= 1 }
+            stack = open
+            for block in stack { openCount[block.id] += 1 }
         }
 
         // MARK: Comments over several lines
@@ -301,6 +451,8 @@ enum FoldScanner {
                 while t < tokens.count, tokens[t].range.upperBound <= i { t += 1 }
                 let token = t < tokens.count && tokens[t].range.lowerBound <= i ? tokens[t] : nil
                 let role = token.map { self.role($0.scope) } ?? .code
+                // Between tags only braces are code: `<b>50 (%)</b>`.
+                if isJSX, isBracket, c != 0x7B, c != 0x7D, (stack.last?.id ?? 0) > 2 { continue }
                 switch c {
                 case 0x7B, 0x5B, 0x28:
                     guard role == .code else { continue }
@@ -311,26 +463,41 @@ enum FoldScanner {
                     net -= 1
                     if brackets { close(c == 0x7D ? 0 : c == 0x5D ? 1 : 2, line, closers: &closers, offset: i) }
                 case 0x3C: // <
-                    guard role == .code, token != nil else { continue }
+                    guard role == .code, token != nil || isJSX else { continue }
                     let isEnd = i + 1 < bytes.count && bytes[i + 1] == 0x2F
                     let at = i + (isEnd ? 2 : 1)
-                    guard let name = tokens[t...].prefix(3).first(where: { $0.range.lowerBound == at && self.role($0.scope) == .tagName }) else {
-                        // <> … </>
+                    let depth = isJSX ? stack.count : 0
+                    let isInTag = pendingTags.last.map { $0.depth == depth } ?? false
+                    var end = at
+                    if let name = token.flatMap({ _ in tokens[t...].prefix(3).first { $0.range.lowerBound == at && self.role($0.scope) == .tagName } }) {
+                        end = name.range.upperBound
+                    } else if isJSX, !isInTag {
+                        // The grammar misses tags after text. Inside an element `<` can only be one.
+                        while end < bytes.count, Self.isTagName(bytes[end]) { end += 1 }
+                        let isFragment = end == at && at < bytes.count && bytes[at] == 0x3E // <> … </>
+                        guard isFragment ? token != nil : end > at && Self.isLetter(bytes[at]) && (stack.last?.id ?? 0) > 2 else { continue }
+                    } else {
                         continue
                     }
-                    var text = String(decoding: bytes[name.range], as: UTF8.self)
-                    if foldsTagCase { text = text.lowercased() }
+                    var name = String(decoding: bytes[at..<end], as: UTF8.self)
+                    if foldsTagCase { name = name.lowercased() }
                     if isEnd {
-                        pendingTag = nil
-                        close(id(text), line, closers: &closers, offset: i)
+                        while let tag = pendingTags.last, tag.depth >= depth { pendingTags.removeLast() }
+                        close(id("<" + name), line, closers: &closers, offset: i)
                     } else {
-                        pendingTag = (text, line)
+                        if isInTag { pendingTags.removeLast() }
+                        pendingTags.append((name, line, depth))
                     }
                 case 0x3E: // >
-                    guard role == .code, token != nil, let tag = pendingTag else { continue }
-                    pendingTag = nil
+                    guard role == .code, token != nil || isJSX, let tag = pendingTags.last, !isJSX || tag.depth == stack.count,
+                          !(isJSX && i > 0 && bytes[i - 1] == 0x3D) else { continue } // =>
+                    pendingTags.removeLast()
                     let isEmpty = i > 0 && bytes[i - 1] == 0x2F
-                    if !isEmpty, !(foldsTagCase && FoldScanner.voidElements.contains(tag.name)) { open(id(tag.name), tag.line) }
+                    if isEmpty || (foldsTagCase && FoldScanner.voidElements.contains(tag.name)) {
+                        if line - tag.line >= 2 { closers.append((tag.line, isEmpty ? i - 1 : i)) }
+                    } else {
+                        open(id("<" + tag.name), tag.line)
+                    }
                 default: // \begin{name}, \end{name}
                     guard role != .comment, role != .lineComment else { continue }
                     let rest = bytes[(i + 1)...]
@@ -351,7 +518,7 @@ enum FoldScanner {
                 }
             }
             // A line that also opens a block (`} else {`) stays visible, so the block before it ends above.
-            let opensNext = stack.last?.line == line || pendingTag?.line == line
+            let opensNext = stack.last?.line == line || pendingTags.last?.line == line
             for closer in closers {
                 add(opensNext ? Block(line: closer.line, last: line - 1, closer: nil)
                               : Block(line: closer.line, last: line, closer: position(closer.offset, in: string, line: line)))

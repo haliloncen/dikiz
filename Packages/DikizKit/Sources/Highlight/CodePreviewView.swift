@@ -246,7 +246,7 @@ final class GutterView: NSView {
 
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
-        trackingAreas.forEach(removeTrackingArea)
+        for area in trackingAreas where area.owner === self { removeTrackingArea(area) } // the tooltip has one of its own
         addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .mouseMoved, .cursorUpdate, .activeAlways, .inVisibleRect], owner: self))
     }
 
@@ -260,23 +260,43 @@ final class GutterView: NSView {
 
     // MARK: VoiceOver: one disclosure triangle per visible block
 
+    /// The arrows VoiceOver has been given, by line. It holds no element itself, and its cursor stays on one only while
+    /// that is the same object.
+    private var arrowElements: [Int: FoldArrowElement] = [:]
+
     override func isAccessibilityElement() -> Bool { false }
     override func accessibilityChildren() -> [Any]? {
-        guard hasArrows, let tv = codeView, let folding = tv.folding else { return nil }
+        guard hasArrows, let tv = codeView, let folding = tv.folding else {
+            arrowElements = [:]
+            return nil
+        }
+        if arrowElements.values.first.map({ $0.folding !== folding }) ?? false { arrowElements = [:] }
         var arrows: [FoldArrowElement] = []
         CodeTextLayout.enumerateLines(of: tv, in: tv.visibleRect, index: folding.index) { line, frame, height, _ in
             guard let fold = folding.state.fold(onLine: line) else { return }
             let y = self.convert(NSPoint(x: 0, y: frame.minY), from: tv).y
-            let arrow = FoldArrowElement(line: line, folding: folding)
+            let arrow = self.arrowElements[line] ?? FoldArrowElement(line: line, folding: folding)
+            self.arrowElements[line] = arrow
             arrow.setAccessibilityRole(.disclosureTriangle)
             arrow.setAccessibilityParent(self)
             arrow.setAccessibilityLabel(L10n.foldedLines(self.number(of: line), self.number(of: folding.state.folds[fold].hidden.upperBound - 1)))
             arrow.setAccessibilityDisclosed(!folding.state.isClosed(fold))
             arrow.setAccessibilityValue(folding.state.isClosed(fold) ? 0 : 1)
-            arrow.setAccessibilityFrameInParentSpace(NSRect(x: self.bounds.maxX - Self.arrowWidth, y: y, width: Self.arrowWidth, height: height))
+            // Parent space is not flipped.
+            arrow.setAccessibilityFrameInParentSpace(NSRect(x: self.bounds.maxX - Self.arrowWidth, y: self.bounds.height - y - height, width: Self.arrowWidth, height: height))
             arrows.append(arrow)
         }
         return arrows
+    }
+
+    /// The arrows VoiceOver knows follow their lines when these move.
+    func moveArrowElements() {
+        if !arrowElements.isEmpty { _ = accessibilityChildren() }
+    }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        moveArrowElements()
     }
 
     /// The number a line has in the file.
@@ -289,7 +309,7 @@ final class GutterView: NSView {
 /// A block's arrow for VoiceOver.
 private final class FoldArrowElement: NSAccessibilityElement {
     private let line: Int
-    private weak var folding: CodeFolding?
+    private(set) weak var folding: CodeFolding?
 
     init(line: Int, folding: CodeFolding) {
         self.line = line
@@ -438,6 +458,7 @@ public final class CodePreviewView: NSView {
 
     private func didScroll() {
         gutter?.needsDisplay = true
+        gutter?.moveArrowElements()
         colouring?.visibleRegionChanged()
     }
 
@@ -613,8 +634,13 @@ public final class CodePreviewView: NSView {
         let columns = folding.neededColumns()
         markWidth = columns == 0 ? 0 : ceil(CGFloat(columns + 2) * codeView.charWidth + codeView.textContainerInset.width * 2 + 2 * (codeView.textContainer?.lineFragmentPadding ?? 0))
         updateTextWidth()
+        // The same button with its new name: the keyboard may be on it.
         let title = folding.hasClosed ? L10n.unfoldAll : L10n.foldAll
-        if foldButton?.title != title { updateControls() }
+        if let foldButton, foldButton.title != title {
+            foldButton.title = title
+            foldButton.invalidateIntrinsicContentSize()
+        }
+        gutter?.moveArrowElements()
         gutter?.needsDisplay = true
     }
 
