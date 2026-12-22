@@ -80,8 +80,13 @@ dots or the arrow, Option-click for the blocks inside, "Fold all" / "Unfold all"
 - **The text view holds only the lines shown.** `CodeFolding` keeps the whole text and translates offsets; every line
   number elsewhere (`enumerateLines`, tints, swatches, gutter) is the document's. Hiding paragraphs in TextKit instead
   (`NSTextContentManagerDelegate.shouldEnumerate`) was measured and dropped: it goes over the hidden ones again and
-  again, 2 to 12 s for "Fold all" in the middle of 1 to 2 MB. Large changes set a new `NSTextStorage` for the same
-  reason: replacing the characters of the old one takes ~1 s per MB.
+  again, 2 to 12 s for "Fold all" in the middle of 1 to 2 MB.
+- **Up to 64 KB the text is edited in place, a longer one is set anew.** TextKit estimates the places of lines it has not
+  laid out and keeps wrong ones after an edit; lines then end up on top of each other. So the storage is emptied and
+  filled again (30 to 280 ms per click in 0.3 to 2 MB; without the emptying it takes seconds). It must stay the same
+  storage: after `NSTextContentStorage.textStorage` gets another one, `NSTextLayoutManager` can search for the visible part
+  for ever, in 1 of about 130 random sessions of folding and scrolling. `CodeFolding.keep` then puts the clicked line
+  back to its place.
 - **Copying** gives the file's text, closed blocks included. Hidden values never reach the view or the copy: folding
   works on the masked text.
 - **Limits.** Up to 64 KB (`Limits.foldsBeforeFirstScreen`) the blocks are looked for before the first screen, in longer

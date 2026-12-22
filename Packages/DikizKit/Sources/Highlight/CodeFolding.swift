@@ -31,15 +31,13 @@ final class CodeFolding: NSObject {
         self.codeView = codeView
         super.init()
         // The first lines may have been laid out before their blocks were known, and in a long file one may have scrolled by then.
-        let clip = codeView.enclosingScrollView?.contentView
-        let line = (clip?.bounds.minY ?? 0) > 0 ? topLine() : nil
-        let place = line.flatMap(top(of:)).map { $0 - (clip?.bounds.minY ?? 0) }
+        let spot = (codeView.enclosingScrollView?.contentView.bounds.minY ?? 0) > 0 ? topSpot() : nil
         fragments.folding = self
         codeView.textLayoutManager?.delegate = fragments
         codeView.folding = self
         if let tlm = codeView.textLayoutManager { tlm.invalidateLayout(for: tlm.documentRange) }
         codeView.needsLayout = true
-        if let line, let place, let clip { keep(line, at: place, in: clip, isLaidOut: false) }
+        if let spot { keep(spot, isLaidOut: false) }
     }
 
     func detach() {
@@ -74,11 +72,17 @@ final class CodeFolding: NSObject {
         return lo == 0 ? offset : max(offset, hidden[lo - 1].upperBound) - hiddenBefore[lo - 1] - hidden[lo - 1].count
     }
 
-    /// The document's text from the first to the last selected character, closed blocks included.
+    /// The document's text from the first to the last selected character, closed blocks included. Several selections (a
+    /// column, pieces added with the Command key) are joined by line ends, as AppKit does.
     func selectedText() -> NSAttributedString? {
-        guard let document, let selection = codeView?.selectedRange(), selection.length > 0 else { return nil }
-        let start = documentOffset(selection.location), end = documentOffset(NSMaxRange(selection))
-        return document.attributedSubstring(from: NSRange(location: start, length: end - start))
+        guard let document, let selections = codeView?.selectedRanges.map(\.rangeValue).filter({ $0.length > 0 }), !selections.isEmpty else { return nil }
+        let text = NSMutableAttributedString()
+        for selection in selections {
+            if text.length > 0 { text.append(NSAttributedString(string: "\n", attributes: palette.baseAttributes)) }
+            let start = documentOffset(selection.location), end = documentOffset(NSMaxRange(selection))
+            text.append(document.attributedSubstring(from: NSRange(location: start, length: end - start)))
+        }
+        return text
     }
 
     // MARK: Changes
@@ -87,32 +91,45 @@ final class CodeFolding: NSObject {
     @discardableResult
     func toggle(line: Int, nested: Bool = false) -> Bool {
         guard let fold = state.fold(onLine: line) else { return false }
-        change(keeping: line) { $0.toggle(fold, nested: nested) }
+        change(keeping: spot(of: line)) { $0.toggle(fold, nested: nested) }
         return true
     }
 
     /// Closes all blocks, or opens them when any is closed. The line at the top stays there, or the
     /// block that hides it now.
     func toggleAll() {
-        change(keeping: topLine()) { if $0.closed.isEmpty { $0.closeAll() } else { $0.openAll() } }
+        change(keeping: topSpot()) { if $0.closed.isEmpty { $0.closeAll() } else { $0.openAll() } }
     }
 
     func openAll() {
-        if hasClosed { change(keeping: topLine()) { $0.openAll() } }
+        if hasClosed { change(keeping: topSpot()) { $0.openAll() } }
     }
 
-    /// Closes what was closed in the same file before its text was prepared again.
-    func adopt(_ other: FoldState) {
-        if !other.closed.isEmpty { change(keeping: nil) { $0.adopt(other) } }
+    /// Closes what was closed in the same file before its text was prepared again, `spot`: with this line where it was.
+    func adopt(_ other: FoldState, at spot: Spot?) {
+        if !other.closed.isEmpty { change(keeping: spot) { $0.adopt(other) } }
     }
 
-    /// Changes the state and the lines in the view; `line` keeps its place on the screen.
-    private func change(keeping line: Int?, _ body: (inout FoldState) -> Void) {
+    /// A shown line and its place: how far its top edge is below that of the visible part.
+    struct Spot { var line: Int; var y: CGFloat }
+
+    private func spot(of line: Int) -> Spot? {
+        guard let clip = codeView?.enclosingScrollView?.contentView else { return nil }
+        return top(of: line).map { Spot(line: line, y: $0 - clip.bounds.minY) }
+    }
+
+    /// The first line in the visible part.
+    func topSpot() -> Spot? {
+        guard let codeView else { return nil }
+        var first: Int?
+        CodeTextLayout.enumerateLines(of: codeView, in: codeView.visibleRect, index: index) { line, _, _, _ in if first == nil { first = line } }
+        return first.flatMap(spot(of:))
+    }
+
+    /// Changes the state and the lines in the view; the line of `spot` keeps its place on the screen.
+    private func change(keeping spot: Spot?, _ body: (inout FoldState) -> Void) {
         guard let codeView, let storage = codeView.textStorage, let content = codeView.textContentStorage, let tlm = codeView.textLayoutManager else { return }
-        let clip = codeView.enclosingScrollView?.contentView
-        let place = line.flatMap(top(of:)).map { $0 - (clip?.bounds.minY ?? 0) }
-        let selection = codeView.selectedRange()
-        let selected = documentOffset(selection.location)..<documentOffset(NSMaxRange(selection))
+        let selected = codeView.selectedRanges.map { documentOffset($0.rangeValue.location)..<documentOffset(NSMaxRange($0.rangeValue)) }
         let closedBefore = state.closed
         body(&state)
         let changedFolds = state.closed.symmetricDifference(closedBefore)
@@ -132,38 +149,37 @@ final class CodeFolding: NSObject {
             }
         }
         // Also without a selected character: Shift-click and the arrow keys go on from there.
-        let start = shownOffset(selected.lowerBound)
-        codeView.setSelectedRange(NSRange(location: start, length: shownOffset(selected.upperBound) - start))
+        let now = selected.map { NSRange(location: shownOffset($0.lowerBound), length: shownOffset($0.upperBound) - shownOffset($0.lowerBound)) }
+        let pieces = now.filter { $0.length > 0 }
+        codeView.selectedRanges = (pieces.isEmpty ? Array(now.prefix(1)) : pieces).map { NSValue(range: $0) }
         tlm.textViewportLayoutController.layoutViewport()
         changed?()
-        if let line, let place, let clip {
-            keep(state.hiddenRange(containing: line).map { $0.lowerBound - 1 } ?? line, at: place, in: clip, isLaidOut: isSmall)
+        if var spot {
+            if let hidden = state.hiddenRange(containing: spot.line) { spot.line = hidden.lowerBound - 1 }
+            keep(spot, isLaidOut: isSmall)
         }
         codeView.needsDisplay = true
         NSAccessibility.post(element: codeView, notification: .layoutChanged)
     }
 
     /// Scrolls a shown line to its place on the screen. `isLaidOut`: the lines before it kept their layout.
-    private func keep(_ line: Int, at place: CGFloat, in clip: NSClipView, isLaidOut: Bool) {
-        guard let codeView, let content = codeView.textContentStorage, let tlm = codeView.textLayoutManager else { return }
-        let start = shownOffset(index.starts[line])
-        if !isLaidOut, line > 0, let location = content.location(tlm.documentRange.location, offsetBy: start) {
-            // Up to some thousand lines before this one are laid out now, then all places are exact; for more,
-            // TextKit chooses a place near the right one.
-            let hiddenLines = state.hidden.prefix { $0.lowerBound <= line }.reduce(0) { $0 + $1.count }
-            if line - hiddenLines <= 4_000, let before = NSTextRange(location: tlm.documentRange.location, end: location) {
-                tlm.ensureLayout(for: before)
-            } else {
-                codeView.scrollRangeToVisible(NSRange(location: start, length: 0))
-            }
-        }
-        for _ in 0..<4 { // laying out the lines there can still correct their place
-            guard let now = top(of: line), scroll(clip, to: now - place) else { break }
+    private func keep(_ spot: Spot, isLaidOut: Bool) {
+        guard let codeView, let scrollView = codeView.enclosingScrollView, let tlm = codeView.textLayoutManager else { return }
+        // In a new text TextKit only estimates where a line is, but it finds the line itself.
+        if !isLaidOut, spot.line > 0 { codeView.scrollRangeToVisible(NSRange(location: shownOffset(index.starts[spot.line]), length: 0)) }
+        // Laying out the lines around it corrects their places and the height of the text, and so does the layout of
+        // the views before they are drawn. In texts with very long lines this may not come to rest, hence the limit.
+        for _ in 0..<12 {
+            guard let now = top(of: spot.line) else { return }
+            let isMoved = scroll(scrollView.contentView, to: now - spot.y)
+            scrollView.layoutSubtreeIfNeeded()
+            tlm.textViewportLayoutController.layoutViewport()
+            if !isMoved, let then = top(of: spot.line), abs(then - now) < 0.5 { return }
         }
     }
 
-    /// Brings the text of the view in line with the state. True when a short piece was edited in place
-    /// and everything before it keeps its layout.
+    /// Brings the text of the view in line with the state. True when it was edited in place and everything
+    /// before the edit keeps its layout.
     private func replaceText(_ storage: NSTextStorage, _ content: NSTextContentStorage) -> Bool {
         guard let document else { return true }
         let old = hidden, new = state.hidden.map { lines in
@@ -183,14 +199,19 @@ final class CodeFolding: NSObject {
         hiddenBefore.reserveCapacity(new.count)
         var count = 0
         for range in new { hiddenBefore.append(count); count += range.count }
-        if max(range.length, to - from) <= 64 * 1_024 {
+        if document.length <= 64 * 1_024 {
             let text = Self.text(of: document, from: from, to: to, without: newPart)
             content.performEditingTransaction { storage.replaceCharacters(in: range, with: text) }
             return true
         }
-        // Editing takes ~1 s per MB, because TextKit moves its layout along; a new storage takes some
-        // milliseconds and is laid out from what is on the screen.
-        content.textStorage = NSTextStorage(attributedString: new.isEmpty ? document : Self.text(of: document, from: 0, to: document.length, without: new[...]))
+        // In a longer text an edit takes ~1 s per MB, and TextKit keeps places it had only estimated, so that lines end up
+        // on top of each other. The whole text is set anew: first emptied, or it takes seconds, and in the same storage,
+        // because after a change of the storage TextKit's search for the visible part can go round in circles for ever.
+        // The old scroll place can be far behind the end of the new text.
+        if let clip = codeView?.enclosingScrollView?.contentView { clip.scroll(to: NSPoint(x: clip.bounds.minX, y: 0)) }
+        let text = new.isEmpty ? document : Self.text(of: document, from: 0, to: document.length, without: new[...])
+        storage.setAttributedString(NSAttributedString())
+        storage.setAttributedString(text)
         return false
     }
 
@@ -229,14 +250,6 @@ final class CodeFolding: NSObject {
             return false
         }
         return top
-    }
-
-    /// The first line in the visible part.
-    private func topLine() -> Int? {
-        guard let codeView else { return nil }
-        var first: Int?
-        CodeTextLayout.enumerateLines(of: codeView, in: codeView.visibleRect, index: index) { line, _, _, _ in if first == nil { first = line } }
-        return first
     }
 
     // MARK: The mark of a closed block

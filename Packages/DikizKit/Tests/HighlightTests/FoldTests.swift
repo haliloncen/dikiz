@@ -401,6 +401,23 @@ final class FoldViewTests: XCTestCase {
         XCTAssertEqual((view.textView.string as NSString).substring(with: view.textView.selectedRange()), "\"files\"")
     }
 
+    /// Several pieces, as with the Command key or a column: all are copied, and all stay selected.
+    func testCopyOfSeveralSelections() async throws {
+        let (view, _) = try await open(Self.package, "package.json")
+        let board = NSPasteboard(name: NSPasteboard.Name("dikiz-test-\(UUID().uuidString)"))
+        defer { board.releaseGlobally() }
+        func selected() -> [String] { view.textView.selectedRanges.map { (view.textView.string as NSString).substring(with: $0.rangeValue) } }
+        let text = view.textView.string as NSString, scripts = text.range(of: "\"scripts\"").location
+        view.textView.selectedRanges = [NSValue(range: text.range(of: "\"name\"")), NSValue(range: NSRange(location: scripts, length: text.range(of: "\"files\"").upperBound - scripts))]
+        view.folding?.toggleAll()
+        XCTAssertEqual(selected(), ["\"name\"", "\"scripts\": {\n  \"files\""])
+        XCTAssertTrue(view.textView.writeSelection(to: board, types: view.textView.writablePasteboardTypes))
+        XCTAssertEqual(board.string(forType: .string), "\"name\"\n\"scripts\": {\n    \"build\": \"tsc\",\n    \"note\": \"a { b\"\n  },\n  \"files\"")
+        view.folding?.toggleAll()
+        XCTAssertEqual(selected().first, "\"name\"")
+        XCTAssertEqual(selected().count, 2)
+    }
+
     /// Closed blocks have their colours, also when they closed before the colouring was done.
     func testColoursSurvive() async throws {
         let text = "{\n" + (0..<4_000).map { "  \"k\($0)\": {\n    \"a\": \($0)\n  },\n" }.joined() + "  \"z\": 1\n}\n"
@@ -481,6 +498,11 @@ final class FoldViewTests: XCTestCase {
         item.tag = NSTextFinder.Action.showFindInterface.rawValue
         view.textView.performTextFinderAction(item)
         XCTAssertEqual(view.textView.string, Self.package)
+        // Its matches are places in this text: the bar goes away when a block closes.
+        XCTAssertTrue(view.scrollView.isFindBarVisible)
+        view.folding?.toggleAll()
+        XCTAssertFalse(view.scrollView.isFindBarVisible)
+        XCTAssertFalse(view.textView.string.contains("tsc"))
     }
 
     /// Long lines that were broken up for display are still one line for the blocks, also without line numbers.
@@ -541,6 +563,37 @@ final class FoldViewTests: XCTestCase {
         XCTAssertEqual(rows(view).last?.line, last)
         folding.toggleAll()
         XCTAssertEqual(view.textView.string, text)
+    }
+
+    /// Lines of very different lengths in a text that is not edited in place: TextKit only estimates their places. After every
+    /// jump and every change there are lines on the screen, one below the other, and the clicked one is where it was.
+    func testPlacesBetweenLongLines() async throws {
+        let words = String(repeating: "lorem ipsum dolor sit amet ", count: 90)
+        let text = "{\n" + (0..<700).map { i in
+            "  \"m\(i)\": {\n    \"id\": \(i),\n    \"by\": {\n      \"name\": \"x\"\n    },\n    \"text\": \"\(words.prefix(i * 7_919 % 2_400))\"\n  },\n"
+        }.joined() + "  \"end\": 1\n}\n"
+        let (view, _) = try await open(text, "long.json", size: NSSize(width: 860, height: 560))
+        let folding = try XCTUnwrap(view.folding), storage = view.textView.textStorage
+        XCTAssertGreaterThan(text.utf8.count, 512 * 1_024)
+        for step in 0..<24 {
+            let share = CGFloat(step * 37 % 100) / 100
+            view.scrollView.contentView.scroll(to: NSPoint(x: 0, y: (view.textView.frame.height - 500) * share))
+            view.scrollView.reflectScrolledClipView(view.scrollView.contentView)
+            turn()
+            let before = rows(view), row = before.first { $0.y > 0 && folding.state.fold(onLine: $0.line - 1) != nil }
+            XCTAssertFalse(before.isEmpty, "step \(step): nothing on the screen")
+            if step % 4 == 3 { view.foldButton?.performClick(nil) } else if let row { XCTAssertTrue(folding.toggle(line: row.line - 1)) }
+            turn()
+            let now = rows(view)
+            XCTAssertFalse(now.isEmpty, "step \(step): nothing on the screen after the change")
+            for (a, b) in zip(now, now.dropFirst()) { XCTAssertEqual(b.y - a.y, 15, accuracy: 1, "step \(step), line \(b.line)") }
+            let clip = view.scrollView.contentView.bounds
+            if step % 4 != 3, let row, clip.minY > 1, clip.maxY < view.textView.frame.height - 1 {
+                XCTAssertEqual(try XCTUnwrap(now.first { $0.line == row.line }, "step \(step)").y, row.y, accuracy: 1.5, "step \(step), line \(row.line)")
+            }
+            // With another storage TextKit can search for the visible part for ever.
+            XCTAssertTrue(view.textView.textStorage === storage)
+        }
     }
 
     private static func items(_ count: Int) -> String {

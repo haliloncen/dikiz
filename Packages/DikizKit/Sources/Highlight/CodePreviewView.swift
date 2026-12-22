@@ -115,8 +115,12 @@ enum CodeTextLayout {
         guard let start = tlm.textLayoutFragment(for: top)?.rangeInElement.location
             ?? tlm.textViewportLayoutController.viewportRange?.location else { return }
         let length = textView.textStorage?.length ?? 0, folding = (textView as? CodeTextView)?.folding
+        var bottom = -CGFloat.greatestFiniteMagnitude
         tlm.enumerateTextLayoutFragments(from: start, options: [.ensuresLayout]) { frag in
             var f = frag.layoutFragmentFrame
+            // Below the visible part a line can still have its place from before blocks were closed or opened.
+            if f.minY < bottom - 1 { return false }
+            bottom = f.maxY
             f.origin.x += origin.x
             f.origin.y += origin.y
             if f.minY > rect.maxY { return false }
@@ -505,7 +509,7 @@ public final class CodePreviewView: NSView {
 
     func show(_ prepared: PreparedCode) {
         // The same file again with its values shown or hidden: closed blocks stay closed.
-        let closedBefore = folding?.state
+        let closedBefore = folding.flatMap { $0.hasClosed ? ($0.state, $0.topSpot()) : nil }
         foldScan?.cancel()
         folding?.detach()
         folding = nil
@@ -612,25 +616,31 @@ public final class CodePreviewView: NSView {
 
     // MARK: Folding
 
-    private func finishScan(_ folds: [Fold], prepared: PreparedCode, closed: FoldState?, lastNumber: Int?) {
+    private func finishScan(_ folds: [Fold], prepared: PreparedCode, closed: (FoldState, CodeFolding.Spot?)?, lastNumber: Int?) {
         guard !Task.isCancelled else { return }
         if folds.isEmpty { updateGutter(numbers: gutter?.numbers ?? .none, lastNumber: lastNumber, arrows: false) }
         install(folds, prepared: prepared, closed: closed)
     }
 
-    private func install(_ folds: [Fold], prepared: PreparedCode, closed: FoldState?) {
+    private func install(_ folds: [Fold], prepared: PreparedCode, closed: (FoldState, CodeFolding.Spot?)?) {
         guard !folds.isEmpty else { return }
         let folding = CodeFolding(folds: folds, index: prepared.index, palette: palette, codeView: codeView)
         self.folding = folding
         folding.finishColours = { [weak self] in self?.colouring?.colourAllNow() }
         folding.changed = { [weak self] in self?.foldsChanged() }
-        if let closed { folding.adopt(closed) }
+        if let closed { folding.adopt(closed.0, at: closed.1) }
         updateControls()
         gutter?.needsDisplay = true
     }
 
     private func foldsChanged() {
         guard let folding else { return }
+        // The find bar looks for matches in the text as it was; ⌘F opens the blocks and begins anew.
+        if folding.hasClosed, scrollView.isFindBarVisible {
+            let item = NSMenuItem()
+            item.tag = NSTextFinder.Action.hideFindInterface.rawValue
+            codeView.performTextFinderAction(item)
+        }
         let columns = folding.neededColumns()
         markWidth = columns == 0 ? 0 : ceil(CGFloat(columns + 2) * codeView.charWidth + codeView.textContainerInset.width * 2 + 2 * (codeView.textContainer?.lineFragmentPadding ?? 0))
         updateTextWidth()
