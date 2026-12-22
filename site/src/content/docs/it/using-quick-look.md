@@ -28,6 +28,7 @@ La maggior parte delle anteprime sono pagine che puoi scorrere, con testo che pu
 - **Modelli 3D:** trascina per ruotare il modello.
 - **G-code:** scorri gli strati.
 - **Archivi:** apri e chiudi le cartelle nell’elenco.
+- **Codice:** fai clic sulla freccia accanto a un numero di riga per comprimere un blocco. Fai di nuovo clic sulla freccia, o sul **…**, per espanderlo. Tieni premuto <kbd>⌥</kbd> per includere i blocchi al suo interno; **Comprimi tutto** ed **Espandi tutto** agiscono sull’intero file. Se copi una selezione che attraversa un blocco compresso, vengono copiate anche le sue righe nascoste. I file oltre i 2 MB non hanno frecce.
 - **File `.env`:** fai clic su **Mostra valori** per vedere ciò che è nascosto.
 
 ## Chiaro e scuro

@@ -28,6 +28,7 @@ Phần lớn bản xem trước là các trang có thể cuộn, với văn bả
 - **Mô hình 3D:** kéo để xoay mô hình.
 - **G-code:** di chuyển qua các lớp.
 - **Tệp nén:** mở và đóng các thư mục trong danh sách.
+- **Mã nguồn:** bấm vào mũi tên bên cạnh số dòng để thu gọn một khối. Bấm lại vào mũi tên, hoặc vào dấu **…**, để mở rộng khối. Giữ <kbd>⌥</kbd> khi bấm để áp dụng cho cả các khối bên trong; **Thu gọn tất cả** và **Mở rộng tất cả** áp dụng cho toàn bộ tệp. Khi bạn sao chép một đoạn có khối đã thu gọn, các dòng bị ẩn cũng được sao chép theo. Tệp trên 2 MB không có mũi tên.
 - **Tệp `.env`:** bấm **Hiện giá trị** để xem những gì đang bị ẩn.
 
 ## Sáng và tối

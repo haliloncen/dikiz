@@ -28,6 +28,7 @@ Většina náhledů jsou stránky, které můžete posouvat, a text, který mů�
 - **3D modely:** tažením model otáčíte.
 - **G-code:** procházejte vrstvy.
 - **Archivy:** rozbalujte a sbalujte složky v seznamu.
+- **Kód:** kliknutím na šipku vedle čísla řádku blok sbalíte. Dalším kliknutím na ni nebo na **…** ho rozbalíte. Podržením <kbd>⌥</kbd> zahrnete i bloky uvnitř; **Sbalit vše** a **Rozbalit vše** platí pro celý soubor. Když kopírujete výběr, který zahrnuje sbalený blok, zkopírují se i jeho skryté řádky. Soubory nad 2 MB šipky nemají.
 - **Soubory `.env`:** klikněte na **Zobrazit hodnoty** a uvidíte, co je skryté.
 
 ## Světlý a tmavý vzhled

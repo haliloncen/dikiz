@@ -160,7 +160,7 @@
     "more": {
       "guide": "Guide d’installation",
       "updates": "Comment fonctionnent les mises à jour",
-      "changelog": "Ce qu’apporte la première version",
+      "changelog": "Les nouveautés de chaque version",
       "source": "Code source sur GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Code et configuration",
-      "intro": "Le code source en couleur et avec numéros de ligne, dans plus de 60 langages, y compris ceux que macOS prend pour autre chose.",
+      "intro": "Le code source en couleur, avec numéros de ligne et blocs repliables, dans plus de 60 langages, y compris ceux que macOS prend pour autre chose.",
       "p1t": "Plus de 60 langages",
       "p1d": "De Swift, Python et Go à TSX, Vue, Svelte et Astro, plus les shaders, Terraform, GraphQL et les langages de templates.",
       "p2t": "Pensé aussi pour les développeurs de jeux",
@@ -467,6 +467,7 @@
     "title": "Historique des versions",
     "intro": "Ce qui a changé dans chaque version de {app}.",
     "release": "Version {version}",
+    "folding": "Les blocs de code et de configuration se replient désormais comme dans un éditeur : cliquez sur la flèche à côté d’un numéro de ligne, ou sur le … d’un bloc replié. Maintenez ⌥ pour inclure les blocs qu’il contient, ou repliez-les tous avec « Tout replier ». Quand vous copiez une sélection qui traverse un bloc replié, ses lignes masquées sont copiées aussi.",
     "releaseBody": "La première version publique : des aperçus Quick Look et des vignettes du Finder pour les sortes de fichiers ci-dessous, une app de réglages avec Diagnostic et Tester un fichier, et des mises à jour qui s’installent toutes seules.",
     "count": "{count} sortes de fichiers",
     "notes": "Notes de version et téléchargements sur GitHub"

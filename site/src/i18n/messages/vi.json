@@ -160,7 +160,7 @@
     "more": {
       "guide": "Hướng dẫn cài đặt",
       "updates": "Cách cập nhật hoạt động",
-      "changelog": "Phiên bản đầu tiên có gì",
+      "changelog": "Có gì mới trong từng phiên bản",
       "source": "Mã nguồn trên GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Mã nguồn và cấu hình",
-      "intro": "Mã nguồn có màu và số dòng, cho hơn 60 ngôn ngữ, kể cả những ngôn ngữ mà macOS nhầm thành thứ khác.",
+      "intro": "Mã nguồn có màu, số dòng và các khối có thể thu gọn, cho hơn 60 ngôn ngữ, kể cả những ngôn ngữ mà macOS nhầm thành thứ khác.",
       "p1t": "Hơn 60 ngôn ngữ",
       "p1d": "Từ Swift, Python và Go đến TSX, Vue, Svelte và Astro, cùng shader, Terraform, GraphQL và các ngôn ngữ mẫu.",
       "p2t": "Dành cả cho nhà phát triển game",
@@ -467,6 +467,7 @@
     "title": "Nhật ký thay đổi",
     "intro": "Những gì đã thay đổi trong từng phiên bản của {app}.",
     "release": "Phiên bản {version}",
+    "folding": "Các khối mã nguồn và cấu hình giờ có thể thu gọn như trong trình soạn thảo: bấm vào mũi tên bên cạnh số dòng, hoặc dấu … của khối đã thu gọn. Giữ ⌥ khi bấm để áp dụng cho cả các khối bên trong, hoặc thu gọn mọi khối bằng “Thu gọn tất cả”. Khi bạn sao chép một đoạn có khối đã thu gọn, các dòng bị ẩn cũng được sao chép theo.",
     "releaseBody": "Phiên bản công khai đầu tiên: bản xem trước Xem nhanh và hình thu nhỏ Finder cho các loại tệp bên dưới, một ứng dụng cài đặt có Chẩn đoán và Thử một tệp, cùng các bản cập nhật tự cài đặt.",
     "count": "{count} loại tệp",
     "notes": "Ghi chú phát hành và tệp tải về trên GitHub"

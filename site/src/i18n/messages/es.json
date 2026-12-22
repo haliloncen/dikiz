@@ -160,7 +160,7 @@
     "more": {
       "guide": "Guía de instalación",
       "updates": "Cómo funcionan las actualizaciones",
-      "changelog": "Qué trae la primera versión",
+      "changelog": "Novedades de cada versión",
       "source": "Código fuente en GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Código y configuración",
-      "intro": "Código fuente en color y con números de línea, en más de 60 lenguajes, incluidos los que macOS confunde con otra cosa.",
+      "intro": "Código fuente en color, con números de línea y bloques que se contraen, en más de 60 lenguajes, incluidos los que macOS confunde con otra cosa.",
       "p1t": "Más de 60 lenguajes",
       "p1d": "De Swift, Python y Go a TSX, Vue, Svelte y Astro, además de shaders, Terraform, GraphQL y lenguajes de plantillas.",
       "p2t": "Pensado también para desarrolladores de juegos",
@@ -467,6 +467,7 @@
     "title": "Historial de versiones",
     "intro": "Qué cambió en cada versión de {app}.",
     "release": "Versión {version}",
+    "folding": "Los bloques de código y de configuración ahora se contraen, como en un editor: haz clic en la flecha junto a un número de línea, o en el … de un bloque contraído. Mantén pulsada ⌥ para incluir los bloques que contiene, o contráelos todos con «Contraer todo». Si copias una selección que abarca un bloque contraído, también se copian sus líneas ocultas.",
     "releaseBody": "La primera versión pública: previsualizaciones de Quick Look y miniaturas del Finder para los tipos de archivo de abajo, una app de ajustes con Diagnóstico y Probar un archivo, y actualizaciones que se instalan solas.",
     "count": "{count} tipos de archivo",
     "notes": "Notas de la versión y descargas en GitHub"

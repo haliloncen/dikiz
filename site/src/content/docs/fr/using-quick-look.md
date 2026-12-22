@@ -28,6 +28,7 @@ La plupart des aperçus sont des pages que vous pouvez faire défiler, avec du t
 - **Modèles 3D :** faites glisser pour tourner le modèle.
 - **G-code :** parcourez les couches.
 - **Archives :** ouvrez et fermez les dossiers de la liste.
+- **Code :** cliquez sur la flèche à côté d’un numéro de ligne pour replier un bloc. Cliquez de nouveau dessus, ou sur le **…**, pour le déplier. Maintenez <kbd>⌥</kbd> pour inclure les blocs qu’il contient ; **Tout replier** et **Tout déplier** agissent sur tout le fichier. Quand vous copiez une sélection qui traverse un bloc replié, ses lignes masquées sont copiées aussi. Les fichiers de plus de 2 Mo n’ont pas de flèches.
 - **Fichiers `.env` :** cliquez sur **Afficher les valeurs** pour voir ce qui est masqué.
 
 ## Clair et sombre

@@ -28,6 +28,7 @@ Die meisten Vorschauen sind Seiten, die Sie scrollen können, mit Text, den Sie 
 - **3D-Modelle:** Ziehen, um das Modell zu drehen.
 - **G-code:** Durch die Schichten blättern.
 - **Archive:** Die Ordner in der Liste auf- und zuklappen.
+- **Code:** Klicken Sie auf den Pfeil neben einer Zeilennummer, um einen Block einzuklappen. Klicken Sie noch einmal darauf oder auf das **…**, um ihn auszuklappen. Halten Sie <kbd>⌥</kbd> gedrückt, um die Blöcke darin einzuschließen; **Alle einklappen** und **Alle ausklappen** gelten für die ganze Datei. Text, den Sie über einen eingeklappten Block hinweg kopieren, enthält auch dessen verborgene Zeilen. Bei Dateien über 2 MB gibt es keine Pfeile.
 - **`.env`-Dateien:** Klicken Sie auf **Werte zeigen**, um das Verborgene zu sehen.
 
 ## Hell und dunkel

@@ -160,7 +160,7 @@
     "more": {
       "guide": "Instrukcja instalacji",
       "updates": "Jak działają uaktualnienia",
-      "changelog": "Co przyniesie pierwsza wersja",
+      "changelog": "Co nowego w każdej wersji",
       "source": "Kod źródłowy na GitHubie"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Kod i konfiguracja",
-      "intro": "Kod źródłowy w kolorze i z numerami wierszy, w ponad 60 językach, także w tych, które macOS bierze za coś innego.",
+      "intro": "Kod źródłowy w kolorze, z numerami wierszy i blokami, które można zwijać, w ponad 60 językach, także w tych, które macOS bierze za coś innego.",
       "p1t": "Ponad 60 języków",
       "p1d": "Od Swifta, Pythona i Go po TSX, Vue, Svelte i Astro, a do tego shadery, Terraform, GraphQL i języki szablonów.",
       "p2t": "Także dla twórców gier",
@@ -467,6 +467,7 @@
     "title": "Lista zmian",
     "intro": "Co się zmieniło w każdej wersji {app}.",
     "release": "Wersja {version}",
+    "folding": "Bloki kodu i konfiguracji można teraz zwijać, jak w edytorze: kliknij strzałkę obok numeru wiersza albo … zwiniętego bloku. Przytrzymaj ⌥, aby objąć także bloki w jego wnętrzu, albo zwiń wszystkie naraz przyciskiem „Zwiń wszystko”. Gdy kopiujesz tekst obejmujący zwinięty blok, jego ukryte wiersze też się skopiują.",
     "releaseBody": "Pierwsza publiczna wersja: podglądy Quick Look i miniatury Findera dla rodzajów plików poniżej, aplikacja ustawień z Diagnostyką i Wypróbuj plik, a także uaktualnienia, które instalują się same.",
     "count": "Rodzaje plików: {count}",
     "notes": "Informacje o wersji i pliki do pobrania na GitHubie"

@@ -160,7 +160,7 @@
     "more": {
       "guide": "Guida all’installazione",
       "updates": "Come funzionano gli aggiornamenti",
-      "changelog": "Cosa porta la prima versione",
+      "changelog": "Le novità di ogni versione",
       "source": "Codice sorgente su GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Codice e configurazione",
-      "intro": "Codice sorgente a colori e con numeri di riga, in oltre 60 linguaggi, compresi quelli che macOS scambia per altro.",
+      "intro": "Codice sorgente a colori, con numeri di riga e blocchi comprimibili, in oltre 60 linguaggi, compresi quelli che macOS scambia per altro.",
       "p1t": "Oltre 60 linguaggi",
       "p1d": "Da Swift, Python e Go a TSX, Vue, Svelte e Astro, più shader, Terraform, GraphQL e linguaggi di template.",
       "p2t": "Pensato anche per chi sviluppa giochi",
@@ -467,6 +467,7 @@
     "title": "Novità delle versioni",
     "intro": "Cosa è cambiato in ogni versione di {app}.",
     "release": "Versione {version}",
+    "folding": "I blocchi di codice e di configurazione ora si comprimono, come in un editor: fai clic sulla freccia accanto a un numero di riga, o sul … di un blocco compresso. Tieni premuto ⌥ per includere i blocchi al suo interno, oppure comprimili tutti con «Comprimi tutto». Se copi una selezione che attraversa un blocco compresso, vengono copiate anche le sue righe nascoste.",
     "releaseBody": "La prima versione pubblica: anteprime Quick Look e miniature del Finder per i tipi di file qui sotto, un’app di impostazioni con Diagnostica e Prova un file, e aggiornamenti che si installano da soli.",
     "count": "{count} tipi di file",
     "notes": "Note di rilascio e download su GitHub"
