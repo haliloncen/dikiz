@@ -1,7 +1,7 @@
 // Ported from Zembil 1.0.0 (https://github.com/haliloncen/zembil, tag v1.0.0),
 // preview/Tests/SettingsKitTests/SettingsWindowScrollers.swift. Copyright 2026 Halil Öncen.
 // Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt). See NOTICE.
-// Changed for Dikiz: none beyond the module.
+// Changed for Dikiz: the module, and pinScrollers repeats until the style stays.
 import AppKit
 import Testing
 @testable import DikizHost
@@ -22,20 +22,20 @@ extension SettingsWindowView {
     }
 
     /// Gives every scroll view in the window `style`, and has the page laid out again in the clip that leaves: SwiftUI
-    /// asks its page again when the window's width changes, not when the scroller's style does.
+    /// asks its page again when the window's width changes, not when the scroller's style does. In the new layout it can
+    /// give a scroll view the Mac's style again, hence more than one round.
     func pinScrollers(_ style: NSScroller.Style) {
         layoutSubtreeIfNeeded()
-        var changed = false
-        for scroll in scrollViewsForTesting where scroll.scrollerStyle != style {
-            scroll.scrollerStyle = style
-            changed = true
+        for _ in 0..<5 {
+            let others = scrollViewsForTesting.filter { $0.scrollerStyle != style }
+            guard !others.isEmpty else { return }
+            for scroll in others { scroll.scrollerStyle = style }
+            let size = frame.size
+            setFrameSize(CGSize(width: size.width + 1, height: size.height))
+            layoutSubtreeIfNeeded()
+            setFrameSize(size)
+            layoutSubtreeIfNeeded()
         }
-        guard changed else { return }
-        let size = frame.size
-        setFrameSize(CGSize(width: size.width + 1, height: size.height))
-        layoutSubtreeIfNeeded()
-        setFrameSize(size)
-        layoutSubtreeIfNeeded()
     }
 
     /// The pane's scroller where it takes room from the page (a legacy one while the page scrolls), from the window's
