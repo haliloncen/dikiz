@@ -139,6 +139,7 @@ final class PreviewFooterTests: XCTestCase {
     @MainActor
     func testFooterFollowsAppearanceAndContrast() throws {
         let bar = footer()
+        bar.appearance = NSAppearance(named: .aqua) // not the Mac's, which may be dark already
         // In a window that is never ordered in: the bar is layer-backed there, as in Quick Look, and its layer says what
         // needs drawing.
         let window = NSWindow(contentRect: NSRect(x: -4000, y: -4000, width: 520, height: PreviewFooter.height), styleMask: .borderless,

@@ -20,13 +20,20 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  swift:
-    name: Swift package and app
+  # The package on three machines at once (docs/ci.md, "How long it takes"): two share the tests, one builds the app.
+  # `swift` below is the check the branch rules ask for.
+  swift-parts:
+    name: Swift (${{ matrix.part }})
+    strategy:
+      # The other parts' answers are worth having when one fails.
+      fail-fast: false
+      matrix:
+        part: [tests 1/2, tests 2/2, app]
     # GitHub's hosted Xcode 27 image, fixed here on purpose (docs/ci.md, "Runner"): this job runs pull-request code, so
     # it must never land on a self-hosted machine. A larger hosted image (xcode-27-xlarge) is a reviewed change of this
     # line. XCODE_DEVELOPER_DIR picks the Xcode on the image.
     runs-on: xcode-27
-    timeout-minutes: 120
+    timeout-minutes: 45
     permissions:
       contents: read
     env:
@@ -55,6 +62,7 @@ jobs:
       # scripts/gen-project.sh makes Dikiz.xcodeproj from project.yml with XcodeGen, which the hosted image does not
       # carry. The release archive, checksum-pinned (the version the owner builds with).
       - name: XcodeGen 2.49.1
+        if: matrix.part == 'app'
         env:
           XCODEGEN_VERSION: 2.49.1
           XCODEGEN_SHA256: 85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b
@@ -70,6 +78,7 @@ jobs:
       # hosted run failed on exactly these facts (legacy scrollers, Reduce Motion and Reduce Transparency on, a small main
       # display without a notch). Dikiz's chrome follows Reduce Transparency and Increase Contrast. Never fails the job.
       - name: Runner facts (system, displays, scrollers, accessibility, Quick Look)
+        if: matrix.part == 'tests 1/2'
         continue-on-error: true
         run: |
           sw_vers
@@ -102,6 +111,7 @@ jobs:
           key: spm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Packages/DikizKit/Package.resolved') }}
 
       - name: Type catalog is up to date (gen-catalog --check)
+        if: matrix.part == 'app'
         run: scripts/gen-catalog --check
 
       # Generated/ is git-ignored: the tests read the appexes' Info.plists gen-catalog writes there (PredictorTests:
@@ -117,48 +127,40 @@ jobs:
 
       # Every user-visible literal is in the string tables (docs/i18n.md), as Zembil's "Language scan" asks.
       - name: Every user-visible string is in the tables (l10n-scan --check)
+        if: matrix.part == 'app'
         run: python3 -I scripts/l10n-scan.py --check
 
       - name: Build (debug, with the tests)
+        if: matrix.part != 'app'
         working-directory: Packages/DikizKit
         # --force-resolved-versions: exactly Package.resolved; a manifest that no longer matches it fails here.
         run: swift build --build-tests --force-resolved-versions
 
       - name: Tests
-        working-directory: Packages/DikizKit
-        # Everything but a skip list, so that a test target added later runs here without anyone listing it. The list
-        # is empty. The corpus, dump and performance suites that read files of the owner's (DIKIZ_DIAGRAM_CORPUS,
-        # DIKIZ_P3D_CORPUS, DIKIZ_DUMP, DIKIZ_PERF, DIKIZ_SHOTS) skip themselves unless their variable is set, and none
-        # is set here. The other tests do not read the machine (no pluginkit, a fixed type tree, a fixed accent, Increase
-        # Contrast and Reduce Transparency off, window tests one at a time), except the this-Mac tests, whose names end
-        # in ThisMac: they read this Mac's pluginkit and type database by design (docs/ci.md, "Which Swift tests run").
-        # A test that fails here is reported and fixed, or added to SWIFT_TEST_SKIP (a regular expression for
-        # `swift test --skip`) in a reviewed pull request with its reason next to it; never loosened.
-        # The list (2026-12-21; docs/ci.md, "Which Swift tests run"): the time budgets. They are set for an Apple
-        # silicon Mac and are a local gate there (swift test --filter 'Perf|Performance|testEndlessLines|WarmBudget';
-        # green on the owner's M3 Max on 2026-12-21). On the runner's 3 shared virtual CPUs they measure the neighbours:
-        # PlainKitTests.PlainPerfTests 71 and 191 ms against 50 and 150, HighlightTests.PerfTests 164 and 182 ms against
-        # 150, DataKitTests.PerformanceTests 242 ms against 150 on one run and green on two others,
-        # TextMaskingTests/testEndlessLines 1.02 to 1.14 s against 1 s. Skipped here, budgets unchanged:
-        # - every suite named *PerfTests or *PerformanceTests (11 suites, 46 tests);
-        # - SecretSniffTests.TextMaskingTests/testEndlessLines, HighlightTests.HighlightTests/testTextThumbnailWarmBudget
-        #   and FolderKitTests.FolderViewTests/testLargeFolderPerformance (time budgets in other suites).
-        # The guards against runaway input (…IsFast, …Quickly, bombs) have limits of seconds and run here.
+        if: matrix.part != 'app'
+        # The same command as on a Mac: every test target as a process of its own, three at a time here, and the long
+        # suites on their own. It finds the targets and suites itself, so one added later runs without anyone listing it,
+        # and a process that runs no test fails. The time budgets are left out (scripts/test.sh, docs/ci.md, "Which Swift
+        # tests run"): on the runner's 3 shared virtual CPUs they would measure the neighbours. The corpus, dump and
+        # performance suites that read files of the owner's (DIKIZ_DIAGRAM_CORPUS, DIKIZ_P3D_CORPUS, DIKIZ_DUMP,
+        # DIKIZ_PERF, DIKIZ_SHOTS) skip themselves unless their variable is set, and none is set here. The other tests do
+        # not read the machine (no pluginkit, a fixed type tree, a fixed accent, Increase Contrast and Reduce Transparency
+        # off, window tests one at a time), except the this-Mac tests, whose names end in ThisMac: they read this Mac's
+        # pluginkit and type database by design. A test that fails here is reported and fixed, never loosened.
         env:
-          SWIFT_TEST_SKIP: '^([A-Za-z0-9]+\.[A-Za-z0-9]*(Perf|Performance)Tests/|SecretSniffTests\.TextMaskingTests/testEndlessLines|HighlightTests\.HighlightTests/testTextThumbnailWarmBudget|FolderKitTests\.FolderViewTests/testLargeFolderPerformance)'
-        run: |
-          skip=()
-          if [ -n "$SWIFT_TEST_SKIP" ]; then skip=(--skip "$SWIFT_TEST_SKIP"); fi
-          swift test --skip-build ${skip[@]+"${skip[@]}"}
+          PART: ${{ matrix.part }}
+        run: scripts/test.sh --no-build --part "${PART#tests }"
 
       # The committed English strings and third-party notices match their sources (L10n.swift, the packages' licences).
       - name: Strings and notices are up to date (dikiz-host-tool --check)
+        if: matrix.part == 'tests 1/2'
         working-directory: Packages/DikizKit
         run: |
           swift run --skip-build dikiz-host-tool strings --check
           swift run --skip-build dikiz-host-tool notices --check
 
       - name: Release scripts compile (Python, Swift)
+        if: matrix.part == 'app'
         run: |
           PYTHONPYCACHEPREFIX="$RUNNER_TEMP/pycache" python3 -m py_compile scripts/release/appcast.py
           for script in scripts/release/*.swift packaging/dmg/background.swift; do
@@ -167,6 +169,7 @@ jobs:
           done
 
       - name: App (Release, signed ad hoc, inside out)
+        if: matrix.part == 'app'
         run: |
           version=$(sed -n 's/^MARKETING_VERSION *= *//p' Config/Base.xcconfig | head -1)
           build=$(scripts/release/build-number.sh)
@@ -179,6 +182,7 @@ jobs:
       # the DMG, the update signed with a throwaway EdDSA key, the appcast, the cask, then verify-release.sh; and the
       # dry run of every other script.
       - name: Release scripts (dry runs, no secrets)
+        if: matrix.part == 'app'
         run: |
           id=$(scripts/release/bundle-id.sh)
           keys="$RUNNER_TEMP/keys"
@@ -201,6 +205,22 @@ jobs:
             echo "::error title=publish-cut::publish-cut.sh without --i-am-the-owner must refuse (exit 2), it exited $code"
             exit 1
           fi
+
+  swift:
+    name: Swift package and app
+    needs: swift-parts
+    # Always: a check that is skipped counts as passed.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.swift-parts.result }}
+        run: |
+          echo "Swift parts: $RESULT"
+          [ "$RESULT" = success ]
 
   site:
     name: Website

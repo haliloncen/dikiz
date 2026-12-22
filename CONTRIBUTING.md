@@ -27,12 +27,12 @@ git clone https://github.com/haliloncen/dikiz.git
 cd dikiz
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer   # your Xcode 27
 scripts/gen-catalog                                # the type tables from Catalog/*.yaml (needed before the tests)
-(cd Packages/DikizKit && swift build --build-tests && swift test --skip-build)
+scripts/test.sh                                    # every test but the time budgets, several at a time
 ```
 
 All logic lives in the Swift package `Packages/DikizKit`, so the tests run headless: they draw previews, thumbnails
 and the settings window offscreen and never open a window, register an extension or touch your settings. The whole
-run takes about 10 to 15 minutes on a recent Mac. A few suites read local test corpora or write pictures only when
+run takes a few minutes on a recent Mac. A few suites read local test corpora or write pictures only when
 their environment variable is set (`DIKIZ_DIAGRAM_CORPUS`, `DIKIZ_P3D_CORPUS`, `DIKIZ_DUMP`, `DIKIZ_PERF`,
 `DIKIZ_SHOTS`); without it they skip themselves.
 
@@ -54,7 +54,7 @@ How the pieces fit together: [docs/architecture.md](docs/architecture.md).
 1. Fork, create a branch, make the change.
 2. Keep the gates green, the same ones CI runs:
    - `scripts/gen-catalog --check`: the generated type tables match `Catalog/`;
-   - `cd Packages/DikizKit && swift build --build-tests && swift test --skip-build`;
+   - `scripts/test.sh`: every Swift test but the time budgets (`--budgets` runs those);
    - `cd Packages/DikizKit && swift run dikiz-host-tool notices --check && swift run dikiz-host-tool strings --check`:
      the licence list and the English strings are current;
    - for the website: `cd site && npm ci && npm run check:i18n && npm run build && npm test`;

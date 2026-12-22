@@ -25,8 +25,8 @@ final class CatalogToolTests: XCTestCase {
     /// The catalog must claim whatever THIS Mac resolves each extension to.
     ///
     /// This Mac: it reads this Mac's type database (LaunchServices: macOS's declarations and every installed app's) by
-    /// design, to find the types the catalog should add; the answer depends on the macOS version and the apps here. CI
-    /// skips it (`SWIFT_TEST_SKIP` matches `ThisMac`, .github/workflows/ci.yml); run it on the Mac the catalog is made on.
+    /// design, to find the types the catalog should add; the answer depends on the macOS version and the apps here. Run
+    /// it on the Mac the catalog is made on (docs/ci.md, "Which Swift tests run").
     func testCatalogMatchesThisMac() throws {
         var mismatches: [String] = []
         for file in try load() {
@@ -138,7 +138,7 @@ final class CatalogToolTests: XCTestCase {
     /// Live check against this Mac's type database: no thumbnail claim is a type the agent refuses.
     ///
     /// This Mac: the tags of a claimed type come from whoever declares it here (macOS, an installed app, a registered
-    /// Dikiz build), by design. CI skips it (`SWIFT_TEST_SKIP` matches `ThisMac`, .github/workflows/ci.yml); the
+    /// Dikiz build), by design (docs/ci.md, "Which Swift tests run"); the
     /// catalog's own extensions are checked against the same list everywhere (`testGeneratedEntriesCarryTheThumbnailRule`,
     /// the validator).
     func testThumbnailClaimsCarryNoForbiddenExtensionOnThisMac() throws {
