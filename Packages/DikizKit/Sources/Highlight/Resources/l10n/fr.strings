@@ -8,6 +8,10 @@
 "Values hidden" = "Valeurs masquées";
 "Show values" = "Afficher les valeurs";
 "Hide values" = "Masquer les valeurs";
+"Fold all" = "Tout replier";
+"Unfold all" = "Tout déplier";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Cliquez sur une flèche pour replier ou déplier un bloc. Avec la touche Option, les blocs qu’il contient suivent aussi.";
+"Lines %1$@ to %2$@" = "Lignes %1$@ à %2$@";
 "first %@ checked" = "%@ premiers vérifiés";
 "%@ invalid" = "%@ non valides";
 "Binary file" = "Fichier binaire";

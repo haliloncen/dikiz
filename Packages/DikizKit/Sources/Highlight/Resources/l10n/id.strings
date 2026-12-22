@@ -8,6 +8,10 @@
 "Values hidden" = "Nilai tersembunyi";
 "Show values" = "Tampilkan nilai";
 "Hide values" = "Sembunyikan nilai";
+"Fold all" = "Ciutkan semua";
+"Unfold all" = "Bentangkan semua";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Klik panah untuk menciutkan atau membentangkan blok. Klik sambil menekan Option juga mencakup blok di dalamnya.";
+"Lines %1$@ to %2$@" = "Baris %1$@ hingga %2$@";
 "first %@ checked" = "%@ pertama diperiksa";
 "%@ invalid" = "%@ tak valid";
 "Binary file" = "File biner";

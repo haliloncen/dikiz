@@ -8,6 +8,10 @@
 "Values hidden" = "Hodnoty skryty";
 "Show values" = "Zobrazit hodnoty";
 "Hide values" = "Skrýt hodnoty";
+"Fold all" = "Sbalit vše";
+"Unfold all" = "Rozbalit vše";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Kliknutím na šipku blok sbalíte nebo rozbalíte. S klávesou Option se zahrnou i bloky uvnitř.";
+"Lines %1$@ to %2$@" = "Řádky %1$@ až %2$@";
 "first %@ checked" = "zkontrolováno prvních %@";
 "%@ invalid" = "neplatné: %@";
 "Binary file" = "Binární soubor";

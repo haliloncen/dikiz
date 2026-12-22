@@ -8,6 +8,10 @@
 "Values hidden" = "Değerler gizli";
 "Show values" = "Değerleri göster";
 "Hide values" = "Değerleri gizle";
+"Fold all" = "Tümünü katla";
+"Unfold all" = "Tümünü aç";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Bir bloğu katlamak ya da açmak için oka tıklayın. Option tuşuyla tıklayınca içindeki bloklar da katlanır ya da açılır.";
+"Lines %1$@ to %2$@" = "Satır %1$@ - %2$@";
 "first %@ checked" = "ilk %@ denetlendi";
 "%@ invalid" = "%@ bozuk";
 "Binary file" = "İkili dosya";

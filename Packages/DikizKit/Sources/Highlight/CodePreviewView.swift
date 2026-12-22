@@ -83,8 +83,10 @@ final class CodeTextView: NSTextView {
     /// Copies the text of closed blocks too.
     override func writeSelection(to board: NSPasteboard, types: [NSPasteboard.PasteboardType]) -> Bool {
         guard let text = folding?.selectedText() else { return super.writeSelection(to: board, types: types) }
-        board.declareTypes(types.contains(.rtf) ? [.rtf, .string] : [.string], owner: nil)
-        if types.contains(.rtf), let rtf = text.rtf(from: NSRange(location: 0, length: text.length)) { board.setData(rtf, forType: .rtf) }
+        // AppKit still asks under the name of the days before UTIs.
+        let isRich = types.contains { $0 == .rtf || $0.rawValue == "NeXT Rich Text Format v1.0 pasteboard type" }
+        board.declareTypes(isRich ? [.rtf, .string] : [.string], owner: nil)
+        if isRich, let rtf = text.rtf(from: NSRange(location: 0, length: text.length)) { board.setData(rtf, forType: .rtf) }
         return board.setString(text.string, forType: .string)
     }
 

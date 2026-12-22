@@ -61,19 +61,19 @@ final class ViewTests: XCTestCase {
     func testWireGuardRevealControl() async throws {
         let view = try await codeView(fixture("wg0.conf"))
         XCTAssertTrue(view.hasRevealControl)
-        // The header: chips (the emphasised ones in the accent tone) and Show values as its one inline control.
+        // The header: chips (the emphasised ones in the accent tone), then Fold all and Show values.
         XCTAssertEqual(view.header.chips.first, HeaderChip("Config", tone: .accent, toolTip: "Config"))
         XCTAssertEqual(view.header.chips.filter { $0.tone == .accent }.map(\.text), ["Config", "WireGuard", "Values hidden"])
-        XCTAssertEqual((view.header.accessories.first as? InlineControl)?.title, "Show values")
+        XCTAssertEqual((view.header.accessories.last as? InlineControl)?.title, "Show values")
         XCTAssertFalse(view.textView.string.contains("PrivateKey = ZmFr"))
         view.toggleEnvValuesForTesting()
         XCTAssertTrue(view.textView.string.contains("PrivateKey = ZmFr"))
         view.toggleEnvValuesForTesting()
         XCTAssertFalse(view.textView.string.contains("PrivateKey = ZmFr"))
-        XCTAssertEqual((view.header.accessories.first as? InlineControl)?.title, "Show values")
+        XCTAssertEqual((view.header.accessories.last as? InlineControl)?.title, "Show values")
         let plain = try await codeView(fixture("nginx.conf"))
         XCTAssertFalse(plain.hasRevealControl)
-        XCTAssertTrue(plain.header.accessories.isEmpty)
+        XCTAssertEqual(plain.header.accessories.compactMap { ($0 as? InlineControl)?.title }, ["Fold all"])
     }
 
     /// What is copied from a style sheet is the file's own text.

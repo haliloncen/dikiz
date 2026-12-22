@@ -8,6 +8,10 @@
 "Values hidden" = "值已隱藏";
 "Show values" = "顯示值";
 "Hide values" = "隱藏值";
+"Fold all" = "全部摺疊";
+"Unfold all" = "全部展開";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "按一下箭頭可摺疊或展開區塊。按住 Option 鍵並按一下時，其中的區塊也會一起摺疊或展開。";
+"Lines %1$@ to %2$@" = "第 %1$@ 行至第 %2$@ 行";
 "first %@ checked" = "已檢查前 %@";
 "%@ invalid" = "%@ 個無效";
 "Binary file" = "二進位檔";

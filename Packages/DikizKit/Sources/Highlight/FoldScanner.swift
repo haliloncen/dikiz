@@ -227,8 +227,9 @@ enum FoldScanner {
 
         /// UTF-16 offset in the document of byte `offset` of logical line `line`.
         private func position(_ offset: Int, in string: String, line: Int) -> Int {
-            let utf8 = string.utf8
-            return index.starts[display(line).lowerBound] + string.utf16.distance(from: string.startIndex, to: utf8.index(utf8.startIndex, offsetBy: offset))
+            let utf8 = string.utf8, start = index.starts[display(line).lowerBound]
+            if utf8.count == string.utf16.count { return start + offset } // ASCII
+            return start + string.utf16.distance(from: string.startIndex, to: utf8.index(utf8.startIndex, offsetBy: offset))
         }
 
         // MARK: Comments over several lines
