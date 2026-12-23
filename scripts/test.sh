@@ -10,7 +10,8 @@
 #   --part N/M    the N-th of M parts of about the same length, for several machines
 #   --no-build    run what was built last
 #   --jobs N      processes at a time (default: one per CPU)
-#   --slow        on the efficiency cores at background priority: a stand-in for GitHub's small machine
+#   --slow        on the efficiency cores at background priority, about four times slower than GitHub's machine: shows what
+#                 depends on timing; time limits fail there, any other failure is real
 #   --list        print what would run, and how long it takes there, and stop
 set -euo pipefail
 cd "${0:A:h:h}/Packages/DikizKit"

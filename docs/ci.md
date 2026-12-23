@@ -97,16 +97,19 @@ Until 2026-12-23 one machine did everything one after the other: 33 minutes, 28 
 settings window in 20 languages (`DikizHostTests`), whose tests wait for each other because they need the main thread.
 Now `scripts/test.sh` starts every test target as a process of its own, one per CPU at a time, with the long suites
 (`DikizHostTests.DiagnosticsSectionTests`, `MediaKitTests.RobustnessTests`, …) on their own, and two machines share them.
-On an M3 Max all tests take 90 s, before 11 to 16 minutes; on GitHub the first parallel run took 13 minutes in all. The seconds in the script only set the order and the two
-halves: a suite that grew long gets a line there.
+On an M3 Max all tests take 90 s, before 11 to 16 minutes; on GitHub the first parallel run took 13 minutes in all. The
+seconds in the script only set the order and the two halves: a suite that grew long gets a line there.
 
 Each process has a temporary folder of its own (`TMPDIR`), because some tests look at what they leave there. A process that
 runs no test fails, so a renamed suite cannot drop out unseen.
 
-Many tests have a time limit against runaway input (1 to 5 s). It means a machine that does nothing else, and three
+Many tests have a time limit against runaway input (mostly 1 to 5 s). It means a machine that does nothing else, and three
 processes on three virtual CPUs slow each other down: in the first parallel run four of these tests took 1.07 to 2.32 s
 instead of 1 or 2. So a test that failed only its time limit (`XCTAssertLessThan`) runs again when the others are done, by
 itself and with the same limit, as every test did before; GitHub shows a warning with its name. Any other failure stays one.
+
+Try a change here before it goes to GitHub: `scripts/test.sh` runs the same tests. `--slow` puts them on the efficiency
+cores, about four times slower than GitHub's machine; time limits fail there, any other failure is real.
 
 #### Which Swift tests run
 
