@@ -37,6 +37,8 @@ public struct CodeDocument: @unchecked Sendable {
     public var chips: [Chip] = []
     public var summary: [SummarySection] = []
     public var lineNumbers: LineNumbers = .source
+    /// Whether a display line is the next piece of a long line that was broken up; empty when none was.
+    public var continuesLine: [Bool] = []
     public var ansiRuns: [ANSI.Run] = []
     public var isDiff = false
     /// Diffs: what each display line is (header, hunk, added, ...).
@@ -279,6 +281,7 @@ public struct CodeDocument: @unchecked Sendable {
             if !doc.ansiRuns.isEmpty { doc.ansiRuns = [] }
             text = wrapped.text
             index0 = LineIndex(text as NSString)
+            doc.continuesLine = wrapped.isContinuation
             switch doc.lineNumbers {
             case .source: doc.lineNumbers = .mapped(sourceLine: wrapped.sourceLine, continuation: wrapped.isContinuation)
             case let .mapped(source, continuation):

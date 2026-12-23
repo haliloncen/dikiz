@@ -21,6 +21,14 @@ struct PreparedCode: @unchecked Sendable {
     /// Room for the square before each colour literal.
     var swatchKern: CGFloat
     var maxSwatchesPerLine: Int
+    /// The blocks that can be closed; nil when they are still to be looked for (`findFolds`).
+    var folds: [Fold]?
+
+    /// Reads the whole text (~70 ms per MB), so longer files do it after they are on the screen.
+    func findFolds(shouldStop: () -> Bool = { false }) -> [Fold] {
+        FoldScanner.folds(text: colourer.text, index: index, language: colourer.language, languageID: document.languageID,
+                          wrapped: document.continuesLine, shouldStop: shouldStop)
+    }
 }
 
 /// View factory for the CodePreview appex: coloured code with line numbers,
@@ -92,9 +100,14 @@ public enum CodePreview {
         overlays.sort { $0.range.location < $1.range.location }
         let chunks = ColourChunks(index)
         let first = doc.colourMode == .none ? nil : colourer.runs(lines: chunks.lines(0))
-        return PreparedCode(document: doc, palette: palette, index: index, colourer: colourer, chunks: chunks, overlays: overlays, firstChunkRuns: first,
+        var prepared = PreparedCode(document: doc, palette: palette, index: index, colourer: colourer, chunks: chunks, overlays: overlays, firstChunkRuns: first,
                             maxColumns: LineIndex.maxColumns(ns), swatchKern: ceil(palette.font.pointSize * 1.15),
-                            maxSwatchesPerLine: maxPerLine(doc.swatches, index: index))
+                            maxSwatchesPerLine: maxPerLine(doc.swatches, index: index), folds: [])
+        // Files that are not coloured as a whole (over 2 MB) have no blocks to close.
+        if doc.colourMode == .full, !FoldScanner.style(for: doc.languageID).isEmpty {
+            prepared.folds = index.length <= Limits.foldsBeforeFirstScreen ? prepared.findFolds() : nil
+        }
+        return prepared
     }
 
     /// The diff grammar sees single lines, so it takes a deleted `-- comment` for a file header and

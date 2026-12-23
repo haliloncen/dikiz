@@ -8,6 +8,10 @@
 "Values hidden" = "Valori nascosti";
 "Show values" = "Mostra valori";
 "Hide values" = "Nascondi valori";
+"Fold all" = "Comprimi tutto";
+"Unfold all" = "Espandi tutto";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Fai clic su una freccia per comprimere o espandere un blocco. Con il tasto Opzione vengono inclusi anche i blocchi al suo interno.";
+"Lines %1$@ to %2$@" = "Righe da %1$@ a %2$@";
 "first %@ checked" = "primi %@ controllati";
 "%@ invalid" = "%@ non validi";
 "Binary file" = "File binario";

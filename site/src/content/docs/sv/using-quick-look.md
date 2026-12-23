@@ -28,6 +28,7 @@ De flesta förhandsvisningar är sidor du kan rulla och text du kan markera och 
 - **3D-modeller:** dra för att vrida modellen.
 - **G-code:** gå igenom lagren.
 - **Arkiv:** öppna och stäng mapparna i listan.
+- **Kod:** klicka på pilen bredvid ett radnummer för att fälla ihop ett block. Klicka på den igen, eller på **…**, för att fälla ut det. Håll ned <kbd>⌥</kbd> för att ta med blocken inuti; **Fäll ihop alla** och **Fäll ut alla** gäller hela filen. När du kopierar en markering som sträcker sig över ett ihopfällt block följer de dolda raderna med. Filer över 2 MB har inga pilar.
 - **`.env`-filer:** klicka på **Visa värden** för att se det som är dolt.
 
 ## Ljust och mörkt

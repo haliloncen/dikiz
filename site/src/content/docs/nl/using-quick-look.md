@@ -28,6 +28,7 @@ De meeste voorvertoningen zijn pagina’s die je kunt scrollen, met tekst die je
 - **3D-modellen:** sleep om het model te draaien.
 - **G-code:** blader door de lagen.
 - **Archieven:** klap de mappen in de lijst open en dicht.
+- **Code:** klik op de pijl naast een regelnummer om een blok in te klappen. Klik er nog eens op, of op de **…**, om het uit te klappen. Houd <kbd>⌥</kbd> ingedrukt om de blokken erin mee te nemen; **Alles inklappen** en **Alles uitklappen** gelden voor het hele bestand. Tekst die je over een ingeklapt blok heen kopieert, bevat ook de verborgen regels. Bestanden groter dan 2 MB hebben geen pijlen.
 - **`.env`-bestanden:** klik op **Toon waarden** om te zien wat verborgen is.
 
 ## Licht en donker

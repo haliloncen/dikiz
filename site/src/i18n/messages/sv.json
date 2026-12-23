@@ -160,7 +160,7 @@
     "more": {
       "guide": "Installationsguide",
       "updates": "Så fungerar uppdateringar",
-      "changelog": "Vad den första versionen innehåller",
+      "changelog": "Nyheter i varje version",
       "source": "Källkod på GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Kod och konfiguration",
-      "intro": "Källkod i färg och med radnummer, i över 60 språk, även de som macOS tar för något annat.",
+      "intro": "Källkod i färg, med radnummer och block som kan fällas ihop, i över 60 språk, även de som macOS tar för något annat.",
       "p1t": "Över 60 språk",
       "p1d": "Från Swift, Python och Go till TSX, Vue, Svelte och Astro, plus shaders, Terraform, GraphQL och mallspråk.",
       "p2t": "Gjord även för spelutvecklare",
@@ -467,6 +467,7 @@
     "title": "Versionshistorik",
     "intro": "Vad som ändrats i varje version av {app}.",
     "release": "Version {version}",
+    "folding": "Block i kod och konfiguration kan nu fällas ihop, som i en kodredigerare: klicka på pilen bredvid ett radnummer, eller på … i ett ihopfällt block. Håll ned ⌥ för att ta med blocken inuti, eller fäll ihop allt med ”Fäll ihop alla”. När du kopierar en markering som sträcker sig över ett ihopfällt block följer de dolda raderna med.",
     "releaseBody": "Den första offentliga versionen: Quick Look-förhandsvisningar och Finder-miniatyrer för filsorterna nedan, en inställningsapp med Diagnostik och Testa en fil, och uppdateringar som installerar sig själva.",
     "count": "{count} sorters filer",
     "notes": "Versionsinformation och hämtningar på GitHub"

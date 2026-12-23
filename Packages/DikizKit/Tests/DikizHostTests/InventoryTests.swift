@@ -155,8 +155,7 @@ final class InventoryTests: XCTestCase {
 
     /// Read-only scan of this Mac: `pluginkit -mAv` and the ExtensionKit folder (no registration).
     ///
-    /// This Mac: it runs pluginkit and times it (5 s) by design. CI skips it (`SWIFT_TEST_SKIP` matches `ThisMac`,
-    /// .github/workflows/ci.yml): a hosted runner's extensions and CPUs are not the ones this is about.
+    /// This Mac: it runs pluginkit and times it (5 s) by design (docs/ci.md, "Which Swift tests run").
     func testLiveScanOfThisMac() throws {
         let t = Date()
         let inv = ExtensionInventory.scanSystem()

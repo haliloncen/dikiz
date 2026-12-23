@@ -160,7 +160,7 @@
     "more": {
       "guide": "Kurulum rehberi",
       "updates": "Güncellemeler nasıl işler",
-      "changelog": "İlk sürümde neler var",
+      "changelog": "Her sürümde neler yeni",
       "source": "GitHub'da kaynak kodu"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Kod ve config",
-      "intro": "60'tan fazla dilde renkli ve satır numaralı kaynak kodu; macOS'un başka bir şey sandığı diller dahil.",
+      "intro": "60'tan fazla dilde renkli, satır numaralı ve blokları katlanabilen kaynak kodu; macOS'un başka bir şey sandığı diller dahil.",
       "p1t": "60'tan fazla dil",
       "p1d": "Swift, Python ve Go'dan TSX, Vue, Svelte ve Astro'ya; ayrıca şaderler, Terraform, GraphQL ve şablon dilleri.",
       "p2t": "Oyun geliştiricileri için de",
@@ -467,6 +467,7 @@
     "title": "Sürüm notları",
     "intro": "{app} uygulamasının her sürümünde neyin değiştiği.",
     "release": "Sürüm {version}",
+    "folding": "Kod ve yapılandırma dosyalarında bloklar artık bir düzenleyicideki gibi katlanıyor: satır numarasının yanındaki oka ya da kapalı bloğun … işaretine tıklayın. İçindeki blokları da katmak için ⌥ tuşunu basılı tutun ya da “Tümünü katla” ile hepsini kapatın. Kapalı bir bloğu da içine alan bir seçimi kopyaladığınızda gizli satırlar da kopyalanır.",
     "releaseBody": "İlk herkese açık sürüm: aşağıdaki dosya çeşitleri için Quick Look önizlemeleri ve Finder küçük resimleri, Tanılama ve Dosya Dene bölümleri olan bir ayar uygulaması ve kendiliğinden kurulan güncellemeler.",
     "count": "{count} çeşit dosya",
     "notes": "Sürüm notları ve indirmeler GitHub'da"

@@ -85,8 +85,8 @@ final class DiagnosticsReportTests: XCTestCase {
 
     /// The questions users ask first, with this Mac's extensions and our real claims.
     ///
-    /// This Mac: it scans pluginkit and asks this Mac's type database by design (the fixed-tree cases are above). CI
-    /// skips it (`SWIFT_TEST_SKIP` matches `ThisMac`, .github/workflows/ci.yml).
+    /// This Mac: it scans pluginkit and asks this Mac's type database by design (the fixed-tree cases are above;
+    /// docs/ci.md, "Which Swift tests run").
     func testLiveAnswersForCommonTypesOnThisMac() throws {
         let info = SourceTree.repoRoot.appendingPathComponent("Generated/Info")
         let plist = NSDictionary(contentsOf: info.appendingPathComponent("Dikiz.plist")) as? [String: Any]
@@ -146,8 +146,8 @@ final class DiagnosticsReportTests: XCTestCase {
 
     /// Full catalog against this Mac's real extensions (read-only), timed.
     ///
-    /// This Mac: pluginkit, this Mac's type database and a time budget, by design. CI skips it (`SWIFT_TEST_SKIP` matches
-    /// `ThisMac`, .github/workflows/ci.yml).
+    /// This Mac: pluginkit, this Mac's type database and a time budget, by design (docs/ci.md, "Which Swift
+    /// tests run").
     func testLiveCatalogReportAndBudgetOnThisMac() throws {
         let inv = ExtensionInventory.scanSystem()
         let queries = TypeFacts.catalogQueries()

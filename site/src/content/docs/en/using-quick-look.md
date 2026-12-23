@@ -32,6 +32,7 @@ Most previews are pages you can scroll, and text you can select and copy. Where 
 - **3D models:** drag to turn the model.
 - **G-code:** move through the layers.
 - **Archives:** open and close the folders in the list.
+- **Code:** click the arrow beside a line number to fold a block. Click it again, or the **…**, to unfold it. Hold <kbd>⌥</kbd> to include the blocks inside it; **Fold all** and **Unfold all** do the whole file. Text you copy across a folded block includes its hidden lines. Files over 2 MB have no arrows.
 - **`.env` files:** click **Show values** to see what is hidden.
 
 ## Light and dark

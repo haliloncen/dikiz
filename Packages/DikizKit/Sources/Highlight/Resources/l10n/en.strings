@@ -8,6 +8,10 @@
 "Values hidden" = "Values hidden";
 "Show values" = "Show values";
 "Hide values" = "Hide values";
+"Fold all" = "Fold all";
+"Unfold all" = "Unfold all";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Click an arrow to fold or unfold a block. Option-click includes the blocks inside it.";
+"Lines %1$@ to %2$@" = "Lines %1$@ to %2$@";
 "first %@ checked" = "first %@ checked";
 "%@ invalid" = "%@ invalid";
 "Binary file" = "Binary file";

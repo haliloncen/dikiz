@@ -8,6 +8,10 @@
 "Values hidden" = "Giá trị bị ẩn";
 "Show values" = "Hiện giá trị";
 "Hide values" = "Ẩn giá trị";
+"Fold all" = "Thu gọn tất cả";
+"Unfold all" = "Mở rộng tất cả";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Bấm vào mũi tên để thu gọn hoặc mở rộng một khối. Giữ phím Option khi bấm để áp dụng cho cả các khối bên trong.";
+"Lines %1$@ to %2$@" = "Dòng %1$@ đến %2$@";
 "first %@ checked" = "đã kiểm %@ đầu";
 "%@ invalid" = "%@ không hợp lệ";
 "Binary file" = "Tệp nhị phân";

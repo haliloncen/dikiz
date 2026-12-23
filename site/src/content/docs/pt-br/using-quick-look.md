@@ -28,6 +28,7 @@ A maioria das pré-visualizações são páginas que você pode rolar, com texto
 - **Modelos 3D:** arraste para girar o modelo.
 - **G-code:** percorra as camadas.
 - **Arquivos compactados:** abra e feche as pastas da lista.
+- **Código:** clique na seta ao lado de um número de linha para recolher um bloco. Clique nela de novo, ou no **…**, para expandi-lo. Mantenha <kbd>⌥</kbd> pressionada para incluir os blocos dentro dele; **Recolher tudo** e **Expandir tudo** valem para o arquivo inteiro. O texto copiado de uma seleção que passa por um bloco recolhido inclui as linhas ocultas dele. Arquivos com mais de 2 MB não têm setas.
 - **Arquivos `.env`:** clique em **Mostrar valores** para ver o que está oculto.
 
 ## Claro e escuro

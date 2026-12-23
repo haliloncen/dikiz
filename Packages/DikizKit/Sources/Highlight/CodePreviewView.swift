@@ -12,14 +12,17 @@ final class CodeTextView: NSTextView {
     var swatches: [CodeDocument.Swatch] = []
     var swatchKern: CGFloat = 0
     var charWidth: CGFloat = 0
+    /// Closed blocks; nil when the file has none.
+    weak var folding: CodeFolding?
     /// Called when the user moves in the text with the keyboard, the mouse or the find bar.
     var userMoved: (() -> Void)?
 
     override func drawBackground(in rect: NSRect) {
         super.drawBackground(in: rect)
-        guard lineTint != nil || !swatches.isEmpty, let index = lineIndex else { return }
+        let folding = folding?.hasClosed == true ? folding : nil
+        guard lineTint != nil || !swatches.isEmpty || folding != nil, let index = lineIndex else { return }
         CodeTextLayout.enumerateLines(of: self, in: rect, index: index) { line, frame, height, fragment in
-            if let c = lineTint?(line) {
+            if let c = lineTint?(line) ?? folding?.tint(line: line) {
                 c.setFill()
                 NSRect(x: rect.minX, y: frame.minY, width: rect.width, height: height).fill()
             }
@@ -59,14 +62,49 @@ final class CodeTextView: NSTextView {
     }
 
     override func keyDown(with event: NSEvent) { userMoved?(); super.keyDown(with: event) }
-    override func mouseDown(with event: NSEvent) { userMoved?(); super.mouseDown(with: event) }
-    override func performTextFinderAction(_ sender: Any?) { userMoved?(); super.performTextFinderAction(sender) }
+    override func mouseDown(with event: NSEvent) {
+        userMoved?()
+        if event.clickCount == 1, let folding, let line = folding.markedLine(at: convert(event.locationInWindow, from: nil)) {
+            folding.toggle(line: line, nested: event.modifierFlags.contains(.option))
+            return
+        }
+        super.mouseDown(with: event)
+    }
+    /// The mark of a closed block answers the first click in a panel that is not in front.
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool {
+        guard let event, folding?.markedLine(at: convert(event.locationInWindow, from: nil)) != nil else { return super.acceptsFirstMouse(for: event) }
+        return true
+    }
+    override func mouseMoved(with event: NSEvent) {
+        if folding?.markedLine(at: convert(event.locationInWindow, from: nil)) != nil { NSCursor.pointingHand.set() } else { super.mouseMoved(with: event) }
+    }
+    /// The find bar searches the text of the view, so closed blocks open first.
+    override func performTextFinderAction(_ sender: Any?) {
+        userMoved?()
+        if (sender as? NSValidatedUserInterfaceItem)?.tag != NSTextFinder.Action.hideFindInterface.rawValue { folding?.openAll() }
+        super.performTextFinderAction(sender)
+    }
+
+    /// Copies the text of closed blocks too.
+    override func writeSelection(to board: NSPasteboard, types: [NSPasteboard.PasteboardType]) -> Bool {
+        guard let text = folding?.selectedText() else { return super.writeSelection(to: board, types: types) }
+        // AppKit still asks under the name of the days before UTIs.
+        let isRich = types.contains { $0 == .rtf || $0.rawValue == "NeXT Rich Text Format v1.0 pasteboard type" }
+        board.declareTypes(isRich ? [.rtf, .string] : [.string], owner: nil)
+        if isRich, let rtf = text.rtf(from: NSRange(location: 0, length: text.length)) { board.setData(rtf, forType: .rtf) }
+        return board.setString(text.string, forType: .string)
+    }
+
+    override func copy(_ sender: Any?) {
+        guard folding?.hasClosed == true, selectedRange().length > 0 else { return super.copy(sender) }
+        _ = writeSelection(to: .general, types: writablePasteboardTypes)
+    }
 }
 
 enum CodeTextLayout {
     /// Calls `body(line, fragmentFrameInView, firstLineHeight, fragment)` for each laid-out paragraph that
-    /// intersects `rect` (text view coordinates). Starts at the fragment under the top edge, so
-    /// big documents are never laid out from the beginning.
+    /// intersects `rect` (text view coordinates); `line` is the document's, whatever is closed above it.
+    /// Starts at the fragment under the top edge, so big documents are never laid out from the beginning.
     @MainActor
     static func enumerateLines(of textView: NSTextView, in rect: NSRect, index: LineIndex,
                                _ body: (Int, NSRect, CGFloat, NSTextLayoutFragment) -> Void) {
@@ -76,27 +114,36 @@ enum CodeTextLayout {
         let top = CGPoint(x: 0, y: max(0, rect.minY - origin.y))
         guard let start = tlm.textLayoutFragment(for: top)?.rangeInElement.location
             ?? tlm.textViewportLayoutController.viewportRange?.location else { return }
-        let length = index.length
+        let length = textView.textStorage?.length ?? 0, folding = (textView as? CodeTextView)?.folding
+        var bottom = -CGFloat.greatestFiniteMagnitude
         tlm.enumerateTextLayoutFragments(from: start, options: [.ensuresLayout]) { frag in
             var f = frag.layoutFragmentFrame
+            // Below the visible part a line can still have its place from before blocks were closed or opened.
+            if f.minY < bottom - 1 { return false }
+            bottom = f.maxY
             f.origin.x += origin.x
             f.origin.y += origin.y
             if f.minY > rect.maxY { return false }
             let offset = tcs.offset(from: docStart, to: frag.rangeInElement.location)
             if offset < length || (offset == 0 && length == 0) {
                 let h = frag.textLineFragments.first?.typographicBounds.height ?? f.height
-                body(index.line(containing: offset), f, h, frag)
+                body(index.line(containing: folding?.documentOffset(offset) ?? offset), f, h, frag)
             }
             return true
         }
     }
 }
 
-/// Line-number gutter left of the code. A plain view instead of NSRulerView: modern scroll
-/// views overlap rulers with the content (the first columns would start under the ruler).
+/// Left of the code: line numbers and the arrows that close and open blocks, or one of the two. A plain
+/// view instead of NSRulerView: modern scroll views overlap rulers with the content (the first columns
+/// would start under the ruler).
 final class GutterView: NSView {
     weak var codeView: CodeTextView?
     var numbers: CodeDocument.LineNumbers = .source
+    /// Room for the arrows, also while the blocks are still looked for.
+    var hasArrows = false
+    static let arrowWidth: CGFloat = 14
+    private var isPointerInside = false { didSet { if isPointerInside != oldValue { needsDisplay = true } } }
     let palette: CodePalette
     private let labelFont: NSFont
     private let labelAttributes: [NSAttributedString.Key: Any]
@@ -118,10 +165,16 @@ final class GutterView: NSView {
 
     override var isFlipped: Bool { true }
 
-    func updateWidth(maxNumber: Int) {
-        let digits = max(3, String(max(1, maxNumber)).count)
-        let w = (String(repeating: "8", count: digits) as NSString).size(withAttributes: [.font: labelFont]).width
-        widthConstraint.constant = ceil(w + 18)
+    /// `maxNumber` nil: no line numbers, only arrows.
+    func updateWidth(maxNumber: Int?) {
+        var width: CGFloat = hasArrows ? Self.arrowWidth : 0
+        if let maxNumber {
+            let digits = max(3, String(max(1, maxNumber)).count)
+            width += ceil((String(repeating: "8", count: digits) as NSString).size(withAttributes: [.font: labelFont]).width + 18)
+        } else {
+            width += 4
+        }
+        widthConstraint.constant = width
         needsDisplay = true
     }
 
@@ -142,14 +195,134 @@ final class GutterView: NSView {
         NSRect(x: bounds.maxX - 1, y: bounds.minY, width: 1, height: bounds.height).fill()
         guard let tv = codeView, let index = tv.lineIndex else { return }
         let labelHeight = labelFont.ascender - labelFont.descender
-        let width = bounds.width
+        let width = bounds.width - (hasArrows ? Self.arrowWidth - 4 : 0)
+        let folding = hasArrows ? tv.folding : nil
         CodeTextLayout.enumerateLines(of: tv, in: tv.visibleRect, index: index) { line, frame, lineHeight, _ in
-            guard let s = self.label(for: line) else { return }
             let y = self.convert(NSPoint(x: 0, y: frame.minY), from: tv).y
+            if let folding, let fold = folding.state.fold(onLine: line) {
+                self.drawArrow(closed: folding.state.isClosed(fold), middle: y + lineHeight / 2)
+            }
+            guard let s = self.label(for: line) else { return }
             let size = (s as NSString).size(withAttributes: self.labelAttributes)
             (s as NSString).draw(at: NSPoint(x: width - 9 - size.width, y: y + max(0, (lineHeight - labelHeight) / 2)),
                                  withAttributes: self.labelAttributes)
         }
+    }
+
+    // MARK: Arrows
+
+    /// Closed blocks stand out; the arrows of open ones are quiet until the pointer comes near.
+    private func drawArrow(closed: Bool, middle: CGFloat) {
+        let x = bounds.maxX - 1 - Self.arrowWidth / 2, a: CGFloat = 3.2, b: CGFloat = 1.7
+        let path = NSBezierPath()
+        if closed {
+            path.move(to: NSPoint(x: x - b, y: middle - a)); path.line(to: NSPoint(x: x + b, y: middle)); path.line(to: NSPoint(x: x - b, y: middle + a))
+        } else {
+            path.move(to: NSPoint(x: x - a, y: middle - b)); path.line(to: NSPoint(x: x, y: middle + b)); path.line(to: NSPoint(x: x + a, y: middle - b))
+        }
+        path.lineWidth = closed ? 1.6 : 1.3
+        path.lineCapStyle = .round
+        path.lineJoinStyle = .round
+        (closed ? palette.foreground : isPointerInside ? palette.secondary : palette.lineNumber).setStroke()
+        path.stroke()
+    }
+
+    /// The line at `point` when a block begins on it. The whole row counts, the arrow alone is small.
+    func foldLine(at point: NSPoint) -> Int? {
+        guard hasArrows, let tv = codeView, let folding = tv.folding, folding.hasFolds else { return nil }
+        let y = convert(point, to: tv).y
+        var found: Int?
+        CodeTextLayout.enumerateLines(of: tv, in: NSRect(x: 0, y: y, width: 1, height: 0.1), index: folding.index) { line, frame, _, _ in
+            if frame.minY <= y, y < frame.maxY { found = line }
+        }
+        return found.flatMap { folding.state.fold(onLine: $0) == nil ? nil : $0 }
+    }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    /// Quick Look's panel moves when its background is dragged; a press here is meant for the arrows.
+    override var mouseDownCanMoveWindow: Bool { !hasArrows }
+
+    override func mouseDown(with event: NSEvent) {
+        guard let line = foldLine(at: convert(event.locationInWindow, from: nil)) else { return super.mouseDown(with: event) }
+        codeView?.userMoved?()
+        codeView?.folding?.toggle(line: line, nested: event.modifierFlags.contains(.option))
+    }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        for area in trackingAreas where area.owner === self { removeTrackingArea(area) } // the tooltip has one of its own
+        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .mouseMoved, .cursorUpdate, .activeAlways, .inVisibleRect], owner: self))
+    }
+
+    override func mouseEntered(with event: NSEvent) { isPointerInside = true }
+    override func mouseExited(with event: NSEvent) { isPointerInside = false }
+    override func mouseMoved(with event: NSEvent) { setCursor(event) }
+    override func cursorUpdate(with event: NSEvent) { setCursor(event) }
+    private func setCursor(_ event: NSEvent) {
+        (foldLine(at: convert(event.locationInWindow, from: nil)) == nil ? NSCursor.arrow : .pointingHand).set()
+    }
+
+    // MARK: VoiceOver: one disclosure triangle per visible block
+
+    /// The arrows VoiceOver has been given, by line. It holds no element itself, and its cursor stays on one only while
+    /// that is the same object.
+    private var arrowElements: [Int: FoldArrowElement] = [:]
+
+    override func isAccessibilityElement() -> Bool { false }
+    override func accessibilityChildren() -> [Any]? {
+        guard hasArrows, let tv = codeView, let folding = tv.folding else {
+            arrowElements = [:]
+            return nil
+        }
+        if arrowElements.values.first.map({ $0.folding !== folding }) ?? false { arrowElements = [:] }
+        var arrows: [FoldArrowElement] = []
+        CodeTextLayout.enumerateLines(of: tv, in: tv.visibleRect, index: folding.index) { line, frame, height, _ in
+            guard let fold = folding.state.fold(onLine: line) else { return }
+            let y = self.convert(NSPoint(x: 0, y: frame.minY), from: tv).y
+            let arrow = self.arrowElements[line] ?? FoldArrowElement(line: line, folding: folding)
+            self.arrowElements[line] = arrow
+            arrow.setAccessibilityRole(.disclosureTriangle)
+            arrow.setAccessibilityParent(self)
+            arrow.setAccessibilityLabel(L10n.foldedLines(self.number(of: line), self.number(of: folding.state.folds[fold].hidden.upperBound - 1)))
+            arrow.setAccessibilityDisclosed(!folding.state.isClosed(fold))
+            arrow.setAccessibilityValue(folding.state.isClosed(fold) ? 0 : 1)
+            // Parent space is not flipped.
+            arrow.setAccessibilityFrameInParentSpace(NSRect(x: self.bounds.maxX - Self.arrowWidth, y: self.bounds.height - y - height, width: Self.arrowWidth, height: height))
+            arrows.append(arrow)
+        }
+        return arrows
+    }
+
+    /// The arrows VoiceOver knows follow their lines when these move.
+    func moveArrowElements() {
+        if !arrowElements.isEmpty { _ = accessibilityChildren() }
+    }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        moveArrowElements()
+    }
+
+    /// The number a line has in the file.
+    private func number(of line: Int) -> Int {
+        if case let .mapped(source, _) = numbers, line < source.count { return source[line] + 1 }
+        return line + 1
+    }
+}
+
+/// A block's arrow for VoiceOver.
+private final class FoldArrowElement: NSAccessibilityElement {
+    private let line: Int
+    private(set) weak var folding: CodeFolding?
+
+    init(line: Int, folding: CodeFolding) {
+        self.line = line
+        self.folding = folding
+        super.init()
+    }
+
+    override func accessibilityPerformPress() -> Bool {
+        MainActor.assumeIsolated { folding?.toggle(line: line) ?? false }
     }
 }
 
@@ -162,7 +335,10 @@ public final class CodePreviewView: NSView {
     let scrollView: NSScrollView
     let codeView: CodeTextView
     let showLineNumbers: Bool
-    private var gutter: GutterView?
+    private(set) var gutter: GutterView?
+    private(set) var folding: CodeFolding?
+    private var foldScan: Task<Void, Never>?
+    private(set) var foldButton: InlineControl?
     /// Plain content over the palette background, not glass: the Quick Look panel's toolbar is right above.
     let header = PreviewHeader()
     private var summaryScroll: NSScrollView?
@@ -191,6 +367,7 @@ public final class CodePreviewView: NSView {
 
     deinit {
         for o in observers { NotificationCenter.default.removeObserver(o) }
+        foldScan?.cancel()
     }
 
     /// True once every line that will ever be coloured has its colours (tests).
@@ -285,6 +462,7 @@ public final class CodePreviewView: NSView {
 
     private func didScroll() {
         gutter?.needsDisplay = true
+        gutter?.moveArrowElements()
         colouring?.visibleRegionChanged()
     }
 
@@ -310,9 +488,11 @@ public final class CodePreviewView: NSView {
     }
 
     private var neededWidth: CGFloat = 0
+    /// Room for the marks of closed blocks, outside the text container.
+    private var markWidth: CGFloat = 0
 
     private func updateTextWidth() {
-        let width = max(scrollView.contentSize.width, neededWidth)
+        let width = max(scrollView.contentSize.width, neededWidth, markWidth)
         if abs(codeView.frame.width - width) > 0.5 { codeView.setFrameSize(NSSize(width: width, height: codeView.frame.height)) }
     }
 
@@ -328,6 +508,11 @@ public final class CodePreviewView: NSView {
     // MARK: Content
 
     func show(_ prepared: PreparedCode) {
+        // The same file again with its values shown or hidden: closed blocks stay closed.
+        let closedBefore = folding.flatMap { $0.hasClosed ? ($0.state, $0.topSpot()) : nil }
+        foldScan?.cancel()
+        folding?.detach()
+        folding = nil
         document = prepared.document
         let doc = prepared.document
         codeView.lineIndex = prepared.index
@@ -336,12 +521,11 @@ public final class CodePreviewView: NSView {
         header.chips = doc.chips.map { HeaderChip($0.text, tone: $0.emphasis ? .accent : .neutral, toolTip: $0.text) }
         if doc.hasMaskableValues, doc.source != nil {
             let b = InlineControl(title: doc.valuesMasked ? L10n.showValues : L10n.hideValues) { [weak self] in self?.toggleValues() }
-            header.accessories = [b]
             revealButton = b
         } else {
-            header.accessories = []
             revealButton = nil
         }
+        updateControls()
 
         // Text.
         let storage = NSMutableAttributedString(string: doc.text, attributes: palette.baseAttributes)
@@ -362,22 +546,11 @@ public final class CodePreviewView: NSView {
             if case .none = doc.lineNumbers { return false }
             return true
         }()
+        var lastNumber: Int?
         if wantsNumbers {
-            let g = gutter ?? GutterView(codeView: codeView, palette: palette)
-            g.numbers = doc.lineNumbers
-            switch doc.lineNumbers {
-            case let .mapped(source, _): g.updateWidth(maxNumber: (source.last ?? 0) + 1)
-            default: g.updateWidth(maxNumber: prepared.index.count)
-            }
-            if gutter == nil {
-                contentStack?.insertArrangedSubview(g, at: 0)
-                g.heightAnchor.constraint(equalTo: scrollView.heightAnchor).isActive = true
-                gutter = g
-            }
-        } else {
-            gutter?.removeFromSuperview()
-            gutter = nil
+            if case let .mapped(source, _) = doc.lineNumbers { lastNumber = (source.last ?? 0) + 1 } else { lastNumber = prepared.index.count }
         }
+        updateGutter(numbers: wantsNumbers ? doc.lineNumbers : .none, lastNumber: lastNumber, arrows: prepared.folds.map { !$0.isEmpty } ?? true)
 
         // Summary panel.
         summaryScroll?.removeFromSuperview()
@@ -394,13 +567,102 @@ public final class CodePreviewView: NSView {
         colouring = ColouringController(prepared: prepared, textView: codeView)
         colouring?.start()
 
+        // Blocks to close.
+        markWidth = 0
+        if let folds = prepared.folds {
+            install(folds, prepared: prepared, closed: closedBefore)
+        } else {
+            foldScan = Task.detached(priority: .userInitiated) { [weak self] in
+                let folds = prepared.findFolds { Task.isCancelled }
+                await self?.finishScan(folds, prepared: prepared, closed: closedBefore, lastNumber: lastNumber)
+            }
+        }
+
+
         followsEnd = doc.scrollToEnd
         if followsEnd { DispatchQueue.main.async { [weak self] in self?.scrollToEndIfFollowing() } }
         gutter?.needsDisplay = true
     }
 
+    private func updateGutter(numbers: CodeDocument.LineNumbers, lastNumber: Int?, arrows: Bool) {
+        guard lastNumber != nil || arrows else {
+            gutter?.removeFromSuperview()
+            gutter = nil
+            return
+        }
+        let g = gutter ?? GutterView(codeView: codeView, palette: palette)
+        g.numbers = numbers
+        g.hasArrows = arrows
+        g.toolTip = arrows ? L10n.foldHint : nil
+        g.updateWidth(maxNumber: lastNumber)
+        guard gutter == nil else { return }
+        contentStack?.insertArrangedSubview(g, at: 0)
+        g.heightAnchor.constraint(equalTo: scrollView.heightAnchor).isActive = true
+        gutter = g
+    }
+
+    private func updateControls() {
+        var controls: [NSView] = []
+        if let folding {
+            let button = InlineControl(title: folding.hasClosed ? L10n.unfoldAll : L10n.foldAll) { [weak self] in self?.folding?.toggleAll() }
+            foldButton = button
+            controls.append(button)
+        } else {
+            foldButton = nil
+        }
+        if let revealButton { controls.append(revealButton) }
+        header.accessories = controls
+    }
+
+    // MARK: Folding
+
+    private func finishScan(_ folds: [Fold], prepared: PreparedCode, closed: (FoldState, CodeFolding.Spot?)?, lastNumber: Int?) {
+        guard !Task.isCancelled else { return }
+        if folds.isEmpty { updateGutter(numbers: gutter?.numbers ?? .none, lastNumber: lastNumber, arrows: false) }
+        install(folds, prepared: prepared, closed: closed)
+    }
+
+    private func install(_ folds: [Fold], prepared: PreparedCode, closed: (FoldState, CodeFolding.Spot?)?) {
+        guard !folds.isEmpty else { return }
+        let folding = CodeFolding(folds: folds, index: prepared.index, palette: palette, codeView: codeView)
+        self.folding = folding
+        folding.finishColours = { [weak self] in self?.colouring?.colourAllNow() }
+        folding.changed = { [weak self] in self?.foldsChanged() }
+        if let closed { folding.adopt(closed.0, at: closed.1) }
+        updateControls()
+        gutter?.needsDisplay = true
+    }
+
+    private func foldsChanged() {
+        guard let folding else { return }
+        // The find bar looks for matches in the text as it was; ⌘F opens the blocks and begins anew.
+        if folding.hasClosed, scrollView.isFindBarVisible {
+            let item = NSMenuItem()
+            item.tag = NSTextFinder.Action.hideFindInterface.rawValue
+            codeView.performTextFinderAction(item)
+        }
+        let columns = folding.neededColumns()
+        markWidth = columns == 0 ? 0 : ceil(CGFloat(columns + 2) * codeView.charWidth + codeView.textContainerInset.width * 2 + 2 * (codeView.textContainer?.lineFragmentPadding ?? 0))
+        updateTextWidth()
+        // The same button with its new name: the keyboard may be on it.
+        let title = folding.hasClosed ? L10n.unfoldAll : L10n.foldAll
+        if let foldButton, foldButton.title != title {
+            foldButton.title = title
+            foldButton.invalidateIntrinsicContentSize()
+        }
+        gutter?.moveArrowElements()
+        gutter?.needsDisplay = true
+    }
+
+    /// Waits for the blocks of a longer file (tests).
+    func waitForFolds() async { await foldScan?.value }
+
     /// Whether the line-number gutter is shown (tests).
-    public var showsLineNumbers: Bool { gutter != nil }
+    public var showsLineNumbers: Bool {
+        guard let gutter else { return false }
+        if case .none = gutter.numbers { return false }
+        return true
+    }
 
     private func diffTint(_ lines: [DiffStats.LineKind]) -> (Int) -> NSColor? {
         let added = palette.insertedLine, deleted = palette.deletedLine, hunk = palette.hunkLine

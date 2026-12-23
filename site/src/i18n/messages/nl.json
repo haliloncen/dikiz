@@ -160,7 +160,7 @@
     "more": {
       "guide": "Installatiehandleiding",
       "updates": "Hoe updates werken",
-      "changelog": "Wat de eerste versie brengt",
+      "changelog": "Wat er nieuw is in elke versie",
       "source": "Broncode op GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Code en configuratie",
-      "intro": "Broncode in kleur en met regelnummers, in meer dan 60 talen, ook de talen die macOS voor iets anders aanziet.",
+      "intro": "Broncode in kleur, met regelnummers en inklapbare blokken, in meer dan 60 talen, ook de talen die macOS voor iets anders aanziet.",
       "p1t": "Meer dan 60 talen",
       "p1d": "Van Swift, Python en Go tot TSX, Vue, Svelte en Astro, plus shaders, Terraform, GraphQL en templatetalen.",
       "p2t": "Ook voor gameontwikkelaars",
@@ -467,6 +467,7 @@
     "title": "Versiegeschiedenis",
     "intro": "Wat er in elke versie van {app} is veranderd.",
     "release": "Versie {version}",
+    "folding": "Blokken in code en configuratiebestanden kun je nu inklappen, zoals in een editor: klik op de pijl naast een regelnummer, of op de … van een ingeklapt blok. Houd ⌥ ingedrukt om de blokken erin mee te nemen, of klap ze allemaal in met ‘Alles inklappen’. Kopieer je over een ingeklapt blok heen, dan gaan de verborgen regels mee.",
     "releaseBody": "De eerste openbare versie: Quick Look-voorvertoningen en Finder-miniaturen voor de bestandssoorten hieronder, een instellingenapp met Diagnose en Probeer een bestand, en updates die zichzelf installeren.",
     "count": "{count} soorten bestanden",
     "notes": "Release-notities en downloads op GitHub"

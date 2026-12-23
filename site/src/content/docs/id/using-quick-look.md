@@ -28,6 +28,7 @@ Kebanyakan pratinjau berupa halaman yang bisa digulir dan teks yang bisa dipilih
 - **Model 3D:** seret untuk memutar model.
 - **G-code:** telusuri lapisannya.
 - **Arsip:** buka dan tutup folder di daftar.
+- **Kode:** klik panah di samping nomor baris untuk menciutkan blok. Klik lagi, atau klik **…**, untuk membentangkannya. Tahan <kbd>⌥</kbd> untuk menyertakan blok di dalamnya; **Ciutkan semua** dan **Bentangkan semua** berlaku untuk seluruh file. Saat Anda menyalin teks yang melewati blok yang diciutkan, baris tersembunyinya ikut tersalin. File di atas 2 MB tidak memiliki panah.
 - **File `.env`:** klik **Tampilkan nilai** untuk melihat yang disembunyikan.
 
 ## Terang dan gelap

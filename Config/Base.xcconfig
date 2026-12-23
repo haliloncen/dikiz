@@ -8,7 +8,7 @@ DIKIZ_DISPLAY_NAME = Dikiz
 // command line from scripts/release/build-number.sh: the UTC minute, YYYYMMDDHHMM (202612201230), never smaller than or
 // equal to the build before it. The value below is only the fallback of local builds (scripts/build.sh): the owner's
 // build count, far below any release number, so Sparkle always offers a release to a local build and never the reverse.
-MARKETING_VERSION = 1.0.0
+MARKETING_VERSION = 1.1.0
 CURRENT_PROJECT_VERSION = 7
 // macOS 26 and Apple silicon only: Liquid Glass is the floor, no Intel slice.
 MACOSX_DEPLOYMENT_TARGET = 26.0

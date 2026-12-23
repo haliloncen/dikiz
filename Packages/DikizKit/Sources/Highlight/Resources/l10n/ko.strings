@@ -8,6 +8,10 @@
 "Values hidden" = "값 숨겨짐";
 "Show values" = "값 보기";
 "Hide values" = "값 가리기";
+"Fold all" = "모두 접기";
+"Unfold all" = "모두 펼치기";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "화살표를 클릭하면 블록을 접거나 펼칠 수 있습니다. Option 키를 누른 채 클릭하면 안쪽 블록에도 함께 적용됩니다.";
+"Lines %1$@ to %2$@" = "%1$@번 줄부터 %2$@번 줄까지";
 "first %@ checked" = "처음 %@ 확인함";
 "%@ invalid" = "%@개 유효하지 않음";
 "Binary file" = "바이너리 파일";

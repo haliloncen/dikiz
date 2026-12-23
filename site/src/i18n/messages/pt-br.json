@@ -160,7 +160,7 @@
     "more": {
       "guide": "Guia de instalação",
       "updates": "Como funcionam as atualizações",
-      "changelog": "O que a primeira versão traz",
+      "changelog": "O que há de novo em cada versão",
       "source": "Código-fonte no GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Código e configuração",
-      "intro": "Código-fonte colorido e com números de linha, em mais de 60 linguagens, inclusive as que o macOS confunde com outra coisa.",
+      "intro": "Código-fonte colorido, com números de linha e blocos que podem ser recolhidos, em mais de 60 linguagens, inclusive as que o macOS confunde com outra coisa.",
       "p1t": "Mais de 60 linguagens",
       "p1d": "De Swift, Python e Go a TSX, Vue, Svelte e Astro, além de shaders, Terraform, GraphQL e linguagens de template.",
       "p2t": "Feito também para quem desenvolve jogos",
@@ -467,6 +467,7 @@
     "title": "Histórico de versões",
     "intro": "O que mudou em cada versão do {app}.",
     "release": "Versão {version}",
+    "folding": "Os blocos de código e de configuração agora podem ser recolhidos, como em um editor: clique na seta ao lado de um número de linha ou no … de um bloco recolhido. Mantenha ⌥ pressionada para incluir os blocos dentro dele ou recolha todos com “Recolher tudo”. Quando você copia uma seleção que passa por um bloco recolhido, as linhas ocultas dele vão junto.",
     "releaseBody": "A primeira versão pública: pré-visualizações do Quick Look e miniaturas do Finder para os tipos de arquivo abaixo, um app de ajustes com Diagnóstico e Testar um Arquivo, e atualizações que se instalam sozinhas.",
     "count": "{count} tipos de arquivo",
     "notes": "Notas da versão e downloads no GitHub"

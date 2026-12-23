@@ -8,6 +8,10 @@
 "Values hidden" = "Waarden verborgen";
 "Show values" = "Toon waarden";
 "Hide values" = "Verberg waarden";
+"Fold all" = "Alles inklappen";
+"Unfold all" = "Alles uitklappen";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Klik op een pijl om een blok in of uit te klappen. Met de Option-toets gaan de blokken erin ook mee.";
+"Lines %1$@ to %2$@" = "Regels %1$@ t/m %2$@";
 "first %@ checked" = "eerste %@ gecontroleerd";
 "%@ invalid" = "%@ ongeldig";
 "Binary file" = "Binair bestand";

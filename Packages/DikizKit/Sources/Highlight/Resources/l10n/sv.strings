@@ -8,6 +8,10 @@
 "Values hidden" = "Värden dolda";
 "Show values" = "Visa värden";
 "Hide values" = "Dölj värden";
+"Fold all" = "Fäll ihop alla";
+"Unfold all" = "Fäll ut alla";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Klicka på en pil för att fälla ihop eller fälla ut ett block. Med alternativtangenten nedtryckt följer även blocken inuti med.";
+"Lines %1$@ to %2$@" = "Raderna %1$@ till %2$@";
 "first %@ checked" = "första %@ kontrollerade";
 "%@ invalid" = "%@ ogiltiga";
 "Binary file" = "Binärfil";

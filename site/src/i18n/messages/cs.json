@@ -160,7 +160,7 @@
     "more": {
       "guide": "Návod k instalaci",
       "updates": "Jak fungují aktualizace",
-      "changelog": "Co přinese první verze",
+      "changelog": "Co je nového v každé verzi",
       "source": "Zdrojový kód na GitHubu"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Kód a konfigurace",
-      "intro": "Zdrojový kód barevně a s čísly řádků ve více než 60 jazycích, včetně těch, které macOS považuje za něco jiného.",
+      "intro": "Zdrojový kód barevně, s čísly řádků a bloky, které lze sbalit, ve více než 60 jazycích, včetně těch, které macOS považuje za něco jiného.",
       "p1t": "Více než 60 jazyků",
       "p1d": "Od Swiftu, Pythonu a Go po TSX, Vue, Svelte a Astro, k tomu shadery, Terraform, GraphQL a šablonovací jazyky.",
       "p2t": "I pro vývojáře her",
@@ -467,6 +467,7 @@
     "title": "Historie změn",
     "intro": "Co se změnilo v každé verzi {app}.",
     "release": "Verze {version}",
+    "folding": "Bloky kódu a konfigurace teď jdou sbalit jako v editoru: klikněte na šipku vedle čísla řádku nebo na … u sbaleného bloku. Podržením ⌥ zahrnete i bloky uvnitř, tlačítkem „Sbalit vše“ sbalíte všechny. Když kopírujete výběr, který zahrnuje sbalený blok, zkopírují se i jeho skryté řádky.",
     "releaseBody": "První veřejná verze: náhledy Quick Look a miniatury Finderu pro druhy souborů níže, aplikace nastavení s Diagnostikou a Vyzkoušet soubor a aktualizace, které se instalují samy.",
     "count": "Druhy souborů: {count}",
     "notes": "Poznámky k verzi a stažení na GitHubu"

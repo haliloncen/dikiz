@@ -160,7 +160,7 @@
     "more": {
       "guide": "Installationsanleitung",
       "updates": "So funktionieren Updates",
-      "changelog": "Was die erste Version bringt",
+      "changelog": "Was in jeder Version neu ist",
       "source": "Quellcode auf GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Code und Konfiguration",
-      "intro": "Quellcode in Farbe und mit Zeilennummern, in über 60 Sprachen, auch in denen, die macOS für etwas anderes hält.",
+      "intro": "Quellcode in Farbe, mit Zeilennummern und einklappbaren Blöcken, in über 60 Sprachen, auch in denen, die macOS für etwas anderes hält.",
       "p1t": "Über 60 Sprachen",
       "p1d": "Von Swift, Python und Go bis TSX, Vue, Svelte und Astro, dazu Shader, Terraform, GraphQL und Template-Sprachen.",
       "p2t": "Auch für Spieleentwickler",
@@ -467,6 +467,7 @@
     "title": "Versionsverlauf",
     "intro": "Was sich in jeder Version von {app} geändert hat.",
     "release": "Version {version}",
+    "folding": "Blöcke in Code und Konfigurationsdateien lassen sich jetzt wie in einem Editor einklappen: Klicken Sie auf den Pfeil neben einer Zeilennummer oder auf das … eines eingeklappten Blocks. Halten Sie ⌥ gedrückt, um die Blöcke darin einzuschließen, oder klappen Sie mit „Alle einklappen“ alle auf einmal ein. Wenn Sie über einen eingeklappten Block hinweg kopieren, werden seine verborgenen Zeilen mitkopiert.",
     "releaseBody": "Die erste öffentliche Version: Quick-Look-Vorschauen und Finder-Miniaturen für die Dateiarten unten, eine Einstellungs-App mit Diagnose und „Datei testen“ sowie Updates, die sich selbst installieren.",
     "count": "{count} Dateiarten",
     "notes": "Versionshinweise und Downloads auf GitHub"

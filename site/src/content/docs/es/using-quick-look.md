@@ -28,6 +28,7 @@ La mayoría de las previsualizaciones son páginas que puedes desplazar, con tex
 - **Modelos 3D:** arrastra para girar el modelo.
 - **G-code:** recorre las capas.
 - **Archivos comprimidos:** abre y cierra las carpetas de la lista.
+- **Código:** haz clic en la flecha junto a un número de línea para contraer un bloque. Haz clic en ella otra vez, o en el **…**, para expandirlo. Mantén pulsada <kbd>⌥</kbd> para incluir los bloques que contiene; **Contraer todo** y **Expandir todo** actúan sobre todo el archivo. Si copias una selección que abarca un bloque contraído, también se copian sus líneas ocultas. Los archivos de más de 2 MB no tienen flechas.
 - **Archivos `.env`:** haz clic en **Mostrar valores** para ver lo que está oculto.
 
 ## Claro y oscuro

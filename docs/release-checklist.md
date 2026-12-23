@@ -12,7 +12,7 @@ below are its "One-time setup" steps). Tick in order; every step is the owner's.
 - [ ] `scripts/release/bundle-id.sh` prints `works.halil.dikiz`.
 - [ ] `project.yml` pins Sparkle with `exactVersion: 2.11.0` (the version `scripts/release/sparkle-tools.sh` pins), and
       `ThirdPartyNotices.json` names Sparkle and Zembil (`verify-release.sh` fails a real release otherwise).
-- [ ] The full `swift test` is green locally, the `ThisMac` tests included. They read this Mac's LaunchServices: an
+- [ ] `scripts/test.sh` and, on a quiet Mac, `scripts/test.sh --budgets` are green, the `ThisMac` tests included. They read this Mac's LaunchServices: an
       older Dikiz registered under another bundle id fails them on purpose, so remove it with `scripts/unregister.sh`
       and install a build with the release's id first.
 - [ ] `docs/release-notes/<version>.md` exists (or the tag gets an annotated message).

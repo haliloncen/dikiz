@@ -28,6 +28,7 @@ Większość podglądów to strony, które można przewijać, i tekst, który mo
 - **Modele 3D:** przeciągnij, aby obrócić model.
 - **G-code:** przechodź między warstwami.
 - **Archiwa:** rozwijaj i zwijaj foldery na liście.
+- **Kod:** kliknij strzałkę obok numeru wiersza, aby zwinąć blok. Kliknij ją ponownie albo kliknij **…**, aby go rozwinąć. Przytrzymaj <kbd>⌥</kbd>, aby objąć także bloki w jego wnętrzu; **Zwiń wszystko** i **Rozwiń wszystko** działają na cały plik. Skopiowany tekst, który obejmuje zwinięty blok, zawiera też jego ukryte wiersze. Pliki powyżej 2 MB nie mają strzałek.
 - **Pliki `.env`:** kliknij **Pokaż wartości**, aby zobaczyć to, co ukryte.
 
 ## Jasny i ciemny

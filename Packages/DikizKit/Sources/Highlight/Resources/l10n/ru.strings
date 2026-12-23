@@ -8,6 +8,10 @@
 "Values hidden" = "Значения скрыты";
 "Show values" = "Показать значения";
 "Hide values" = "Скрыть значения";
+"Fold all" = "Свернуть все";
+"Unfold all" = "Развернуть все";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Нажмите стрелку, чтобы свернуть или развернуть блок. С клавишей Option это касается и вложенных блоков.";
+"Lines %1$@ to %2$@" = "Строки с %1$@ по %2$@";
 "first %@ checked" = "проверены первые %@";
 "%@ invalid" = "с ошибкой: %@";
 "Binary file" = "Двоичный файл";

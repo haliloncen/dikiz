@@ -213,7 +213,12 @@ public final class PreviewHeader: NSView {
         var budget = ((right - left) * Self.accessoryShare).rounded(.down)
         for view in accessories.reversed() where !view.isHidden {
             let s = Self.size(of: view)
-            let w = min(s.width, max(0, budget), max(0, right - left))
+            var w = min(s.width, max(0, budget), max(0, right - left))
+            // Half a button says nothing, so only the last one may be cut.
+            if view is InlineControl, view !== accessories.last {
+                if w < s.width - 1 { w = 0 }
+                view.alphaValue = w > 0 ? 1 : 0 // the capsule still draws its corners at width 0
+            }
             view.frame = NSRect(x: right - w, y: centred(s.height), width: w, height: s.height)
             right -= w + DikizStyle.Spacing.headerItem
             budget -= w + DikizStyle.Spacing.headerItem

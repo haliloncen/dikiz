@@ -8,6 +8,10 @@
 "Values hidden" = "Valeurs masquées";
 "Show values" = "Afficher les valeurs";
 "Hide values" = "Masquer les valeurs";
+"Fold all" = "Tout replier";
+"Unfold all" = "Tout déplier";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Cliquez sur une flèche pour replier ou déplier un bloc. Avec la touche Option, les blocs qu’il contient suivent aussi.";
+"Lines %1$@ to %2$@" = "Lignes %1$@ à %2$@";
 "first %@ checked" = "%@ premiers vérifiés";
 "%@ invalid" = "%@ non valides";
 "Binary file" = "Fichier binaire";
@@ -64,9 +68,9 @@
 "%@ parameters##one" = "%@ paramètre";
 "%@ parameters##many" = "%@ paramètres";
 "%@ parameters##other" = "%@ paramètres";
-"%@ long lines wrapped##one" = "%@ longue ligne repliée";
-"%@ long lines wrapped##many" = "%@ longues lignes repliées";
-"%@ long lines wrapped##other" = "%@ longues lignes repliées";
+"%@ long lines wrapped##one" = "%@ longue ligne renvoyée à la ligne";
+"%@ long lines wrapped##many" = "%@ longues lignes renvoyées à la ligne";
+"%@ long lines wrapped##other" = "%@ longues lignes renvoyées à la ligne";
 "Showing first %@ records##one" = "%@ premier enregistrement affiché";
 "Showing first %@ records##many" = "%@ premiers enregistrements affichés";
 "Showing first %@ records##other" = "%@ premiers enregistrements affichés";

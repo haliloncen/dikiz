@@ -8,6 +8,10 @@
 "Values hidden" = "値は非表示";
 "Show values" = "値を表示";
 "Hide values" = "値を隠す";
+"Fold all" = "すべて折りたたむ";
+"Unfold all" = "すべて展開";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "矢印をクリックすると、ブロックを折りたたんだり展開したりできます。Optionキーを押しながらクリックすると、内側のブロックも対象になります。";
+"Lines %1$@ to %2$@" = "%1$@行目から%2$@行目";
 "first %@ checked" = "最初の %@ を確認";
 "%@ invalid" = "%@ 件無効";
 "Binary file" = "バイナリファイル";

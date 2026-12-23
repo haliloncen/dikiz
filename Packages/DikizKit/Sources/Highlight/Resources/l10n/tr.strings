@@ -8,6 +8,10 @@
 "Values hidden" = "Değerler gizli";
 "Show values" = "Değerleri göster";
 "Hide values" = "Değerleri gizle";
+"Fold all" = "Tümünü katla";
+"Unfold all" = "Tümünü aç";
+"Click an arrow to fold or unfold a block. Option-click includes the blocks inside it." = "Bir bloğu katlamak ya da açmak için oka tıklayın. Option tuşuyla tıklayınca içindeki bloklar da katlanır ya da açılır.";
+"Lines %1$@ to %2$@" = "%1$@ ile %2$@ arasındaki satırlar";
 "first %@ checked" = "ilk %@ denetlendi";
 "%@ invalid" = "%@ bozuk";
 "Binary file" = "İkili dosya";
@@ -53,8 +57,8 @@
 "%@ sections##other" = "%@ bölüm";
 "%@ parameters##one" = "%@ parametre";
 "%@ parameters##other" = "%@ parametre";
-"%@ long lines wrapped##one" = "%@ uzun satır katlandı";
-"%@ long lines wrapped##other" = "%@ uzun satır katlandı";
+"%@ long lines wrapped##one" = "%@ uzun satır bölündü";
+"%@ long lines wrapped##other" = "%@ uzun satır bölündü";
 "Showing first %@ records##one" = "İlk %@ kayıt gösteriliyor";
 "Showing first %@ records##other" = "İlk %@ kayıt gösteriliyor";
 "Mach-O universal" = "Mach-O evrensel";

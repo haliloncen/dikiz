@@ -14,10 +14,11 @@ The short list for the first release: `docs/release-checklist.md`.
 
 ```
 pull request / push to main ──► ci.yml
-    swift   (macOS, xcode-27)  SDK >= 26 check, XcodeGen (pinned), runner facts, gen-catalog --check,
-                               swift build --build-tests, swift test (all targets, skip list empty),
-                               Python/Swift scripts compile, the app (Release, ad hoc, signed inside out),
-                               release.sh --dry-run → verify-release.sh --dry-run, every other script's dry run
+    swift   (macOS, xcode-27, three machines at once)
+              tests 1/2, 2/2   runner facts, swift build --build-tests, scripts/test.sh --part 1/2 and 2/2
+              app              XcodeGen (pinned), gen-catalog --check, l10n-scan --check, Python/Swift scripts compile,
+                               the app (Release, ad hoc, signed inside out), release.sh --dry-run →
+                               verify-release.sh --dry-run, every other script's dry run
     site    (ubuntu)           npm ci, check:i18n, build, npm test
     lint    (ubuntu)           actionlint (+ shellcheck on every run block), shellcheck scripts/release/*.sh, py_compile
 
@@ -54,7 +55,9 @@ Only GitHub's own `actions/*` are used, each pinned to a full commit SHA (the sa
 Triggers: pull requests to `main`, pushes to `main`, by hand. `permissions: {}`, each job `contents: read`; no secrets,
 so fork pull requests run it unchanged. A newer push to a pull request cancels the older run; runs on `main` finish.
 
-`swift` (`runs-on: xcode-27`, fixed in the file, 120 minutes):
+`swift-parts` (`runs-on: xcode-27`, fixed in the file, 45 minutes): three machines at once, two for the tests and one for
+the app (steps 2, 5, 8, 9 and 10; the generated `Info.plist`s of step 5 on all three). `swift`, on ubuntu, passes when all
+three did; it carries the name the branch rules ask for, "Swift package and app".
 
 1. **Toolchain**: `xcodebuild -version`, `swift --version`, and the macOS SDK version: below 26 the job fails at once
    with a message that names `XCODE_DEVELOPER_DIR`. `DEVELOPER_DIR` comes from that variable, default
@@ -68,9 +71,9 @@ so fork pull requests run it unchanged. A newer push to a pull request cancels t
    appexes' `Generated/Info` (git-ignored; the tests read it), and `scripts/l10n-scan.py --check`: no user-visible
    literal outside the string tables.
 6. `swift build --build-tests --force-resolved-versions` in `Packages/DikizKit`.
-7. **Tests**: `swift test --skip-build` over every test target but a short skip list (`SWIFT_TEST_SKIP`, a regular
-   expression for `swift test --skip`: the time budgets); see "Which Swift tests run". Then `dikiz-host-tool strings --check` and
-   `notices --check`: the committed English strings and third-party notices match their sources.
+7. **Tests**: `scripts/test.sh --no-build --part 1/2` and `2/2`: every test target but the time budgets; see "Which Swift
+   tests run". Then, on the first machine, `dikiz-host-tool strings --check` and `notices --check`: the committed English
+   strings and third-party notices match their sources.
 8. `python3 -m py_compile scripts/release/appcast.py`; `swiftc -typecheck` on `scripts/release/*.swift` and
    `packaging/dmg/background.swift`.
 9. **The app**: `build-app.sh` (Release, the version of `Config/Base.xcconfig`, a fresh build number, signed ad hoc),
@@ -88,15 +91,34 @@ the author of the history's first commit, "Dikiz 1.0.0"; a FAIL fails the job, w
 (checksum-pinned download; it runs shellcheck on every `run:` block), `shellcheck scripts/release/*.sh
 scripts/prepub-scan.sh`, `py_compile`.
 
+#### How long it takes
+
+Until 2026-12-23 one machine did everything one after the other: 33 minutes, 28 of them the tests. Half of that was the
+settings window in 20 languages (`DikizHostTests`), whose tests wait for each other because they need the main thread.
+Now `scripts/test.sh` starts every test target as a process of its own, one per CPU at a time, with the long suites
+(`DikizHostTests.DiagnosticsSectionTests`, `MediaKitTests.RobustnessTests`, …) on their own, and two machines share them.
+On an M3 Max all tests take 90 s, before 11 to 16 minutes; on GitHub the first parallel run took 13 minutes in all. The
+seconds in the script only set the order and the two halves: a suite that grew long gets a line there.
+
+Each process has a temporary folder of its own (`TMPDIR`), because some tests look at what they leave there. A process that
+runs no test fails, so a renamed suite cannot drop out unseen.
+
+Many tests have a time limit against runaway input (mostly 1 to 5 s). It means a machine that does nothing else, and three
+processes on three virtual CPUs slow each other down: in the first parallel run four of these tests took 1.07 to 2.32 s
+instead of 1 or 2. So a test that failed only its time limit (`XCTAssertLessThan`) runs again when the others are done, by
+itself and with the same limit, as every test did before; GitHub shows a warning with its name. Any other failure stays one.
+
+Try a change here before it goes to GitHub: `scripts/test.sh` runs the same tests. `--slow` puts them on the efficiency
+cores, about four times slower than GitHub's machine; time limits fail there, any other failure is real.
+
 #### Which Swift tests run
 
-All of them but the skip list below, every target, with nothing to list when a target is added. The suites that read the owner's corpora or
-write pictures (`DIKIZ_DIAGRAM_CORPUS`, `DIKIZ_P3D_CORPUS`, `DIKIZ_DUMP`, `DIKIZ_PERF`, `DIKIZ_SHOTS`) skip themselves
-unless their variable is set; CI sets none. Locally the whole run takes about 11 minutes on the M3 Max (1063 test cases
-on 2026-12-20); on the runner's 3 CPUs expect 20 to 40.
+All of them but the time budgets below, with nothing to list when a target or a suite is added. The suites that read the
+owner's corpora or write pictures (`DIKIZ_DIAGRAM_CORPUS`, `DIKIZ_P3D_CORPUS`, `DIKIZ_DUMP`, `DIKIZ_PERF`, `DIKIZ_SHOTS`)
+skip themselves unless their variable is set; CI sets none.
 
-Tests that may behave differently on the hosted runner (watch the first run; never loosen them, fix them or add them
-to `SWIFT_TEST_SKIP` with the reason next to it, in a reviewed pull request):
+Tests that may behave differently on the hosted runner (never loosen them, fix them or leave them out in
+`scripts/test.sh` with the reason next to it, in a reviewed pull request):
 
 - the live `pluginkit` scan of the inventory (a 5 s budget) and the performance budgets (3 CPUs instead of 16);
 - the chrome's look reads Reduce Transparency and Increase Contrast from NSWorkspace, and the runner has Reduce
@@ -110,15 +132,14 @@ this-Mac tests passed. Two causes:
   `Offscreen.png` took the bitmap from `bitmapImageRepForCachingDisplay(in:)`, which for a view without a window uses
   the main screen's backing scale: 2 on a Retina Mac, 1 on the runner. Fixed in the code, not in the goldens:
   `Offscreen` draws at a fixed 2x (`Offscreen.defaultScale`), whatever the screens are.
-- **Time budgets on 3 shared virtual CPUs**, now on the skip list with their reasons in `ci.yml`, unchanged and a
-  local gate: every suite named `*PerfTests` or `*PerformanceTests`, plus `TextMaskingTests/testEndlessLines`,
+- **Time budgets on 3 shared virtual CPUs**, now left out by `scripts/test.sh`, unchanged and a local gate: every suite named `*PerfTests` or `*PerformanceTests`, plus `TextMaskingTests/testEndlessLines`,
   `HighlightTests/testTextThumbnailWarmBudget` and `FolderViewTests/testLargeFolderPerformance` (49 of 1207 tests).
   Measured on the runner: `PlainPerfTests` 71 and 191 ms against 50 and 150, `HighlightTests.PerfTests` 164 and
   182 ms against 150, `DataKitTests.PerformanceTests` 242 ms against 150 on one run and green on two others,
   `testEndlessLines` 1.02 and 1.14 s against 1 s. What a shared VM measures depends on its neighbours, so a budget
   there either fails at random or has to be loosened; neither is a gate. The guards against runaway input
   (`…IsFast`, `…Quickly`, the bombs) have limits of seconds and run on the runner. Run the skipped ones before a
-  release: `swift test --filter 'Perf|Performance|testEndlessLines|WarmBudget'`.
+  release, with nothing else going on: `scripts/test.sh --budgets`.
 
 The window tests no longer read the machine: the settings models ask no `pluginkit` (`ExtensionInventory.noneInstalled`),
 the type predictions use a fixed type tree, the accent is `007AFF` and Increase Contrast and Reduce Transparency are off
@@ -130,7 +151,7 @@ The **this-Mac tests**, whose names end in `ThisMac` (`CatalogToolTests.testCata
 `DiagnosticsReportTests.testLiveAnswersForCommonTypesOnThisMac`, `testLiveCatalogReportAndBudgetOnThisMac`), read this
 Mac's `pluginkit` and LaunchServices type database (macOS's declarations and every installed app's) by design, and an
 old Dikiz registered under another bundle id makes them fail on purpose. On the runner they may fail for the runner's
-own reasons: if they do, the owner decides in a reviewed pull request whether to set `SWIFT_TEST_SKIP: 'ThisMac'` with
+own reasons: if they do, the owner decides in a reviewed pull request whether `scripts/test.sh` leaves them out there, with
 that reason next to it; they are never loosened. So: run CI on GitHub once before the first tag, and keep about 30
 minutes for one round of fixes.
 
@@ -483,7 +504,7 @@ Before a release, on the release tree (a commit, clean), Xcode 27 and Homebrew. 
 makes are never published (not notarized, the update signed with a throwaway key):
 
 - The gates CI runs: `scripts/gen-catalog --check`, `dikiz-host-tool strings --check` and `notices --check`,
-  `scripts/l10n-scan.py --check`, the full `swift test` (about 16 minutes on an M-series Mac; the `ThisMac` tests read
+  `scripts/l10n-scan.py --check`, `scripts/test.sh` and `scripts/test.sh --budgets` (minutes on an M-series Mac; the `ThisMac` tests read
   this Mac's LaunchServices and fail on purpose while an older Dikiz with another bundle id is registered: remove it
   with `scripts/unregister.sh` first), the site's `check:i18n`, `build` and `npm test`, actionlint on the three
   workflows, shellcheck on the bash scripts (`zsh -n` on the zsh ones) and `scripts/prepub-scan.sh --release`.

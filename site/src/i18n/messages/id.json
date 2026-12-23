@@ -160,7 +160,7 @@
     "more": {
       "guide": "Panduan instalasi",
       "updates": "Cara kerja pembaruan",
-      "changelog": "Isi versi pertama",
+      "changelog": "Yang baru di setiap versi",
       "source": "Kode sumber di GitHub"
     }
   },
@@ -225,7 +225,7 @@
     },
     "code": {
       "title": "Kode dan konfigurasi",
-      "intro": "Kode sumber berwarna dan dengan nomor baris, dalam lebih dari 60 bahasa, termasuk yang dikira macOS sebagai hal lain.",
+      "intro": "Kode sumber berwarna, dengan nomor baris dan blok yang bisa diciutkan, dalam lebih dari 60 bahasa, termasuk yang dikira macOS sebagai hal lain.",
       "p1t": "60+ bahasa",
       "p1d": "Dari Swift, Python, dan Go hingga TSX, Vue, Svelte, dan Astro, ditambah shader, Terraform, GraphQL, dan bahasa template.",
       "p2t": "Juga untuk pengembang game",
@@ -467,6 +467,7 @@
     "title": "Catatan perubahan",
     "intro": "Apa yang berubah di setiap versi {app}.",
     "release": "Versi {version}",
+    "folding": "Blok kode dan konfigurasi kini bisa diciutkan, seperti di editor: klik panah di samping nomor baris, atau … pada blok yang diciutkan. Tahan ⌥ untuk menyertakan blok di dalamnya, atau ciutkan semuanya dengan “Ciutkan semua”. Saat Anda menyalin teks yang melewati blok yang diciutkan, baris tersembunyinya ikut tersalin.",
     "releaseBody": "Versi publik pertama: pratinjau Quick Look dan thumbnail Finder untuk jenis file di bawah, app pengaturan dengan Diagnostik dan Coba File, serta pembaruan yang terinstal sendiri.",
     "count": "{count} jenis file",
     "notes": "Catatan rilis dan unduhan di GitHub"

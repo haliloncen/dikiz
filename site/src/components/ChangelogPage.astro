@@ -1,5 +1,5 @@
 ---
-// Release history. Version 1.0.0 is the first entry: what it brings, by family, with counts computed from
+// Release history, newest first. Version 1.0.0 is the first entry: what it brings, by family, with counts computed from
 // src/data/types.json (the types the app shows), and what the catalog keeps for later.
 import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
@@ -25,8 +25,12 @@ const rows = (['first', 'later'] as const).map((when) => {
       <h1 class="feat-title"><T path="changelog.title" /></h1>
       <p class="intro"><T path="changelog.intro" /></p>
     </header>
+    <article class="release card" aria-labelledby="v1-1-0">
+      <h2 id="v1-1-0"><T path="changelog.release" fill={{ version: '1.1.0' }} /></h2>
+      <p><T path="changelog.folding" /></p>
+    </article>
     <article class="release card" aria-labelledby="v1-0-0">
-      <h2 id="v1-0-0"><T path="changelog.release" /></h2>
+      <h2 id="v1-0-0"><T path="changelog.release" fill={{ version: '1.0.0' }} /></h2>
       <p><T path="changelog.releaseBody" /></p>
       <ul class="waves">
         {rows.map((r) => (

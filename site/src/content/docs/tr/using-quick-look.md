@@ -28,6 +28,7 @@ Finder'ın sütun ve galeri görünümlerinde, diğer görünümlerde de **Gör�
 - **3D modeller:** modeli döndürmek için sürükleyin.
 - **G-code:** katmanlar arasında gezinin.
 - **Arşivler:** listedeki klasörleri açıp kapatın.
+- **Kod:** bir bloğu katlamak için satır numarasının yanındaki oka tıklayın. Açmak için oka ya da **…** işaretine tıklayın. İçindeki blokları da katmak için <kbd>⌥</kbd> tuşunu basılı tutun; **Tümünü katla** ve **Tümünü aç** bütün dosyaya uygulanır. Katlı bir bloğu da içine alan bir metni kopyaladığınızda gizli satırlar da kopyalanır. 2 MB'tan büyük dosyalarda ok yoktur.
 - **`.env` dosyaları:** gizli olanı görmek için **Değerleri göster**'i tıklayın.
 
 ## Açık ve koyu

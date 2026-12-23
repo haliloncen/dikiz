@@ -35,6 +35,10 @@ enum L10n {
     static var valuesHidden: String { t("Values hidden") }
     static var showValues: String { t("Show values") }
     static var hideValues: String { t("Hide values") }
+    static var foldAll: String { t("Fold all") }
+    static var unfoldAll: String { t("Unfold all") }
+    static var foldHint: String { t("Click an arrow to fold or unfold a block. Option-click includes the blocks inside it.") }
+    static func foldedLines(_ first: Int, _ last: Int) -> String { f("Lines %1$@ to %2$@", fmt(first), fmt(last)) }
     static func keys(_ n: Int) -> String { count(n, false, "%@ keys") }
     /// `partial`: only a part of the file was read, so there are more.
     static func records(_ n: Int, partial: Bool = false) -> String { count(n, partial, "%@ records") }

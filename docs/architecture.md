@@ -52,7 +52,7 @@ class), `extensionBadge`; `nil` declines and the system keeps its icon.
 | AppexSupport | shared | base classes for every appex |
 | CatalogTool + `gen-catalog` | shared | validates catalogs, writes Swift tables and Info.plists |
 | `qlthumbs`, `qlpreviews`, `dikiz-render` | shared | e2e thumbnail and preview CLIs against the registered build; headless preview/thumbnail renderer |
-| TextCore, Highlight | code | decoding (UTF-8 → CP1254 → CP1252 → MacRoman, BOM, NUL = binary), SwiftHighlight 1.0.0, code view, text thumbnails |
+| TextCore, Highlight | code | decoding (UTF-8 → CP1254 → CP1252 → MacRoman, BOM, NUL = binary), SwiftHighlight 1.0.0, code view (see Code folding), text thumbnails |
 | SecretSniff, PlainKit | plain | secret detection, catch-all preview, plain thumbnails |
 | MarkdownCore | markdown | cmark-gfm (swift-cmark 0.9.0), Yams, Markdown/ipynb/MHTML preview, Markdown thumbnail hook |
 | ContainerCore | archive | `ZipArchive` (Zip64, stored/DEFLATE), archive preview |
@@ -60,6 +60,38 @@ class), `extensionBadge`; `nil` declines and the system keeps its icon.
 
 Static linking: each appex links only the products it needs (largest appex ~5 MB, app
 ~30 MB in Debug). A shared dynamic framework is an option if cold start or size ever demands it.
+
+## Code folding (Highlight)
+
+Blocks close and open as in VS Code: an arrow beside the line number, `{ … }` after a closed line, a click on the
+dots or the arrow, Option-click for the blocks inside, "Fold all" / "Unfold all" in the header.
+
+- **Which blocks.** `FoldScanner.style(for:)` says how a language is read: brackets, tags, `[section]`s,
+  `\begin … \end`, or indentation (with or without a closing `end`, `fi`, `done`). Brackets and tags come from the
+  highlighter's tokens, so those in strings, comments and patterns do not count. A language without an entry folds by
+  brackets. `Fixtures/golden/folds.txt` shows every sample file with all its blocks closed; look at its diff after a
+  grammar change.
+- **What the grammars miss.** The scanner helps where a wrong token would move the end of a block: a tag name at the end
+  of its line and tags after text (JSX), here-documents (Ruby, PHP, Perl), the page around `<?php … ?>`, and `#if` /
+  `#else` branches that open the same block (C family). A line inside a string never opens or ends a block, whatever
+  its first token is. A long line that is shown in pieces counts as one (`CodeDocument.continuesLine`).
+- **The mark** is the block's own end (`},`, `</ul>`, `end`, `*/`), read from its last line. Python and YAML blocks have
+  none. A line that closes one block and opens the next (`} else {`) stays visible.
+- **The text view holds only the lines shown.** `CodeFolding` keeps the whole text and translates offsets; every line
+  number elsewhere (`enumerateLines`, tints, swatches, gutter) is the document's. Hiding paragraphs in TextKit instead
+  (`NSTextContentManagerDelegate.shouldEnumerate`) was measured and dropped: it goes over the hidden ones again and
+  again, 2 to 12 s for "Fold all" in the middle of 1 to 2 MB.
+- **Up to 64 KB the text is edited in place, a longer one is set anew.** TextKit estimates the places of lines it has not
+  laid out and keeps wrong ones after an edit; lines then end up on top of each other. So the storage is emptied and
+  filled again (30 to 280 ms per click in 0.3 to 2 MB; without the emptying it takes seconds). It must stay the same
+  storage: after `NSTextContentStorage.textStorage` gets another one, `NSTextLayoutManager` can search for the visible part
+  for ever, in 1 of about 130 random sessions of folding and scrolling. `CodeFolding.keep` then puts the clicked line
+  back to its place.
+- **Copying** gives the file's text, closed blocks included. Hidden values never reach the view or the copy: folding
+  works on the masked text.
+- **Limits.** Up to 64 KB (`Limits.foldsBeforeFirstScreen`) the blocks are looked for before the first screen, in longer
+  files after it (~70 ms per MB). Files over 2 MB, which are coloured while scrolling, have no arrows (over
+  8 MB only the first 2 MB are shown, and those have them).
 
 ## Chrome kit (RenderKit/Chrome)
 
@@ -240,7 +272,7 @@ until it keeps 4.5:1 with a 0.1 margin (7:1 under Increase Contrast). The system
 
 - `project.yml` (XcodeGen 2.49.1) includes `App/target.yml` and one `Extensions/<T>/target.yml`
   per extension; `Config/Base.xcconfig` holds `DIKIZ_DISPLAY_NAME`, signing and versions.
-- Version: `MARKETING_VERSION` 1.0.0; `CURRENT_PROJECT_VERSION` is the UTC minute `YYYYMMDDHHMM` in a
+- Version: `MARKETING_VERSION` 1.1.0; `CURRENT_PROJECT_VERSION` is the UTC minute `YYYYMMDDHHMM` in a
   release (`scripts/release/build-number.sh`, passed on xcodebuild's command line) and a small number in
   `Config/Base.xcconfig` for local builds, so Sparkle always offers a release to a local build (docs/updates.md).
 - `Packages/DikizKit/Package.resolved` is SwiftPM's (originHash `9ab91536…`, DikizKit's five pins): `swift build`,
