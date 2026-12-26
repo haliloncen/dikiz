@@ -1,16 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 824" width="64" height="64">
   <title>Dikiz</title>
+  <!-- The app's icon, from the numbers in Packages/DikizKit/Sources/RenderKit/AppIconArt.swift: its 824-point tile without the
+       margin of the macOS grid (x − 100, 924 − y). public/favicon.svg is the same file. -->
   <defs>
-    <linearGradient id="dk-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2759"/><stop offset="1" stop-color="#110d21"/></linearGradient>
-    <linearGradient id="dk-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ff9640"/></linearGradient>
-    <radialGradient id="dk-iris" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#2a2150"/><stop offset="1" stop-color="#0f0b1d"/></radialGradient>
-    <linearGradient id="dk-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffc35c"/></linearGradient>
+    <clipPath id="dk-tile"><path id="dk-edge" d="M527.4 0C631.2 0 683.1 0 722.8 20.2C757.7 38 786 66.3 803.8 101.2C824 140.9 824 192.8 824 296.6V527.4C824 631.2 824 683.1 803.8 722.8C786 757.7 757.7 786 722.8 803.8C683.1 824 631.2 824 527.4 824H296.6C192.8 824 140.9 824 101.2 803.8C66.3 786 38 757.7 20.2 722.8C0 683.1 0 631.2 0 527.4V296.6C0 192.8 0 140.9 20.2 101.2C38 66.3 66.3 38 101.2 20.2C140.9 0 192.8 0 296.6 0Z"/></clipPath>
+    <clipPath id="dk-top"><path d="M0 0H824V364H0Z"/></clipPath>
+    <linearGradient id="dk-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd16b"/><stop offset=".45" stop-color="#ffa842"/><stop offset="1" stop-color="#fa782b"/></linearGradient>
+    <radialGradient id="dk-sheen" gradientUnits="userSpaceOnUse" cx="230" cy="64" r="560"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="dk-dark" gradientUnits="userSpaceOnUse" x1="0" y1="144" x2="0" y2="699"><stop offset=".018" stop-color="#1a1c3d"/><stop offset=".018" stop-color="#0f1229"/><stop offset=".973" stop-color="#2b3061"/><stop offset=".973" stop-color="#1a1c3d"/></linearGradient>
+    <radialGradient id="dk-iris"><stop offset="0" stop-color="#4de6eb"/><stop offset=".7" stop-color="#148cc7"/><stop offset="1" stop-color="#0d5299"/></radialGradient>
+    <linearGradient id="dk-shade" gradientUnits="userSpaceOnUse" x1="0" y1="262" x2="0" y2="324"><stop offset="0" stop-color="#1a1c3d" stop-opacity=".28"/><stop offset="1" stop-color="#1a1c3d" stop-opacity="0"/></linearGradient>
+    <filter id="dk-shadow" x="-30%" y="-20%" width="160%" height="140%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#591f00" flood-opacity=".45"/></filter>
+    <path id="dk-hole" d="M320 483A182 182 0 1 1 504 483L544 688Q412 710 280 688Z"/>
+    <path id="dk-eye" d="M262 326Q412 198 562 326Q412 454 262 326Z"/>
+    <clipPath id="dk-in-eye"><use href="#dk-eye"/></clipPath>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="14.5" fill="url(#dk-bg)"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#fff" stroke-opacity=".12"/>
-  <path d="M6.5 32C13.6 20.2 22.4 14.6 32 14.6S50.4 20.2 57.5 32C50.4 43.8 41.6 49.4 32 49.4S13.6 43.8 6.5 32Z" fill="url(#dk-lid)"/>
-  <circle cx="32" cy="32" r="12.6" fill="url(#dk-iris)"/>
-  <circle cx="32" cy="28.6" r="4.3" fill="url(#dk-beam)"/>
-  <path d="M29.5 31.2h5l1.7 9.2h-8.4Z" fill="url(#dk-beam)"/>
-  <circle cx="38.2" cy="24.6" r="1.7" fill="#fff" fill-opacity=".75"/>
+  <g class="tile" clip-path="url(#dk-tile)">
+    <path d="M0 0H824V824H0Z" fill="url(#dk-amber)"/>
+    <path d="M0 0H824V824H0Z" fill="url(#dk-sheen)"/>
+  </g>
+  <use href="#dk-hole" fill="url(#dk-dark)" filter="url(#dk-shadow)"/>
+  <g clip-path="url(#dk-in-eye)">
+    <use href="#dk-eye" fill="#f7f7ff"/>
+    <circle cx="440" cy="332" r="66" fill="url(#dk-iris)"/>
+    <circle cx="440" cy="332" r="30" fill="#080a1a"/>
+    <path d="M262 262H562V324H262Z" fill="url(#dk-shade)"/>
+    <circle cx="419" cy="311" r="13" fill="#fff" fill-opacity=".95"/>
+    <circle cx="459.5" cy="352.5" r="5.5" fill="#fff" fill-opacity=".95"/>
+  </g>
+  <use href="#dk-eye" fill="none" stroke="#0d0f24" stroke-width="10"/>
+  <use href="#dk-hole" fill="none" stroke="#ffedcc" stroke-opacity=".55" stroke-width="6"/>
+  <g class="rim" clip-path="url(#dk-tile)"><use href="#dk-edge" clip-path="url(#dk-top)" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="8"/></g>
 </svg>

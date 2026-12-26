@@ -58,7 +58,7 @@ The layout test uses the Chromium in `CHROME`, or else the headless shell in Pla
 | `src/data/docs*.ts`, `html.ts`, `letters.ts`, `src/components/docs/` | The documentation (see "Documentation") |
 | `src/data/shots.ts`, `webp.ts`, `src/components/Shot.astro`, `SHOTS.md`, `public/shots/` | Screenshots and their placeholders (see "Screenshots"); `webp.ts` reads a screenshot's size from its file |
 | `src/i18n/` | The list of languages (`locales.mjs`), the wording of a page in one language (`t.ts`, `wordingFor({ lang, kind })`), the reader that turns a message file into `path → text` pairs (`phrases.mjs`, also used by `scripts/i18n.mjs`), and the message files (`messages/*.json`) |
-| `public/img/` | The icon (`icon.svg`, also used as `favicon.svg`), the share picture `og.png` and the home screen icon `icon-180.png`. `node tools/og.mjs` redraws both PNGs from the icon, the name and the English tagline |
+| `public/img/` | The app's icon (`icon.svg`, drawn from the numbers in the app's `AppIconArt.swift`; `public/favicon.svg` is a copy of it), the share picture `og.png` and the home screen icon `icon-180.png`. `node tools/og.mjs` redraws both PNGs from the icon, the name and the English tagline |
 
 ## Details that are easy to miss
 
@@ -127,7 +127,7 @@ The name is `product.name` in `src/config.mjs`; the messages and the docs say `{
 
 1. Change `name` (and `site`, `tap`, `storage` if they change) in `src/config.mjs`.
 2. Read the Turkish messages and docs for suffixes after `{app}`: Turkish adds endings to names (`Dikiz'i`, `Dikiz'in`), and the sentences are written to avoid them ("{app} uygulamasını"), but check `faq.name` and `about.name` in every language, which explain the name itself.
-3. Draw a new icon if needed (`public/img/icon.svg`, `public/favicon.svg`) and run `node tools/og.mjs`.
+3. If the app's icon changes, redraw `public/img/icon.svg` to match, copy it to `public/favicon.svg` and run `node tools/og.mjs`.
 4. `npm run build && npm test`.
 
 ## Publishing
