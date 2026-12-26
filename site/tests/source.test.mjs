@@ -38,6 +38,11 @@ test('types.json carries the site\'s fields only, and the build and the tests re
   for (const name of ['build', 'check:i18n']) assert.doesNotMatch(scripts[name], /types\.mjs|npm run types/, `npm run ${name} rewrites types.json`);
 });
 
+test('the favicon is the icon: public/favicon.svg and public/img/icon.svg are the same file', () => {
+  const [icon, favicon] = ['img/icon.svg', 'favicon.svg'].map((path) => readFileSync(new URL(`../public/${path}`, import.meta.url), 'utf8'));
+  assert.equal(favicon, icon, 'copy public/img/icon.svg over public/favicon.svg and run node tools/og.mjs');
+});
+
 test('the film\'s facts agree: length and ISO duration, the upload day, the posters', () => {
   if (filmId() === null) return;
   const [, minutes, seconds] = film.duration.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/) ?? [];
