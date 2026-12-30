@@ -90,10 +90,13 @@ final class DiagnosticsReportTests: XCTestCase {
     func testLiveAnswersForCommonTypesOnThisMac() throws {
         let info = SourceTree.repoRoot.appendingPathComponent("Generated/Info")
         let plist = NSDictionary(contentsOf: info.appendingPathComponent("Dikiz.plist")) as? [String: Any]
+        // pluginkit took over 10 s on GitHub's machine once; without its list no extension of Apple's is known.
+        let inventory = ExtensionInventory.scanSystem(timeout: 60)
+        XCTAssertEqual(inventory.errors, [])
         let report = DiagnosticsReport.make(
             queries: ["pdf", ".pdf", "PDF", "png", "jpg", "heic", "docx", "xlsx", "pptx", "mp4", "mov", "mp3", "pages", "key", "html",
                       "id_rsa", "kubeconfig", "zip", "dmg", "app", "jar", "Dockerfile", "README"],
-            inventory: ExtensionInventory.scanSystem(), oracle: TypeOracle.system.memoized(), imports: ImportedType.from(infoDictionary: plist),
+            inventory: inventory, oracle: TypeOracle.system.memoized(), imports: ImportedType.from(infoDictionary: plist),
             settings: SharedSettings(), assumeInstalled: true,
             virtualDikiz: ExtensionInventory.virtualDikiz(pluginsDirectory: nil, infoPlistsDirectory: info))
         func row(_ q: String) throws -> DiagnosticsRow { try XCTUnwrap(report.rows.first { $0.facts.query == q }, q) }

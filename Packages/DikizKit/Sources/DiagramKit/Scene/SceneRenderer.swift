@@ -170,20 +170,25 @@ public enum SceneRenderer {
 
     /// Natural size of the text (unwrapped, or wrapped at `width`).
     static func measure(_ t: SceneText, fontSize: CGFloat, width: CGFloat?) -> CGSize {
+        typeset(t, fontSize: fontSize, width: width).size
+    }
+
+    /// The text ready to draw, and its size: `measure` with the framesetter kept.
+    private static func typeset(_ t: SceneText, fontSize: CGFloat, width: CGFloat?) -> (setter: CTFramesetter, size: CGSize) {
         let setter = CTFramesetterCreateWithAttributedString(attributed(t, fontSize: fontSize) as CFAttributedString)
         let constraint = CGSize(width: width ?? CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
         let s = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: 0, length: 0), nil, constraint, nil)
-        return CGSize(width: ceil(s.width) + 1, height: ceil(s.height) + 1)
+        return (setter, CGSize(width: ceil(s.width) + 1, height: ceil(s.height) + 1))
     }
 
     static func drawText(_ t: SceneText, in ctx: CGContext) {
         guard t.opacity > 0, t.fontSize > 0, !t.frame.isNull, t.frame.minX.isFinite, t.frame.minY.isFinite,
               t.frame.width.isFinite, t.frame.height.isFinite else { return }
         var fontSize = t.fontSize
-        var natural = measure(t, fontSize: fontSize, width: t.wrap ? max(1, t.frame.width) : nil)
+        var (setter, natural) = typeset(t, fontSize: fontSize, width: t.wrap ? max(1, t.frame.width) : nil)
         if t.shrinkToFit, !t.wrap, t.frame.width > 0, natural.width > t.frame.width * 1.02 {
             fontSize = max(1, fontSize * t.frame.width / natural.width)
-            natural = measure(t, fontSize: fontSize, width: nil)
+            (setter, natural) = typeset(t, fontSize: fontSize, width: nil)
         }
         let f = t.frame
         let boxW = t.wrap ? max(1, f.width) : max(f.width, natural.width)
@@ -221,7 +226,6 @@ public enum SceneRenderer {
             ctx.setFillColor(bg.cgColor)
             ctx.fill(used.insetBy(dx: -2, dy: -1))
         }
-        let setter = CTFramesetterCreateWithAttributedString(attributed(t, fontSize: fontSize) as CFAttributedString)
         let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0), CGPath(rect: box, transform: nil), nil)
         CTFrameDraw(frame, ctx)
     }
