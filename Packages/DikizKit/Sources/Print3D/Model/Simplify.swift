@@ -163,6 +163,26 @@ extension TriangleMesh {
     }
 }
 
+extension TriangleMesh {
+    /// The same triangles without unused vertices when there are more vertices than corners. Meshes
+    /// can share one large vertex list; merging would copy all of it for each of them.
+    func compacted() -> TriangleMesh {
+        guard !indices.isEmpty, vertexCount > indices.count else { return self }
+        let used = Array(Set(indices)).sorted().filter { Int($0) < vertexCount }
+        var place: [UInt32: UInt32] = [:]
+        place.reserveCapacity(used.count)
+        var out = self
+        out.positions = []
+        out.positions.reserveCapacity(used.count * 3)
+        for (i, v) in used.enumerated() {
+            place[v] = UInt32(i)
+            out.positions.append(contentsOf: positions[(Int(v) * 3)..<(Int(v) * 3 + 3)])
+        }
+        out.indices = indices.map { place[$0] ?? UInt32(used.count) }     // outside stays outside
+        return out
+    }
+}
+
 /// A mesh placed in the world. Meshes are shared (copy on write), not copied per instance.
 struct MeshInstance {
     var mesh: TriangleMesh
@@ -189,7 +209,7 @@ enum PartBuilder {
             if count <= share {
                 var merged = TriangleMesh()
                 for i in source.instances {
-                    var m = i.mesh
+                    var m = i.mesh.compacted()
                     m.transform(i.transform)
                     merged.append(m)
                 }

@@ -42,13 +42,19 @@ Thumbnail: ThumbnailsAgent → `ThumbnailProvider` (subclass of `DikizThumbnailP
 → `QLThumbnailReply(contextSize:drawing:)` (context scaled from pixels to points by the base
 class), `extensionBadge`; `nil` declines and the system keeps its icon.
 
+Pictures: everything ImageIO decodes goes through `RenderKit.SourcePicture`, which reads size, depth and layout from
+the header and refuses what would take more than `Limits.pictureMaxBytes` before decoding. Formats ImageIO reduces while
+reading (JPEG, HEIC, plain PNG, striped TIFF, PSD) may be larger. `EmbeddedPictures` does the same for `data:` pictures
+in an SVG or a web page (smaller version or grey box), `PDFPictures` for a PDF page, and `PictureBudget` bounds all
+pictures of one diagram together. New decoders must use them.
+
 ## Modules (Packages/DikizKit)
 
 | Module | Family | Role |
 |---|---|---|
 | Core | shared | `Brand` (display name constant), `Appex` list, `Limits`, `FileReading`, `DikizLog` (os.Logger + signposts + marker), `SharedSettings`, `DikizError` |
 | TypeCatalog | shared | generated tables from `Catalog/*.yaml`, `Catalog.entry(for:)`, `DynUTI` encoder |
-| RenderKit | shared | `Chrome/` (see Chrome kit), `PreviewComposition` (content + Dikiz bar, for the appexes and `dikiz-render`), `AppIconArt` (the app icon's drawing; the app's asset catalog parts stay in DikizHost), `CardView`, `MonospacedTextView`, `ThumbnailCanvas`, `Theme`, `Offscreen`, `WebPage` (blocked WKWebView), `Golden`, `PreviewInput`; its own strings (the bar) in `Resources/l10n` |
+| RenderKit | shared | `Chrome/` (see Chrome kit), `PreviewComposition` (content + Dikiz bar, for the appexes and `dikiz-render`), `AppIconArt` (the app icon's drawing; the app's asset catalog parts stay in DikizHost), `CardView`, `MonospacedTextView`, `ThumbnailCanvas`, `Theme`, `Offscreen`, `WebPage` (blocked WKWebView), `SourcePicture` and `EmbeddedPictures` (picture limits), `Golden`, `PreviewInput`; its own strings (the bar) in `Resources/l10n` |
 | AppexSupport | shared | base classes for every appex |
 | CatalogTool + `gen-catalog` | shared | validates catalogs, writes Swift tables and Info.plists |
 | `qlthumbs`, `qlpreviews`, `dikiz-render` | shared | e2e thumbnail and preview CLIs against the registered build; headless preview/thumbnail renderer |
@@ -272,7 +278,7 @@ until it keeps 4.5:1 with a 0.1 margin (7:1 under Increase Contrast). The system
 
 - `project.yml` (XcodeGen 2.49.1) includes `App/target.yml` and one `Extensions/<T>/target.yml`
   per extension; `Config/Base.xcconfig` holds `DIKIZ_DISPLAY_NAME`, signing and versions.
-- Version: `MARKETING_VERSION` 1.1.0; `CURRENT_PROJECT_VERSION` is the UTC minute `YYYYMMDDHHMM` in a
+- Version: `MARKETING_VERSION` 1.1.1; `CURRENT_PROJECT_VERSION` is the UTC minute `YYYYMMDDHHMM` in a
   release (`scripts/release/build-number.sh`, passed on xcodebuild's command line) and a small number in
   `Config/Base.xcconfig` for local builds, so Sparkle always offers a release to a local build (docs/updates.md).
 - `Packages/DikizKit/Package.resolved` is SwiftPM's (originHash `9ab91536…`, DikizKit's five pins): `swift build`,
@@ -330,6 +336,12 @@ Shared since the merge:
 
 - `SecretSniff.EnvMasking` is the only env masker (there were three), so a `.env` looks the same in
   CodePreview, PlainPreview, thumbnails and archives. Archives use its strict rules for `.envrc` too.
+- `SecretSniff.TextMasking` is the one entry for masking text. `ConfigMasking` says which keys and values are secrets;
+  `StructuredScanner` finds them in YAML, JSON (also JSON5 and JSON Lines), TOML and INI by walking the structure, so a
+  rule holds in every style, nested object, list and document. `LineBreaks` gives the masks LF text and puts the breaks
+  of the file back. A new rule belongs there and gets its forms in `MaskingFormsTests` (each runs with LF, CRLF and CR).
+- `References` decides whether a value only names one kept elsewhere (`${NAME}`, `{{ .Values.x }}`): that stays readable, a
+  default written in it or text next to it is a value. `TurkishNames` lets the scanners read names with Turkish letters.
 - `RenderKit.WebPage` compiles its block list (one rule per scheme; the old pattern never compiled)
   and is the only copy. The SVG view refuses to draw when the list is missing; Markdown, MHTML and
   WebM pages then still have their CSP (`default-src 'none'`).

@@ -467,6 +467,7 @@
     "title": "Lista zmian",
     "intro": "Co się zmieniło w każdej wersji {app}.",
     "release": "Wersja {version}",
+    "safer": "Hasła i inne tajne wartości są teraz ukrywane w większej liczbie rodzajów plików i sposobów zapisu: w YAML, JSON, TOML i INI niezależnie od znaków końca wiersza, w skryptach powłoki i plikach Terraform, a także pod tureckimi nazwami. Podglądy i miniatury wyjątkowo dużych lub uszkodzonych plików mieszczą się teraz w limicie pamięci. Jeśli oglądasz w aplikacji {app} pliki konfiguracyjne, zaktualizuj go.",
     "folding": "Bloki kodu i konfiguracji można teraz zwijać, jak w edytorze: kliknij strzałkę obok numeru wiersza albo … zwiniętego bloku. Przytrzymaj ⌥, aby objąć także bloki w jego wnętrzu, albo zwiń wszystkie naraz przyciskiem „Zwiń wszystko”. Gdy kopiujesz tekst obejmujący zwinięty blok, jego ukryte wiersze też się skopiują.",
     "releaseBody": "Pierwsza publiczna wersja: podglądy Quick Look i miniatury Findera dla rodzajów plików poniżej, aplikacja ustawień z Diagnostyką i Wypróbuj plik, a także uaktualnienia, które instalują się same.",
     "count": "Rodzaje plików: {count}",

@@ -25,6 +25,10 @@ const rows = (['first', 'later'] as const).map((when) => {
       <h1 class="feat-title"><T path="changelog.title" /></h1>
       <p class="intro"><T path="changelog.intro" /></p>
     </header>
+    <article class="release card" aria-labelledby="v1-1-1">
+      <h2 id="v1-1-1"><T path="changelog.release" fill={{ version: '1.1.1' }} /></h2>
+      <p><T path="changelog.safer" /></p>
+    </article>
     <article class="release card" aria-labelledby="v1-1-0">
       <h2 id="v1-1-0"><T path="changelog.release" fill={{ version: '1.1.0' }} /></h2>
       <p><T path="changelog.folding" /></p>

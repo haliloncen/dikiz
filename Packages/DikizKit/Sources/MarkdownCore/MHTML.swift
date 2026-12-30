@@ -67,18 +67,19 @@ public struct MHTMLArchive {
         return MHTMLArchive(headers: topHeaders, parts: parts, rootIndex: root)
     }
 
-    /// RFC 822 headers with folding, from `start` to the blank line. Returns (headers, body offset).
-    static func parseHeaders(_ b: [UInt8], from start: Int) -> ([String: String], Int)? {
+    /// RFC 822 headers with folding, from `start` to the blank line, at most to `end`. Returns (headers, body offset).
+    static func parseHeaders(_ b: [UInt8], from start: Int, to end: Int? = nil) -> ([String: String], Int)? {
+        let stop = end ?? b.count
         var headers: [String: String] = [:]
         var i = start
         var lastKey: String?
         var lines = 0
-        while i < b.count {
+        while i < stop {
             var e = i
-            while e < b.count && b[e] != 10 { e += 1 }
+            while e < stop && b[e] != 10 { e += 1 }
             var line = b[i..<e]
             if line.last == 13 { line = line.dropLast() }
-            let next = min(e + 1, b.count)
+            let next = min(e + 1, stop)
             if line.isEmpty { return (headers, next) }
             lines += 1
             if lines > 2_000 { return (headers, next) }
@@ -94,7 +95,7 @@ public struct MHTMLArchive {
             }
             i = next
         }
-        return (headers, b.count)
+        return (headers, stop)
     }
 
     static func splitParts(_ b: [UInt8], from start: Int, boundary: String) -> [Part] {
@@ -120,7 +121,7 @@ public struct MHTMLArchive {
             // The CRLF before a delimiter belongs to the delimiter.
             if partEnd > partStart && b[partEnd - 1] == 10 { partEnd -= 1 }
             if partEnd > partStart && b[partEnd - 1] == 13 { partEnd -= 1 }
-            guard partEnd >= partStart, let (headers, bodyStart) = parseHeaders(b, from: partStart) else { continue }
+            guard partEnd >= partStart, let (headers, bodyStart) = parseHeaders(b, from: partStart, to: partEnd) else { continue }
             let body = bodyStart < partEnd ? Array(b[bodyStart..<partEnd]) : []
             parts.append(Part(headers: headers, body: decodeBody(body, encoding: headers["content-transfer-encoding"])))
         }

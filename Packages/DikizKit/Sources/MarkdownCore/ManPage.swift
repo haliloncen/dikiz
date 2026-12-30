@@ -247,6 +247,7 @@ public struct ManPage {
         var mdocName = ""
         var conditionalSkip = false
         var lastIeTaken = true
+        var conditions = 0          // conditions around the current line, on the line itself
         var skipDepth = 0           // inside \{ ... \} of a false conditional
         var ignoreUntilDots = false // .de / .ig blocks
         var lines = 0
@@ -438,8 +439,10 @@ public struct ManPage {
             let trimmed = body.drop(while: { $0 == " " || $0 == "\t" })
             let name = String(trimmed.prefix(while: { !$0.isWhitespace }))
             let rest = trimmed.dropFirst(name.count)
-            let args = ManPage.arguments(rest)
             if name.isEmpty { return }
+            // The text of a condition is a line of its own, often another request (`.if n .if t .br`).
+            if name == "if" || name == "ie" || name == "el" { conditional(name, rest: rest); return }
+            let args = ManPage.arguments(rest)
             if name.hasPrefix("%") || name.count >= 2 && name.first!.isUppercase && name.dropFirst().first!.isLowercase {
                 if mdoc(name, args: args, rest: rest) { return }
             }
@@ -529,8 +532,6 @@ public struct ManPage {
                 }
             case "de", "de1", "am", "ig", "am1", "dei":
                 ignoreUntilDots = true
-            case "ie", "if", "el":
-                conditional(name, rest: rest)
             case "TS":
                 closeDL(); closeParagraph()
                 if !preformatted { out += "<pre class=\"tbl\">"; preformatted = true }
@@ -550,6 +551,8 @@ public struct ManPage {
             }
         }
 
+        static let maxConditions = 32
+
         mutating func conditional(_ name: String, rest: Substring) {
             var r = rest.drop(while: { $0 == " " })
             var take: Bool
@@ -568,7 +571,11 @@ public struct ManPage {
             let opensBlock = body.hasPrefix("\\{")
             if opensBlock { body = String(body.dropFirst(2)).trimmingCharacters(in: .whitespaces) }
             if take {
-                if !body.isEmpty { process(body) }
+                // Pages nest two or three; beyond the limit the rest of the line is left out.
+                guard !body.isEmpty, conditions < Renderer.maxConditions else { return }
+                conditions += 1
+                process(body)
+                conditions -= 1
             } else if opensBlock && !body.contains("\\}") {
                 skipDepth += 1
             }

@@ -467,6 +467,7 @@
     "title": "Versiegeschiedenis",
     "intro": "Wat er in elke versie van {app} is veranderd.",
     "release": "Versie {version}",
+    "safer": "Wachtwoorden en andere geheime waarden worden nu verborgen in meer soorten bestanden en schrijfwijzen: YAML, JSON, TOML en INI met elk regeleinde, shellscripts en Terraform-bestanden, en ook onder Turkse namen. Voorvertoningen en miniaturen van ongewoon grote of beschadigde bestanden blijven nu binnen een geheugenlimiet. Bekijk je configuratiebestanden met {app}, werk dan bij.",
     "folding": "Blokken in code en configuratiebestanden kun je nu inklappen, zoals in een editor: klik op de pijl naast een regelnummer, of op de … van een ingeklapt blok. Houd ⌥ ingedrukt om de blokken erin mee te nemen, of klap ze allemaal in met ‘Alles inklappen’. Kopieer je over een ingeklapt blok heen, dan gaan de verborgen regels mee.",
     "releaseBody": "De eerste openbare versie: Quick Look-voorvertoningen en Finder-miniaturen voor de bestandssoorten hieronder, een instellingenapp met Diagnose en Probeer een bestand, en updates die zichzelf installeren.",
     "count": "{count} soorten bestanden",

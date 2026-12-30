@@ -31,6 +31,15 @@ final class MarkdownLeakRegressionTests: XCTestCase {
         return Data(s.utf8)
     }
 
+    /// The headers of a part end with the part, also without an empty line.
+    func testMHTMLHeadersStayInTheirPart() throws {
+        let text = "MIME-Version: 1.0\nContent-Type: multipart/related; boundary=b\n\n--b\nX-One: 1\n--b\r\nX-Two: 2\r\n\r\n--b\nContent-Type: text/html\n\n<p>text</p>\n--b--\n"
+        let archive = try XCTUnwrap(MHTMLArchive.parse(Data(text.utf8)))
+        XCTAssertEqual(archive.parts.map(\.headers), [["x-one": "1"], ["x-two": "2"], ["content-type": "text/html"]])
+        XCTAssertEqual(archive.parts.map { String(decoding: $0.body, as: UTF8.self) }, ["", "", "<p>text</p>"])
+        XCTAssertEqual(archive.rootIndex, 2)
+    }
+
     func testMHTMLBase64AndQuotedPrintableParts() throws {
         let html = "<html><body><pre>\(Self.key)</pre></body></html>"
         let b64 = Data(html.utf8).base64EncodedData(options: [.lineLength76Characters, .endLineWithCarriageReturn, .endLineWithLineFeed])

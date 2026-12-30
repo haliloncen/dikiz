@@ -1,6 +1,6 @@
 import CoreGraphics
 import Foundation
-import ImageIO
+import RenderKit
 
 /// draw.io / diagrams.net (`.drawio`, `.dio`): mxfile XML with one or more pages; a page is
 /// either inline `<mxGraphModel>` or compressed text (base64 → raw DEFLATE → URI encoding).
@@ -28,6 +28,7 @@ public enum DrawIO {
 
     public static func pages(from data: Data, deadline: Date? = nil) throws -> [Page] {
         let root = try MiniXML.parse(data, deadline: deadline)
+        let pictures = PictureBudget()     // for all pages
         var out: [Page] = []
         switch root.name {
         case "mxfile":
@@ -48,10 +49,10 @@ public enum DrawIO {
                     if text.isEmpty { out.append(Page(name: name, scene: DiagramScene())); continue }
                     model = try MiniXML.parse(try decodeCompressed(text), deadline: deadline)
                 }
-                out.append(Page(name: name, scene: scene(from: model, deadline: deadline)))
+                out.append(Page(name: name, scene: scene(from: model, deadline: deadline, pictures: pictures)))
             }
         case "mxGraphModel":
-            out.append(Page(name: "\(L10n.t("Page")) 1", scene: scene(from: root, deadline: deadline)))
+            out.append(Page(name: "\(L10n.t("Page")) 1", scene: scene(from: root, deadline: deadline, pictures: pictures)))
         default:
             throw DrawIOError.notDrawIO
         }
@@ -204,8 +205,8 @@ public enum DrawIO {
 
     // MARK: Scene
 
-    static func scene(from model: XMLNode, deadline: Date? = nil) -> DiagramScene {
-        var b = Builder(cells: cells(in: model))
+    static func scene(from model: XMLNode, deadline: Date? = nil, pictures: PictureBudget = PictureBudget()) -> DiagramScene {
+        var b = Builder(cells: cells(in: model), pictures: pictures)
         b.deadline = deadline
         var scene = DiagramScene()
         if let bg = model["background"], bg != "none", let c = RGBA.parse(bg) { scene.background = c }
@@ -225,12 +226,14 @@ public enum DrawIO {
         var count = 0
         var approximate = 0
         var deadline: Date?
+        let pictures: PictureBudget
         var outOfTime = false
         /// Parent chains longer than this are cycles or junk.
         static let maxNesting = 64
 
-        init(cells: [Cell]) {
+        init(cells: [Cell], pictures: PictureBudget) {
             self.cells = cells
+            self.pictures = pictures
             for (i, c) in cells.enumerated() where byID[c.id] == nil { byID[c.id] = i }
             for (i, c) in cells.enumerated() { if let p = c.parent { childrenOf[p, default: []].append(i) } }
         }
@@ -323,7 +326,7 @@ public enum DrawIO {
             case _ where isText || isGroup:
                 break
             case _ where isImage:
-                var img = SceneImage(image: DrawIO.image(fromStyleValue: s["image"]), frame: r, placeholder: L10n.t("Image"))
+                var img = SceneImage(image: DrawIO.image(fromStyleValue: s["image"], budget: pictures), frame: r, placeholder: L10n.t("Image"))
                 img.rotation = rotation
                 img.opacity = opacity
                 scene.add(img)
@@ -686,8 +689,8 @@ public enum DrawIO {
     }
 
     /// `image=data:image/png,BASE64` / `data:image/svg+xml;base64,...` (embedded only; URLs are never loaded).
-    static func image(fromStyleValue value: String?) -> CGImage? {
+    static func image(fromStyleValue value: String?, budget: PictureBudget = PictureBudget()) -> CGImage? {
         guard let v = value, let data = ImageDecoding.dataURL(v) else { return nil }
-        return ImageDecoding.cgImage(from: data, maxPixel: 2048)
+        return ImageDecoding.cgImage(from: data, maxPixel: 2048, budget: budget)
     }
 }

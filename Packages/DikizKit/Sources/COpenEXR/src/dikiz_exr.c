@@ -12,6 +12,9 @@ static void dikiz_exr_silent (exr_const_context_t ctxt, exr_result_t code, const
     (void) msg;
 }
 
+/* Largest tile decoded: 20 megapixels, 640 MB at most. */
+#define DIKIZ_MAX_TILE_PIXELS (20 * 1000 * 1000)
+
 static double dikiz_now (void)
 {
     struct timespec ts;
@@ -265,6 +268,8 @@ static exr_result_t decode_tiles (exr_const_context_t ctxt, dikiz_exr_decode_req
     if ((rv = exr_get_tile_sizes (ctxt, req->part, level, level, &tw, &th)) != EXR_ERR_SUCCESS) return rv;
     if ((rv = exr_get_tile_counts (ctxt, req->part, level, level, &cx, &cy)) != EXR_ERR_SUCCESS) return rv;
     if (lw <= 0 || lh <= 0 || tw <= 0 || th <= 0 || tw > 8192 || th > 8192) return EXR_ERR_CORRUPT_CHUNK;
+    /* A tile is unpacked as a whole and then widened to four floats per pixel, up to 32 bytes together. */
+    if ((int64_t) (tw < lw ? tw : lw) * (th < lh ? th : lh) > DIKIZ_MAX_TILE_PIXELS) return EXR_ERR_INVALID_ARGUMENT;
 
     int32_t*         sx  = (int32_t*) malloc ((size_t) req->out_width * sizeof (int32_t));
     int32_t*         sy  = (int32_t*) malloc ((size_t) req->out_height * sizeof (int32_t));

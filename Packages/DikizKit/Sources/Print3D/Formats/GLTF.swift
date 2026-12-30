@@ -12,12 +12,33 @@ public enum GLTF {
     /// Values in it. Foundation needs about 50 bytes for each, so `[[],[],…` would multiply in memory.
     static let maxJSONValues = 4_000_000
 
+    /// Totals over all primitives of a file. Vertices, indices and triangles are what is copied out of
+    /// the buffers (an accessor used again is not copied again); a buffer cannot hold more than its size
+    /// allows, so a small file gets a small budget however its accessors overlap. `placed` counts the
+    /// triangles of every node.
+    struct Budgets {
+        var vertices: ByteBudget
+        var indices: ByteBudget
+        var built = ByteBudget(2 * MeshLimits.maxTriangles)
+        var placed = ByteBudget(2 * MeshLimits.maxTriangles)
+        var instances = ByteBudget(2 * MeshLimits.maxInstances)     // nodes and the primitives they place
+
+        init(bufferBytes: Int) {
+            vertices = ByteBudget(min(2 * MeshLimits.maxVertices, 2_000_000 + bufferBytes / 4))
+            indices = ByteBudget(min(6 * MeshLimits.maxTriangles, 6_000_000 + bufferBytes))
+        }
+    }
+
     public static func load(url: URL, deadline: Deadline = .none, drawn: Int = MeshLimits.previewTriangles) throws -> Model3D {
         let data = try FileReading.mappedForParsing(url, maxBytes: maxBytes)
         return try parse(data, deadline: deadline, drawn: drawn)
     }
 
     public static func parse(_ data: Data, deadline: Deadline = .none, drawn: Int = MeshLimits.previewTriangles) throws -> Model3D {
+        try parse(data, deadline: deadline, drawn: drawn, budgets: nil)
+    }
+
+    static func parse(_ data: Data, deadline: Deadline = .none, drawn: Int = MeshLimits.previewTriangles, budgets given: Budgets?) throws -> Model3D {
         var json: Data
         var bin: Data?
         let isGLB = data.hasPrefix(Array("glTF".utf8))
@@ -46,6 +67,7 @@ public enum GLTF {
                 bufferData.append(i == 0 ? bin : nil)
             }
         }
+        var budgets = given ?? Budgets(bufferBytes: bufferData.reduce(0) { $0 + ($1?.count ?? 0) })
         let views = (root["bufferViews"] as? [[String: Any]]) ?? []
         let accessors = (root["accessors"] as? [[String: Any]]) ?? []
         let meshes = (root["meshes"] as? [[String: Any]]) ?? []
@@ -83,6 +105,7 @@ public enum GLTF {
         let images = (root["images"] as? [[String: Any]]) ?? []
         let samplers = (root["samplers"] as? [[String: Any]]) ?? []
         var textureCache: [Int: GLTFTexture?] = [:]
+        var imageCache: [[Int]: GLTFTexture?] = [:]     // image and wrap modes: textures can share an image
         /// Decoded base-colour texture: image from a buffer view (GLB) or a data: URI; nil if missing or external.
         func texture(_ index: Int) -> GLTFTexture? {
             if let cached = textureCache[index] { return cached }
@@ -93,6 +116,12 @@ public enum GLTF {
             let webp = ((t["extensions"] as? [String: Any])?["EXT_texture_webp"] as? [String: Any])?["source"] as? Int
             guard let si = (t["source"] as? Int) ?? webp, si >= 0, si < images.count else { return nil }
             let image = images[si]
+            var wrapS = 10497, wrapT = 10497
+            if let si = t["sampler"] as? Int, si >= 0, si < samplers.count {
+                wrapS = (samplers[si]["wrapS"] as? Int) ?? wrapS
+                wrapT = (samplers[si]["wrapT"] as? Int) ?? wrapT
+            }
+            if let shared = imageCache[[si, wrapS, wrapT]] { result = shared; return result }
             var bytes: Data?
             if let vi = image["bufferView"] as? Int, vi >= 0, vi < views.count {
                 let view = views[vi]
@@ -108,12 +137,10 @@ public enum GLTF {
                     notes.insert(L10n.t("External files are not available in Quick Look."))
                 }
             }
-            var wrapS = 10497, wrapT = 10497
-            if let si = t["sampler"] as? Int, si >= 0, si < samplers.count {
-                wrapS = (samplers[si]["wrapS"] as? Int) ?? wrapS
-                wrapT = (samplers[si]["wrapT"] as? Int) ?? wrapT
-            }
             result = bytes.flatMap { GLTFTexture(data: $0, wrapS: wrapS, wrapT: wrapT) }
+            // 256 KB each at most: a file with more images than this reads some of them again.
+            if imageCache.count >= 256 { imageCache = [:]; textureCache = [:] }
+            imageCache.updateValue(result, forKey: [si, wrapS, wrapT])
             return result
         }
 
@@ -182,6 +209,72 @@ public enum GLTF {
         }
 
         var partial: PartialReason?
+        var sameAccessor: [[AnyHashable]: Int] = [:]
+        /// First accessor that reads the same values: some exporters write one for every primitive.
+        func shared(_ index: Int) -> Int {
+            guard index >= 0, index < accessors.count else { return index }
+            let a = accessors[index]
+            let key = ["bufferView", "byteOffset", "count", "componentType", "type", "normalized"].map { (a[$0] as? AnyHashable) ?? AnyHashable(0) }
+            if let first = sameAccessor[key] { return first }
+            sameAccessor[key] = index
+            return index
+        }
+
+        /// Positions of an accessor, read once. nil: broken, or `partial` says why not.
+        var positionCache: [Int: [Float]] = [:]
+        func positions(_ index: Int) -> [Float]? {
+            if let p = positionCache[index] { return p }
+            guard let at = locate(index, components: 3), at.count > 0 else { return nil }
+            guard at.count <= MeshLimits.maxVertices, budgets.vertices.take(at.count) else { partial = .tooLarge; return nil }
+            let p = accessorFloats(index, components: 3)
+            positionCache[index] = p
+            return p
+        }
+
+        struct TriangleKey: Hashable { var indices: Int?; var mode: Int; var vertices: Int }
+        /// Triangle list of a primitive (strips and fans unrolled, corners outside the vertices dropped),
+        /// made once for all primitives that share it.
+        var triangleCache: [TriangleKey: [UInt32]] = [:]
+        func triangles(_ key: TriangleKey) -> [UInt32]? {
+            if let t = triangleCache[key] { return t }
+            let count: Int
+            if let ii = key.indices {
+                guard let l = locate(ii, components: 1), [5121, 5123, 5125].contains(l.componentType) else { return nil }
+                count = l.count
+            } else { count = key.vertices }
+            // Strips and fans: one triangle for each index.
+            guard budgets.indices.take(key.mode == 4 ? count : 3 * count) else { partial = .tooLarge; return nil }
+            let vcount = key.vertices
+            let idx = key.indices.map { accessorIndices($0) ?? [] } ?? (0..<UInt32(vcount)).map { $0 }
+            var tris: [UInt32] = []
+            switch key.mode {
+            case 5:
+                if idx.count >= 3 {
+                    for i in 0..<(idx.count - 2) {
+                        if i % 2 == 0 { tris += [idx[i], idx[i + 1], idx[i + 2]] } else { tris += [idx[i + 1], idx[i], idx[i + 2]] }
+                    }
+                }
+            case 6:
+                if idx.count >= 3 { for i in 1..<(idx.count - 1) { tris += [idx[0], idx[i], idx[i + 1]] } }
+            default:
+                tris = idx.count % 3 == 0 ? idx : Array(idx.prefix(idx.count - idx.count % 3))
+            }
+            if tris.contains(where: { Int($0) >= vcount }) {
+                var clean: [UInt32] = []
+                clean.reserveCapacity(tris.count)
+                var t = 0
+                while t + 2 < tris.count {
+                    if Int(tris[t]) < vcount && Int(tris[t + 1]) < vcount && Int(tris[t + 2]) < vcount {
+                        clean.append(tris[t]); clean.append(tris[t + 1]); clean.append(tris[t + 2])
+                    }
+                    t += 3
+                }
+                tris = clean
+            }
+            triangleCache[key] = tris
+            return tris
+        }
+
         // Mesh cache in local coordinates.
         var meshCache: [Int: [TriangleMesh]] = [:]
         func meshPrimitives(_ mi: Int) -> [TriangleMesh] {
@@ -189,52 +282,22 @@ public enum GLTF {
             var out: [TriangleMesh] = []
             guard mi >= 0, mi < meshes.count else { return out }
             for prim in (meshes[mi]["primitives"] as? [[String: Any]]) ?? [] {
+                if deadline.expired { partial = .timeBudget; break }
                 let mode = (prim["mode"] as? Int) ?? 4
                 guard mode == 4 || mode == 5 || mode == 6 else { continue }
                 if let ext = prim["extensions"] as? [String: Any], ext["KHR_draco_mesh_compression"] != nil { continue }
-                guard let attrs = prim["attributes"] as? [String: Any], let pi = attrs["POSITION"] as? Int,
-                      let at = locate(pi, components: 3) else { continue }
-                guard at.count <= MeshLimits.maxVertices else { partial = .tooLarge; continue }
-                guard let pos = accessorFloats(pi, components: 3), !pos.isEmpty else { continue }
+                guard let attrs = prim["attributes"] as? [String: Any], let pi = attrs["POSITION"] as? Int else { continue }
+                guard let pos = positions(shared(pi)) else { if partial != nil { break }; continue }
                 let vcount = pos.count / 3
-                var idx: [UInt32]
-                if let ii = prim["indices"] as? Int {
-                    guard let list = accessorIndices(ii) else { continue }
-                    idx = list
-                } else {
-                    idx = (0..<UInt32(vcount)).map { $0 }
-                }
-                var tris: [UInt32] = []
-                switch mode {
-                case 5:
-                    if idx.count >= 3 {
-                        for i in 0..<(idx.count - 2) {
-                            if i % 2 == 0 { tris += [idx[i], idx[i + 1], idx[i + 2]] } else { tris += [idx[i + 1], idx[i], idx[i + 2]] }
-                        }
-                    }
-                case 6:
-                    if idx.count >= 3 { for i in 1..<(idx.count - 1) { tris += [idx[0], idx[i], idx[i + 1]] } }
-                default:
-                    tris = Array(idx.prefix(idx.count - idx.count % 3))
-                }
-                if tris.contains(where: { Int($0) >= vcount }) {
-                    var clean: [UInt32] = []
-                    clean.reserveCapacity(tris.count)
-                    var t = 0
-                    while t + 2 < tris.count {
-                        if Int(tris[t]) < vcount && Int(tris[t + 1]) < vcount && Int(tris[t + 2]) < vcount {
-                            clean.append(tris[t]); clean.append(tris[t + 1]); clean.append(tris[t + 2])
-                        }
-                        t += 3
-                    }
-                    tris = clean
-                }
+                guard let tris = triangles(TriangleKey(indices: (prim["indices"] as? Int).map(shared), mode: mode, vertices: vcount)) else { if partial != nil { break }; continue }
+                if tris.isEmpty { continue }
+                guard budgets.built.take(tris.count / 3) else { partial = .tooLarge; break }
                 var mesh = TriangleMesh(positions: pos, indices: tris)
                 let material = (prim["material"] as? Int).flatMap { materialColour.indices.contains($0) ? $0 : nil }
                 if let material { mesh.colorIndex = materialColour[material] }
                 // COLOR_0 multiplies the base colour. One colour per triangle (its first corner), in
                 // steps of 1/15, like vertex colours in OBJ and PLY.
-                if let ci = attrs["COLOR_0"] as? Int, let rgb = accessorFloats(ci, components: 3), rgb.count == vcount * 3, !tris.isEmpty {
+                if let ci = attrs["COLOR_0"] as? Int, let rgb = accessorFloats(ci, components: 3), rgb.count == vcount * 3 {
                     let factor = material.map { materialFactor[$0] } ?? SIMD3(repeating: 1)
                     func q(_ v: Float) -> Float { (srgb(v) * 15).rounded() / 15 }
                     let perVertex = (0..<vcount).map { v in
@@ -244,7 +307,7 @@ public enum GLTF {
                 }
                 // Base-colour texture × factor (× COLOR_0): one colour per triangle, sampled at its centre
                 // (counted twice) and corners, in the same 1/15 steps.
-                if let material, let tex = materialTexture[material], !tris.isEmpty,
+                if let material, let tex = materialTexture[material],
                    let ti = attrs["TEXCOORD_\(tex.texCoord)"] as? Int, let uv = accessorFloats(ti, components: 2), uv.count == vcount * 2,
                    let image = texture(tex.texture) {
                     let factor = materialFactor[material]
@@ -268,13 +331,19 @@ public enum GLTF {
         }
 
         var sources: [PartSource] = []
-        var triangleBudget = 2 * MeshLimits.maxTriangles
-        var instanceBudget = MeshLimits.maxInstances
+        /// Primitives of a mesh for one node, as many as still fit.
+        func place(_ mi: Int, _ transform: Transform3D) -> [MeshInstance] {
+            var out: [MeshInstance] = []
+            for m in meshPrimitives(mi) {
+                guard budgets.placed.take(m.triangleCount), budgets.instances.take(1) else { partial = .tooLarge; break }
+                out.append(MeshInstance(mesh: m, transform: transform))
+            }
+            return out
+        }
         func visit(_ ni: Int, _ parent: Transform3D, depth: Int) {
             guard depth < 64, ni >= 0, ni < nodes.count, partial == nil else { return }
             if deadline.expired { partial = .timeBudget; return }
-            instanceBudget -= 1
-            if triangleBudget <= 0 || instanceBudget <= 0 { partial = .tooLarge; return }
+            guard budgets.instances.take(1) else { partial = .tooLarge; return }
             let n = nodes[ni]
             var local = Transform3D.identity
             if let m = n["matrix"] as? [NSNumber], m.count == 16 {
@@ -286,12 +355,10 @@ public enum GLTF {
             }
             let world = local.then(parent)
             if let mi = n["mesh"] as? Int {
-                let instances = meshPrimitives(mi).filter { !$0.isEmpty }.map { MeshInstance(mesh: $0, transform: world) }
+                let instances = place(mi, world)
                 if !instances.isEmpty {
                     let name = (n["name"] as? String) ?? (meshes[mi]["name"] as? String) ?? "Mesh \(mi)"
-                    let source = PartSource(name: name, plate: nil, instances: instances)
-                    triangleBudget -= source.triangleCount
-                    sources.append(source)
+                    sources.append(PartSource(name: name, plate: nil, instances: instances))
                 }
             }
             for c in (n["children"] as? [Int]) ?? [] { visit(c, world, depth: depth + 1) }
@@ -308,10 +375,12 @@ public enum GLTF {
         } else {
             for mi in meshes.indices where partial == nil {
                 if deadline.expired { partial = .timeBudget }
-                for m in meshPrimitives(mi) { sources.append(PartSource(name: "Mesh \(mi)", plate: nil, instances: [MeshInstance(mesh: m, transform: .identity)])) }
+                for i in place(mi, .identity) { sources.append(PartSource(name: "Mesh \(mi)", plate: nil, instances: [i])) }
             }
         }
         meshCache = [:]
+        positionCache = [:]
+        triangleCache = [:]
         let parts = PartBuilder.build(sources, limit: drawn)
         sources = []
 

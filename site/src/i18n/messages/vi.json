@@ -467,6 +467,7 @@
     "title": "Nhật ký thay đổi",
     "intro": "Những gì đã thay đổi trong từng phiên bản của {app}.",
     "release": "Phiên bản {version}",
+    "safer": "Mật khẩu và các giá trị bí mật khác giờ được ẩn trong nhiều loại tệp và cách viết hơn: YAML, JSON, TOML và INI với mọi kiểu xuống dòng, tập lệnh shell và tệp Terraform, kể cả khi tên được viết bằng tiếng Thổ Nhĩ Kỳ. Bản xem trước và hình thu nhỏ của các tệp quá lớn hoặc bị hỏng giờ không vượt quá một giới hạn bộ nhớ. Nếu bạn xem tệp cấu hình bằng {app}, hãy cập nhật.",
     "folding": "Các khối mã nguồn và cấu hình giờ có thể thu gọn như trong trình soạn thảo: bấm vào mũi tên bên cạnh số dòng, hoặc dấu … của khối đã thu gọn. Giữ ⌥ khi bấm để áp dụng cho cả các khối bên trong, hoặc thu gọn mọi khối bằng “Thu gọn tất cả”. Khi bạn sao chép một đoạn có khối đã thu gọn, các dòng bị ẩn cũng được sao chép theo.",
     "releaseBody": "Phiên bản công khai đầu tiên: bản xem trước Xem nhanh và hình thu nhỏ Finder cho các loại tệp bên dưới, một ứng dụng cài đặt có Chẩn đoán và Thử một tệp, cùng các bản cập nhật tự cài đặt.",
     "count": "{count} loại tệp",

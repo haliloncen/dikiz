@@ -467,6 +467,7 @@
     "title": "Catatan perubahan",
     "intro": "Apa yang berubah di setiap versi {app}.",
     "release": "Versi {version}",
+    "safer": "Kata sandi dan nilai rahasia lainnya kini disembunyikan di lebih banyak jenis file dan bentuk penulisan: YAML, JSON, TOML, dan INI dengan akhir baris apa pun, skrip shell dan file Terraform, juga dengan nama berbahasa Turki. Pratinjau dan gambar kecil untuk file yang sangat besar atau rusak kini tetap dalam batas memori. Jika Anda melihat file konfigurasi dengan {app}, harap perbarui.",
     "folding": "Blok kode dan konfigurasi kini bisa diciutkan, seperti di editor: klik panah di samping nomor baris, atau … pada blok yang diciutkan. Tahan ⌥ untuk menyertakan blok di dalamnya, atau ciutkan semuanya dengan “Ciutkan semua”. Saat Anda menyalin teks yang melewati blok yang diciutkan, baris tersembunyinya ikut tersalin.",
     "releaseBody": "Versi publik pertama: pratinjau Quick Look dan thumbnail Finder untuk jenis file di bawah, app pengaturan dengan Diagnostik dan Coba File, serta pembaruan yang terinstal sendiri.",
     "count": "{count} jenis file",

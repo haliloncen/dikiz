@@ -40,6 +40,11 @@ public enum HPGL {
     ]
 
     public static func parse(_ data: Data, deadline: Deadline = .none) throws -> VectorDrawing {
+        try parse(data, deadline: deadline, points: 4_000_000)
+    }
+
+    /// `points` counts the corners of all strokes, circles and boxes; a label counts as a few.
+    static func parse(_ data: Data, deadline: Deadline = .none, points: Int) throws -> VectorDrawing {
         guard sniff(data) else { throw Print3DError.notRecognized("HP-GL") }
         var d = VectorDrawing(format: "HP-GL")
         var pos = CGPoint.zero
@@ -52,7 +57,7 @@ public enum HPGL {
         var labels = 0
         var commands = 0
         var scaled = false
-        var budget = 4_000_000
+        var budget = points
         func ink(_ p: Int) -> VectorDrawing.Ink { p <= 1 ? .foreground : .colour(penColours[(p - 1) % penColours.count]) }
         func endStroke() {
             if current.count >= 2 { d.add(current, ink: ink(currentPen)); budget -= current.count }
@@ -84,7 +89,7 @@ public enum HPGL {
         tokenize(data, maxTokens: Int.max) { cmd, params, payload in
             commands += 1
             if commands & 0x3FFF == 0 && deadline.expired { d.partialReason = .timeBudget; return false }
-            if budget <= 0 { d.partialReason = .tooLarge; return false }
+            if budget - current.count <= 0 { d.partialReason = .tooLarge; return false }
             func pairs() -> [CGPoint] {
                 stride(from: 0, to: params.count - 1, by: 2).map { CGPoint(x: params[$0], y: params[$0 + 1]) }
             }
@@ -113,7 +118,7 @@ public enum HPGL {
                 endStroke()
                 let c = pos
                 let circle = VectorDrawing.arc(centre: c, radius: abs(r), from: 0, to: 2 * .pi)
-                if pen > 0 { d.add(circle, closed: true, ink: ink(pen)); pensUsed.insert(pen) }
+                if pen > 0 { d.add(circle, closed: true, ink: ink(pen)); budget -= circle.count; pensUsed.insert(pen) }
                 pos = c
             case "AA", "AR":
                 guard params.count >= 3 else { break }
@@ -127,6 +132,7 @@ public enum HPGL {
                 endStroke()
                 if pen > 0 {
                     d.add([o, CGPoint(x: p.x, y: o.y), p, CGPoint(x: o.x, y: p.y)], closed: true, ink: ink(pen), filled: cmd.hasPrefix("R"))
+                    budget -= 4
                     pensUsed.insert(pen)
                 }
             case "PE":
@@ -151,6 +157,7 @@ public enum HPGL {
                     // default character height ≈ 0.375 cm = 150 plotter units
                     d.labels.append(VectorDrawing.Label(position: pos, height: 150, rotation: 0, text: t, ink: ink(pen), alignment: 0))
                     labels += 1
+                    budget -= 4 + t.utf8.count / 16
                 }
             case "SC":
                 if !params.isEmpty { scaled = true }

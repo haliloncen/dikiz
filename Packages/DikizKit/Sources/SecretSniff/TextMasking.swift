@@ -67,9 +67,11 @@ public enum TextMasking {
     /// for strong names (`CredentialMasking.Mode.text`).
     static let textLanguages: Set<String> = ["plaintext", "log", "conf"]
 
-    /// Structured data whose keys `ConfigMasking` / `XMLMasking` read: token formats only on top.
-    /// Every other language is source code (`CredentialMasking.Mode.code`).
-    static let dataLanguages: Set<String> = ["yaml", "json", "xml", "plist", "gosum", "gomod", "yarnlock", "gemlock", "css", "scss", "less", "sass"]
+    /// Structured data whose keys `ConfigMasking` / `XMLMasking` read (`CredentialMasking.Mode.data`).
+    static let dataLanguages: Set<String> = ["yaml", "json", "xml", "plist"]
+    /// Lock files and style sheets: token formats only. Every other language is source code
+    /// (`CredentialMasking.Mode.code`).
+    static let formatLanguages: Set<String> = ["gosum", "gomod", "yarnlock", "gemlock", "css", "scss", "less", "sass"]
 
     static let markdownLanguages: Set<String> = ["markdown", "mdx", "rmarkdown"]
     static let markdownExtensions: Set<String> = ["md", "markdown", "mdown", "mkd", "mkdn", "mdx", "rmd", "qmd"]
@@ -78,7 +80,8 @@ public enum TextMasking {
     public static func mode(forLanguage lang: String) -> CredentialMasking.Mode {
         if textLanguages.contains(lang) { return .text }
         if assignmentLanguages.contains(lang) { return .assignments }
-        if dataLanguages.contains(lang) || markdownLanguages.contains(lang) { return .formats }
+        if dataLanguages.contains(lang) { return .data }
+        if formatLanguages.contains(lang) || markdownLanguages.contains(lang) { return .formats }
         return .code
     }
 
@@ -95,10 +98,20 @@ public enum TextMasking {
     /// is no env or VPN file). `languageID` is the Highlight language for the file
     /// (`CodeLanguages.languageID`); without it a rough one is taken from the name.
     public static func mask(_ text: String, fileName: String, languageID: String? = nil, form: Form = .preview) -> Result? {
+        if let lines = LineBreaks(text) {
+            guard var result = mask(lines.text, fileName: fileName, languageID: languageID, form: form) else { return nil }
+            result.text = lines.restored(result.text)
+            return result
+        }
+        if let names = TurkishNames(text) {
+            guard var result = mask(names.text, fileName: fileName, languageID: languageID, form: form) else { return nil }
+            result.text = TurkishNames.restored(result.text)
+            return result
+        }
         let lang = languageID ?? fallbackLanguage(fileName: fileName)
         let mode = mode(forLanguage: lang)
         func finish(_ text: String, _ format: Format, _ count: Int, keys: Int = 0) -> Result {
-            let rest = CredentialMasking.mask(text, mode: mode)
+            let rest = CredentialMasking.mask(text, mode: mode, language: lang)
             return Result(text: rest.text, format: format, maskedValues: count + rest.maskedValues, keys: keys)
         }
 
@@ -111,7 +124,7 @@ public enum TextMasking {
                 let shown = form == .thumbnail ? EnvMasking.keysOnly(text, dialect: dialect) : masked.text
                 return Result(text: shown, format: .env(dialect), maskedValues: masked.maskedValues, keys: masked.keys)
             }
-            let rest = CredentialMasking.mask(masked.text, mode: .assignments)
+            let rest = CredentialMasking.mask(masked.text, mode: .assignments, language: "shell")
             return Result(text: rest.text, format: .env(dialect), maskedValues: masked.maskedValues + rest.maskedValues, keys: masked.keys)
         }
         if vpnLanguages.contains(lang), let vpn = VPNConfig.masked(text) {
@@ -133,7 +146,7 @@ public enum TextMasking {
             let md = MarkdownMasking.mask(text)
             return md.maskedValues > 0 ? Result(text: md.text, format: .credentials, maskedValues: md.maskedValues) : nil
         }
-        let rest = CredentialMasking.mask(text, mode: mode)
+        let rest = CredentialMasking.mask(text, mode: mode, language: lang)
         return rest.maskedValues > 0 ? Result(text: rest.text, format: .credentials, maskedValues: rest.maskedValues) : nil
     }
 

@@ -1,15 +1,16 @@
 import Compression
+import Core
 import CoreGraphics
 import Foundation
-import ImageIO
+import RenderKit
 
 /// Image decoding with size guards (ImageIO for raster data, CoreGraphics for PDF pages).
 public enum ImageDecode {
     /// Largest side we decode at full size; anything larger is downsampled by ImageIO.
-    public static let fullDecodeMaxPixels = 64 * 1024 * 1024
-    // Images claiming more pixels than this are refused from the header, per use. ImageIO reads
-    // about 320 megapixels of PNG per second on an M3 Max, so a thumbnail (2 s limit) spends at
-    // most about 0.6 s and the main image of a preview (5 s) about 1.3 s on one image.
+    public static let fullDecodeMaxPixels = Limits.pictureMaxPixels
+    // Images claiming more pixels than this are refused from the header, per use; `SourcePicture` also refuses
+    // those that take too much memory. ImageIO reads about 320 megapixels of PNG per second on an
+    // M3 Max, so a thumbnail (2 s limit) spends at most about 0.6 s and the main image of a preview (5 s) about 1.3 s on one image.
     public static let thumbnailMaxSourcePixels = 200_000_000
     public static let previewMaxSourcePixels = 400_000_000
     /// Figures inside a document and page grids: several are decoded for one preview.
@@ -17,13 +18,7 @@ public enum ImageDecode {
 
     /// Pixel size from the image header without decoding.
     public static func pixelSize(_ data: Data) -> (width: Int, height: Int)? {
-        guard !data.isEmpty,
-              let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              CGImageSourceGetCount(src) > 0,
-              let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
-              let w = (props[kCGImagePropertyPixelWidth] as? NSNumber)?.intValue,
-              let h = (props[kCGImagePropertyPixelHeight] as? NSNumber)?.intValue, w > 0, h > 0 else { return nil }
-        return (w, h)
+        SourcePicture.pixelSize(data)
     }
 
     /// Decodes the first image in `data`, downsampled so its longer side is at most `maxPixel`.
@@ -32,23 +27,12 @@ public enum ImageDecode {
     public static func image(_ data: Data, maxPixel: Int, maxSourcePixels: Int = previewMaxSourcePixels) -> CGImage? {
         guard data.count >= 8, maxPixel > 0 else { return nil }
         if data.starts(with: Array("%PDF".utf8)) { return pdfFirstPage(data, maxPixel: maxPixel) }
-        guard let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              CGImageSourceGetCount(src) > 0 else { return nil }
-        guard let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
-              let w = (props[kCGImagePropertyPixelWidth] as? NSNumber)?.intValue,
-              let h = (props[kCGImagePropertyPixelHeight] as? NSNumber)?.intValue,
-              w > 0, h > 0, w <= maxSourcePixels / h else { return nil }
-        if max(w, h) <= maxPixel && w * h <= fullDecodeMaxPixels {
-            guard let lazy = CGImageSourceCreateImageAtIndex(src, 0, nil) else { return nil }
+        guard let picture = try? SourcePicture.open(data, maxPixels: maxSourcePixels) else { return nil }
+        if max(picture.width, picture.height) <= maxPixel && picture.pixels <= fullDecodeMaxPixels {
+            guard let lazy = picture.image() else { return picture.thumbnail(maxPixel: maxPixel) }
             return rasterized(lazy) ?? lazy
         }
-        let opts: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixel,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-        ]
-        return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary)
+        return picture.thumbnail(maxPixel: maxPixel)
     }
 
     /// Decodes now, into our own bitmap. ImageIO images decode on first draw (even with
@@ -65,7 +49,7 @@ public enum ImageDecode {
     /// First page of a PDF rendered on white, longer side `maxPixel`.
     public static func pdfFirstPage(_ data: Data, maxPixel: Int) -> CGImage? {
         guard let provider = CGDataProvider(data: data as CFData), let doc = CGPDFDocument(provider),
-              !doc.isEncrypted, doc.numberOfPages >= 1, let page = doc.page(at: 1) else { return nil }
+              !doc.isEncrypted, doc.numberOfPages >= 1, let page = doc.page(at: 1), PDFPictures.fit(page) else { return nil }
         let box = page.getBoxRect(.cropBox)
         guard box.width > 0, box.height > 0, box.width < 100_000, box.height < 100_000 else { return nil }
         let scale = CGFloat(maxPixel) / max(box.width, box.height)

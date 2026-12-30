@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import ImageIO
+import RenderKit
 
 /// Image decoding for icons and screenshots (ImageIO), including Apple's "CgBI" crushed PNGs.
 enum Images {
@@ -17,17 +18,13 @@ enum Images {
         for i in 0..<min(CGImageSourceGetCount(src), 32) {
             if let props = CGImageSourceCopyPropertiesAtIndex(src, i, nil) as? [CFString: Any],
                let w = props[kCGImagePropertyPixelWidth] as? Int, let h = props[kCGImagePropertyPixelHeight] as? Int,
-               w > bestWidth, w <= 8192, h <= 8192 {
+               w > bestWidth, h > 0, w <= 8192, h <= 8192 {
                 bestWidth = w
                 best = i
             }
         }
-        guard bestWidth > 0 else { return nil }          // absurd dimensions: a decompression bomb
-        let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
-                                     kCGImageSourceThumbnailMaxPixelSize: maxPixel,
-                                     kCGImageSourceCreateThumbnailWithTransform: true]
-        return CGImageSourceCreateThumbnailAtIndex(src, best, opts as CFDictionary)
-            ?? CGImageSourceCreateImageAtIndex(src, best, nil)
+        guard bestWidth > 0, let picture = try? SourcePicture.open(data, index: best) else { return nil }
+        return picture.thumbnail(maxPixel: maxPixel) ?? (max(picture.width, picture.height) <= 4096 ? picture.image() : nil)
     }
 
     static func decode(url: URL, maxPixel: Int = 1024) -> CGImage? {

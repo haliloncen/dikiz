@@ -1,37 +1,28 @@
 import AppKit
 import CoreGraphics
 import Foundation
-import ImageIO
+import RenderKit
 
 /// Decodes embedded raster/vector images (data: URLs inside diagrams) with a pixel cap.
 enum ImageDecoding {
-    static func cgImage(from data: Data, maxPixel: Int) -> CGImage? {
+    /// `budget` is shared by all pictures of a diagram.
+    static func cgImage(from data: Data, maxPixel: Int, budget: PictureBudget = PictureBudget()) -> CGImage? {
         guard !data.isEmpty else { return nil }
-        if let src = CGImageSourceCreateWithData(data as CFData, nil), CGImageSourceGetCount(src) > 0 {
-            // A small file can claim a picture of any size.
-            if let p = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
-               let w = (p[kCGImagePropertyPixelWidth] as? NSNumber)?.doubleValue, let h = (p[kCGImagePropertyPixelHeight] as? NSNumber)?.doubleValue,
-               w * h > maxSourcePixels { return nil }
-            let opts: [CFString: Any] = [
-                kCGImageSourceCreateThumbnailFromImageAlways: true,
-                kCGImageSourceCreateThumbnailWithTransform: true,
-                kCGImageSourceThumbnailMaxPixelSize: maxPixel,
-                kCGImageSourceShouldCacheImmediately: true,
-            ]
-            if let img = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) { return img }
-        }
+        if SourcePicture.pixelSize(data) != nil { return budget.thumbnail(data, maxPixel: maxPixel, maxPixels: maxSourcePixels) }
         // SVG (ImageIO does not read it; NSImage does via CoreSVG).
         let head = String(decoding: data.prefix(512), as: UTF8.self)
         guard head.contains("<svg") || head.contains("<?xml") || head.contains(":svg") else { return nil }
         let facts = SVGInspector.inspect(data, deadline: Date().addingTimeInterval(0.2))
-        guard facts.complete, facts.cost <= maxSVGCost, let image = SVGSupport.image(from: data) else { return nil }
+        guard facts.complete, facts.cost <= maxSVGCost, let svg = SVGSupport.drawable(data), svg.omitted == 0,
+              let image = SVGSupport.image(from: svg.data) else { return nil }
         let size = image.size
         let scale = min(1, CGFloat(maxPixel) / max(size.width, size.height)) * 2
         var rect = CGRect(x: 0, y: 0, width: max(1, size.width * scale), height: max(1, size.height * scale))
+        guard budget.take(bytes: Num.int(rect.width * rect.height * 4, in: 0...Int.max / 2)) else { return nil }
         return image.cgImage(forProposedRect: &rect, context: nil, hints: nil)
     }
 
-    static let maxSourcePixels = 100e6
+    static let maxSourcePixels = 100_000_000
     /// About 0.1 s each; a diagram can hold many of them.
     static let maxSVGCost = 10_000
 

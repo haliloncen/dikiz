@@ -467,6 +467,7 @@
     "title": "Histórico de versões",
     "intro": "O que mudou em cada versão do {app}.",
     "release": "Versão {version}",
+    "safer": "Senhas e outros valores secretos agora ficam ocultos em mais tipos de arquivo e formas de escrita: YAML, JSON, TOML e INI com qualquer fim de linha, scripts de shell e arquivos do Terraform, e também com nomes em turco. As pré-visualizações e miniaturas de arquivos muito grandes ou danificados agora respeitam um limite de memória. Se você vê arquivos de configuração com o {app}, atualize.",
     "folding": "Os blocos de código e de configuração agora podem ser recolhidos, como em um editor: clique na seta ao lado de um número de linha ou no … de um bloco recolhido. Mantenha ⌥ pressionada para incluir os blocos dentro dele ou recolha todos com “Recolher tudo”. Quando você copia uma seleção que passa por um bloco recolhido, as linhas ocultas dele vão junto.",
     "releaseBody": "A primeira versão pública: pré-visualizações do Quick Look e miniaturas do Finder para os tipos de arquivo abaixo, um app de ajustes com Diagnóstico e Testar um Arquivo, e atualizações que se instalam sozinhas.",
     "count": "{count} tipos de arquivo",

@@ -14,7 +14,9 @@ enum AndroidInspector {
         var compileSDK: String?
         var debuggable = false
         var permissions: [String] = []
+        var morePermissions = 0
         var features: [String] = []
+        var moreFeatures = 0
         var activities = 0, services = 0, receivers = 0, providers = 0
         var launcher: String?
         var iconPaths: [String] = []
@@ -32,11 +34,11 @@ enum AndroidInspector {
             app.minSDK = sdk.attr("minSdkVersion")?.text
             app.targetSDK = sdk.attr("targetSdkVersion")?.text
         }
-        for tag in ["uses-permission", "uses-permission-sdk-23"] {
-            app.permissions += root.all(tag).compactMap { $0.attr("name")?.text }.map { Fmt.clean($0) }
-        }
-        app.features = root.all("uses-feature").compactMap { f -> String? in
-            guard let n = f.attr("name")?.text else { return f.attr("glEsVersion").map { "OpenGL ES \(glVersion($0.text))" } }
+        let permissions = ["uses-permission", "uses-permission-sdk-23"].flatMap { root.all($0) }.compactMap { $0.attr("name") }
+        (app.permissions, app.morePermissions) = cappedList(permissions) { Fmt.clean($0.text) }
+        let features = root.all("uses-feature").filter { $0.attr("name") != nil || $0.attr("glEsVersion") != nil }
+        (app.features, app.moreFeatures) = cappedList(features) { f in
+            guard let n = f.attr("name")?.text else { return "OpenGL ES \(glVersion(f.attr("glEsVersion")?.text ?? ""))" }
             return Fmt.clean(n) + (f.attr("required")?.text == "false" ? " (\(L("optional")))" : "")
         }
         if let application = root.all("application").first {
@@ -47,15 +49,17 @@ enum AndroidInspector {
             app.services = application.all("service").count
             app.receivers = application.all("receiver").count
             app.providers = application.all("provider").count
+            var launcher: AndroidXMLElement.Value?
             for a in application.all("activity") + application.all("activity-alias") {
                 for f in a.all("intent-filter") {
                     let actions = f.all("action").compactMap { $0.attr("name")?.text }
                     let cats = f.all("category").compactMap { $0.attr("name")?.text }
                     if actions.contains("android.intent.action.MAIN") && cats.contains("android.intent.category.LAUNCHER") {
-                        app.launcher = a.attr("name").map { Fmt.clean($0.text) }
+                        launcher = a.attr("name")
                     }
                 }
             }
+            app.launcher = launcher.map { Fmt.clean($0.text) }
         }
         return app
     }
@@ -100,21 +104,20 @@ enum AndroidInspector {
     /// First decodable bitmap among the candidate paths; adaptive-icon XML is skipped (its
     /// foreground is usually a vector drawable, which needs a renderer we do not ship).
     static func bestIcon(paths: [String], zip: ZipArchive, table: ResourceTable?) -> CGImage? {
-        for p in paths where !p.hasSuffix(".xml") {
-            if let e = zip.entry(named: p), let d = try? zip.data(for: e, maxBytes: 4 * 1024 * 1024), let img = Images.decode(d, maxPixel: 512) {
-                return img
-            }
+        var tries = Caps.iconCandidates
+        func bitmap(_ path: String) -> CGImage? {
+            guard tries > 0, !path.hasSuffix(".xml"), let e = zip.entry(named: path) else { return nil }
+            tries -= 1
+            return (try? zip.data(for: e, maxBytes: 4 * 1024 * 1024)).flatMap { Images.decode($0, maxPixel: 512) }
         }
+        for p in paths { if let img = bitmap(p) { return img } }
         // Adaptive icon: try the foreground drawable if it is a bitmap.
         for p in paths where p.hasSuffix(".xml") {
             guard let e = zip.entry(named: p), let d = try? zip.data(for: e, maxBytes: 1024 * 1024),
                   let x = try? AXML.parse(d), let table else { continue }
-            for layer in x.all("foreground") + x.all("background") {
+            for layer in (x.all("foreground") + x.all("background")).prefix(tries) {
                 if case .reference(let id, _)? = layer.attr("drawable") {
-                    for fp in table.files(id) where !fp.hasSuffix(".xml") {
-                        if let fe = zip.entry(named: fp), let fd = try? zip.data(for: fe, maxBytes: 4 * 1024 * 1024),
-                           let img = Images.decode(fd, maxPixel: 512) { return img }
-                    }
+                    for fp in table.files(id) { if let img = bitmap(fp) { return img } }
                 }
             }
         }
@@ -142,9 +145,8 @@ enum AndroidInspector {
                           .init(L("Receivers"), "\(app.receivers)"), .init(L("Providers"), "\(app.providers)")]
         }
         rep.add(comp)
-        let perms = cappedList(app.permissions)
-        rep.add(Report.Section(L("Permissions"), items: perms.items, moreItems: perms.more))
-        rep.add(Report.Section(L("Features"), items: app.features))
+        rep.add(Report.Section(L("Permissions"), items: app.permissions, moreItems: app.morePermissions))
+        rep.add(Report.Section(L("Features"), items: app.features, moreItems: app.moreFeatures))
         return rep
     }
 
@@ -249,23 +251,24 @@ enum AndroidInspector {
         guard let m = zip.entry(named: "base/manifest/AndroidManifest.xml") else { throw ParseError.invalid("aab without base manifest") }
         let root = try ProtoXML.parse(try zip.data(for: m, maxBytes: 8 * 1024 * 1024))
         var app = read(manifest: root)
+        /// "type/name" of a resource the manifest refers to.
+        func resource(_ v: AndroidXMLElement.Value?) -> String? {
+            switch v {
+            case .reference(_, let name?)?: return name.replacingOccurrences(of: "@", with: "")
+            case .string(let s)? where s.hasPrefix("@"): return String(s.dropFirst())
+            default: return nil
+            }
+        }
+        let labelName = resource(app.labelRef), iconName = resource(app.iconRef)
         var resources: [String: (strings: [String], files: [String])] = [:]
         if let pb = zip.entry(named: "base/resources.pb"), let d = try? zip.data(for: pb, maxBytes: 64 * 1024 * 1024) {
-            resources = (try? ProtoXML.resourceTable(d)) ?? [:]
+            resources = (try? ProtoXML.resourceTable(d, wanted: Set([labelName, iconName].compactMap { $0 }))) ?? [:]
         }
-        switch app.labelRef {
-        case .string(let s)? where !s.hasPrefix("@"): app.label = s
-        case .reference(_, let name?)?: app.label = resources[name.replacingOccurrences(of: "@", with: "")]?.strings.first
-        case .string(let s)?: app.label = resources[String(s.dropFirst())]?.strings.first
-        default: break
-        }
-        var iconName: String?
-        if case .reference(_, let name?)? = app.iconRef { iconName = name }
-        if case .string(let s)? = app.iconRef, s.hasPrefix("@") { iconName = String(s.dropFirst()) }
+        if let labelName { app.label = resources[labelName]?.strings.first } else if case .string(let s)? = app.labelRef { app.label = s }
         var icon: CGImage?
         if let iconName, let files = resources[iconName]?.files {
-            let ranked = files.sorted { densityRank($0) > densityRank($1) }
-            for f in ranked where !f.hasSuffix(".xml") {
+            var seen = Set<String>()
+            for f in files.filter({ !$0.hasSuffix(".xml") && seen.insert($0).inserted }).sorted(by: { densityRank($0) > densityRank($1) }).prefix(Caps.iconCandidates) {
                 if let e = zip.entry(named: "base/" + f), let d = try? zip.data(for: e, maxBytes: 4 * 1024 * 1024),
                    let img = Images.decode(d, maxPixel: 512) { icon = img; break }
             }
@@ -303,15 +306,16 @@ enum AndroidInspector {
         app.versionCode = str("version_code")
         app.minSDK = str("min_sdk_version")
         app.targetSDK = str("target_sdk_version")
-        app.permissions = (json["permissions"] as? [String] ?? []).map { Fmt.clean($0) }
+        (app.permissions, app.morePermissions) = cappedList(json["permissions"] as? [String] ?? []) { Fmt.clean($0) }
         var rep = report(app, kind: L("Android app (XAPK)"), fileName: url.lastPathComponent)
         let splits = (json["split_apks"] as? [[String: Any]] ?? []).compactMap { s -> String? in
             guard let f = s["file"] as? String else { return nil }
             return "\(Fmt.clean(f))  (\(Fmt.clean((s["id"] as? String) ?? "?")))"
         }
-        rep.add(Report.Section(L("Split APKs"), items: splits))
-        let obb = zip.entries.filter { $0.name.hasSuffix(".obb") }.map { "\($0.name)  \(Fmt.bytes($0.uncompressedSize))" }
-        rep.add(Report.Section("OBB", items: obb))
+        let shownSplits = cappedList(splits)
+        rep.add(Report.Section(L("Split APKs"), items: shownSplits.items, moreItems: shownSplits.more))
+        let obb = cappedList(zip.entries.filter { $0.name.hasSuffix(".obb") }) { "\($0.name)  \(Fmt.bytes($0.uncompressedSize))" }
+        rep.add(Report.Section("OBB", items: obb.items, moreItems: obb.more))
         var icon: CGImage?
         if let e = zip.entry(named: "icon.png"), let d = try? zip.data(for: e, maxBytes: 4 * 1024 * 1024) { icon = Images.decode(d, maxPixel: 512) }
         return Inspection(report: rep, icon: icon)

@@ -467,6 +467,7 @@
     "title": "Novità delle versioni",
     "intro": "Cosa è cambiato in ogni versione di {app}.",
     "release": "Versione {version}",
+    "safer": "Le password e gli altri valori segreti ora vengono nascosti in più tipi di file e in più forme di scrittura: YAML, JSON, TOML e INI con qualsiasi fine riga, script di shell e file Terraform, e anche con nomi in turco. Le anteprime e le miniature di file molto grandi o danneggiati ora restano entro un limite di memoria. Se guardi file di configurazione con {app}, aggiorna.",
     "folding": "I blocchi di codice e di configurazione ora si comprimono, come in un editor: fai clic sulla freccia accanto a un numero di riga, o sul … di un blocco compresso. Tieni premuto ⌥ per includere i blocchi al suo interno, oppure comprimili tutti con «Comprimi tutto». Se copi una selezione che attraversa un blocco compresso, vengono copiate anche le sue righe nascoste.",
     "releaseBody": "La prima versione pubblica: anteprime Quick Look e miniature del Finder per i tipi di file qui sotto, un’app di impostazioni con Diagnostica e Prova un file, e aggiornamenti che si installano da soli.",
     "count": "{count} tipi di file",

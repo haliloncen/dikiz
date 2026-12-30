@@ -455,14 +455,16 @@ public enum LocalisationParser {
             cur = Entry()
             field = nil
         }
+        // Appends in place: a text can go on over any number of lines.
+        func add(_ s: String, to text: inout String?) { if text?.append(s) == nil { text = s } }
         func append(_ s: String) {
             switch field {
-            case "msgctxt": cur.ctx = (cur.ctx ?? "") + s
-            case "msgid": cur.id = (cur.id ?? "") + s
-            case "msgid_plural": cur.plural = (cur.plural ?? "") + s
+            case "msgctxt": add(s, to: &cur.ctx)
+            case "msgid": add(s, to: &cur.id)
+            case "msgid_plural": add(s, to: &cur.plural)
             case let f? where f.hasPrefix("msgstr["):
                 let idx = Int(f.dropFirst(7).dropLast()) ?? 0
-                cur.strs[idx] = (cur.strs[idx] ?? "") + s
+                cur.strs[idx, default: ""].append(s)
             default: break
             }
         }

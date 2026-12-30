@@ -866,6 +866,7 @@ Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	axml type
 Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	axml without elements
 Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	proto xml without element
 Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	protobuf wire type
+Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	string pool
 Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	string pool size
 Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	string pool type
 Packages/DikizKit/Sources/PackageKit/Formats/Android.swift	type %d 0x%08x
@@ -1197,19 +1198,28 @@ Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	zip method {…}
 Packages/DikizKit/Sources/Print3D/Support/ZipStream.swift	zip ratio
 Packages/DikizKit/Sources/Print3D/Support/Zstd.swift	zstd context
 Packages/DikizKit/Sources/RenderKit/Chrome/ChromeMode.swift	debug.chromeMode
+Packages/DikizKit/Sources/RenderKit/EmbeddedPictures.swift	image/svg+xml
+Packages/DikizKit/Sources/RenderKit/PDFPictures.swift	Filter
+Packages/DikizKit/Sources/RenderKit/PDFPictures.swift	Height
+Packages/DikizKit/Sources/RenderKit/PDFPictures.swift	JBIG2Decode
+Packages/DikizKit/Sources/RenderKit/PDFPictures.swift	Parent
+Packages/DikizKit/Sources/RenderKit/PDFPictures.swift	Resources
+Packages/DikizKit/Sources/RenderKit/PDFPictures.swift	Subtype
+Packages/DikizKit/Sources/RenderKit/PDFPictures.swift	Width
 Packages/DikizKit/Sources/RenderKit/Thumbnails.swift	Helvetica-Bold
 Packages/DikizKit/Sources/RenderKit/Thumbnails.swift	Menlo
 Packages/DikizKit/Sources/RenderKit/WebPage.swift	default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'unsafe-inline'
-Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Basic 
-Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Bearer 
-Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Digest 
-Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	Token 
-Packages/DikizKit/Sources/SecretSniff/ConfigMasking.swift	\"Secret\"
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	;Password=
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	;Pwd=
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	AccountKey=
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	Identified 
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	PASSWORD E'
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	Password '
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	SharedAccessKey=
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	password E'
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	security add-
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sentinel auth-pass
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sentinel sentinel-pass
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sshpass -p 
 Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Basic
 Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Bearer
@@ -1218,6 +1228,7 @@ Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	Config
 Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	DATA+OMITTED
 Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	PuTTY-User-Key-File-
 Packages/DikizKit/Sources/SecretSniff/SecretSniff.swift	_authToken
+Packages/DikizKit/Sources/SecretSniff/StructuredScanner.swift	Secret
 Packages/DikizKit/Sources/TextCore/ContentSniff.swift	M!K!
 Packages/DikizKit/Sources/TextCore/ContentSniff.swift	M&K!
 Packages/DikizKit/Sources/TextCore/ContentSniff.swift	MPEG-4 / QuickTime

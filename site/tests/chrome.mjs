@@ -119,9 +119,12 @@ export async function launch() {
   }
 
   async function close() {
-    try { await send('Browser.close'); } catch { /* the browser has exited already */ }
+    const exited = new Promise((r) => (proc.exitCode !== null || proc.signalCode !== null ? r() : proc.once('exit', r)));
+    send('Browser.close').catch(() => { /* the browser has exited already */ });
+    const late = setTimeout(() => proc.kill('SIGKILL'), 10_000);
+    await exited;                                      // it may exit without an answer, so wait for the process only
+    clearTimeout(late);
     ws.close();
-    await new Promise((r) => (proc.exitCode !== null ? r() : proc.once('exit', r)));
     rmSync(profile, { recursive: true, force: true });
   }
   return { open, close };

@@ -12,6 +12,8 @@ public enum ThreeMF {
         /// Uncompressed size limit for one model part (read through a window, never held as a whole).
         public var maxModelBytes = 1024 * 1024 * 1024
         public var maxTriangles = MeshLimits.maxTriangles
+        /// Vertices of all objects together, also of those without triangles.
+        public var maxVertices = MeshLimits.maxVertices
         /// Triangles kept for drawing; larger models are simplified.
         public var drawnTriangles = MeshLimits.previewTriangles
         public var deadline = Deadline.none
@@ -56,11 +58,14 @@ public enum ThreeMF {
         return nil
     }
 
+    /// Pictures tried at most: normally the first one is used, and each one tried is unpacked.
+    static let maxThumbnailCandidates = 64
+
     static func thumbnailCandidates(zip: ZipArchive) -> [String] {
         var out: [String] = []
         let names = zip.entries.map(\.name)
         let lower = Set(names.map { $0.lowercased() })
-        func add(_ n: String) { if lower.contains(n.lowercased()), !out.contains(n) { out.append(n) } }
+        func add(_ n: String) { if out.count < maxThumbnailCandidates, lower.contains(n.lowercased()), !out.contains(n) { out.append(n) } }
         add("Metadata/plate_1.png")
         if let rels = zip.entry(named: "_rels/.rels"), let data = try? zip.data(for: rels, maxBytes: 1 << 20) {
             for rel in relationships(data) where rel.type == thumbnailRelType {
@@ -74,6 +79,7 @@ public enum ThreeMF {
         for n in names where n.lowercased().hasPrefix("metadata/") && (n.lowercased().hasSuffix(".png") || n.lowercased().hasSuffix(".jpg")) {
             let l = n.lowercased()
             if l.contains("pick_") || l.contains("no_light") || l.contains("top_") { continue }
+            if out.count >= maxThumbnailCandidates { break }
             add(n)
         }
         return out
@@ -227,11 +233,13 @@ public enum ThreeMF {
         var sawPaint = false
         var usedZip64 = false
         var triangles = 0        // read from the parts
+        var vertices: ByteBudget
         var placed = 0           // in all instances
         var instances = 0
 
         init(zip: ZipArchive, options: Options, palette: PaletteBuilder, settings: ProjectSettings) {
             self.zip = zip; self.options = options; self.palette = palette; self.settings = settings
+            vertices = ByteBudget(options.maxVertices)
         }
 
         mutating func file(_ path: String) throws -> ModelFile? {
@@ -308,6 +316,7 @@ public enum ThreeMF {
             let deadline = options.deadline
             let room = options.maxTriangles - triangles
             var read = 0
+            var vertexBudget = vertices
             var stop: PartialReason?
             var tag = XMLTag()
             var groups: [Int: [UInt16]] = [:]
@@ -354,7 +363,7 @@ public enum ThreeMF {
                             }
                             return true
                         }
-                        if positions.count >= MeshLimits.maxVertices * 3 { stop = .tooLarge; return nil }
+                        if !vertexBudget.take(1) { stop = .tooLarge; return nil }
                         positions.append(Float(x)); positions.append(Float(y)); positions.append(Float(z))
                         continue
                     }
@@ -445,6 +454,7 @@ public enum ThreeMF {
             }
             finishObject()
             triangles += read
+            vertices = vertexBudget
             if let stop { partialReason = stop }
             else if outcome == .damaged {
                 // Keep what came before the damage; without any geometry it is simply a broken file.

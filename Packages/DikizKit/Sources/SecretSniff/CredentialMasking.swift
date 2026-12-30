@@ -2,15 +2,19 @@ import Foundation
 
 /// Credentials inside running text (owner rule, 2026-12-19: masking has no exceptions).
 ///
-/// - `.formats` (structured data, whose keys `ConfigMasking` reads): known token formats anywhere
+/// - `.formats` (style sheets, lock files): known token formats anywhere
 ///   (`ghp_…`, `github_pat_…`, `glpat-…`, `xoxb-…`, `sk_live_…`, `sk-proj-…`, `AKIA…`, `AIza…`,
 ///   `npm_…`, `GOCSPX-…`, `hvs.…`, `dckr_pat_…`, JWTs, Telegram bot tokens, ...), the secret part of
 ///   Slack and Discord webhook URLs, `AccountKey=` / `SharedAccessKey=` / `;Password=` of connection
 ///   strings and the password of `scheme://user:password@host`.
+/// - `.data` (structured data, whose keys `ConfigMasking` and `XMLMasking` read): the formats, plus
+///   the passwords of command lines and SQL statements (`curl -u user:password`, `IDENTIFIED BY '…'`).
 /// - `.code` (source code): the formats, plus a string literal given to a sensitive name
 ///   (`SECRET_KEY = '…'`, `'PASSWORD': '…'`, `os.environ["API_KEY"] = "…"`, `password: "…"`,
-///   `setenv("API_TOKEN", "…")`) and sensitive assignments inside a string literal (`"--password=…"`,
-///   `"Authorization: Bearer …"`); expressions (`password = request.form["password"]`) stay.
+///   `setenv("API_TOKEN", "…")`, `storePassword "…"`, `#define API_KEY "…"`), literals over several
+///   lines, in parentheses or on the next line included, SQL passwords, and sensitive assignments
+///   inside a string literal (`"--password=…"`, `"Authorization: Bearer …"`); expressions
+///   (`password = request.form["password"]`) stay.
 /// - `.assignments` (shell startup files, PowerShell, Makefiles, Dockerfiles, conf files): the
 ///   formats, plus the value of every `NAME=value`, `NAME: value`, `NAME := value`, `export` /
 ///   `setenv` / `set -x` / `setx` / `ENV` / fish `SETUVAR` assignment, `$env:NAME = value`,
@@ -28,7 +32,7 @@ import Foundation
 /// value are kept so line numbers still match. Pure, byte based, one pass per rule (previews run
 /// it on megabytes).
 public enum CredentialMasking {
-    public enum Mode: Sendable { case assignments, formats, code, text }
+    public enum Mode: Sendable { case assignments, formats, data, code, text }
 
     public static let mask = EnvMasking.mask
     static let maskBytes = Array(EnvMasking.mask.utf8)
@@ -40,18 +44,21 @@ public enum CredentialMasking {
 
     /// The text with every credential masked; `maskedValues == 0` (and the text unchanged) when
     /// nothing was found.
-    public static func mask(_ text: String, mode: Mode) -> Result {
+    /// `language`: some rules are only for shell scripts, others not for prose.
+    public static func mask(_ text: String, mode: Mode, language: String = "") -> Result {
         let original = text
         var copy = text
         // Sensitive names are found case-insensitively in a lower-cased copy (the standard
         // library's ASCII fast path); every rule finds its candidates with memmem / memchr, so a
         // megabyte costs a few milliseconds even in a debug build.
-        var lower = mode == .formats ? "" : text.lowercased()
+        var lower = mode == .formats || mode == .data ? "" : text.lowercased()
         let found = copy.withUTF8 { bytes -> Result? in
             guard let base = bytes.baseAddress, !bytes.isEmpty else { return nil }
             var scanner = Scanner(b: base, n: bytes.count, mode: mode)
+            scanner.isShell = language == "shell"
+            scanner.isProse = ["plaintext", "log", "markdown"].contains(language)
             scanner.formatsAndURLs()
-            if mode != .formats { lower.withUTF8 { scanner.assignments(lower: $0) } }
+            scanner.commandsAndAssignments { scan in lower.withUTF8(scan) }
             guard !scanner.ranges.isEmpty else { return nil }
             let out = MaskedRanges.apply(scanner.ranges, to: base, count: bytes.count)
             return Result(text: out.text, maskedValues: out.count)
@@ -67,7 +74,7 @@ public enum CredentialMasking {
         return bytes.withUnsafeBufferPointer { buf -> [Range<Int>] in
             var scanner = Scanner(b: buf.baseAddress!, n: buf.count, mode: mode)
             scanner.formatsAndURLs()
-            if mode != .formats { lower.withUnsafeBufferPointer { scanner.assignments(lower: $0) } }
+            scanner.commandsAndAssignments { scan in lower.withUnsafeBufferPointer(scan) }
             var merged: [Range<Int>] = []
             for r in scanner.ranges.sorted(by: { $0.lowerBound < $1.lowerBound }) where !r.isEmpty {
                 if let last = merged.last, r.lowerBound <= last.upperBound {
@@ -139,10 +146,26 @@ public enum CredentialMasking {
     static let mysqlWords = ["mysql", "mariadb"].map { Array($0.utf8) }
     static let kAttachedP = Array(" -p".utf8), kSpacedP = Array(" -p ".utf8), kSpacedW = Array(" -w ".utf8)
     static let kSecurityAdd = Array("security add-".utf8)
+    static let kRedis = Array("redis-cli ".utf8), kSpacedA = Array(" -a ".utf8)
+    /// redis.conf: `requirepass value`, `masterauth value`.
+    static let redisWords = ["requirepass", "masterauth", "sentinel auth-pass", "sentinel sentinel-pass"].map { Array($0.utf8) }
+    /// Terraform blocks and the argument that holds the value.
+    static let terraformBlocks = [("variable \"", "default"), ("output \"", "value")].map { (Array($0.0.utf8), Array($0.1.utf8)) }
     /// Registry logins whose `-p` is the password.
     static let loginTools = ["docker", "podman", "helm", "buildah", "skopeo", "nerdctl", "oras", "crane", "regctl"].map { Array($0.utf8) }
     static let kHereString = Array("<<<".utf8), kStdin = Array("-stdin".utf8), kEcho = Array("echo ".utf8), kFlag = Array(" --".utf8)
-    static let kUser = Array("user".utf8)
+    static let kUser = Array("user".utf8), kName = Array("name".utf8), kValue = Array("value".utf8)
+    /// SQL: `CREATE USER a IDENTIFIED BY 'x'`, `ALTER ROLE a WITH PASSWORD 'x'`.
+    static let sqlIdentified = ["IDENTIFIED ", "identified ", "Identified ", "IDENTIFIED\n", "identified\n"].map { Array($0.utf8) }
+    static let sqlPassword = ["PASSWORD '", "password '", "Password '", "PASSWORD('", "password('", "PASSWORD ('", "PASSWORD E'", "password E'"].map { Array($0.utf8) }
+    static let sqlPasswordEnds = ["PASSWORD\n", "password\n"].map { Array($0.utf8) }
+    static let sqlWords = ["values", "externally", "random", "password"].map { Array($0.utf8) }
+    /// Every word that is looked for in the whole text. One pass finds them all (`Scanner.everywhere`):
+    /// a search through a megabyte for each of them costs more than the rest of the masking.
+    static let words = [kSshpass, kCurlUser, kCurlLongUser, kSecurityAdd, kLogin, kRedis, kHereString, kStdin, kValue]
+        + mysqlWords + sqlIdentified + sqlPassword + sqlPasswordEnds + terraformBlocks.map { $0.0 }
+    static let wordSet = NeedleSet(words.map { String(decoding: $0, as: UTF8.self) })
+    static let wordIndex = Dictionary(uniqueKeysWithValues: words.enumerated().map { ($1, $0) })
     static let harmlessValues: Set<String> = ["yes", "no", "true", "false", "on", "off", "none", "null", "nil"]
 
     // MARK: - Scanner
@@ -181,9 +204,16 @@ public enum CredentialMasking {
         let b: UnsafePointer<UInt8>
         let n: Int
         let mode: Mode
+        var isShell = false, isProse = false
         /// Byte ranges to hide, in any order (merged by `MaskedRanges`).
         var ranges: [Range<Int>] = []
         let variableMemo = Memo(), keyMemo = Memo(), elementMemo = Memo()
+        /// Offsets of each of `CredentialMasking.words`.
+        var wordPositions: [[Int]] = []
+        /// The name whose literal goes on in the next line.
+        var openName = 0..<0
+        /// Where the last hidden heredoc ends; its lines are not read again.
+        var heredocEnd = 0
 
         init(b: UnsafePointer<UInt8>, n: Int, mode: Mode) { self.b = b; self.n = n; self.mode = mode }
 
@@ -363,12 +393,30 @@ public enum CredentialMasking {
 
         // MARK: Assignments
 
+        /// The rules on top of the formats. `lower` hands over the lower-cased text.
+        mutating func commandsAndAssignments(_ lower: ((UnsafeBufferPointer<UInt8>) -> Void) -> Void) {
+            guard mode != .formats else { return }
+            var found = [[Int]](repeating: [], count: CredentialMasking.words.count)
+            CredentialMasking.wordSet.forEach(in: b, count: n) { word, at in found[word].append(at); return true }
+            wordPositions = found
+            commandLineCredentials()
+            sqlPasswords()
+            var defaults: [Range<Int>] = []
+            References.defaults(b, n, isCode: mode == .code, isShell: isShell, isSensitive: isSensitiveKey) { defaults.append($0) }
+            for r in defaults where !isReference(r) && !(mode == .data && ConfigMasking.isHarmless(Substring(String(decoding: UnsafeBufferPointer(start: b + r.lowerBound, count: r.count), as: UTF8.self)))) { add(r) }
+            guard mode != .data else { return }
+            terraformBlocks()
+            namedValues()
+            var scanner = self
+            lower { scanner.assignments(lower: $0) }
+            self = scanner
+        }
+
         /// Lines that hold a trigger syllable (`SecretNames.triggerSyllables`, found in `lower`, the
         /// lower-cased text) are scanned for assignments; a quoted value left open (or a value that
         /// ends in a backslash) goes on into the lines after it. Lower-casing can move byte offsets
         /// but never line breaks, so lines are matched by number.
         mutating func assignments(lower: UnsafeBufferPointer<UInt8>) {
-            commandLineCredentials()
             guard let lb = lower.baseAddress, !lower.isEmpty else { return }
             var hits: [Int] = []
             CredentialMasking.triggers.forEach(in: lb, count: lower.count) { _, at in hits.append(at); return true }
@@ -386,7 +434,7 @@ public enum CredentialMasking {
             }
             // The same lines in the text itself.
             var current = 0, s = 0, next = 0
-            var open: UInt8 = 0 // a quoted value (or a backslash, 92) that goes on in the next line
+            var open: UInt8 = 0 // a value that goes on in the next line (`line`)
             while next < lines.count || open != 0 {
                 let target = open != 0 ? current : lines[next]
                 while current < target {
@@ -398,7 +446,7 @@ public enum CredentialMasking {
                 if s < n, let nl = memchr(b + s, 10, n - s) { e = UnsafeRawPointer(nl) - UnsafeRawPointer(b) } else { e = n }
                 var lineEnd = e
                 if lineEnd > s, b[lineEnd - 1] == 13 { lineEnd -= 1 }
-                open = s < n ? line(s, lineEnd, open: open) : 0
+                open = s < n && s >= heredocEnd ? line(s, lineEnd, open: open) : 0
                 while next < lines.count, lines[next] <= current { next += 1 }
                 guard e < n else { return }
                 s = e + 1
@@ -406,8 +454,12 @@ public enum CredentialMasking {
             }
         }
 
+        /// A literal in triple quotes that is still open, and a literal that may start on the next
+        /// line (`password = (`).
+        static let tripleDouble: UInt8 = 1, tripleSingle: UInt8 = 2, nextLiteral: UInt8 = 3
+
         /// One line; returns the quote that is still open at its end (92: a value continued with a
-        /// backslash; 0 for none).
+        /// backslash; `tripleDouble`, `tripleSingle`, `nextLiteral`; 0 for none).
         mutating func line(_ s: Int, _ e: Int, open: UInt8) -> UInt8 {
             var i = s
             if open == 92 {
@@ -418,6 +470,20 @@ public enum CredentialMasking {
                 if j > v { add(v..<j) }
                 if j == e, j > v, b[e - 1] == 92 { return 92 }
                 i = j
+            } else if open == Self.nextLiteral {
+                var p = skipSpaces(s, e)
+                if p < e, b[p] == 40 { p = skipSpaces(p + 1, e) }
+                if startsLiteral(p, e), let found = literals(from: p, e, name: openName), !(skipSpaces(found.next, e) < e && b[skipSpaces(found.next, e)] == 44) {
+                    for r in found.ranges { add(r) }
+                    if found.open != 0 { return found.open }
+                    // `"abc"` alone on its line: the next line may go on with it.
+                    if skipSpaces(found.next, e) == e { return open }
+                    i = found.next
+                }
+            } else if open == Self.tripleDouble || open == Self.tripleSingle {
+                guard let close = closingTriple(open == Self.tripleDouble ? 34 : 39, s, e) else { if e > s { add(s..<e) }; return open }
+                if close > s { add(s..<close) }
+                i = close + 3
             } else if open != 0 {
                 guard let close = closing(open, s, e) else { if e > s { add(s..<e) }; return open }
                 if close > s { add(s..<close) }
@@ -432,6 +498,7 @@ public enum CredentialMasking {
                     return 0
                 }
                 netrc(start, e)
+                redis(start, e)
             }
             var quote: UInt8 = 0
             var quoteStart = s
@@ -442,7 +509,15 @@ public enum CredentialMasking {
                     i += 2
                     continue
                 case 34, 39, 96:
-                    if quote == 0 { quote = c; quoteStart = i }
+                    if quote == 0 {
+                        if mode == .code, c != 96, let name = nameBeforeLiteral(i, s), let found = literals(from: i, e, name: name), found.ranges.allSatisfy({ $0.count > 3 }) {
+                            for r in found.ranges { add(r) }
+                            if found.open != 0 { openName = name; return found.open }
+                            i = max(i + 1, found.next)
+                            continue
+                        }
+                        quote = c; quoteStart = i
+                    }
                     else if quote == c {
                         quote = 0
                         if let next = pairValue(name: quoteStart + 1..<i, after: i + 1, e) { i = next; continue }
@@ -463,7 +538,8 @@ public enum CredentialMasking {
                         else if i > s, b[i - 1] == 33 || b[i - 1] == 60 || b[i - 1] == 62 || b[i - 1] == 61 { break } // "!=", "<=", ">="
                     }
                     // Source code: only a string literal is a value; it is looked at before the name.
-                    if mode == .code, quote == 0, !startsLiteral(arrow ? i + 2 : i + 1, e) { break }
+                    let literalFollows = mode == .code && quote == 0 && literalMayFollow(arrow ? i + 2 : i + 1, e)
+                    if mode == .code, quote == 0, !literalFollows, !startsLiteral(arrow ? i + 2 : i + 1, e), !startsHeredoc(i + 1, e) { break }
                     let anywhere = arrow || (mode == .code && quote == 0)
                     // Prose: `the db password = x` counts for a strong name anywhere in the line.
                     guard var name = nameBefore(i, s, e, lineStart: start, anywhere: anywhere)
@@ -478,20 +554,31 @@ public enum CredentialMasking {
                     let quotedName = name.upperBound < e && (b[name.upperBound] == 34 || b[name.upperBound] == 39)
                     if quotedName, !isSensitiveKey(name) { break }
                     let opEnd = arrow ? i + 2 : i + 1
+                    if !isColon, quote == 0, mode != .code || endsInSecretWord(name), let r = heredoc(skipSpaces(opEnd, e), min(n, opEnd + 65_536)) {
+                        if !isReference(r) { add(r) }
+                        heredocEnd = r.upperBound
+                        return 0
+                    }
                     if mode == .code, quote == 0 {
                         // Source code: only a string literal is a value.
-                        guard let literal = literal(after: opEnd, e, name: name) else { break }
-                        if let r = literal.range { add(r) }
-                        i = max(i + 1, literal.next)
+                        if literalFollows { openName = name; return Self.nextLiteral }
+                        guard let found = literals(from: opEnd, e, name: name) else { break }
+                        for r in found.ranges { add(r) }
+                        if found.open != 0 { openName = name; return found.open }
+                        let value = skipSpaces(opEnd, e)
+                        if value < e, b[value] == 40, !found.ranges.isEmpty, skipSpaces(found.next, e) == e { openName = name; return Self.nextLiteral }
+                        i = max(i + 1, found.next)
                         continue
                     }
+                    // `${TOKEN: -4}`, `${TOKEN:-x}`: `References.defaults` looks at these.
+                    if isColon, name.lowerBound >= s + 2, b[name.lowerBound - 1] == 123, b[name.lowerBound - 2] == 36 { break }
                     if isColon, !spacedValue, !quotedName {
                         // `passwd:x` without a space: only strong names (`host:port`, `a:b` stay), not in a URL.
                         guard isStrong(name), !(name.lowerBound >= s + 3 && b[name.lowerBound - 1] == 47 && b[name.lowerBound - 2] == 47) else { break }
                     }
                     // `-H "Authorization: Bearer x"`: the value ends at the quote that opened the pair.
                     var around = quote
-                    if name.lowerBound > s, b[name.lowerBound - 1] == 34 || b[name.lowerBound - 1] == 39, b[i - 1] != b[name.lowerBound - 1] {
+                    if !quotedName, name.lowerBound > s, b[name.lowerBound - 1] == 34 || b[name.lowerBound - 1] == 39 {
                         around = b[name.lowerBound - 1]
                     }
                     let style: ValueStyle
@@ -507,6 +594,15 @@ public enum CredentialMasking {
                     if let r = result.range { add(r) }
                     if result.open != 0 { return result.open }
                     i = max(i + 1, result.next)
+                    continue
+                case 40, 124, 63:                                             // setPassword("x")   env.TOKEN || "x"   env.TOKEN ?? "x"
+                    guard mode == .code, quote == 0, c == 40 || (i + 1 < e && b[i + 1] == c),
+                          let name = nameBeforeOperator(i, s, isSetter: c == 40), let found = literals(from: i + (c == 40 ? 1 : 2), e, name: name) else { break }
+                    // `set_auth("name", "x")`: the first of several is not the secret.
+                    if c == 40, !isStrong(name), skipSpaces(found.next, e) < e, b[skipSpaces(found.next, e)] == 44 { break }
+                    for r in found.ranges where r.count > 3 { add(r) }
+                    if found.open != 0 { openName = name; return found.open }
+                    i = max(i + 1, found.next)
                     continue
                 case 45:
                     if mode == .code, quote == 0 { break }
@@ -592,11 +688,12 @@ public enum CredentialMasking {
             while first < end, b[first] == 45 { first += 1 }                  // --password=
             guard first < end else { return nil }
             // "x = y" counts only as the first word of a line (ini, csh `set x = y`, PowerShell
-            // `$env:X = y`), not in prose.
+            // `$env:X = y`) and in a map (`{ x = "y" }`), not in prose.
             if spaced, !anywhere {
                 var p = outer
                 while p > s, isSpace(b[p - 1]) { p -= 1 }
-                guard p <= lineStart || previousWordIsSet(p, s) || isVariablePrefix(lineStart, p) else { return nil }
+                guard p <= lineStart || previousWordIsSet(p, s) || isVariablePrefix(lineStart, p)
+                        || ((b[p - 1] == 123 || b[p - 1] == 44) && skipSpaces(sep + 1, e) < e && b[skipSpaces(sep + 1, e)] == 34) else { return nil }
             }
             return first..<end
         }
@@ -617,24 +714,114 @@ public enum CredentialMasking {
             return nameBefore(p - 1, s, e, lineStart: s, anywhere: true)
         }
 
-        /// A string literal (with an optional prefix) after spaces at `from`.
-        func startsLiteral(_ from: Int, _ e: Int) -> Bool {
+        /// Skips spaces, an opening parenthesis and the prefix of a literal (`f"…"`, `r'…'`, SQL `N'…'`, `@"…"`,
+        /// `$"…"`, Swift and Rust raw strings `#"…"#`).
+        func literalStart(_ from: Int, _ e: Int) -> Int {
             var p = skipSpaces(from, e)
+            if p < e, b[p] == 40 { p = skipSpaces(p + 1, e) }
             var k = 0
-            while p < e, k < 2, [102, 70, 114, 82, 98, 66, 117, 85, 64, 36].contains(b[p]) { p += 1; k += 1 }
+            while p < e, k < 3, [102, 70, 114, 82, 98, 66, 117, 85, 78, 64, 36, 35].contains(b[p]) { p += 1; k += 1 }
+            return p
+        }
+
+        /// A string literal at `from`.
+        func startsLiteral(_ from: Int, _ e: Int) -> Bool {
+            let p = literalStart(from, e)
             return p < e && (b[p] == 34 || b[p] == 39 || b[p] == 96)
         }
 
-        /// Source code: the string literal right after an assignment operator (`= "…"`, `: '…'`,
-        /// `=> "…"`), with an optional prefix (`f"…"`, `r'…'`, `@"…"`, `$"…"`); nil when the value
-        /// is no literal. A literal left open ends the scan of the line.
-        func literal(after from: Int, _ e: Int, name: Range<Int>) -> (range: Range<Int>?, next: Int)? {
+        /// Nothing but `(` or a backslash after the operator: the literal is on the next line.
+        func literalMayFollow(_ from: Int, _ e: Int) -> Bool {
             var p = skipSpaces(from, e)
-            var k = 0
-            while p < e, k < 2, [102, 70, 114, 82, 98, 66, 117, 85, 64, 36].contains(b[p]) { p += 1; k += 1 }
+            if p < e, b[p] == 40 || b[p] == 92 { p = skipSpaces(p + 1, e) }
+            return p == e
+        }
+
+        /// Source code: the string literal at `from` (after an assignment operator: `= "…"`, `: '…'`,
+        /// `=> "…"`) and those joined to it (`"a" + "b"`, `"a" "b"`); nil when the value is no literal.
+        /// `open`: the literal goes on in the next line (triple quotes, a template in backticks). Any
+        /// other literal left open hides the rest of the line and ends its scan.
+        func literals(from: Int, _ e: Int, name: Range<Int>) -> (ranges: [Range<Int>], next: Int, open: UInt8)? {
+            guard let found = joinedLiterals(from: from, e, name: name) else { return nil }
+            // `("a", "b")` is a list of something, `("a" "b")` a literal in parentheses.
+            let p = skipSpaces(from, e), after = skipSpaces(found.next, e)
+            if p < e, b[p] == 40, found.open == 0, after < e, b[after] == 44 { return ([], found.next, 0) }
+            return found
+        }
+
+        private func joinedLiterals(from: Int, _ e: Int, name: Range<Int>) -> (ranges: [Range<Int>], next: Int, open: UInt8)? {
+            var out: [Range<Int>] = []
+            var p = literalStart(from, e)
             guard p < e, b[p] == 34 || b[p] == 39 || b[p] == 96 else { return nil }
-            guard let close = closing(b[p], p + 1, e) else { return (nil, e) }
-            return (literalValue(p + 1..<close, name: name), close + 1)
+            while true {
+                let quote = b[p]
+                let isTriple = quote != 96 && p + 2 < e && b[p + 1] == quote && b[p + 2] == quote
+                let start = p + (isTriple ? 3 : 1)
+                guard let close = isTriple ? closingTriple(quote, start, e) : closing(quote, start, e) else {
+                    if isTriple || quote == 96 {
+                        // A text over several lines is the secret only when the name says so with
+                        // its last word (`password`, `API_KEY`; not `token_help`, `AUTH_QUERY`).
+                        guard endsInSecretWord(name) else { return (out, e, 0) }
+                        if let r = checked(start..<e) { out.append(r) }
+                        return (out, e, isTriple ? (quote == 34 ? Self.tripleDouble : Self.tripleSingle) : 96)
+                    }
+                    if let r = literalValue(start..<e, name: name) { out.append(r) }
+                    return (out, e, 0)
+                }
+                if let r = literalValue(start..<close, name: name) { out.append(r) }
+                let next = close + (isTriple ? 3 : 1)
+                // Joined literals, once the first one is a secret.
+                var k = skipSpaces(next, e)
+                if k < e, b[k] == 35 { k += 1; k = skipSpaces(k, e) }                // the end of `#"…"#`
+                if k < e, b[k] == 43 || b[k] == 46 || b[k] == 38 { k = skipSpaces(k + 1, e) } // + . &
+                guard !out.isEmpty, k < e, b[k] == 34 || b[k] == 39 else { return (out, next, 0) }
+                p = k
+            }
+        }
+
+        /// `storePassword "x"` (Gradle), `#define API_KEY "x"`: the name right before a literal. One
+        /// word counts only when it is strong (`password "x"`; not `pass "test name"`).
+        func nameBeforeLiteral(_ quote: Int, _ s: Int) -> Range<Int>? {
+            var end = quote
+            while end > s, isSpace(b[end - 1]) { end -= 1 }
+            guard end < quote, end > s, isNameByte(b[end - 1]) else { return nil }
+            var start = end
+            while start > s, end - start <= 128, isNameByte(b[start - 1]) { start -= 1 }
+            guard start == s || isSpace(b[start - 1]) || b[start - 1] == 46, end - start >= 3 else { return nil }
+            let name = start..<end
+            guard isSensitiveKey(name), isStrong(name) || !isProseLabel(name) else { return nil }
+            return name
+        }
+
+        /// `setPassword` before "(", `process.env.TOKEN` before `||` and `??`.
+        func nameBeforeOperator(_ at: Int, _ s: Int, isSetter: Bool) -> Range<Int>? {
+            var end = at
+            while !isSetter, end > s, isSpace(b[end - 1]) || b[end - 1] == 33 { end -= 1 } // TypeScript's `env.TOKEN!`
+            if !isSetter, end - 2 > s, b[end - 1] == 93, b[end - 2] == 34 || b[end - 2] == 39 { end -= 2 } // env["TOKEN"]
+            var start = end
+            while start > s, end - start <= 128, isWordByte(b[start - 1]) { start -= 1 }
+            guard end - start >= 3, end - start <= 128 else { return nil }
+            if isSetter {
+                guard end - start > 6, b[start] | 0x20 == 115, b[start + 1] == 101, b[start + 2] == 116 else { return nil } // set
+                start += 3
+            }
+            let name = start..<end
+            return isSensitiveKey(name) && (isStrong(name) || !isProseLabel(name)) && endsInSecretWord(name) ? name : nil
+        }
+
+        func endsInSecretWord(_ name: Range<Int>) -> Bool {
+            let word = SecretNames.variableParts(String(decoding: UnsafeBufferPointer(start: b + name.lowerBound, count: name.count), as: UTF8.self)).last ?? ""
+            return SecretNames.variableWords.contains(word) || SecretNames.variableEndings.contains { word.hasSuffix($0) }
+        }
+
+        func closingTriple(_ quote: UInt8, _ from: Int, _ e: Int) -> Int? {
+            var i = from
+            while i + 2 < e {
+                if b[i] == 92 { i += 2; continue }
+                if b[i] == quote, b[i + 1] == quote, b[i + 2] == quote { return i }
+                i += 1
+            }
+            return nil
         }
 
         /// A literal's content unless it is no secret: empty, a reference, the name itself
@@ -643,7 +830,7 @@ public enum CredentialMasking {
             let v = skipScheme(r.lowerBound, r.upperBound)
             guard let r = checked(v..<r.upperBound) else { return nil }
             if sameLetters(r, name) { return nil }
-            if r.allSatisfy({ (b[$0] | 0x20 >= 97 && b[$0] | 0x20 <= 122) || b[$0] == 95 || b[$0] == 45 || b[$0] == 46 }), isSensitive(r) { return nil }
+            if r.allSatisfy({ (b[$0] | 0x20 >= 97 && b[$0] | 0x20 <= 122) || b[$0] == 95 || b[$0] == 45 || b[$0] == 46 || b[$0] == TurkishNames.mark }), isSensitive(r) { return nil }
             return r
         }
 
@@ -809,19 +996,21 @@ public enum CredentialMasking {
         /// `gh auth login --with-token <<< value`, `echo value | docker login --password-stdin`.
         /// Each line is looked at once per rule, so an endless line stays linear.
         mutating func commandLineCredentials() {
-            for at in offsets(CredentialMasking.kSshpass) {
+            for at in everywhere(CredentialMasking.kSshpass) {
                 let v = skipSpaces(at + CredentialMasking.kSshpass.count, n)
                 var j = v
                 while j < n, !isSpace(b[j]), b[j] != 10, b[j] != 13 { j += 1 }
                 if j > v, !isReference(v..<j) { add(v..<j) }
             }
             for flag in [CredentialMasking.kCurlUser, CredentialMasking.kCurlLongUser] {
-                for at in offsets(flag) {
+                for at in everywhere(flag) {
                     var v = skipSpaces(at + flag.count, n)
                     if v < n, b[v] == 34 || b[v] == 39 { v += 1 }
                     var j = v
                     while j < n, !isSpace(b[j]), b[j] != 10, b[j] != 13, b[j] != 34, b[j] != 39 { j += 1 }
-                    if let colon = firstIndex(of: 58, v, j), colon + 1 < j, !isReference(colon + 1..<j) { add(colon + 1..<j) }
+                    guard let colon = firstIndex(of: 58, v, j), colon + 1 < j, !isReference(colon + 1..<j) else { continue }
+                    // `docker run -u 1000:1000` names a user and a group.
+                    if !(v..<j).allSatisfy({ $0 == colon || (b[$0] >= 48 && b[$0] <= 57) }) { add(colon + 1..<j) }
                 }
             }
             // `mysql -uroot -pSECRET`: the password glued to -p (`-p name` names a database).
@@ -840,6 +1029,9 @@ public enum CredentialMasking {
             for line in lines(containing: CredentialMasking.kLogin) where CredentialMasking.loginTools.contains(where: { !offsets($0, line.lowerBound, line.upperBound).isEmpty }) {
                 for at in offsets(CredentialMasking.kSpacedP, line.lowerBound, line.upperBound) { nextWord(at + 4, line.upperBound) }
             }
+            for line in lines(containing: CredentialMasking.kRedis) {
+                for at in offsets(CredentialMasking.kSpacedA, line.lowerBound, line.upperBound) { nextWord(at + 4, line.upperBound) }
+            }
             for line in lines(containing: CredentialMasking.kHereString) where hasSensitiveFlag(line) {
                 for at in offsets(CredentialMasking.kHereString, line.lowerBound, line.upperBound) { nextWord(at + 3, line.upperBound) }
             }
@@ -847,7 +1039,7 @@ public enum CredentialMasking {
                 let start = skipSpaces(line.lowerBound, line.upperBound)
                 if hasPrefix(CredentialMasking.kEcho, at: start, line.upperBound, caseInsensitive: false) { nextWord(start + 5, line.upperBound) }
             }
-            guard mode != .code else { return }
+            guard mode != .code, mode != .data else { return }
             // curl's config file: `user = name:password` (the line holds no sensitive name).
             for line in lines(containing: CredentialMasking.kUser) {
                 var p = skipSpaces(line.lowerBound, line.upperBound)
@@ -862,11 +1054,80 @@ public enum CredentialMasking {
             }
         }
 
+        /// SQL: `IDENTIFIED BY 'x'`, `IDENTIFIED WITH plugin BY 'x'`, `IDENTIFIED BY x` (Oracle),
+        /// `PASSWORD 'x'`, `PASSWORD('x')`.
+        mutating func sqlPasswords() {
+            for word in CredentialMasking.sqlIdentified {
+                for at in everywhere(word) {
+                    let limit = min(n, at + 128)
+                    var p = at + word.count
+                    // Up to the word BY; a statement ends before it.
+                    var found = false
+                    while p < limit, b[p] != 59 {
+                        while p < limit, isSpace(b[p]) || b[p] == 10 { p += 1 }
+                        let start = p
+                        while p < limit, isWordByte(b[p]) { p += 1 }
+                        if p == start { break }
+                        if p - start == 2, b[start] | 0x20 == 98, b[start + 1] | 0x20 == 121 { found = true; break }
+                    }
+                    guard found else { continue }
+                    while p < n, isSpace(b[p]) || b[p] == 10 { p += 1 }
+                    if hasPrefix(CredentialMasking.kPassword, at: p, n, caseInsensitive: true) { p = skipSpaces(p + 9, n) }
+                    guard p < n else { continue }
+                    let end = endOfValueLine(p)
+                    if b[p] == 34 || b[p] == 39 {
+                        if let r = checked(p + 1..<(closing(b[p], p + 1, end) ?? end)) { add(r) }
+                    } else if isUserStatement(before: at), !CredentialMasking.sqlWords.contains(where: { hasPrefix($0, at: p, n, caseInsensitive: true) }) {
+                        add(wordRange(p, end))                                 // not "a request identified by its id"
+                    }
+                }
+            }
+            for word in CredentialMasking.sqlPassword {
+                for at in everywhere(word) where at == 0 || !isNameByte(b[at - 1]) {
+                    let v = at + word.count, end = endOfValueLine(v)
+                    if let r = checked(v..<(closing(39, v, end) ?? end)) { add(r) }
+                }
+            }
+            sqlPasswordOnNextLine()
+        }
+
+        /// `PASSWORD` at the end of a line, the literal on the next one.
+        private mutating func sqlPasswordOnNextLine() {
+            for word in CredentialMasking.sqlPasswordEnds {
+                for at in everywhere(word) where at == 0 || !isNameByte(b[at - 1]) {
+                    let v = skipSpaces(at + word.count, n)
+                    guard v < n, b[v] == 39 else { continue }
+                    let end = endOfValueLine(v + 1)
+                    if let r = checked(v + 1..<(closing(39, v + 1, end) ?? end)) { add(r) }
+                }
+            }
+        }
+
+        /// End of the line, or of the first 4 KB of an endless one.
+        private func endOfValueLine(_ p: Int) -> Int {
+            let limit = min(n, p + 4096)
+            return firstIndex(of: 10, p, limit) ?? limit
+        }
+
+        /// `CREATE USER name `, `ALTER ROLE name ` right before `at`.
+        func isUserStatement(before at: Int) -> Bool {
+            var p = at
+            func word() -> Range<Int> {
+                while p > 0, isSpace(b[p - 1]) || b[p - 1] == 10 { p -= 1 }
+                let end = p
+                while p > 0, at - p < 200, !isSpace(b[p - 1]), b[p - 1] != 10 { p -= 1 }
+                return p..<end
+            }
+            _ = word()                                                         // the name
+            let kind = word()
+            return ["user", "role"].contains { kind.count == 4 && hasPrefix(Array($0.utf8), at: kind.lowerBound, n, caseInsensitive: true) }
+        }
+
         /// The lines (without the line break) that contain `needle`, each once.
         func lines(containing needle: [UInt8]) -> [Range<Int>] {
             var out: [Range<Int>] = []
             var done = 0
-            for at in offsets(needle) where at >= done {
+            for at in everywhere(needle) where at >= done {
                 var s = at
                 while s > done, b[s - 1] != 10 { s -= 1 }
                 let nl = firstIndex(of: 10, at, n) ?? n
@@ -931,6 +1192,110 @@ public enum CredentialMasking {
             }
         }
 
+        /// redis.conf: `requirepass value`, `masterauth value`, `sentinel auth-pass name value` as the
+        /// whole line, so a sentence about the setting stays.
+        mutating func redis(_ start: Int, _ e: Int) {
+            guard !isProse, [114, 109, 115].contains(b[start] | 0x20),
+                  let word = CredentialMasking.redisWords.first(where: { hasPrefix($0, at: start, e, caseInsensitive: true) }) else { return }
+            var v = skipSpaces(start + word.count, e)
+            guard v > start + word.count else { return }
+            if word.count == 18 { while v < e, !isSpace(b[v]) { v += 1 }; v = skipSpaces(v, e) } // the name of the master
+            var j = v
+            while j < e, !isSpace(b[j]) { j += 1 }
+            guard j > v, skipSpaces(j, e) == e else { return }
+            if j - v >= 2, b[v] == 34 || b[v] == 39, b[j - 1] == b[v] { v += 1; j -= 1 }
+            if let r = checked(v..<j) { add(r) }
+        }
+
+        /// Terraform: `variable "db_password" { default = "x" }`, `output "db_password" { value = "x" }`.
+        /// The name is on another line than the value.
+        mutating func terraformBlocks() {
+            for (word, argument) in CredentialMasking.terraformBlocks {
+                for at in everywhere(word) {
+                    let name = at + word.count..<(firstIndex(of: 34, at + word.count, min(n, at + word.count + 128)) ?? at + word.count)
+                    guard !name.isEmpty, isSensitiveKey(name) else { continue }
+                    var p = name.upperBound + 1
+                    let limit = min(n, p + 4096)
+                    while p < limit, isSpace(b[p]) || b[p] == 10 { p += 1 }
+                    guard p < limit, b[p] == 123 else { continue }
+                    var depth = 0
+                    while p < limit {
+                        switch b[p] {
+                        case 34: p = (closing(34, p + 1, limit) ?? limit) + 1; continue
+                        case 35: p = firstIndex(of: 10, p, limit) ?? limit; continue
+                        case 123: depth += 1
+                        case 125: depth -= 1
+                        case argument[0] where depth == 1 && !isNameByte(b[p - 1]) && hasPrefix(argument, at: p, limit, caseInsensitive: false):
+                            var v = skipSpaces(p + argument.count, limit)
+                            guard v < limit, b[v] == 61 else { break }
+                            v = skipSpaces(v + 1, limit)
+                            if v < limit, b[v] == 34 {
+                                let end = closing(34, v + 1, limit) ?? limit
+                                if let r = checked(v + 1..<end) { add(r) }
+                                p = v
+                                continue
+                            }
+                            if let r = heredoc(v, limit) { add(r); p = r.upperBound; continue }
+                        default: break
+                        }
+                        if depth == 0 { break }
+                        p += 1
+                    }
+                }
+            }
+        }
+
+        func startsHeredoc(_ from: Int, _ e: Int) -> Bool {
+            let p = skipSpaces(from, e)
+            return p + 2 < e && b[p] == 60 && b[p + 1] == 60
+        }
+
+        /// Terraform: `{ name = "DB_PASSWORD", value = "x" }`, Helm's `set { name = "auth.password" … value = "x" }`.
+        mutating func namedValues() {
+            for at in everywhere(CredentialMasking.kValue) where at > 0 && !isNameByte(b[at - 1]) {
+                var v = skipSpaces(at + CredentialMasking.kValue.count, n)
+                guard v < n, b[v] == 61 else { continue }
+                v = skipSpaces(v + 1, n)
+                guard v < n, b[v] == 34 else { continue }
+                // Back over `name = "…"`, a comma and a line break.
+                let first = max(0, at - 256)
+                var p = at
+                while p > first, isSpace(b[p - 1]) || b[p - 1] == 10 || b[p - 1] == 44 { p -= 1 }
+                guard p > first, b[p - 1] == 34, let open = lastIndex(of: 34, first, p - 1), isSensitiveKey(open + 1..<p - 1) else { continue }
+                p = open
+                while p > first, isSpace(b[p - 1]) { p -= 1 }
+                guard p > first, b[p - 1] == 61 else { continue }
+                p -= 1
+                while p > first, isSpace(b[p - 1]) { p -= 1 }
+                guard p - 4 >= first, hasPrefix(CredentialMasking.kName, at: p - 4, n, caseInsensitive: false), p - 4 == 0 || !isNameByte(b[p - 5]) else { continue }
+                if let r = checked(v + 1..<(closing(34, v + 1, endOfValueLine(v)) ?? endOfValueLine(v))) { add(r) }
+            }
+        }
+
+        /// The lines of a heredoc that starts at `v` (`<<EOF`, `<<-EOF`, `<<~EOF`, PHP's `<<<EOF`), up to
+        /// its end word. The whole rest when the end is missing.
+        func heredoc(_ v: Int, _ e: Int) -> Range<Int>? {
+            guard v + 3 < e, b[v] == 60, b[v + 1] == 60 else { return nil }
+            var p = v + 2
+            while p < e, [60, 45, 126, 34, 39].contains(b[p]) { p += 1 }
+            let word = p
+            while p < e, isWordByte(b[p]) { p += 1 }
+            guard p > word, !isDigit(b[word]), let nl = firstIndex(of: 10, p, e) else { return nil }
+            let end = Array(UnsafeBufferPointer(start: b + word, count: p - word))
+            var line = nl + 1
+            while line < e {
+                let start = skipSpaces(line, e)
+                if hasPrefix(end, at: start, e, caseInsensitive: false), start + end.count == e || !isWordByte(b[start + end.count]) { break }
+                guard let next = firstIndex(of: 10, line, e) else { line = e; break }
+                line = next + 1
+            }
+            let last = min(line, e)
+            guard last > nl + 1 else { return nil }
+            return nl + 1..<(b[last - 1] == 10 ? last - 1 : last)
+        }
+
+        func isDigit(_ c: UInt8) -> Bool { c >= 48 && c <= 57 }
+
         /// Assignments without "=", NAME sensitive, at the start of a line: `setenv NAME value`,
         /// `set [-opts] NAME value` (fish, csh), `launchctl setenv NAME value`, Windows
         /// `setx NAME value`, Dockerfile `ENV NAME value`, fish's `SETUVAR [--export] NAME:value`.
@@ -993,6 +1358,12 @@ public enum CredentialMasking {
         }
 
         // MARK: Bytes
+
+        /// Where one of `CredentialMasking.words` (or any other word) stands in the text, in order.
+        func everywhere(_ word: [UInt8]) -> [Int] {
+            if !wordPositions.isEmpty, let k = CredentialMasking.wordIndex[word] { return wordPositions[k] }
+            return offsets(word)
+        }
 
         func offsets(_ needle: [UInt8], _ from: Int = 0, _ to: Int? = nil) -> [Int] {
             let end = to ?? n
@@ -1069,14 +1440,13 @@ public enum CredentialMasking {
             guard r.count >= 2 else { return false }
             let first = b[r.lowerBound], last = b[r.upperBound - 1]
             if first == 36 {
-                if b[r.lowerBound + 1] == 123 {
-                    return last == 125 && firstIndex(of: 58, r.lowerBound, r.upperBound) == nil && firstIndex(of: 125, r.lowerBound, r.upperBound) == r.upperBound - 1
-                }
                 let second = b[r.lowerBound + 1]
+                if second == 123 { return References.isWhole(r, b, isHarmless: isReference) }
+                if second == 36, r.count > 2, b[r.lowerBound + 2] != 36 { return isReference(r.lowerBound + 1..<r.upperBound) } // compose writes `$$NAME`
                 return !(second >= 48 && second <= 57) && (r.lowerBound + 1..<r.upperBound).allSatisfy { isWordByte(b[$0]) }
             }
             if first == 60, last == 62 { return true }
-            if first == 123, r.count >= 4, b[r.lowerBound + 1] == 123, last == 125 { return true }
+            if first == 123, r.count >= 4, b[r.lowerBound + 1] == 123, last == 125 { return References.isWhole(r, b, isHarmless: isReference) }
             if first == 123, last == 125, r.count >= 3, (r.lowerBound + 1..<r.upperBound - 1).allSatisfy({ isNameByte(b[$0]) || b[$0] == 58 }) { return true }
             if first == 37 {
                 if last == 37, r.count >= 3, (r.lowerBound + 1..<r.upperBound - 1).allSatisfy({ isWordByte(b[$0]) }) { return true } // %DB_PASSWORD%
@@ -1113,7 +1483,7 @@ public enum CredentialMasking {
 
         @inline(__always) func isSpace(_ c: UInt8) -> Bool { c == 32 || c == 9 }
         @inline(__always) func isWordByte(_ c: UInt8) -> Bool { (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95 }
-        @inline(__always) func isNameByte(_ c: UInt8) -> Bool { isWordByte(c) || c == 45 || c == 46 }
+        @inline(__always) func isNameByte(_ c: UInt8) -> Bool { isWordByte(c) || c == 45 || c == 46 || c == TurkishNames.mark }
         @inline(__always) func isAlphanumeric(_ c: UInt8) -> Bool { (c >= 48 && c <= 57) || (c | 0x20 >= 97 && c | 0x20 <= 122) }
         /// What may stand before a name: start of a word, shell punctuation, quotes, `//` of an
         /// npmrc, `>` of a tag, `?` of a query string, `*` of Markdown emphasis.
