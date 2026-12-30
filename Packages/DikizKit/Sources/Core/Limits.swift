@@ -28,6 +28,8 @@ public enum Limits {
     public static let pictureMaxBytes = pictureMaxPixels * 8
     /// Formats ImageIO reduces while it reads them (JPEG, HEIC, plain PNG ...): memory does not grow with the picture.
     public static let streamedPictureMaxPixels = 1024 * 1024 * 1024
+    /// PNG is unpacked from its first to its last row, about 1.3 s for this many pixels.
+    public static let pngMaxPixels = 400_000_000
     /// A picture in a PDF page that Core Graphics unpacks as a whole (4 bytes per pixel).
     public static let pdfPictureMaxPixels = 150_000_000
     /// All pictures of one diagram as they are kept for drawing.

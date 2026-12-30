@@ -35,7 +35,8 @@ public struct SourcePicture {
     private(set) var embeddedOnly = false
 
     /// Opens frame `index` of `data`. Throws `Failure` for a picture of more than `maxPixels` pixels, or one that
-    /// takes more than `maxBytes` to decode, unless the file has a small version of it.
+    /// takes more than `maxBytes` to decode, unless the file has a small version of it. PNG has a limit of its own
+    /// (`Limits.pngMaxPixels`).
     public static func open(_ data: Data, index: Int = 0, maxPixels: Int = Limits.streamedPictureMaxPixels,
                             maxBytes: Int = Limits.pictureMaxBytes) throws -> SourcePicture {
         var picture = try read(data, index: index)
@@ -93,7 +94,7 @@ public struct SourcePicture {
     }
 
     func fits(maxPixels: Int, maxBytes: Int) -> Bool {
-        guard pixels <= maxPixels else { return false }
+        guard pixels <= maxPixels, type != "public.png" || pixels <= Limits.pngMaxPixels else { return false }
         guard case .whole(let bytes) = layout else { return true }
         return SourcePicture.size(width, height, bytes: bytes) <= maxBytes
     }

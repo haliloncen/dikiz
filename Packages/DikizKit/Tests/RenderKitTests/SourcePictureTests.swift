@@ -54,6 +54,11 @@ final class SourcePictureTests: XCTestCase {
         XCTAssertThrowsError(try SourcePicture.open(Self.png(8193, 8192, animated: true)))
     }
 
+    func testPlainPNGHasItsOwnLimit() {
+        XCTAssertNoThrow(try SourcePicture.open(Self.png(20_000, Limits.pngMaxPixels / 20_000)))
+        XCTAssertThrowsError(try SourcePicture.open(Self.png(20_000, Limits.pngMaxPixels / 20_000 + 1)))
+    }
+
     func testPixelLimitIsInclusive() throws {
         let data = try Self.picture(100, 80)
         XCTAssertNoThrow(try SourcePicture.open(data, maxPixels: 8000))
