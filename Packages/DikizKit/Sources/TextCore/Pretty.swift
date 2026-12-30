@@ -50,6 +50,16 @@ final class ByteSink {
         indentBudget -= n
         reserve(n); memset(base + count, 32, n); count += n
     }
+    /// `append(10)` and `indent(n)` in one go; returns where the new line starts.
+    func breakLine(indent n: Int) -> Int {
+        let start = count + 1, blanks = n > 0 && n <= indentBudget ? n : 0
+        reserve(1 + blanks)
+        let p = base + start
+        p[-1] = 10
+        if blanks > 0 { memset(p, 32, blanks); indentBudget -= blanks }
+        count = start + blanks
+        return start
+    }
     var string: String { String(decoding: UnsafeBufferPointer(start: base, count: count), as: UTF8.self) }
 }
 

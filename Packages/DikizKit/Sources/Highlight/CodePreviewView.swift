@@ -731,10 +731,15 @@ struct ColourChunks: Sendable {
 
     init(_ index: LineIndex) {
         var starts = [0]
-        var first = 0
-        for line in 1..<max(1, index.count) where line - first >= Self.maxLines || index.starts[line] - index.starts[first] >= Self.maxLength {
-            starts.append(line)
-            first = line
+        index.starts.withUnsafeBufferPointer { lines in // a broken-up file can have a million lines
+            var first = 0, line = 1
+            while line < lines.count {
+                if line - first >= Self.maxLines || lines[line] - lines[first] >= Self.maxLength {
+                    starts.append(line)
+                    first = line
+                }
+                line += 1
+            }
         }
         self.starts = starts + [index.count]
     }

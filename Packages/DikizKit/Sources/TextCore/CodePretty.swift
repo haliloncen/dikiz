@@ -320,14 +320,16 @@ public enum CodePretty {
             if wantsBreak {
                 wantsBreak = false
                 if out.count > outLineStart {
-                    out.append(10)
-                    outLineStart = out.count
+                    outLineStart = out.breakLine(indent: active ? indentation : 0)
                     sourceLine.append(line)
                     isContinuation.append(true)
                     breaks += 1
+                    return
                 }
             }
-            if active, out.count == outLineStart { out.indent(min(level + extraIndent, CodePretty.maxIndentLevels) * 2) }
+            if active, out.count == outLineStart { out.indent(indentation) }
         }
+
+        private var indentation: Int { min(level + extraIndent, CodePretty.maxIndentLevels) * 2 }
     }
 }
