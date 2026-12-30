@@ -597,9 +597,12 @@ final class TextMaskingTests: XCTestCase {
 
         let zshrc = "export PRIVATE_REGISTRY=registry.internal\nexport SESSION_MANAGER=local\nexport SSH_ASKPASS=/usr/bin/ssh-askpass\nexport MAX_TOKENS=4096\n"
         XCTAssertNil(TextMasking.mask(zshrc, fileName: ".zshrc", languageID: "shell"))
-        for name in ["VAULT_SECRET_ID", "SECRET_ID", "smtppass", "PASSCODE", "SIGNING_SALT", "HMAC", "DB_PASS", "ROOTPASS"] {
+        for name in ["VAULT_SECRET_ID", "SECRET_ID", "smtppass", "PASSCODE", "SIGNING_SALT", "HMAC", "DB_PASS", "ROOTPASS",
+                     "PASSWORD2", "DB_PASSWORD_2", "dbPassword1", "secret10", "API_TOKEN2", "DB_PWD2"] {
             XCTAssertTrue(SecretNames.isSensitiveVariable(name), name)
         }
+        for name in ["password2", "db_secret1", "token2", "dbPwd2"] { XCTAssertTrue(SecretNames.isSensitiveKey(name), name) }
+        for name in ["key1", "pass2", "sha256", "s3", "v2", "password2_length", "auth0"] { XCTAssertFalse(SecretNames.isSensitiveKey(name), name) }
         for name in ["SSH_ASKPASS", "SUDO_ASKPASS", "BYPASS", "PRIVATE_REGISTRY", "SESSION_MANAGER", "VAULT_SECRET_NAME", "USER_ID"] {
             XCTAssertFalse(SecretNames.isSensitiveVariable(name), name)
         }

@@ -103,6 +103,11 @@ public enum TextMasking {
             result.text = lines.restored(result.text)
             return result
         }
+        if let names = TurkishNames(text) {
+            guard var result = mask(names.text, fileName: fileName, languageID: languageID, form: form) else { return nil }
+            result.text = TurkishNames.restored(result.text)
+            return result
+        }
         let lang = languageID ?? fallbackLanguage(fileName: fileName)
         let mode = mode(forLanguage: lang)
         func finish(_ text: String, _ format: Format, _ count: Int, keys: Int = 0) -> Result {

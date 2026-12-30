@@ -159,7 +159,7 @@ enum InlineSecrets {
     }
 
     static func isNameByte(_ c: UInt8) -> Bool {
-        (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95 || c == 45 || c == 46
+        (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95 || c == 45 || c == 46 || c == TurkishNames.mark
     }
 
     private static func isSpace(_ c: UInt8) -> Bool { c == 32 || c == 9 }

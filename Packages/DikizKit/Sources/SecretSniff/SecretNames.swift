@@ -99,6 +99,7 @@ public enum SecretNames {
         var current = ""
         var prevLower = false
         for ch in name {
+            if ch == "\u{7F}" { continue }                                    // `TurkishNames.mark`
             if ch.isLetter || ch.isNumber {
                 if ch.isUppercase && prevLower && !current.isEmpty { out.append(fold(current)); current = "" }
                 current.append(ch)
@@ -121,17 +122,19 @@ public enum SecretNames {
         "auth", "authorization", "credential", "credentials", "creds", "cred", "private", "api", "session", "cookie", "cookies",
         "passphrase", "pat", "apikey", "apitoken", "authtoken", "accesskey", "secretkey", "privatekey", "passkey",
         "passcode", "salt", "hmac",
+        "parola", "parolasi", "parolalar", "parolalari", "parolam", "parolaniz", "parolamiz",
+        "sifre", "sifresi", "sifreler", "sifreleri", "sifrem", "sifreniz", "sifremiz",
     ]
 
     /// Endings that make a single word part sensitive (`PGPASSWORD`, `GHTOKEN`, `MYSECRET`, `OPENAIAPIKEY`,
     /// git's `smtppass`). Prefixes do not count: `TOKENIZERS_PARALLELISM` and `KEYTIMEOUT` are settings.
     static let variableEndings = [
         "password", "passwd", "passphrase", "secret", "secrets", "token", "apikey", "accesskey", "secretkey", "privatekey",
-        "credential", "credentials", "cookie", "pass", "passcode", "hmac",
+        "credential", "credentials", "cookie", "pass", "passcode", "hmac", "parola", "parolasi", "sifre", "sifresi",
     ]
 
-    /// Words that end in "pass" and are no password (`SSH_ASKPASS` names a program).
-    static let passWords: Set<String> = ["askpass", "bypass", "compass", "encompass", "overpass", "underpass", "surpass", "trespass", "sudoaskpass"]
+    /// Words with such an ending that are no password (`SSH_ASKPASS` names a program; Turkish `deşifre`: deciphered).
+    static let passWords: Set<String> = ["askpass", "bypass", "compass", "encompass", "overpass", "underpass", "surpass", "trespass", "sudoaskpass", "desifre"]
 
     /// A last word part that says the value is a location or a setting, not the secret itself
     /// (`SSH_AUTH_SOCK`, `PASSWORD_STORE_DIR`, `PRIVATE_KEY_PATH`, `TOKEN_TYPE`, `SESSION_TIMEOUT`,
@@ -143,6 +146,10 @@ public enum SecretNames {
         "store", "helper", "helpers", "registry", "manager", "server", "domain", "endpoint", "provider", "ref", "env",
         "field", "prefix", "format", "algorithm", "count", "limit", "policy", "scope", "scopes", "issuer", "audience",
         "prompt", "label", "title", "message", "hint", "placeholder", "description", "pattern", "regex",
+        // Turkish: length, policy, lifetime, file, path, kind, count, name, label, title, message, hint,
+        // resetting, changing, renewing, rules, description, field.
+        "uzunlugu", "politikasi", "suresi", "dosyasi", "yolu", "turu", "sayisi", "adi", "etiketi", "basligi", "mesaji", "ipucu",
+        "sifirlama", "degistirme", "yenileme", "kurallari", "aciklamasi", "alani",
     ]
 
     /// Last words that are harmless after other words but name a credential after `secret`
@@ -170,7 +177,7 @@ public enum SecretNames {
         if parts.contains("public"), !parts.contains(where: publicExceptions.contains) { return false }
         return parts.contains { part in
             variableWords.contains(part)
-                || variableEndings.contains { part.count > $0.count && part.hasSuffix($0) && !($0 == "pass" && passWords.contains(part)) }
+                || variableEndings.contains { part.count > $0.count && part.hasSuffix($0) && !passWords.contains(part) }
         }
     }
 
@@ -201,7 +208,7 @@ public enum SecretNames {
         if parts.count == 1, weakAloneWords.contains(parts[0]) { return false }
         let strong = parts.contains { part in
             (variableWords.contains(part) && !weakKeyWords.contains(part))
-                || variableEndings.contains { part.count > $0.count && part.hasSuffix($0) && !($0 == "pass" && passWords.contains(part)) }
+                || variableEndings.contains { part.count > $0.count && part.hasSuffix($0) && !passWords.contains(part) }
         }
         if strong { return true }
         guard parts.count > 1, let last = parts.last, last == "key" || last == "keys" else { return false }
@@ -212,15 +219,27 @@ public enum SecretNames {
     /// `Key: press Enter`, `API: see the docs`, `Pass: 3 of 5`, `Session: Morning` are prose.
     static let strongWords: Set<String> = [
         "password", "passwords", "passwd", "passphrase", "passcode", "secret", "secrets", "token", "tokens", "apikey", "apitoken",
-        "credential", "credentials",
+        "credential", "credentials", "parola", "parolasi", "sifre", "sifresi",
     ]
+
+    static let strongEndings = ["password", "passwd", "passphrase", "secret", "token", "apikey", "parola", "sifre"]
 
     /// True for a name that holds a strong word (`Password`, `API token`, `db-password`).
     public static func isStrongSecretName<S: StringProtocol>(_ name: S) -> Bool {
-        variableParts(name).contains { part in strongWords.contains(part) || ["password", "passwd", "passphrase", "secret", "token", "apikey"].contains { part.hasSuffix($0) } }
+        variableParts(name).contains(where: isStrongPart)
     }
 
-    static let publicExceptions: Set<String> = ["secret", "secrets", "password", "passwd", "private", "token", "tokens"]
+    private static func isStrongPart(_ part: String) -> Bool {
+        strongWords.contains(part) || strongEndings.contains { part.hasSuffix($0) } && !passWords.contains(part)
+    }
+
+    /// `password2`, `dbsecret1`: the strong word without its number. Others keep it (`key1`, `s3`, `sha256`).
+    private static func withoutNumber(_ part: String) -> String {
+        let word = String(part.reversed().drop { $0.isNumber }.reversed())
+        return isStrongPart(word) || word == "pwd" ? word : part
+    }
+
+    static let publicExceptions: Set<String> = ["secret", "secrets", "password", "passwd", "private", "token", "tokens", "parola", "sifre"]
 
     /// `isSensitiveVariable` on the bytes of a name, with a fast reject: most names in a log or a
     /// config file contain none of the trigger syllables, and those cost no allocation.
@@ -231,7 +250,7 @@ public enum SecretNames {
 
     /// Lower-case three-letter syllables: every sensitive word and ending holds one of them
     /// (`CredentialMasking` looks only at lines that contain one).
-    static let triggerSyllables = ["key", "tok", "sec", "pas", "pwd", "aut", "cre", "pri", "api", "ses", "coo", "pat", "sal", "hma"]
+    static let triggerSyllables = ["key", "tok", "sec", "pas", "pwd", "aut", "cre", "pri", "api", "ses", "coo", "pat", "sal", "hma", "aro", "fre"]
     private static let triggers: [(UInt8, UInt8, UInt8)] = triggerSyllables.map { let a = Array($0.utf8); return (a[0], a[1], a[2]) }
 
     public static func mayBeSensitive(_ bytes: UnsafeBufferPointer<UInt8>) -> Bool {
@@ -245,14 +264,25 @@ public enum SecretNames {
         return false
     }
 
-    /// Lower-case word parts of an ASCII name: split at `_ - . :` and at lower-to-upper case changes.
+    /// Lower-case word parts of a name: split at `_ - . :` and at lower-to-upper case changes. Turkish
+    /// letters count as the plain ones, every other letter outside ASCII separates.
     static func variableParts<S: StringProtocol>(_ name: S) -> [String] {
         var parts: [String] = []
         var current: [UInt8] = []
         var previousLower = false
-        func flush() { if !current.isEmpty { parts.append(String(decoding: current, as: UTF8.self)); current = [] } }
-        for b in name.utf8 {
+        var lead: UInt8 = 0
+        func flush() {
+            guard let last = current.last else { return }
+            let part = String(decoding: current, as: UTF8.self)
+            parts.append(last < 58 ? withoutNumber(part) : part)
+            current = []
+        }
+        for byte in name.utf8 {
+            if byte >= 0xC3, byte <= 0xC5 { lead = byte; continue }
+            let b = lead == 0 ? byte : TurkishNames.plain(lead, byte) ?? byte
+            lead = 0
             switch b {
+            case TurkishNames.mark: break
             case 65...90:
                 if previousLower { flush() }
                 current.append(b | 0x20)

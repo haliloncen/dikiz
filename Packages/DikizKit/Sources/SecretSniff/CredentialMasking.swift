@@ -766,7 +766,7 @@ public enum CredentialMasking {
             let v = skipScheme(r.lowerBound, r.upperBound)
             guard let r = checked(v..<r.upperBound) else { return nil }
             if sameLetters(r, name) { return nil }
-            if r.allSatisfy({ (b[$0] | 0x20 >= 97 && b[$0] | 0x20 <= 122) || b[$0] == 95 || b[$0] == 45 || b[$0] == 46 }), isSensitive(r) { return nil }
+            if r.allSatisfy({ (b[$0] | 0x20 >= 97 && b[$0] | 0x20 <= 122) || b[$0] == 95 || b[$0] == 45 || b[$0] == 46 || b[$0] == TurkishNames.mark }), isSensitive(r) { return nil }
             return r
         }
 
@@ -1294,7 +1294,7 @@ public enum CredentialMasking {
 
         @inline(__always) func isSpace(_ c: UInt8) -> Bool { c == 32 || c == 9 }
         @inline(__always) func isWordByte(_ c: UInt8) -> Bool { (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95 }
-        @inline(__always) func isNameByte(_ c: UInt8) -> Bool { isWordByte(c) || c == 45 || c == 46 }
+        @inline(__always) func isNameByte(_ c: UInt8) -> Bool { isWordByte(c) || c == 45 || c == 46 || c == TurkishNames.mark }
         @inline(__always) func isAlphanumeric(_ c: UInt8) -> Bool { (c >= 48 && c <= 57) || (c | 0x20 >= 97 && c | 0x20 <= 122) }
         /// What may stand before a name: start of a word, shell punctuation, quotes, `//` of an
         /// npmrc, `>` of a tag, `?` of a query string, `*` of Markdown emphasis.
