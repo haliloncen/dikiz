@@ -14,6 +14,10 @@ import Foundation
 /// Line breaks are kept, so the page shows the same lines.
 public enum MarkdownMasking {
     public static func mask(_ text: String) -> (text: String, maskedValues: Int) {
+        if let breaks = LineBreaks(text) {
+            let masked = mask(breaks.text)
+            return (breaks.restored(masked.text), masked.maskedValues)
+        }
         let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
         var segments: [String] = []
         var count = 0
@@ -42,12 +46,20 @@ public enum MarkdownMasking {
             segments.append(String(lines[fm.close]))
             i = fm.close + 1
         }
+        // Fences that no later line closes: another one like it needs no search (at most one search
+        // for each kind, and 64 in all, so the time stays linear).
+        var unclosed: [Fence] = []
+        func isUnclosed(_ fence: Fence) -> Bool {
+            fence.indent > 3 && (unclosed.count >= 64 || unclosed.contains { $0.char == fence.char && fence.length >= $0.length && fence.indent <= $0.indent })
+        }
         while i < lines.count {
-            guard let fence = openingFence(lines[i]) else { prose.append(lines[i]); i += 1; continue }
-            flushProse()
-            segments.append(String(lines[i]))
+            guard let fence = openingFence(lines[i]), !isUnclosed(fence) else { prose.append(lines[i]); i += 1; continue }
             var j = i + 1
             while j < lines.count, !isClosingFence(lines[j], fence) { j += 1 }
+            // Deeper than three spaces it is a fence only inside a list, where it is closed too.
+            if fence.indent > 3, j == lines.count { unclosed.append(fence); prose.append(lines[i]); i += 1; continue }
+            flushProse()
+            segments.append(String(lines[i]))
             block(lines[(i + 1)..<j], language: fence.language)
             if j < lines.count { segments.append(String(lines[j])) }
             i = j + 1
@@ -77,23 +89,22 @@ public enum MarkdownMasking {
 
     // MARK: Fenced code
 
-    struct Fence { let char: Character; let length: Int; let language: String }
+    struct Fence { let char: Character; let length: Int; let indent: Int; let language: String }
 
     static func openingFence(_ line: Substring) -> Fence? {
         let indent = line.prefix { $0 == " " }.count
-        guard indent <= 3 else { return nil }
         let rest = line.dropFirst(indent)
         guard let c = rest.first, c == "`" || c == "~" else { return nil }
         let run = rest.prefix { $0 == c }.count
         guard run >= 3 else { return nil }
         let info = rest.dropFirst(run)
         if c == "`", info.contains("`") { return nil }
-        return Fence(char: c, length: run, language: language(forInfo: info))
+        return Fence(char: c, length: run, indent: indent, language: language(forInfo: info))
     }
 
     static func isClosingFence(_ line: Substring, _ fence: Fence) -> Bool {
         let indent = line.prefix { $0 == " " }.count
-        guard indent <= 3 else { return false }
+        guard indent <= max(3, fence.indent) else { return false }
         let rest = line.dropFirst(indent)
         let run = rest.prefix { $0 == fence.char }.count
         return run >= fence.length && trimmed(rest.dropFirst(run)).isEmpty
