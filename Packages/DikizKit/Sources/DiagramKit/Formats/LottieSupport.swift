@@ -125,11 +125,12 @@ public enum LottieSupport {
         let json = try zip.data(for: entry, maxBytes: maxJSONBytes)
         var images: [String: CGImage] = [:]
         var budget: UInt64 = 64 * 1024 * 1024
+        let pictures = PictureBudget()
         for e in zip.entries where (e.name.hasPrefix("images/") || e.name.hasPrefix("i/")) && !e.isDirectory {
             guard e.uncompressedSize <= budget else { continue } // the size is whatever the file claims
             budget -= e.uncompressedSize
             guard let d = try? zip.data(for: e, maxBytes: 32 * 1024 * 1024),
-                  let img = ImageDecoding.cgImage(from: d, maxPixel: 2048) else { continue }
+                  let img = ImageDecoding.cgImage(from: d, maxPixel: 2048, budget: pictures) else { continue }
             images[(e.name as NSString).lastPathComponent] = img
         }
         return try loadJSON(json, images: images, animationCount: animationEntries.count)
@@ -138,11 +139,12 @@ public enum LottieSupport {
     /// Serves only embedded images: `data:` URLs in the JSON or files from the dotLottie zip.
     final class EmbeddedImageProvider: AnimationImageProvider {
         let images: [String: CGImage]
+        private let pictures = PictureBudget()
         init(images: [String: CGImage]) { self.images = images }
         var cacheEligible: Bool { true }
         func imageForAsset(asset: ImageAsset) -> CGImage? {
             if asset.name.hasPrefix("data:"), let data = ImageDecoding.dataURL(asset.name) {
-                return ImageDecoding.cgImage(from: data, maxPixel: 2048)
+                return ImageDecoding.cgImage(from: data, maxPixel: 2048, budget: pictures)
             }
             return images[asset.name] ?? images[(asset.name as NSString).lastPathComponent]
         }

@@ -1,5 +1,6 @@
 import Core
 import Foundation
+import RenderKit
 import SecretSniff
 import TextCore
 
@@ -61,8 +62,16 @@ public enum DocumentRenderer {
                                 title: url.lastPathComponent, kind: kind.rawValue)
         }
         let data = try FileReading.prefix(of: url, maxBytes: kind.previewReadLimit)
-        return page(data: data, kind: kind, fileName: url.lastPathComponent, totalBytes: total, language: language,
-                    xattrEncoding: TextDecoding.xattrEncoding(of: url))
+        return limitingPictures(page(data: data, kind: kind, fileName: url.lastPathComponent, totalBytes: total, language: language,
+                    xattrEncoding: TextDecoding.xattrEncoding(of: url)))
+    }
+
+    /// WebKit decodes `data:` pictures at full size, so those that do not fit are replaced first.
+    static func limitingPictures(_ page: RenderedPage, bytes: Int = Limits.pagePictureBytes, maxPictureBytes: Int = Limits.pictureMaxBytes) -> RenderedPage {
+        var pictures = EmbeddedPictures(bytes: bytes, maxPictureBytes: maxPictureBytes)
+        var page = page
+        page.html = pictures.limitHTML(page.html)
+        return page
     }
 
     public static func page(data: Data, kind: DocumentKind, fileName: String, totalBytes: Int64? = nil,

@@ -1,7 +1,7 @@
 import AppKit
 import Core
 import Foundation
-import ImageIO
+import RenderKit
 import SecretSniff
 import TextCore
 
@@ -163,7 +163,7 @@ public enum EntryContent {
     public static func image(from data: Data, maxPixels: Int) -> CGImage? {
         if data.hasPrefixBytes(Array("%PDF".utf8)) {
             guard let provider = CGDataProvider(data: data as CFData), let pdf = CGPDFDocument(provider),
-                  let page = pdf.page(at: 1) else { return nil }
+                  let page = pdf.page(at: 1), PDFPictures.fit(page) else { return nil }
             let box = page.getBoxRect(.cropBox)
             guard box.width > 0, box.height > 0 else { return nil }
             let scale = min(CGFloat(maxPixels) / max(box.width, box.height), 4)
@@ -178,16 +178,7 @@ public enum EntryContent {
             ctx.drawPDFPage(page)
             return ctx.makeImage()
         }
-        let opts: [CFString: Any] = [kCGImageSourceShouldCache: false]
-        guard let src = CGImageSourceCreateWithData(data as CFData, opts as CFDictionary),
-              CGImageSourceGetType(src) != nil, CGImageSourceGetCount(src) > 0 else { return nil }
-        let thumbOpts: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixels,
-            kCGImageSourceShouldCacheImmediately: true,
-        ]
-        return CGImageSourceCreateThumbnailAtIndex(src, 0, thumbOpts as CFDictionary)
+        return (try? SourcePicture.open(data))?.thumbnail(maxPixel: maxPixels)
     }
 
     /// `hidden`: byte ranges shown as dots in both columns (`TextMasking.hexMask`).

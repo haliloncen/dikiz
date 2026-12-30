@@ -1,6 +1,7 @@
+import Core
 import CoreGraphics
 import Foundation
-import ImageIO
+import RenderKit
 
 /// A preview image stored inside a file (slicer thumbnail, CAD preview, ...).
 public struct EmbeddedImage: Sendable, Equatable {
@@ -41,15 +42,8 @@ enum ImageDecoding {
 
     /// Decodes PNG/JPEG/BMP data with ImageIO; nil for anything else or broken data.
     static func decode(_ data: Data) -> CGImage? {
-        guard data.count >= 8 else { return nil }
-        let options = [kCGImageSourceShouldCache: true] as CFDictionary
-        guard let src = CGImageSourceCreateWithData(data as CFData, options),
-              CGImageSourceGetCount(src) > 0 else { return nil }
-        guard let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any] else { return nil }
-        let w = (props[kCGImagePropertyPixelWidth] as? Int) ?? 0, h = (props[kCGImagePropertyPixelHeight] as? Int) ?? 0
-        // Refuse absurd dimensions before decoding (a 1-KB PNG can declare 100k x 100k).
-        guard w > 0, h > 0, w <= 8192, h <= 8192 else { return nil }
-        return CGImageSourceCreateImageAtIndex(src, 0, options)
+        guard let picture = try? SourcePicture.open(data), picture.width <= 8192, picture.height <= 8192 else { return nil }
+        return picture.image(maxBytes: Limits.pictureMaxPixels * 4) ?? picture.thumbnail(maxPixel: 4096, upright: false)
     }
 
     static func pixelSize(of image: EmbeddedImage) -> (Int, Int)? {
@@ -61,17 +55,13 @@ enum ImageDecoding {
             }
         case .rgba: return nil
         default:
-            guard let src = CGImageSourceCreateWithData(image.data as CFData, nil),
-                  let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
-                  let w = props[kCGImagePropertyPixelWidth] as? Int, let h = props[kCGImagePropertyPixelHeight] as? Int
-            else { return nil }
-            return (w, h)
+            return SourcePicture.pixelSize(image.data).map { ($0.width, $0.height) }
         }
     }
 
     /// Builds an image from 8-bit RGBA pixels (straight alpha). `bottomUp` flips rows.
     static func rgbaImage(_ pixels: Data, width: Int, height: Int, bottomUp: Bool) -> CGImage? {
-        guard width > 0, height > 0, width <= 8192, height <= 8192, pixels.count >= width * height * 4 else { return nil }
+        guard width > 0, height > 0, width <= 8192, height <= 8192, width * height <= 4096 * 4096, pixels.count >= width * height * 4 else { return nil }
         var buffer = [UInt8](repeating: 0, count: width * height * 4)
         pixels.withUnsafeBytes { src in
             let s = src.bindMemory(to: UInt8.self)

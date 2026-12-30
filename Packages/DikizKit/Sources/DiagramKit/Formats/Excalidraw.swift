@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import RenderKit
 
 /// Excalidraw (`.excalidraw`, JSON). Drawn with clean (not hand-drawn) strokes by our own
 /// renderer: rectangles, ellipses, diamonds, arrows/lines with arrowheads, freedraw, text,
@@ -32,7 +33,8 @@ public enum Excalidraw {
         if let bg = appState["viewBackgroundColor"] as? String {
             scene.background = RGBA.parse(bg) ?? .white
         }
-        var imageCache: [String: CGImage] = [:]
+        var imageCache: [String: CGImage?] = [:]
+        let pictures = PictureBudget()
         for (i, e) in elements.enumerated() {
             if let deadline, i % 32 == 31, Date() > deadline {
                 scene.notes.append(L10n.t("Only a part could be read in time"))
@@ -40,7 +42,7 @@ public enum Excalidraw {
             }
             if (e["isDeleted"] as? Bool) == true { continue }
             scene.elementCount += 1
-            add(e, files: files, decodeImages: decodeImages, cache: &imageCache, to: &scene)
+            add(e, files: files, decodeImages: decodeImages, cache: &imageCache, budget: pictures, to: &scene)
         }
         return scene
     }
@@ -64,7 +66,7 @@ public enum Excalidraw {
         return out
     }
 
-    static func add(_ e: [String: Any], files: [String: Any], decodeImages: Bool, cache: inout [String: CGImage], to scene: inout DiagramScene) {
+    static func add(_ e: [String: Any], files: [String: Any], decodeImages: Bool, cache: inout [String: CGImage?], budget: PictureBudget, to scene: inout DiagramScene) {
         let type = e["type"] as? String ?? ""
         let x = num(e["x"]), y = num(e["y"])
         let w = abs(num(e["width"])), h = abs(num(e["height"]))
@@ -187,8 +189,8 @@ public enum Excalidraw {
                 if let c = cache[fileId] { cg = c }
                 else if let file = files[fileId] as? [String: Any], let url = file["dataURL"] as? String,
                         let data = ImageDecoding.dataURL(url) {
-                    cg = ImageDecoding.cgImage(from: data, maxPixel: 2048)
-                    if let cg { cache[fileId] = cg }
+                    cg = ImageDecoding.cgImage(from: data, maxPixel: 2048, budget: budget)
+                    cache[fileId] = .some(cg)
                 }
             }
             var img = SceneImage(image: cg, frame: r, placeholder: L10n.t("Image"))

@@ -20,6 +20,21 @@ public enum Limits {
     // Containers.
     public static let archiveMaxNesting = 2
 
+    // Pictures. The size in the header is checked before anything is decoded (`RenderKit.SourcePicture`).
+    /// Source pixels of a picture that is decoded as a whole.
+    public static let pictureMaxPixels = 64 * 1024 * 1024
+    /// Working memory of one decoder: that many pixels at 8 bytes, what ImageIO needs at most for ordinary 8-bit
+    /// files. Formats that need less per pixel may be larger, 16-bit and float ones must be smaller.
+    public static let pictureMaxBytes = pictureMaxPixels * 8
+    /// Formats ImageIO reduces while it reads them (JPEG, HEIC, plain PNG ...): memory does not grow with the picture.
+    public static let streamedPictureMaxPixels = 1024 * 1024 * 1024
+    /// A picture in a PDF page that Core Graphics unpacks as a whole (4 bytes per pixel).
+    public static let pdfPictureMaxPixels = 150_000_000
+    /// All pictures of one diagram as they are kept for drawing.
+    public static let diagramPictureBytes = 512 * 1024 * 1024
+    /// All pictures of one web page, decoded. WebKit only decodes the visible ones.
+    public static let pagePictureBytes = 1024 * 1024 * 1024
+
     // Memory (phys_footprint) targets.
     public static let typicalMemoryMB = 150
     public static let worstCaseMemoryMB = 600

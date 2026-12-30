@@ -2,7 +2,6 @@ import AppKit
 import Core
 import CoreText
 import Foundation
-import ImageIO
 import RenderKit
 import SecretSniff
 import TextCore
@@ -155,13 +154,12 @@ public enum MarkdownThumbnails {
         return blocks
     }
 
+    /// About 0.6 s of PNG decoding.
+    static let maxImagePixels = 200_000_000
+
     static func decodeImage(base64: String) -> CGImage? {
-        guard base64.utf8.count < 24 * 1024 * 1024, let data = Data(base64Encoded: base64, options: .ignoreUnknownCharacters),
-              let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
-        let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
-                                        kCGImageSourceThumbnailMaxPixelSize: 1024,
-                                        kCGImageSourceShouldCacheImmediately: true]
-        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+        guard base64.utf8.count < 24 * 1024 * 1024, let data = Data(base64Encoded: base64, options: .ignoreUnknownCharacters) else { return nil }
+        return (try? SourcePicture.open(data, maxPixels: maxImagePixels))?.thumbnail(maxPixel: 1024, upright: false)
     }
 }
 

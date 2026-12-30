@@ -1,6 +1,6 @@
 import CoreGraphics
 import Foundation
-import ImageIO
+import RenderKit
 
 /// A glTF base-colour texture reduced to at most 256×256 sRGB pixels: enough for one colour per
 /// triangle, which is what the mesh model keeps (a baked ambient-occlusion map or a painted model
@@ -19,15 +19,9 @@ struct GLTFTexture {
     let wrapT: Int
 
     init?(data: Data, wrapS: Int = 10497, wrapT: Int = 10497) {
-        guard data.count >= 8, data.count <= GLTFTexture.maxBytes,
-              let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              CGImageSourceGetCount(src) > 0,
-              let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any] else { return nil }
-        let w = (props[kCGImagePropertyPixelWidth] as? Int) ?? 0, h = (props[kCGImagePropertyPixelHeight] as? Int) ?? 0
-        guard w > 0, h > 0, w <= GLTFTexture.maxSourceSide, h <= GLTFTexture.maxSourceSide else { return nil }
-        let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: GLTFTexture.maxSide,
-                       kCGImageSourceCreateThumbnailWithTransform: false] as CFDictionary
-        guard let image = CGImageSourceCreateThumbnailAtIndex(src, 0, options), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        guard data.count <= GLTFTexture.maxBytes, let picture = try? SourcePicture.open(data),
+              picture.width <= GLTFTexture.maxSourceSide, picture.height <= GLTFTexture.maxSourceSide,
+              let image = picture.thumbnail(maxPixel: GLTFTexture.maxSide, upright: false), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
         let tw = max(1, min(image.width, GLTFTexture.maxSide)), th = max(1, min(image.height, GLTFTexture.maxSide))
         var buffer = [UInt8](repeating: 0, count: tw * th * 4)
         let drawn = buffer.withUnsafeMutableBytes { raw -> Bool in

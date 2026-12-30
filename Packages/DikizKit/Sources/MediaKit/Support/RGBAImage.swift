@@ -1,6 +1,8 @@
+import Core
 import CoreGraphics
 import Foundation
 import ImageIO
+import RenderKit
 
 /// 8-bit RGBA pixels (straight alpha), the output of every own decoder.
 public struct RGBAImage: Equatable {
@@ -9,7 +11,7 @@ public struct RGBAImage: Equatable {
     public var pixels: [UInt8]
 
     /// Largest image our own decoders accept (64 megapixels = 256 MB of RGBA).
-    static let maxPixels = 64 * 1024 * 1024
+    static let maxPixels = Limits.pictureMaxPixels
 
     init(width: Int, height: Int, pixels: [UInt8]) {
         self.width = width; self.height = height; self.pixels = pixels
@@ -47,12 +49,26 @@ public struct RGBAImage: Equatable {
     }
 
     public func cgImage() -> CGImage? {
-        guard let provider = CGDataProvider(data: Data(pixels) as CFData) else { return nil }
+        guard pixels.count >= width * height * 4, !pixels.isEmpty else { return nil }
+        // The image reads the array itself: a copy of a large picture would take 256 MB more.
+        let owner = PixelOwner(pixels)
+        let provider = pixels.withUnsafeBytes { bytes in
+            CGDataProvider(dataInfo: Unmanaged.passRetained(owner).toOpaque(), data: bytes.baseAddress!, size: bytes.count) { info, _, _ in
+                info.map { Unmanaged<PixelOwner>.fromOpaque($0).release() }
+            }
+        }
+        guard let provider else { return nil }
         return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
                        space: CGColorSpace(name: CGColorSpace.sRGB)!,
                        bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue),
                        provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
     }
+}
+
+/// Keeps the storage of a pixel array alive, unchanged, as long as an image uses it.
+private final class PixelOwner {
+    let pixels: [UInt8]
+    init(_ pixels: [UInt8]) { self.pixels = pixels }
 }
 
 enum ImageIOHelper {
@@ -61,20 +77,18 @@ enum ImageIOHelper {
 
     /// Decodes image data with ImageIO (TIFF/JPEG/PNG previews embedded in other formats).
     static func image(from data: Data, maxPixelSize: Int? = nil) -> CGImage? {
-        guard let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              CGImageSourceGetCount(src) > 0 else { return nil }
-        var cap = maxPixelSize
-        if cap == nil, let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
-           max(props[kCGImagePropertyPixelWidth] as? Int ?? 0, props[kCGImagePropertyPixelHeight] as? Int ?? 0) > defaultMaxSide {
-            cap = defaultMaxSide
+        guard let picture = try? SourcePicture.open(data) else { return nil }
+        if let cap = maxPixelSize ?? (max(picture.width, picture.height) > defaultMaxSide ? defaultMaxSide : nil) {
+            return picture.thumbnail(maxPixel: cap)
         }
-        if let max = cap {
-            let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
-                                         kCGImageSourceThumbnailMaxPixelSize: max,
-                                         kCGImageSourceCreateThumbnailWithTransform: true]
-            return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary)
-        }
-        return CGImageSourceCreateImageAtIndex(src, 0, nil)
+        return picture.image()
+    }
+
+    /// The picture of a file of its own, with this module's errors.
+    static func open(_ data: Data, format: String) throws -> SourcePicture {
+        do { return try SourcePicture.open(data) } catch SourcePicture.Failure.tooLarge(let width, let height) {
+            throw MediaParseError.tooLarge("\(width)x\(height)")
+        } catch { throw MediaParseError.badMagic(format) }
     }
 
     /// PNG data of a CGImage (tests, PNG export).

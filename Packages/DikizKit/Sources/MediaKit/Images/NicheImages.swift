@@ -21,6 +21,8 @@ enum NicheImages {
     /// Text formats (XBM/XPM) and own decoders read at most this much.
     static let maxBytes: Int64 = 64 * 1024 * 1024
 
+    static let maxAnimatedPixels = Limits.pictureMaxPixels / 4 * 3
+
     static func decode(kind: MediaKind, url: URL, maxPixelSize: Int? = nil) throws -> Decoded {
         switch kind {
         case .apng, .psb:
@@ -66,27 +68,16 @@ enum NicheImages {
     }
 
     static func imageIO(_ data: Data, format: String, maxPixelSize: Int?) throws -> Decoded {
-        guard let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              CGImageSourceGetCount(src) > 0 else { throw MediaParseError.badMagic(format) }
-        let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any] ?? [:]
-        let w = props[kCGImagePropertyPixelWidth] as? Int ?? 0, h = props[kCGImagePropertyPixelHeight] as? Int ?? 0
-        let frames = CGImageSourceGetCount(src)
+        let picture = try ImageIOHelper.open(data, format: format)
+        let w = picture.width, h = picture.height, frames = picture.frames, props = picture.properties
         // Preview: decode at most 4096 px on the long side; thumbnails pass their own cap.
         let cap = maxPixelSize ?? 4096
-        let image: CGImage?
-        if max(w, h) > cap || maxPixelSize != nil {
-            let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
-                                         kCGImageSourceThumbnailMaxPixelSize: cap,
-                                         kCGImageSourceCreateThumbnailWithTransform: true]
-            image = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary)
-        } else {
-            image = CGImageSourceCreateImageAtIndex(src, 0, nil)
-        }
+        let image = max(w, h) > cap || maxPixelSize != nil ? picture.thumbnail(maxPixel: cap) : picture.image()
         guard let image else { throw MediaParseError.invalid("ImageIO could not decode") }
         var d = Decoded(image: image, format: format, pixelWidth: w, pixelHeight: h)
         d.frames = frames
         d.hasAlpha = props[kCGImagePropertyHasAlpha] as? Bool ?? false
-        if frames > 1 && maxPixelSize == nil {
+        if frames > 1 && maxPixelSize == nil, let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) {
             // Only the preview shows the length; a file with absurdly many frames gets a partial sum.
             var total = 0.0
             let deadline = Date().addingTimeInterval(0.5)
@@ -112,7 +103,8 @@ enum NicheImages {
         let root = NSView(frame: NSRect(x: 0, y: 0, width: 800, height: 600))
         let canvas = ImageCanvasView(image: d.image)
         canvas.translatesAutoresizingMaskIntoConstraints = false
-        if let data = d.animationData { canvas.animate(data: data) }
+        // The animation keeps whole frames in memory; a very large one stays on its first frame.
+        if let data = d.animationData, d.pixelWidth * d.pixelHeight <= maxAnimatedPixels { canvas.animate(data: data) }
         var parts = [d.format, "\(d.pixelWidth) × \(d.pixelHeight)"]
         if d.frames > 1 {
             parts.append(L10n.n(Int(d.frames), "%d frames"))

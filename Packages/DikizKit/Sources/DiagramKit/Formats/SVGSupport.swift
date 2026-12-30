@@ -166,6 +166,13 @@ public enum SVGSupport {
         return image
     }
 
+    /// The SVG as the renderers get it: `data:` pictures that would take too much memory are smaller or grey
+    /// (`omitted` counts those). nil when such a picture cannot be replaced.
+    static func drawable(_ svg: Data) -> (data: Data, omitted: Int)? {
+        var pictures = EmbeddedPictures(bytes: Limits.pictureMaxBytes)
+        return pictures.limitSVG(svg).map { ($0, pictures.omitted) }
+    }
+
     // MARK: Preview
 
     /// HTML page for WebKit: the SVG as a data: image, fitted to the window over a checkerboard.
@@ -209,7 +216,7 @@ public enum SVGSupport {
     public static func makeView(url: URL, onFailure: @escaping @MainActor (Error) -> NSView) async throws -> NSView {
         let quick = Limits.previewFirstContentBudget * 0.25
         let (svg, facts, trial, first) = try await UILanguage.detached(priority: .userInitiated) { () throws -> (Data, SVGInspector.Facts, SVGTrial?, SVGTrial.Outcome?) in
-            let svg = try load(url)
+            guard let svg = drawable(try load(url))?.data else { throw SVGError.tooComplex }
             let facts = SVGInspector.inspect(svg, deadline: Date().addingTimeInterval(quick))
             guard facts.complete, facts.cost <= maxNativeCost else { return (svg, facts, nil, nil) }
             let trial = SVGTrial(svg, pixels: previewPixels(cost: facts.cost))
@@ -248,7 +255,7 @@ public enum SVGSupport {
 
     /// - pixels: the bitmap size the thumbnail is drawn at.
     public static func thumbnail(url: URL, maximumSize: CGSize, pixels: CGSize) throws -> ThumbnailDrawing? {
-        let svg = try load(url)
+        guard let (svg, omitted) = drawable(try load(url)), omitted == 0 else { return nil }
         let facts = SVGInspector.inspect(svg, deadline: Date().addingTimeInterval(Limits.thumbnailBudget * 0.3))
         guard facts.complete, facts.cost <= maxThumbnailCost else { return nil }
         guard let drawn = SVGTrial(svg, pixels: pixels).wait(Limits.thumbnailBudget * 0.6) else { return nil }
