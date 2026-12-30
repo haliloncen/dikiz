@@ -10,38 +10,52 @@ struct TurkishNames {
 
     let text: String
 
+    /// `SecretNames.triggerSyllables` in either case. The last letter may be a Turkish one (`seç` is read
+    /// as `sec`); one before it cannot, as its second byte stands between the letters.
+    private static let syllables = NeedleSet(SecretNames.triggerSyllables.flatMap { syllable -> [String] in
+        let letters = syllable.map { [String($0), $0.uppercased()] }
+        let turkish = ["s": ["ş", "Ş"], "i": ["ı", "İ"], "g": ["ğ", "Ğ"], "c": ["ç", "Ç"], "o": ["ö", "Ö"], "u": ["ü", "Ü"]]
+        let last = letters[2] + (turkish[letters[2][0]] ?? [])
+        return letters[0].flatMap { a in letters[1].flatMap { b in last.map { a + b + $0 } } }
+    })
+
     /// nil when no name needs it.
     init?(_ original: String) {
         var original = original
         let folded = original.withUTF8 { b -> String? in
-            guard let base = b.baseAddress, let first = b.firstIndex(where: { $0 >= 0xC3 && $0 <= 0xC5 }),
-                  memchr(base, Int32(Self.mark), b.count) == nil else { return nil }
+            // Every text that is shown passes here, and most names in a Turkish one are no secret's: only a
+            // name with one of the syllables is looked at.
             let n = b.count
+            guard let base = b.baseAddress, [0xC3, 0xC4, 0xC5].contains(where: { memchr(base, $0, n) != nil }),
+                  memchr(base, Int32(Self.mark), n) == nil else { return nil }
+            var hits: [Int] = []
+            Self.syllables.forEach(in: base, count: n) { _, at in hits.append(at); return true }
+            hits.sort()
             var out: [UInt8] = []
-            var i = first, done = 0
-            while i + 1 < n {
-                guard Self.plain(b[i], b[i + 1]) != nil else { i += 1; continue }
-                var start = i, end = i
+            var done = 0
+            for hit in hits where hit >= done {
+                var start = hit, end = hit
+                var isTurkish = false
                 while start > done {
-                    if InlineSecrets.isNameByte(b[start - 1]) { start -= 1 } else { break }
+                    if InlineSecrets.isNameByte(b[start - 1]) { start -= 1 }
+                    else if start - 2 >= done, Self.plain(b[start - 2], b[start - 1]) != nil { start -= 2; isTurkish = true }
+                    else { break }
                 }
-                var run = Array(b[start..<i])
                 while end < n {
-                    if InlineSecrets.isNameByte(b[end]) {
-                        run.append(b[end])
-                        end += 1
-                    } else if end + 1 < n, let letter = Self.plain(b[end], b[end + 1]) {
-                        run.append(letter)
-                        run.append(Self.mark)
-                        end += 2
-                    } else { break }
-                }
-                if run.withUnsafeBufferPointer(SecretNames.mayBeSensitive) {
-                    if out.isEmpty { out = Array(b) }
-                    out.replaceSubrange(start..<end, with: run)
+                    if InlineSecrets.isNameByte(b[end]) { end += 1 }
+                    else if end + 1 < n, Self.plain(b[end], b[end + 1]) != nil { end += 2; isTurkish = true }
+                    else { break }
                 }
                 done = end
-                i = end
+                guard isTurkish else { continue }
+                if out.isEmpty { out = Array(b) }
+                var i = start
+                while i + 1 < end {
+                    guard let letter = Self.plain(b[i], b[i + 1]) else { i += 1; continue }
+                    out[i] = letter
+                    out[i + 1] = Self.mark
+                    i += 2
+                }
             }
             return out.isEmpty ? nil : String(decoding: out, as: UTF8.self)
         }
@@ -55,16 +69,26 @@ struct TurkishNames {
         return masked.withUTF8 { b -> String in
             var out: [UInt8] = []
             out.reserveCapacity(b.count)
-            for c in b {
-                if c == mark, let plain = out.last, let pair = letter(plain) {
+            var i = 0
+            while i < b.count {
+                let at = next(Int32(mark), b, i)
+                out.append(contentsOf: b[i..<at])
+                guard at < b.count else { break }
+                if let plain = out.last, let pair = letter(plain) {
                     out[out.count - 1] = pair.0
                     out.append(pair.1)
                 } else {
-                    out.append(c)
+                    out.append(mark)
                 }
+                i = at + 1
             }
             return String(decoding: out, as: UTF8.self)
         }
+    }
+
+    private static func next(_ c: Int32, _ b: UnsafeBufferPointer<UInt8>, _ from: Int) -> Int {
+        guard from < b.count, let base = b.baseAddress, let hit = memchr(base + from, c, b.count - from) else { return b.count }
+        return UnsafeRawPointer(hit) - UnsafeRawPointer(base)
     }
 
     /// The ASCII letter for the code point of a Turkish one.

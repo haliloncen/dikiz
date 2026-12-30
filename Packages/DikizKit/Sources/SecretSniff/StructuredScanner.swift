@@ -113,7 +113,7 @@ struct StructuredScanner {
     /// Texts inside a value (a config file in a ConfigMap, JSON in a JSON string) go this deep.
     private let level: Int
     private var comments: [(line: Range<Int>, group: Int)] = []
-    private let keys = CredentialMasking.Memo()
+    private let seen = InlineSecrets.Seen()
 
     static let maxDepth = 512
     static let maxLevel = 3
@@ -245,7 +245,7 @@ struct StructuredScanner {
         if frame?.isPaired == true || key.contains(.value), !isHarmless(r, style) { paired.append(r) }
         if let last, frame?.isMapping == false {
             if endsWith("redis-cli", r) { frames[last].isRedis = true }
-            frames[last].afterFlag = InlineSecrets.isFlag(r, b) || (frame?.isRedis == true && equals(r, "-a"))
+            frames[last].afterFlag = InlineSecrets.isFlag(r, b, seen: seen) || (frame?.isRedis == true && equals(r, "-a"))
         } else if let last { frames[last].afterFlag = false }
         inside(r, style)
     }
@@ -304,7 +304,7 @@ struct StructuredScanner {
     private func isSensitiveName(_ r: Range<Int>) -> Bool {
         let bytes = UnsafeBufferPointer(start: b + r.lowerBound, count: r.count)
         guard SecretNames.mayBeSensitive(bytes) || memchr(b + r.lowerBound, 92, r.count) != nil else { return false }
-        return keys.answer(bytes) { ConfigMasking.isSensitiveKey(Substring(name(r))) }
+        return seen.keys.answer(bytes) { ConfigMasking.isSensitiveKey(Substring(name(r))) }
     }
 
     /// A key without its escapes (`"\u015fifre"`, as many JSON writers put letters outside ASCII).
@@ -357,8 +357,10 @@ struct StructuredScanner {
     private func equals(_ r: Range<Int>, _ word: StaticString, anyCase: Bool = false) -> Bool {
         guard r.count == word.utf8CodeUnitCount else { return false }
         let w = word.utf8Start
+        if memcmp(b + r.lowerBound, w, r.count) == 0 { return true }
+        guard anyCase else { return false }
         for k in 0..<r.count where b[r.lowerBound + k] != w[k] {
-            guard anyCase, b[r.lowerBound + k] | 0x20 == w[k] | 0x20 else { return false }
+            guard b[r.lowerBound + k] | 0x20 == w[k] | 0x20 else { return false }
         }
         return true
     }
@@ -369,7 +371,7 @@ struct StructuredScanner {
     /// file or JSON document it may hold.
     private mutating func inside(_ r: Range<Int>, _ style: Style) {
         guard r.count >= 5 else { return }
-        if style != .block { InlineSecrets.scan(r, b, keys: keys) { ranges.append($0) } }
+        if style != .block { InlineSecrets.scan(r, b, seen: seen) { ranges.append($0) } }
         guard level < Self.maxLevel, r.count >= 12, ConfigMasking.markers.contains(in: b + r.lowerBound, count: r.count) else { return }
         guard style == .quoted else { return }
         // A quoted text: JSON in a string, or several lines written with `\n`.

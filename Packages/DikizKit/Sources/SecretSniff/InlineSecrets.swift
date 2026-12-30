@@ -5,16 +5,20 @@ import Foundation
 /// headers (`Authorization: Bearer x`). Only names that count as secret keys
 /// (`ConfigMasking.isSensitiveKey`); references and placeholders stay.
 enum InlineSecrets {
-    /// `keys`: the answers for names seen before.
-    static func scan(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, keys: CredentialMasking.Memo, _ hide: (Range<Int>) -> Void) {
+    /// The answers for names seen before.
+    struct Seen {
+        let keys = CredentialMasking.Memo(), flags = CredentialMasking.Memo()
+    }
+
+    static func scan(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, seen: Seen, _ hide: (Range<Int>) -> Void) {
         guard r.count >= 5 else { return }
-        assignments(r, b, keys, hide)
-        flags(r, b, hide)
-        header(r, b, keys, hide)
+        assignments(r, b, seen, hide)
+        flags(r, b, seen, hide)
+        header(r, b, seen.keys, hide)
     }
 
     /// `NAME=value` anywhere in the text.
-    private static func assignments(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, _ keys: CredentialMasking.Memo, _ hide: (Range<Int>) -> Void) {
+    private static func assignments(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, _ seen: Seen, _ hide: (Range<Int>) -> Void) {
         guard var eq = index(of: 61, r, b) else { return }
         var lineEnd = r.lowerBound, isConnection = false
         while true {
@@ -33,7 +37,7 @@ enum InlineSecrets {
             while start < end, b[start] == 45 { start += 1 }
             var v = eq + 1
             if isConnection { while v < r.upperBound, isSpace(b[v]) { v += 1 } }
-            if start < end, v < r.upperBound, b[v] != 61, isFlag ? isSensitiveFlag(start..<end, b) : isSensitive(start..<end, b, keys) {
+            if start < end, v < r.upperBound, b[v] != 61, isFlag ? isSensitiveFlag(start..<end, b, seen) : isSensitive(start..<end, b, seen.keys) {
                 var stop = v
                 // The value may be quoted, with the quote escaped in a JSON string.
                 if b[stop] == 92, stop + 1 < r.upperBound { stop += 1 }
@@ -59,7 +63,7 @@ enum InlineSecrets {
     }
 
     /// `--token value`, `-password value`.
-    private static func flags(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, _ hide: (Range<Int>) -> Void) {
+    private static func flags(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, _ seen: Seen, _ hide: (Range<Int>) -> Void) {
         var from = r.lowerBound
         while let at = index(of: 45, from..<r.upperBound, b) {
             var i = at
@@ -70,7 +74,7 @@ enum InlineSecrets {
             guard at == r.lowerBound || isSpace(b[at - 1]) || b[at - 1] == 34 || b[at - 1] == 39, i > start, i < r.upperBound, isSpace(b[i]) else { continue }
             var v = i
             while v < r.upperBound, isSpace(b[v]) { v += 1 }
-            guard v < r.upperBound, b[v] != 45, isSensitiveFlag(start..<i, b) else { continue }
+            guard v < r.upperBound, b[v] != 45, isSensitiveFlag(start..<i, b, seen) else { continue }
             var stop = v
             if b[v] == 34 || b[v] == 39 {
                 v += 1
@@ -122,6 +126,9 @@ enum InlineSecrets {
 
     /// The range after `Bearer `, `Basic `, `Token ` or `Digest `; the scheme word stays readable.
     static func withoutScheme(_ r: Range<Int>, _ b: UnsafePointer<UInt8>) -> Range<Int> {
+        guard r.count > 6 else { return r }                                     // "basic " and "token " are the shortest
+        let first = b[r.lowerBound] | 0x20
+        guard first == 98 || first == 116 || first == 100 else { return r }     // b t d
         for scheme in CredentialMasking.authSchemes where r.count > scheme.count {
             guard (0..<scheme.count).allSatisfy({ b[r.lowerBound + $0] | 0x20 == scheme[$0] }) else { continue }
             var v = r.lowerBound + scheme.count
@@ -132,12 +139,12 @@ enum InlineSecrets {
     }
 
     /// `--token`, `-password` as the whole text: the next item is a secret.
-    static func isFlag(_ r: Range<Int>, _ b: UnsafePointer<UInt8>) -> Bool {
+    static func isFlag(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, seen: Seen) -> Bool {
         guard r.count >= 4, r.count <= 128, b[r.lowerBound] == 45 else { return false }
         var name = r
         while !name.isEmpty, b[name.lowerBound] == 45 { name = name.lowerBound + 1..<name.upperBound }
-        guard !name.isEmpty, name.allSatisfy({ b[$0] != 61 && b[$0] != 32 }) else { return false }
-        return isSensitiveFlag(name, b)
+        guard !name.isEmpty, index(of: 61, name, b) == nil, index(of: 32, name, b) == nil else { return false }
+        return isSensitiveFlag(name, b, seen)
     }
 
     private static func isSensitive(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, _ keys: CredentialMasking.Memo) -> Bool {
@@ -145,8 +152,9 @@ enum InlineSecrets {
         return SecretNames.mayBeSensitive(bytes) && keys.answer(bytes) { ConfigMasking.isSensitiveKey(Substring(text(r, b))) }
     }
 
-    private static func isSensitiveFlag(_ r: Range<Int>, _ b: UnsafePointer<UInt8>) -> Bool {
-        SecretNames.isSensitiveVariable(bytes: UnsafeBufferPointer(start: b + r.lowerBound, count: r.count))
+    private static func isSensitiveFlag(_ r: Range<Int>, _ b: UnsafePointer<UInt8>, _ seen: Seen) -> Bool {
+        let bytes = UnsafeBufferPointer(start: b + r.lowerBound, count: r.count)
+        return SecretNames.mayBeSensitive(bytes) && seen.flags.answer(bytes) { SecretNames.isSensitiveVariable(bytes: bytes) }
     }
 
     private static func text(_ r: Range<Int>, _ b: UnsafePointer<UInt8>) -> String {

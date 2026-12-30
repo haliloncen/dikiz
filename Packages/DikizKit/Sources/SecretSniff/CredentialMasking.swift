@@ -160,6 +160,12 @@ public enum CredentialMasking {
     static let sqlPassword = ["PASSWORD '", "password '", "Password '", "PASSWORD('", "password('", "PASSWORD ('", "PASSWORD E'", "password E'"].map { Array($0.utf8) }
     static let sqlPasswordEnds = ["PASSWORD\n", "password\n"].map { Array($0.utf8) }
     static let sqlWords = ["values", "externally", "random", "password"].map { Array($0.utf8) }
+    /// Every word that is looked for in the whole text. One pass finds them all (`Scanner.everywhere`):
+    /// a search through a megabyte for each of them costs more than the rest of the masking.
+    static let words = [kSshpass, kCurlUser, kCurlLongUser, kSecurityAdd, kLogin, kRedis, kHereString, kStdin, kValue]
+        + mysqlWords + sqlIdentified + sqlPassword + sqlPasswordEnds + terraformBlocks.map { $0.0 }
+    static let wordSet = NeedleSet(words.map { String(decoding: $0, as: UTF8.self) })
+    static let wordIndex = Dictionary(uniqueKeysWithValues: words.enumerated().map { ($1, $0) })
     static let harmlessValues: Set<String> = ["yes", "no", "true", "false", "on", "off", "none", "null", "nil"]
 
     // MARK: - Scanner
@@ -202,6 +208,8 @@ public enum CredentialMasking {
         /// Byte ranges to hide, in any order (merged by `MaskedRanges`).
         var ranges: [Range<Int>] = []
         let variableMemo = Memo(), keyMemo = Memo(), elementMemo = Memo()
+        /// Offsets of each of `CredentialMasking.words`.
+        var wordPositions: [[Int]] = []
         /// The name whose literal goes on in the next line.
         var openName = 0..<0
         /// Where the last hidden heredoc ends; its lines are not read again.
@@ -388,6 +396,9 @@ public enum CredentialMasking {
         /// The rules on top of the formats. `lower` hands over the lower-cased text.
         mutating func commandsAndAssignments(_ lower: ((UnsafeBufferPointer<UInt8>) -> Void) -> Void) {
             guard mode != .formats else { return }
+            var found = [[Int]](repeating: [], count: CredentialMasking.words.count)
+            CredentialMasking.wordSet.forEach(in: b, count: n) { word, at in found[word].append(at); return true }
+            wordPositions = found
             commandLineCredentials()
             sqlPasswords()
             var defaults: [Range<Int>] = []
@@ -985,14 +996,14 @@ public enum CredentialMasking {
         /// `gh auth login --with-token <<< value`, `echo value | docker login --password-stdin`.
         /// Each line is looked at once per rule, so an endless line stays linear.
         mutating func commandLineCredentials() {
-            for at in offsets(CredentialMasking.kSshpass) {
+            for at in everywhere(CredentialMasking.kSshpass) {
                 let v = skipSpaces(at + CredentialMasking.kSshpass.count, n)
                 var j = v
                 while j < n, !isSpace(b[j]), b[j] != 10, b[j] != 13 { j += 1 }
                 if j > v, !isReference(v..<j) { add(v..<j) }
             }
             for flag in [CredentialMasking.kCurlUser, CredentialMasking.kCurlLongUser] {
-                for at in offsets(flag) {
+                for at in everywhere(flag) {
                     var v = skipSpaces(at + flag.count, n)
                     if v < n, b[v] == 34 || b[v] == 39 { v += 1 }
                     var j = v
@@ -1047,7 +1058,7 @@ public enum CredentialMasking {
         /// `PASSWORD 'x'`, `PASSWORD('x')`.
         mutating func sqlPasswords() {
             for word in CredentialMasking.sqlIdentified {
-                for at in offsets(word) {
+                for at in everywhere(word) {
                     let limit = min(n, at + 128)
                     var p = at + word.count
                     // Up to the word BY; a statement ends before it.
@@ -1072,7 +1083,7 @@ public enum CredentialMasking {
                 }
             }
             for word in CredentialMasking.sqlPassword {
-                for at in offsets(word) where at == 0 || !isNameByte(b[at - 1]) {
+                for at in everywhere(word) where at == 0 || !isNameByte(b[at - 1]) {
                     let v = at + word.count, end = endOfValueLine(v)
                     if let r = checked(v..<(closing(39, v, end) ?? end)) { add(r) }
                 }
@@ -1083,7 +1094,7 @@ public enum CredentialMasking {
         /// `PASSWORD` at the end of a line, the literal on the next one.
         private mutating func sqlPasswordOnNextLine() {
             for word in CredentialMasking.sqlPasswordEnds {
-                for at in offsets(word) where at == 0 || !isNameByte(b[at - 1]) {
+                for at in everywhere(word) where at == 0 || !isNameByte(b[at - 1]) {
                     let v = skipSpaces(at + word.count, n)
                     guard v < n, b[v] == 39 else { continue }
                     let end = endOfValueLine(v + 1)
@@ -1116,7 +1127,7 @@ public enum CredentialMasking {
         func lines(containing needle: [UInt8]) -> [Range<Int>] {
             var out: [Range<Int>] = []
             var done = 0
-            for at in offsets(needle) where at >= done {
+            for at in everywhere(needle) where at >= done {
                 var s = at
                 while s > done, b[s - 1] != 10 { s -= 1 }
                 let nl = firstIndex(of: 10, at, n) ?? n
@@ -1200,7 +1211,7 @@ public enum CredentialMasking {
         /// The name is on another line than the value.
         mutating func terraformBlocks() {
             for (word, argument) in CredentialMasking.terraformBlocks {
-                for at in offsets(word) {
+                for at in everywhere(word) {
                     let name = at + word.count..<(firstIndex(of: 34, at + word.count, min(n, at + word.count + 128)) ?? at + word.count)
                     guard !name.isEmpty, isSensitiveKey(name) else { continue }
                     var p = name.upperBound + 1
@@ -1241,7 +1252,7 @@ public enum CredentialMasking {
 
         /// Terraform: `{ name = "DB_PASSWORD", value = "x" }`, Helm's `set { name = "auth.password" … value = "x" }`.
         mutating func namedValues() {
-            for at in offsets(CredentialMasking.kValue) where at > 0 && !isNameByte(b[at - 1]) {
+            for at in everywhere(CredentialMasking.kValue) where at > 0 && !isNameByte(b[at - 1]) {
                 var v = skipSpaces(at + CredentialMasking.kValue.count, n)
                 guard v < n, b[v] == 61 else { continue }
                 v = skipSpaces(v + 1, n)
@@ -1347,6 +1358,12 @@ public enum CredentialMasking {
         }
 
         // MARK: Bytes
+
+        /// Where one of `CredentialMasking.words` (or any other word) stands in the text, in order.
+        func everywhere(_ word: [UInt8]) -> [Int] {
+            if !wordPositions.isEmpty, let k = CredentialMasking.wordIndex[word] { return wordPositions[k] }
+            return offsets(word)
+        }
 
         func offsets(_ needle: [UInt8], _ from: Int = 0, _ to: Int? = nil) -> [Int] {
             let end = to ?? n

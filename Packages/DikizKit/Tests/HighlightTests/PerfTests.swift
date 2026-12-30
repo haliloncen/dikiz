@@ -53,6 +53,7 @@ final class PerfTests: XCTestCase {
         func fill(_ block: String) -> String { String(repeating: block, count: mb / block.utf8.count) }
         let cases: [(String, String)] = [
             ("big.yaml", fill("- name: item\n  kind: Thing\n  values: [1, 2, 3] # note\n  text: \"hello\"\n")),
+            ("turkish.yaml", fill("- açıklama: çok güzel bir değer\n  başlık: Şu dosya\n")),
             ("big.log", fill("\u{1b}[32m2026-12-19 10:00:00 INFO\u{1b}[0m [main] request id=42 took 12ms from http://127.0.0.1/a\n")),
             ("big.diff", fill("@@ -1,3 +1,3 @@\n context line here\n-const a = 1;\n+const a = 2;\n")),
             ("big.css", fill(".card { color: #0969da; background: rgb(1, 2, 3); margin: 4px; }\n")),

@@ -77,6 +77,17 @@ final class TurkishNamesTests: XCTestCase {
         XCTAssertNil(TextMasking.mask("let labels = [\"sifre\": \"Şifre\", \"parola\": \"Parola\"]\n", fileName: "a.swift", languageID: "swift"))
     }
 
+    /// Only a name with a syllable of a secret's word is read as ASCII; the syllable may end in a Turkish letter.
+    func testOnlyNamesThatMayBeSecretAreRead() {
+        for (text, read) in [("paş=1", "pas\u{7F}=1"), ("SEÇ: 1", "SEC\u{7F}: 1"), ("kullanıcı_token: x", "kullani\u{7F}ci\u{7F}_token: x"),
+                             ("ö db.şifre ö", "ö db.s\u{7F}ifre ö"), ("şifre şifre", "s\u{7F}ifre s\u{7F}ifre")] {
+            XCTAssertEqual(TurkishNames(text)?.text, read, text)
+        }
+        for text in ["çok güzel", "başka", "token: ş", "şey=token", "şifre\u{7F}", "é password"] {
+            XCTAssertNil(TurkishNames(text), text)
+        }
+    }
+
     func testLettersComeBack() throws {
         let text = "# İçöğüşı ŞİFRE\nşifre: FAKE\ngüneş: ışık\nçok_gizli_şifre: \"FAKE ş\"\nşehir: İzmir\n"
         XCTAssertEqual(try XCTUnwrap(TextMasking.mask(text, fileName: "a.yaml")).text.replacingOccurrences(of: CredentialMasking.mask, with: "*"),

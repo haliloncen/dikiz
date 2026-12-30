@@ -53,7 +53,7 @@ enum XMLMasking {
         let b: UnsafePointer<UInt8>
         let n: Int
         var ranges: [Range<Int>] = []
-        let keyMemo = CredentialMasking.Memo()
+        let seen = InlineSecrets.Seen()
         /// The document is a configuration profile (`PayloadType` / `PayloadContent` keys).
         let isProfile: Bool
         let isPlist: Bool
@@ -129,7 +129,7 @@ enum XMLMasking {
                         if secret || (name == "data" && isProfile) || (name == "string" && looksSecret(content)) {
                             if !content.isEmpty { ranges.append(content) }
                         } else if name == "string" {
-                            afterFlag = InlineSecrets.isFlag(content, b)
+                            afterFlag = InlineSecrets.isFlag(content, b, seen: seen)
                             inline(content)
                         }
                         i = end
@@ -220,7 +220,7 @@ enum XMLMasking {
         /// Secrets inside a text that is not hidden as a whole.
         mutating func inline(_ r: Range<Int>) {
             var found: [Range<Int>] = []
-            InlineSecrets.scan(r, b, keys: keyMemo) { found.append($0) }
+            InlineSecrets.scan(r, b, seen: seen) { found.append($0) }
             ranges += found
         }
 
