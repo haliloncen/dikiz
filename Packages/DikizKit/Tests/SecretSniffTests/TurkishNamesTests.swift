@@ -83,6 +83,7 @@ final class TurkishNamesTests: XCTestCase {
                              ("ö db.şifre ö", "ö db.s\u{7F}ifre ö"), ("şifre şifre", "s\u{7F}ifre s\u{7F}ifre")] {
             XCTAssertEqual(TurkishNames(text)?.text, read, text)
         }
+        XCTAssertTrue(SecretNames.triggerSyllables.allSatisfy { $0.utf8.count == 3 && $0.utf8.allSatisfy { $0 >= 97 && $0 <= 122 } })
         for text in ["çok güzel", "başka", "token: ş", "şey=token", "şifre\u{7F}", "é password"] {
             XCTAssertNil(TurkishNames(text), text)
         }

@@ -14,7 +14,9 @@ struct TurkishNames {
     /// as `sec`); one before it cannot, as its second byte stands between the letters.
     private static let syllables = NeedleSet(SecretNames.triggerSyllables.flatMap { syllable -> [String] in
         let letters = syllable.map { [String($0), $0.uppercased()] }
+        // l10n-scan: off (letters, no text)
         let turkish = ["s": ["ş", "Ş"], "i": ["ı", "İ"], "g": ["ğ", "Ğ"], "c": ["ç", "Ç"], "o": ["ö", "Ö"], "u": ["ü", "Ü"]]
+        // l10n-scan: on
         let last = letters[2] + (turkish[letters[2][0]] ?? [])
         return letters[0].flatMap { a in letters[1].flatMap { b in last.map { a + b + $0 } } }
     })
