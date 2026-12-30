@@ -7,24 +7,43 @@ import Foundation
 /// POINT, SOLID/TRACE, LEADER. Layers (colour, off/frozen), ACI and true colours. Model space only.
 public enum DXF {
     public static let maxSegments = 3_000_000
-    /// Group pairs kept for entities (24 bytes each).
+    /// Group pairs of all entities.
     static let maxPairs = 8_000_000
+    /// Entities in the model and in blocks. Each has about ten pairs, so `maxPairs` comes first.
+    static let maxEntities = 2_000_000
+    /// Text of one label.
+    static let maxTextBytes = 64 * 1024
 
     public static func load(url: URL, deadline: Deadline = .none) throws -> VectorDrawing {
         let data = try FileReading.mappedForParsing(url, maxBytes: 1024 * 1024 * 1024)
         return try parse(data, deadline: deadline)
     }
 
-    struct Pair { var code: Int; var vs: Int; var ve: Int }
+    /// Group code and the place of its value. 12 bytes: one polyline can have millions. Files are at
+    /// most 1 GB, so offsets fit; a code that does not fit means nothing to us.
+    struct Pair {
+        private let code32: Int32
+        private let start: UInt32, end: UInt32
+        var code: Int { Int(code32) }
+        var vs: Int { Int(start) }
+        var ve: Int { Int(end) }
+        init(code: Int, vs: Int, ve: Int) { code32 = Int32(clamping: code); start = UInt32(clamping: vs); end = UInt32(clamping: ve) }
+    }
 
     struct Layer { var colour: Int; var trueColour: RGBA?; var visible: Bool }
 
+    /// An entity is only its place in the file (from the line with its name to the next entity); its
+    /// pairs are read again when it is drawn.
     struct Entity {
-        var type: String
-        var pairs: [Pair]
+        var start: Int
+        var end: Int
     }
 
     public static func parse(_ data: Data, deadline: Deadline = .none) throws -> VectorDrawing {
+        try parse(data, deadline: deadline, segments: maxSegments, entities: maxEntities)
+    }
+
+    static func parse(_ data: Data, deadline: Deadline = .none, segments: Int, entities: Int) throws -> VectorDrawing {
         if data.hasPrefix(Array("AutoCAD Binary DXF".utf8)) {
             var d = VectorDrawing(format: "DXF")
             d.notes.append(L10n.t("Binary DXF is not supported."))
@@ -35,40 +54,47 @@ public enum DXF {
         try data.withUnsafeBytes { raw in
             guard let b = raw.baseAddress?.assumingMemoryBound(to: UInt8.self) else { throw Print3DError.notRecognized("empty DXF") }
             var reader = PairReader(b: b, end: raw.count)
-            var ctx = Context(b: b, deadline: deadline)
+            var ctx = Context(b: b, deadline: deadline, segments: segments)
             var section = ""
             var currentBlock: String?
             var blockBase = CGPoint.zero
-            var pending: Entity?
+            var pending: (type: String, start: Int)?
             var sawSection = false
             var pairs = 0
 
             var inPolyline = false
             var inEmbeddedObject = false
             var stored = 0
+            var entityBudget = ByteBudget(entities)
 
-            func flush() {
-                guard let e = pending else { return }
+            /// Ends the entity that is being read at the offset `end`. False when there are too many.
+            func flush(_ end: Int) -> Bool {
+                guard let (type, start) = pending else { return true }
                 pending = nil
-                if e.type == "SEQEND" { return }
-                if section == "TABLES" { ctx.table(e); return }
-                if section == "HEADER" { return }
-                if let name = currentBlock { ctx.blocks[name, default: []].append(e); return }
-                if section == "ENTITIES" { ctx.modelEntities.append(e) }
+                let e = Entity(start: start, end: end)
+                if type == "SEQEND" || section == "HEADER" { return true }
+                if section == "TABLES" { if type == "LAYER" { ctx.layer(e) }; return true }
+                guard currentBlock != nil || section == "ENTITIES" else { return true }
+                guard entityBudget.take(1) else { return false }
+                if let name = currentBlock { ctx.blocks[name, default: []].append(e) } else { ctx.modelEntities.append(e) }
+                return true
             }
 
-            while let pair = reader.next() {
+            var at = 0
+            while true {
+                at = reader.i
+                guard let pair = reader.next() else { break }
                 pairs += 1
                 if pairs & 0xFFFF == 0 && deadline.expired { drawing.partialReason = .timeBudget; break }
                 if pair.code == 0 {
                     inEmbeddedObject = false
                     let name = ctx.string(pair).uppercased()
                     if inPolyline {
-                        // POLYLINE → VERTEX... → SEQEND: vertices are folded into the polyline (marker code -1).
-                        if name == "VERTEX" { pending?.pairs.append(Pair(code: -1, vs: 0, ve: 0)); continue }
+                        // POLYLINE → VERTEX... → SEQEND: vertices are folded into the polyline (marker code -1 in `pairs(of:)`).
+                        if name == "VERTEX" { continue }
                         inPolyline = false
                     }
-                    flush()
+                    if !flush(at) { drawing.partialReason = .tooLarge; break }
                     switch name {
                     case "SECTION": sawSection = true; section = ""
                     case "ENDSEC": section = ""
@@ -76,7 +102,7 @@ public enum DXF {
                     case "BLOCK": currentBlock = ""; blockBase = .zero; pending = nil
                     case "ENDBLK": currentBlock = nil
                     default:
-                        pending = Entity(type: name, pairs: [])
+                        pending = (name, pair.vs)
                         if name == "POLYLINE" { inPolyline = true }
                     }
                     if name == "EOF" { break }
@@ -106,9 +132,8 @@ public enum DXF {
                 if inEmbeddedObject || pending == nil { continue }
                 stored += 1
                 if stored > maxPairs { drawing.partialReason = .tooLarge; break }
-                pending?.pairs.append(pair)
             }
-            flush()
+            if !flush(min(at, raw.count)) { drawing.partialReason = .tooLarge }
             guard sawSection || !ctx.modelEntities.isEmpty else { throw Print3DError.notRecognized("DXF structure") }
             for e in ctx.modelEntities {
                 if ctx.segmentBudget <= 0 { drawing.partialReason = .tooLarge; break }
@@ -165,11 +190,26 @@ public enum DXF {
         var blocks: [String: [Entity]] = [:]
         var blockBases: [String: CGPoint] = [:]
         var modelEntities: [Entity] = []
-        var segmentBudget = DXF.maxSegments
+        var segmentBudget: Int
         var entityCounts: [String: Int] = [:]
         var layerUse: [String: Int] = [:]
 
-        init(b: UnsafePointer<UInt8>, deadline: Deadline) { self.b = b; self.deadline = deadline }
+        init(b: UnsafePointer<UInt8>, deadline: Deadline, segments: Int) { self.b = b; self.deadline = deadline; segmentBudget = segments }
+
+        /// Name and group pairs of an entity. A code -1 stands for the start of a POLYLINE's vertex.
+        func pairs(of e: Entity) -> (type: String, pairs: [Pair]) {
+            var reader = PairReader(b: b, end: e.end, i: e.start)
+            var out: [Pair] = []
+            out.reserveCapacity(min(16, (e.end - e.start) / 4))
+            guard let name = reader.line() else { return ("", out) }
+            var inEmbeddedObject = false
+            while let pair = reader.next() {
+                if pair.code == 0 { inEmbeddedObject = false; out.append(Pair(code: -1, vs: 0, ve: 0)); continue }
+                if pair.code == 101 { inEmbeddedObject = true }
+                if !inEmbeddedObject { out.append(pair) }
+            }
+            return (string(Pair(code: 0, vs: name.0, ve: name.1)).uppercased(), out)
+        }
 
         func string(_ p: Pair) -> String {
             var s = p.vs, e = p.ve
@@ -194,11 +234,10 @@ public enum DXF {
             return FastNumber.parseInt(b, k, p.ve)?.0 ?? 0
         }
 
-        mutating func table(_ e: Entity) {
-            guard e.type == "LAYER" else { return }
+        mutating func layer(_ e: Entity) {
             var name = "", colour = 7, flags = 0
             var tc: RGBA?
-            for p in e.pairs {
+            for p in pairs(of: e).pairs {
                 switch p.code {
                 case 2: name = string(p)
                 case 62: colour = int(p)
@@ -229,11 +268,13 @@ public enum DXF {
         // swiftlint:disable:next cyclomatic_complexity function_body_length
         mutating func emit(_ e: Entity, transform t: CGAffineTransform, byBlock: VectorDrawing.Ink, depth: Int, into d: inout VectorDrawing) {
             guard segmentBudget > 0 else { d.partialReason = .tooLarge; return }
+            let (type, pairs) = pairs(of: e)
+            if depth > 0 && type == "ATTDEF" { return }
             var layer = "0"
             var colour: Int?
             var tc: RGBA?
             var paperSpace = false
-            for p in e.pairs {
+            for p in pairs {
                 switch p.code {
                 case 8: layer = string(p)
                 case 62: colour = int(p)
@@ -244,21 +285,22 @@ public enum DXF {
             }
             if paperSpace && depth == 0 { return }
             if let l = layers[layer], !l.visible { return }
-            if depth == 0 { entityCounts[e.type, default: 0] += 1; layerUse[layer, default: 0] += 1 }
+            if depth == 0 { entityCounts[type, default: 0] += 1; layerUse[layer, default: 0] += 1 }
             let ink = self.ink(colour: colour, trueColour: tc, layer: layer, byBlock: byBlock)
-            func v(_ code: Int) -> CGFloat? { e.pairs.first(where: { $0.code == code }).map { double($0) } }
+            func v(_ code: Int) -> CGFloat? { pairs.first(where: { $0.code == code }).map { double($0) } }
             func pt(_ xc: Int, _ yc: Int) -> CGPoint { CGPoint(x: v(xc) ?? 0, y: v(yc) ?? 0) }
             func add(_ pts: [CGPoint], closed: Bool = false, filled: Bool = false) {
                 guard !pts.isEmpty else { return }
-                let tp = pts.map { $0.applying(t) }
-                segmentBudget -= max(1, tp.count - 1)
-                d.add(tp, closed: closed, ink: ink, filled: filled)
+                if pts.count - 1 > segmentBudget { d.partialReason = .tooLarge }
+                let kept = pts.prefix(segmentBudget + 1)
+                segmentBudget -= max(1, kept.count - 1)
+                d.add(kept.lazy.map { $0.applying(t) }, closed: closed, ink: ink, filled: filled)
             }
             let extrusionZ = v(230) ?? 1
             let mirror = extrusionZ < 0 // OCS with negative Z: mirror X
             func ocs(_ p: CGPoint) -> CGPoint { mirror ? CGPoint(x: -p.x, y: p.y) : p }
 
-            switch e.type {
+            switch type {
             case "LINE":
                 add([pt(10, 20), pt(11, 21)])
             case "POINT":
@@ -292,7 +334,7 @@ public enum DXF {
                 var verts: [(CGPoint, CGFloat)] = []
                 var flags = 0
                 var x: CGFloat?
-                for p in e.pairs {
+                for p in pairs {
                     switch p.code {
                     case 70: flags = int(p)
                     case 10: x = double(p)
@@ -301,7 +343,8 @@ public enum DXF {
                     default: break
                     }
                 }
-                add(DXF.bulgePolyline(verts.map { (ocs($0.0), mirror ? -$0.1 : $0.1) }, closed: flags & 1 != 0), closed: flags & 1 != 0)
+                if mirror { for i in verts.indices { verts[i] = (ocs(verts[i].0), -verts[i].1) } }
+                add(DXF.bulgePolyline(verts, closed: flags & 1 != 0, limit: segmentBudget + 2), closed: flags & 1 != 0)
             case "POLYLINE":
                 // vertices were collected into the entity by the parser (see `attachVertices`)
                 var verts: [(CGPoint, CGFloat)] = []
@@ -309,7 +352,7 @@ public enum DXF {
                 var inVertex = false
                 var vx: CGFloat = 0, vy: CGFloat = 0, bulge: CGFloat = 0, vflags = 0
                 func pushVertex() { if inVertex && vflags & 128 == 0 { verts.append((CGPoint(x: vx, y: vy), bulge)) } }
-                for p in e.pairs {
+                for p in pairs {
                     if p.code == -1 { pushVertex(); inVertex = true; vx = 0; vy = 0; bulge = 0; vflags = 0; continue }
                     if !inVertex { if p.code == 70 { flags = int(p) }; continue }
                     switch p.code {
@@ -322,20 +365,20 @@ public enum DXF {
                 }
                 pushVertex()
                 guard flags & 64 == 0 else { break } // polyface mesh: skip
-                add(DXF.bulgePolyline(verts, closed: flags & 1 != 0), closed: flags & 1 != 0)
+                add(DXF.bulgePolyline(verts, closed: flags & 1 != 0, limit: segmentBudget + 2), closed: flags & 1 != 0)
             case "SOLID", "TRACE", "3DFACE":
                 let p = [pt(10, 20), pt(11, 21), pt(13, 23), pt(12, 22)]
-                add(e.type == "3DFACE" ? p : p, closed: true, filled: e.type != "3DFACE")
+                add(type == "3DFACE" ? p : p, closed: true, filled: type != "3DFACE")
             case "LEADER":
                 var pts: [CGPoint] = []
                 var x: CGFloat?
-                for p in e.pairs { if p.code == 10 { x = double(p) } else if p.code == 20, let xx = x { pts.append(CGPoint(x: xx, y: double(p))); x = nil } }
+                for p in pairs { if p.code == 10 { x = double(p) } else if p.code == 20, let xx = x { pts.append(CGPoint(x: xx, y: double(p))); x = nil } }
                 add(pts)
             case "SPLINE":
                 var ctrl: [CGPoint] = [], fit: [CGPoint] = [], knots: [CGFloat] = []
                 var degree = 3
                 var cx: CGFloat?, fx: CGFloat?
-                for p in e.pairs {
+                for p in pairs {
                     switch p.code {
                     case 71: degree = int(p)
                     case 40: knots.append(double(p))
@@ -354,9 +397,9 @@ public enum DXF {
                 var hAlign = 0, vAlign = 0, attach = 1
                 var hasAlign = false
                 var dirX: CGFloat?, dirY: CGFloat?
-                for p in e.pairs {
+                for p in pairs {
                     switch p.code {
-                    case 1, 3: bytes.append(b + p.vs, count: p.ve - p.vs) // long texts: pieces in file order, spaces count
+                    case 1, 3: bytes.append(b + p.vs, count: min(p.ve - p.vs, DXF.maxTextBytes - bytes.count)) // long texts: pieces in file order, spaces count
                     case 10: pos.x = double(p)
                     case 20: pos.y = double(p)
                     case 11: align.x = double(p); hasAlign = true; dirX = double(p)
@@ -365,14 +408,14 @@ public enum DXF {
                     case 50: rot = double(p) * .pi / 180
                     case 72: hAlign = int(p)
                     case 71: attach = int(p)
-                    case 73 where e.type == "TEXT", 74 where e.type == "ATTRIB": vAlign = int(p)
+                    case 73 where type == "TEXT", 74 where type == "ATTRIB": vAlign = int(p)
                     default: break
                     }
                 }
-                if e.type == "MTEXT" {
+                if type == "MTEXT" {
                     let text = DXF.cleanMText(decode(bytes))
                     hAlign = [0, 0, 1, 2, 0, 1, 2, 0, 1, 2][min(max(attach, 0), 9)]
-                    if let dx = dirX, let dy = dirY, e.pairs.contains(where: { $0.code == 11 }) { rot = atan2(dy, dx) }
+                    if let dx = dirX, let dy = dirY, pairs.contains(where: { $0.code == 11 }) { rot = atan2(dy, dx) }
                     let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
                     let topOffset: CGFloat = attach <= 3 ? -height : attach <= 6 ? CGFloat(lines.count - 1) * height * 0.8 - height / 2 : CGFloat(lines.count - 1) * height * 1.6
                     for (k, line) in lines.prefix(200).enumerated() {
@@ -397,7 +440,7 @@ public enum DXF {
                 var name = ""
                 var ins = CGPoint.zero
                 var sx: CGFloat = 1, sy: CGFloat = 1, rot: CGFloat = 0
-                for p in e.pairs {
+                for p in pairs {
                     switch p.code {
                     case 2: name = string(p)
                     case 10: ins.x = double(p)
@@ -409,14 +452,14 @@ public enum DXF {
                     }
                 }
                 guard let entities = blocks[name] else { break }
-                if e.type == "DIMENSION" { ins = .zero; sx = 1; sy = 1; rot = 0 }
+                if type == "DIMENSION" { ins = .zero; sx = 1; sy = 1; rot = 0 }
                 let base = blockBases[name] ?? .zero
                 var m = CGAffineTransform(translationX: -base.x, y: -base.y)
                 m = m.concatenating(CGAffineTransform(scaleX: sx == 0 ? 1 : sx, y: sy == 0 ? 1 : sy))
                 m = m.concatenating(CGAffineTransform(rotationAngle: rot))
                 m = m.concatenating(CGAffineTransform(translationX: ins.x, y: ins.y))
                 m = m.concatenating(t)
-                for child in entities where child.type != "ATTDEF" {
+                for child in entities {
                     if deadline.expired { d.partialReason = .timeBudget; break }
                     if segmentBudget <= 0 { d.partialReason = .tooLarge; break }
                     emit(child, transform: m, byBlock: ink, depth: depth + 1, into: &d)
@@ -429,6 +472,8 @@ public enum DXF {
         mutating func addLabel(_ text: String, at p: CGPoint, height: CGFloat, rotation: CGFloat, align: Int, ink: VectorDrawing.Ink,
                                t: CGAffineTransform, into d: inout VectorDrawing) {
             guard !text.isEmpty, height.isFinite, height > 0 else { return }
+            // A label takes as much memory as a few segments, a long text more.
+            segmentBudget -= 4 + text.utf8.count / 16
             let scale = sqrt(abs(t.a * t.d - t.b * t.c))
             let angle = atan2(t.b, t.a)
             d.labels.append(VectorDrawing.Label(position: p.applying(t), height: height * (scale > 0 ? scale : 1),
@@ -471,14 +516,14 @@ public enum DXF {
 
     // MARK: - Geometry helpers
 
-    /// Polyline with bulges (arc segments): bulge = tan(theta/4).
-    static func bulgePolyline(_ verts: [(CGPoint, CGFloat)], closed: Bool) -> [CGPoint] {
+    /// Polyline with bulges (arc segments): bulge = tan(theta/4). Stops after `limit` points.
+    static func bulgePolyline(_ verts: [(CGPoint, CGFloat)], closed: Bool, limit: Int = .max) -> [CGPoint] {
         guard !verts.isEmpty else { return [] }
         var out: [CGPoint] = [verts[0].0]
         let n = verts.count
         let segs = closed ? n : n - 1
         guard segs > 0 else { return out }
-        for i in 0..<segs {
+        for i in 0..<segs where out.count < limit {
             let (p0, bulge) = verts[i]
             let p1 = verts[(i + 1) % n].0
             if abs(bulge) < 1e-9 || !bulge.isFinite || abs(bulge) > 1e6 { out.append(p1); continue }

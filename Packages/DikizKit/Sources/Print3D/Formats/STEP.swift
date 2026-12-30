@@ -289,11 +289,9 @@ public enum STEP {
         while i < c.count {
             if c[i] == "\\" && i + 3 < c.count && c[i + 1] == "X" && c[i + 2] == "2" && c[i + 3] == "\\" {
                 i += 4
-                var hex = ""
-                while i < c.count && c[i] != "\\" { hex.append(c[i]); i += 1 }
-                var units: [UInt16] = []
-                var h = Substring(hex)
-                while h.count >= 4 { if let v = UInt16(h.prefix(4), radix: 16) { units.append(v) }; h = h.dropFirst(4) }
+                let start = i
+                while i < c.count && c[i] != "\\" { i += 1 }
+                let units = stride(from: start, to: i - 3, by: 4).compactMap { UInt16(String(c[$0..<($0 + 4)]), radix: 16) }
                 out += String(decoding: units, as: UTF16.self)
                 // skip "\X0\"
                 if i + 3 < c.count && c[i + 1] == "X" && c[i + 2] == "0" { i += 4 } else { i += 1 }

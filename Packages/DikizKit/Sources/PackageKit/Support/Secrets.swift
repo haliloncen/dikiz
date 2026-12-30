@@ -33,8 +33,10 @@ enum Secrets {
     }
 
     // Greedy up to the last "@" before the path: an unescaped "@" in a password stays hidden too.
-    private static let userInfo = regex(#"([A-Za-z][A-Za-z0-9+.\-]*://)([^/\s?#"'<>\\]*)@"#)
-    private static let queryValue = regex(#"([?&;][A-Za-z0-9_.\-]*(?:password|passwd|pwd|secret|token|api[_\-]?key|access[_\-]?key|signature)[A-Za-z0-9_.\-]*=)[^&;\s"'<>#]+"#)
+    // Both patterns look at a long run of letters once: the name of the scheme does not matter, so the
+    // first starts at "://", and a query name is only searched when a value follows.
+    private static let userInfo = regex(#"(://)([^/\s?#"'<>\\]*)@"#)
+    private static let queryValue = regex(#"([?&;](?=[A-Za-z0-9_.\-]*+=[^&;\s"'<>#])[A-Za-z0-9_.\-]*(?:password|passwd|pwd|secret|token|api[_\-]?key|access[_\-]?key|signature)[A-Za-z0-9_.\-]*=)[^&;\s"'<>#]+"#)
 
     private static func regex(_ p: String) -> NSRegularExpression { try! NSRegularExpression(pattern: p, options: [.caseInsensitive]) }
 

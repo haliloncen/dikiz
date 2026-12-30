@@ -467,6 +467,21 @@ final class ManPageTests: XCTestCase {
         XCTAssertTrue(man.html.contains("<b>qlmanage</b>(1),"))
     }
 
+    /// The text of a condition is a line of its own; one line holds a limited number of them.
+    func testManConditionsOnOneLine() {
+        func html(_ line: String) -> String { ManPage.render(".TH A 1\n.SH NAME\n\(line)\nlast\n").html }
+        XCTAssertTrue(html(".if n first").contains("first"))
+        XCTAssertFalse(html(".if t first").contains("first"))
+        XCTAssertTrue(html(".if n .if !t .B first").contains("<b>first</b>"))
+        XCTAssertFalse(html(".if n .ie t first").contains("first"))
+        XCTAssertTrue(html(".ie t first\n.el .if n second").contains("second"))
+        for count in [32, 33, 20_000] {
+            let page = html(String(repeating: ".if n ", count: count) + "first")
+            XCTAssertEqual(page.contains("first"), count <= 32, "\(count)")
+            XCTAssertTrue(page.contains("last"), "\(count)")
+        }
+    }
+
     func testMdocMacros() throws {
         let man = ManPage.render(try String(contentsOf: fixture("tool.8"), encoding: .utf8))
         XCTAssertEqual(man.title, "DIKIZD")

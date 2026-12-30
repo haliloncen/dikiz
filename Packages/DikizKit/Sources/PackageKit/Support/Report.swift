@@ -99,6 +99,20 @@ enum Caps {
     static var ipaExecutableBytes = 96 * 1024 * 1024
     static var bundleFiles = 1_000_000
     static var bundleSeconds: TimeInterval = 1.0
+    /// Text decoded from one Android string pool. A manifest is at most 8 MB, a table is only asked
+    /// for a label and a few file names.
+    static let stringPoolBytes = 16 * 1024 * 1024
+    static let resourceTypeChunks = 100_000   // type x configuration; the largest apps have about 20,000
+    static let xmlNodes = 500_000             // elements and attributes of a manifest
+    static let iconNames = 64                 // icon names an Info.plist may offer
+    static let iconCandidates = 32            // pictures tried before an app counts as one without icon
+    static let cleanBytes = 64 * 1024         // of a value that is shown in a few hundred characters
+}
+
+/// The first `cap` items made ready for display, and how many were left out. For lists that a small
+/// file can make long by repeating an item: nothing is done for items that are not shown.
+func cappedList<S: Collection>(_ all: S, cap: Int = Caps.listItems, show: (S.Element) -> String) -> (items: [String], more: Int) {
+    (all.prefix(cap).map(show), Swift.max(0, all.count - cap))
 }
 
 func cappedList(_ all: [String], cap: Int = Caps.listItems) -> (items: [String], more: Int) {
@@ -163,7 +177,10 @@ enum Fmt {
 
     /// Trims control characters and very long values (content is untrusted) and hides credentials
     /// in URLs (before cutting: a cut could remove the "@" that marks them).
-    static func clean(_ text: String, max: Int = 300) -> String {
+    static func clean(_ value: String, max: Int = 300) -> String {
+        // A list may show the same megabytes of text again and again; its beginning is enough. The "@"
+        // stands for the one that this cut may have removed.
+        let text = value.utf8.count <= Caps.cleanBytes ? value : String(decoding: value.utf8.prefix(Caps.cleanBytes), as: UTF8.self) + "@"
         // Fast path: plain printable ASCII of acceptable length.
         if text.utf8.count <= max, text.utf8.allSatisfy({ $0 >= 0x20 && $0 < 0x7F && $0 != 0x3A }) { return text }
         let s = Secrets.maskURLs(text)

@@ -219,13 +219,12 @@ final class ParserTests: PackageTestCase {
         XCTAssertThrowsError(try MachOFile.read(data: Data([0xCA, 0xFE, 0xBA, 0xBF, 0, 0, 0, 1] + [UInt8](repeating: 0xFF, count: 64))))
     }
 
-    func testResourceReferenceCyclesEnd() {
-        var t = ResourceTable()
-        let v = { (id: UInt32) in ResourceTable.Value(dataType: 0x01, data: id, density: 0, language: "") }
-        t.entries[1] = (0..<500).map { _ in v(2) }
-        t.entries[2] = (0..<500).map { _ in v(1) }
-        XCTAssertNil(t.string(1))
-        XCTAssertEqual(t.files(1), [])
+    func testResourceReferenceCyclesEnd() throws {
+        // 500 configurations in which 7f010001 refers to 7f010002 and back.
+        let chunk = AndroidBytes.type(1, values: [nil, (1, 0x7F01_0002), (1, 0x7F01_0001)])
+        let t = try ResourceTable.parse(AndroidBytes.table(strings: [], types: Array(repeating: chunk, count: 500)))
+        XCTAssertNil(t.string(0x7F01_0001))
+        XCTAssertEqual(t.files(0x7F01_0001), [])
     }
 
     func testBinarySniffingForOtherLanes() throws {

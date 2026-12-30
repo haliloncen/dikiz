@@ -9,6 +9,9 @@ import Security
 enum AppleInspector {
     // MARK: - Info.plist summary shared by every bundle kind
 
+    /// Entries of a list that is shown in one row (device families, platforms, architectures).
+    static let maxShortList = 20
+
     static func infoRows(_ info: [String: Any]) -> [Report.Row] {
         var rows: [Report.Row] = []
         func s(_ k: String) -> String? { info[k].map { Fmt.clean(Plist.summary($0)) } }
@@ -17,7 +20,7 @@ enum AppleInspector {
         if !version.isEmpty { rows.append(.init(L("Version"), version)) }
         if let v = s("MinimumOSVersion") ?? s("LSMinimumSystemVersion") { rows.append(.init(L("Minimum OS"), v)) }
         if let fam = info["UIDeviceFamily"] as? [Any] {
-            let names = fam.compactMap { ($0 as? NSNumber)?.intValue }.map { [1: "iPhone", 2: "iPad", 3: "Apple TV", 4: "Apple Watch", 6: "Mac", 7: "Apple Vision"][$0] ?? "\($0)" }
+            let names = fam.prefix(maxShortList).compactMap { ($0 as? NSNumber)?.intValue }.map { [1: "iPhone", 2: "iPad", 3: "Apple TV", 4: "Apple Watch", 6: "Mac", 7: "Apple Vision"][$0] ?? "\($0)" }
             rows.append(.init(L("Devices"), names.joined(separator: ", ")))
         }
         if let p = s("CFBundlePackageType") { rows.append(.init(L("Type"), p)) }
@@ -37,14 +40,24 @@ enum AppleInspector {
         return "\(n / 100).\(n / 10 % 10)" + (n % 10 == 0 ? "" : ".\(n % 10)")
     }
 
-    static func privacyLines(_ info: [String: Any]) -> [String] {
-        info.keys.filter { $0.hasPrefix("NS") && $0.hasSuffix("UsageDescription") }.sorted().map {
+    static func privacySection(_ info: [String: Any]) -> Report.Section {
+        let keys = cappedList(info.keys.filter { $0.hasPrefix("NS") && $0.hasSuffix("UsageDescription") }.sorted()) {
             "\($0.dropFirst(2).dropLast("UsageDescription".count)): \(Fmt.clean(Plist.summary(info[$0]!), max: 160))"
         }
+        return Report.Section(L("Privacy usage strings"), items: keys.items, moreItems: keys.more)
     }
 
-    static func urlSchemes(_ info: [String: Any]) -> [String] {
-        (info["CFBundleURLTypes"] as? [[String: Any]] ?? []).flatMap { ($0["CFBundleURLSchemes"] as? [String]) ?? [] }.map { Fmt.clean($0) }
+    /// A binary plist can hold one list many times, so the lists are counted and only read as far as
+    /// they are shown.
+    static func urlSchemeSection(_ info: [String: Any]) -> Report.Section {
+        var s = Report.Section(L("URL schemes"))
+        for type in info["CFBundleURLTypes"] as? NSArray ?? [] {
+            guard let schemes = (type as? NSDictionary)?["CFBundleURLSchemes"] as? NSArray else { continue }
+            let shown = min(schemes.count, Caps.listItems - s.items.count)
+            s.items += (0..<shown).compactMap { schemes[$0] as? String }.map { Fmt.clean($0) }
+            s.moreItems += schemes.count - shown
+        }
+        return s
     }
 
     static func displayName(_ info: [String: Any], fallback: String) -> String {
@@ -55,11 +68,11 @@ enum AppleInspector {
 
     static func inspectIPA(url: URL) throws -> Inspection {
         let zip = try ZipArchive(url: url)
-        let infos = zip.entries.filter { e in
+        let infoEntry = zip.entries.first { e in
             let parts = e.name.split(separator: "/", omittingEmptySubsequences: false)
             return parts.count == 3 && parts[0] == "Payload" && parts[1].hasSuffix(".app") && parts[2] == "Info.plist"
         }
-        guard let infoEntry = infos.first else { throw ParseError.invalid("ipa without Payload/*.app/Info.plist") }
+        guard let infoEntry else { throw ParseError.invalid("ipa without Payload/*.app/Info.plist") }
         let appDir = String(infoEntry.name.dropLast("Info.plist".count))
         guard let info = Plist.dict(try zip.data(for: infoEntry, maxBytes: 4 * 1024 * 1024)) else { throw ParseError.invalid("Info.plist") }
         let name = displayName(info, fallback: url.deletingPathExtension().lastPathComponent)
@@ -96,16 +109,18 @@ enum AppleInspector {
             rep.add(Report.Section(L("Code signature"), rows: cs.rows(isMac: false)))
             rep.add(Report.Section(L("Entitlements"), items: cs.entitlements))
         }
-        rep.add(Report.Section(L("URL schemes"), items: urlSchemes(info)))
-        rep.add(Report.Section(L("Privacy usage strings"), items: privacyLines(info)))
+        rep.add(urlSchemeSection(info))
+        rep.add(privacySection(info))
         let embedded = Set(zip.entries.compactMap { e -> String? in
             guard e.name.hasPrefix(appDir) else { return nil }
-            let rest = e.name.dropFirst(appDir.count).split(separator: "/")
+            let rest = e.name.dropFirst(appDir.count).split(separator: "/", maxSplits: 2)
             guard rest.count >= 2, ["PlugIns", "Frameworks", "Extensions", "Watch", "AppClips"].contains(String(rest[0])) else { return nil }
             return "\(rest[0])/\(rest[1])"
         }).sorted()
-        rep.add(Report.Section(L("Embedded extensions"), items: embedded.filter { !$0.hasPrefix("Frameworks/") }))
-        rep.add(Report.Section(L("Embedded frameworks"), items: embedded.filter { $0.hasPrefix("Frameworks/") }.map { String($0.dropFirst("Frameworks/".count)) }))
+        let extensions = cappedList(embedded.filter { !$0.hasPrefix("Frameworks/") })
+        rep.add(Report.Section(L("Embedded extensions"), items: extensions.items, moreItems: extensions.more))
+        let frameworks = cappedList(embedded.filter { $0.hasPrefix("Frameworks/") }) { String($0.dropFirst("Frameworks/".count)) }
+        rep.add(Report.Section(L("Embedded frameworks"), items: frameworks.items, moreItems: frameworks.more))
         let icon = iosIcon(info: info, names: zip.entries.map(\.name), appDir: appDir) { path in
             zip.entry(named: path).flatMap { try? zip.data(for: $0, maxBytes: 4 * 1024 * 1024) }
         } ?? zip.entry(named: "iTunesArtwork").flatMap { try? zip.data(for: $0, maxBytes: 8 * 1024 * 1024) }.flatMap { Images.decode($0, maxPixel: 512) }
@@ -128,30 +143,46 @@ enum AppleInspector {
 
     /// iOS icon: CFBundleIcons -> CFBundleIconFiles -> AppIcon*.png; largest file wins.
     static func iosIcon(info: [String: Any], names: [String], appDir: String, read: (String) -> Data?) -> CGImage? {
-        var bases: [String] = []
-        for key in ["CFBundleIcons", "CFBundleIcons~ipad"] {
-            if let icons = info[key] as? [String: Any], let primary = icons["CFBundlePrimaryIcon"] as? [String: Any] {
-                bases += (primary["CFBundleIconFiles"] as? [String]) ?? []
-                if let n = primary["CFBundleIconName"] as? String { bases.append(n) }
-            }
-        }
-        bases += (info["CFBundleIconFiles"] as? [String]) ?? []
-        if let f = info["CFBundleIconFile"] as? String { bases.append(f) }
-        bases.append("AppIcon")
-        let pngs = names.filter { $0.hasPrefix(appDir) && !$0.dropFirst(appDir.count).contains("/") && $0.lowercased().hasSuffix(".png") }
-        var candidates: [(String, Int)] = []
-        for p in pngs {
-            let file = String(p.dropFirst(appDir.count))
-            for b in bases where file.hasPrefix(b) {
-                let scale = file.contains("@3x") ? 3 : (file.contains("@2x") ? 2 : 1)
-                let digits = Int(file.dropFirst(b.count).prefix { $0.isNumber }) ?? 0
-                candidates.append((p, scale * max(digits, 1) * 10 + scale))
-            }
-        }
-        for (p, _) in candidates.sorted(by: { $0.1 > $1.1 }) {
-            if let d = read(p), let img = Images.decode(d, maxPixel: 512) { return img }
+        for path in iosIconCandidates(names: names, appDir: appDir, bases: iconNames(info)).prefix(Caps.iconCandidates) {
+            if let d = read(path), let img = Images.decode(d, maxPixel: 512) { return img }
         }
         return nil
+    }
+
+    /// Beginnings of the icon file names an Info.plist mentions, each once, and "AppIcon".
+    static func iconNames(_ info: [String: Any]) -> [String] {
+        var names: [String] = []
+        var seen: Set<String> = ["AppIcon"]
+        func add(_ value: Any?) {
+            for case let name as NSString in value as? NSArray ?? [value as Any] where names.count < Caps.iconNames - 1 && name.length <= Int(NAME_MAX) {
+                let name = name as String
+                if seen.insert(name).inserted { names.append(name) }
+            }
+        }
+        for key in ["CFBundleIcons", "CFBundleIcons~ipad"] {
+            let primary = (info[key] as? NSDictionary)?["CFBundlePrimaryIcon"] as? NSDictionary
+            add(primary?["CFBundleIconFiles"])
+            add(primary?["CFBundleIconName"])
+        }
+        add(info["CFBundleIconFiles"])
+        add(info["CFBundleIconFile"])
+        return names + ["AppIcon"]
+    }
+
+    /// Icon files directly in the app folder, each once with its best score, largest first.
+    static func iosIconCandidates(names: [String], appDir: String, bases: [String]) -> [String] {
+        var candidates: [(path: String, score: Int)] = []
+        var seen = Set<String>()
+        for p in names where p.hasPrefix(appDir) && p.utf8.count - appDir.utf8.count <= Int(NAME_MAX) {
+            let file = p.dropFirst(appDir.count)
+            guard !file.contains("/"), file.lowercased().hasSuffix(".png") else { continue }
+            let scale = file.contains("@3x") ? 3 : (file.contains("@2x") ? 2 : 1)
+            let points = bases.lazy.filter { file.hasPrefix($0) }.map { base in
+                min(max(Int(file.dropFirst(base.count).prefix { $0.isNumber }) ?? 0, 1), 1_000_000)
+            }.max()
+            if let points, seen.insert(p).inserted { candidates.append((p, scale * points * 10 + scale)) }
+        }
+        return candidates.sorted { $0.score > $1.score }.map(\.path)
     }
 
     static func profileSection(_ der: Data) -> Report.Section {
@@ -174,7 +205,7 @@ enum AppleInspector {
         if let exp = p["ExpirationDate"] as? Date {
             s.rows.append(.init(L("Expires"), Fmt.date(exp) + (exp < Date() ? " (\(L("expired")))" : "")))
         }
-        if let platforms = p["Platform"] as? [String] { s.rows.append(.init(L("Platforms"), platforms.joined(separator: ", "))) }
+        if let platforms = p["Platform"] as? [String] { s.rows.append(.init(L("Platforms"), platforms.prefix(maxShortList).joined(separator: ", "))) }
         if let signer = cms.signer { s.rows += [.init(L("Signed by"), signer.line), .init(L("Signature check"), L("signer as stated in the file, not verified"))] }
         s.items = Entitlements.lines(ents)
         return s
@@ -293,8 +324,8 @@ enum AppleInspector {
         rep.add(Report.Section(L("Embedded frameworks"), items: list("Frameworks")))
         rep.add(Report.Section(L("XPC services"), items: list("XPCServices")))
         rep.add(Report.Section(L("Login items"), items: list("Library/LoginItems")))
-        rep.add(Report.Section(L("URL schemes"), items: urlSchemes(info)))
-        rep.add(Report.Section(L("Privacy usage strings"), items: privacyLines(info)))
+        rep.add(urlSchemeSection(info))
+        rep.add(privacySection(info))
         if let b = binary {
             let libs = cappedList(b.primary.libraries)
             rep.add(Report.Section(L("Linked libraries"), items: libs.items, moreItems: libs.more))
@@ -429,7 +460,7 @@ enum AppleInspector {
         if let id = props["CFBundleIdentifier"] as? String { s.rows.append(.init(L("Bundle ID"), Fmt.clean(id))) }
         let version = [(props["CFBundleShortVersionString"] as? String), (props["CFBundleVersion"] as? String).map { "(\($0))" }].compactMap { $0 }.joined(separator: " ")
         if !version.isEmpty { s.rows.append(.init(L("Version"), Fmt.clean(version))) }
-        if let archs = props["Architectures"] as? [String] { s.rows.append(.init(L("Architectures"), archs.map { Fmt.clean($0) }.joined(separator: ", "))) }
+        if let archs = props["Architectures"] as? [String] { s.rows.append(.init(L("Architectures"), archs.prefix(maxShortList).map { Fmt.clean($0) }.joined(separator: ", "))) }
         if let ident = props["SigningIdentity"] as? String { s.rows.append(.init(L("Signing identity"), Fmt.clean(ident))) }
         if let team = props["Team"] as? String { s.rows.append(.init(L("Team"), Fmt.clean(team))) }
         if let v = info["ArchiveVersion"] { s.rows.append(.init(L("Format"), "ArchiveVersion \(Plist.summary(v))")) }

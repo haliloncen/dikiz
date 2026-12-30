@@ -29,6 +29,14 @@ public enum BGCode {
     }
 
     static let maxBlock = 64 * 1024 * 1024
+    /// G-code blocks hold 64 KB in practice. Unpacking one needs about eight times its size.
+    static let maxGCodeBlock = 16 * 1024 * 1024
+    /// Unpacked totals. Slicers write four metadata blocks of up to about 100 KB and a handful of
+    /// thumbnails of a few hundred KB; a block that does not fit is skipped without unpacking it.
+    static let maxMetadataBytes = 2 * 1024 * 1024
+    static let maxMetadataLines = 50_000
+    static let maxThumbnailBytes = 16 * 1024 * 1024
+    static let maxThumbnails = 16
 
     public static func read(url: URL) throws -> (Document, Data) {
         let data = try FileReading.mappedForParsing(url, maxBytes: GCode.maxFileBytes)
@@ -37,6 +45,10 @@ public enum BGCode {
 
     /// Walks the block structure and decodes metadata and thumbnails (not the G-code).
     public static func parse(_ data: Data) throws -> Document {
+        try parse(data, metadataBytes: maxMetadataBytes, thumbnailBytes: maxThumbnailBytes)
+    }
+
+    static func parse(_ data: Data, metadataBytes: Int, thumbnailBytes: Int) throws -> Document {
         try data.withReader { r in
             guard r.matches("GCDE", at: 0) else { throw Print3DError.notRecognized("bgcode magic") }
             guard let version = r.u32le(4), let checksum = r.u16le(8) else { throw Print3DError.truncated("bgcode header") }
@@ -69,38 +81,58 @@ public enum BGCode {
                 p = dataStart + dataSize + checksumSize
                 if doc.blocks.count >= 200_000 { break } // 64 KB each in practice: more than any print needs
             }
+            var metadataBudget = ByteBudget(metadataBytes), lines = ByteBudget(maxMetadataLines)
             for block in doc.blocks {
                 switch block.type {
-                case BlockType.thumbnail.rawValue:
-                    let (fmt, w, h) = block.parameters.withReader { ($0.u16le(0) ?? 9, Int($0.u16le(2) ?? 0), Int($0.u16le(4) ?? 0)) }
-                    guard let raw = try? payload(of: block, in: data) else { continue }
-                    let format: EmbeddedImage.Format = fmt == 0 ? .png : fmt == 1 ? .jpeg : fmt == 2 ? .qoi : .png
-                    guard fmt <= 2 else { continue }
-                    doc.thumbnails.append(EmbeddedImage(format: format, width: w, height: h, data: raw,
-                                                        source: "thumbnail \(w)x\(h) \(format.rawValue.uppercased())"))
                 case BlockType.fileMetadata.rawValue, BlockType.printerMetadata.rawValue,
                      BlockType.printMetadata.rawValue, BlockType.slicerMetadata.rawValue:
-                    guard let raw = try? payload(of: block, in: data) else { continue }
-                    let text = String(decoding: raw, as: UTF8.self)
-                    for line in text.split(whereSeparator: \.isNewline) {
+                    guard metadataBudget.take(block.uncompressedSize), let raw = try? payload(of: block, in: data) else { continue }
+                    var rest = Substring(String(decoding: raw, as: UTF8.self))
+                    while !rest.isEmpty, lines.take(1) {
+                        let end = rest.firstIndex(where: \.isNewline) ?? rest.endIndex
+                        let line = rest[..<end]
+                        rest = end < rest.endIndex ? rest[rest.index(after: end)...] : ""
                         guard let eq = line.firstIndex(of: "=") else { continue }
                         doc.metadata.apply(key: String(line[..<eq]), value: String(line[line.index(after: eq)...]))
                     }
                 default: break
                 }
             }
+            doc.thumbnails = thumbnails(doc.blocks, in: data, maxBytes: thumbnailBytes)
             if doc.metadata.slicer == nil, let producer = doc.metadata.values["producer"] { doc.metadata.slicer = GCode.cleanSlicer(producer) }
             doc.metadata.thumbnails = doc.thumbnails
             return doc
         }
     }
 
+    /// The thumbnails in file order. When there are too many the largest pictures are kept: one of
+    /// them is shown.
+    private static func thumbnails(_ blocks: [Block], in data: Data, maxBytes: Int) -> [EmbeddedImage] {
+        let formats: [EmbeddedImage.Format] = [.png, .jpeg, .qoi]
+        var found: [(image: EmbeddedImage, block: Block)] = blocks.compactMap { block in
+            guard block.type == BlockType.thumbnail.rawValue else { return nil }
+            let (fmt, w, h) = block.parameters.withReader { (Int($0.u16le(0) ?? 9), Int($0.u16le(2) ?? 0), Int($0.u16le(4) ?? 0)) }
+            guard fmt < formats.count else { return nil }
+            let format = formats[fmt]
+            return (EmbeddedImage(format: format, width: w, height: h, data: Data(),
+                                  source: "thumbnail \(w)x\(h) \(format.rawValue.uppercased())"), block)
+        }
+        var budget = ByteBudget(maxBytes)
+        var kept: [Int] = []
+        for i in found.indices.sorted(by: { found[$0].image.pixelArea > found[$1].image.pixelArea }).prefix(maxThumbnails) {
+            guard budget.take(found[i].block.uncompressedSize), let raw = try? payload(of: found[i].block, in: data) else { continue }
+            found[i].image.data = raw
+            kept.append(i)
+        }
+        return kept.sorted().map { found[$0].image }
+    }
+
     /// Decompressed payload of a block.
     static func payload(of block: Block, in data: Data) throws -> Data {
         let start = data.startIndex + block.dataOffset
-        let raw = data.subdata(in: start..<(start + block.dataSize))
+        let raw = data[start..<(start + block.dataSize)] // a slice: the file stays mapped
         switch block.compression {
-        case 0: return raw
+        case 0: return Data(raw)
         case 1:
             let out = try Inflate.zlib(raw, maxOutput: block.uncompressedSize, expected: block.uncompressedSize)
             return out
@@ -116,7 +148,7 @@ public enum BGCode {
         var complete = true
         var meat = MeatPack()
         for block in doc.blocks where block.type == BlockType.gcode.rawValue {
-            guard let raw = try? payload(of: block, in: data) else { complete = false; continue }
+            guard block.uncompressedSize <= maxGCodeBlock, let raw = try? payload(of: block, in: data) else { complete = false; continue }
             let encoding = block.parameters.withReader { $0.u16le(0) ?? 0 }
             var text = raw
             if encoding != 0 { text = Data(); meat.decode(raw, into: &text) }
@@ -134,7 +166,7 @@ public enum BGCode {
         var rest = Data() // a line can continue in the next block
         let complete = forEachGCodeBlock(doc, data: data) { text in
             rest.append(text)
-            guard !deadline.expired, rest.count < 2 * maxBlock,
+            guard !deadline.expired, rest.count < 4 * maxGCodeBlock,
                   let used = rest.withUnsafeBytes({ reader.consume($0, isLast: false, deadline: deadline) }) else { return false }
             rest = Data(rest.suffix(rest.count - used))
             return true

@@ -223,6 +223,9 @@ enum Plist {
         return dict(d)
     }
 
+    /// Larger dictionaries are only counted by `summary`.
+    static let maxKeys = 10_000
+
     /// Compact one-line description of a plist value.
     static func summary(_ v: Any, depth: Int = 0) -> String {
         if let n = v as? NSNumber {
@@ -237,8 +240,9 @@ enum Plist {
             if depth > 1 { return "[\(a.count)]" }
             let parts = a.prefix(8).map { summary($0, depth: depth + 1) }
             return "[" + parts.joined(separator: ", ") + (a.count > 8 ? ", …" : "") + "]"
-        case let d as [String: Any]:
-            if depth > 1 { return "{\(d.count)}" }
+        case let d as NSDictionary:       // not bridged as a whole: lists may hold the same large one many times
+            if depth > 1 || d.count > maxKeys { return "{\(d.count)}" }
+            guard let d = d as? [String: Any] else { return "\(d)" }
             let parts = d.keys.sorted().prefix(6).map { "\($0): \(Secrets.isSensitive(key: $0) ? Secrets.mask : summary(d[$0]!, depth: depth + 1))" }
             return "{" + parts.joined(separator: ", ") + (d.count > 6 ? ", …" : "") + "}"
         default: return "\(v)"

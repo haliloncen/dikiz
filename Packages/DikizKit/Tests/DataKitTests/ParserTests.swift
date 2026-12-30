@@ -241,6 +241,20 @@ final class LocalisationTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(t.rows.first { $0.key == "Old key" }).states["tr"], .stale)
     }
 
+    /// Every text of an entry may go on over many lines.
+    func testPOTextsOverManyLines() throws {
+        let lines = 20_000
+        let more = String(repeating: "\"0123456789\"\n", count: lines)
+        let text = "msgctxt \"c\"\n\"d\"\nmsgid \"a\"\n\"b\"\nmsgid_plural \"p\"\n\"q\"\nmsgstr[0] \"\"\n\(more)msgstr[1] \"x\"\n\"y\"\n\nmsgid \"k\"\nmsgstr \"\"\n\(more)"
+        let table = try LocalisationParser.parse(Data(text.utf8), format: .po)
+        XCTAssertEqual(table.rows.map(\.key), ["cd · ab", "k"])
+        XCTAssertEqual(table.rows[0].source, "ab / pq")
+        let first = try XCTUnwrap(table.rows[0].values.values.first), second = try XCTUnwrap(table.rows[1].values.values.first)
+        XCTAssertEqual(first.count, lines * 10 + "[0] ".count + " · [1] xy".count)
+        XCTAssertTrue(first.hasPrefix("[0] 0123456789") && first.hasSuffix("6789 · [1] xy"))
+        XCTAssertEqual(second, String(repeating: "0123456789", count: lines))
+    }
+
     func testPOXLIFFARBStringsdict() throws {
         let po = try LocalisationParser.load(fixture("tr.po"))
         XCTAssertEqual(po.languages, ["tr"])
