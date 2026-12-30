@@ -70,7 +70,7 @@ public enum ConfigMasking {
     // MARK: - Keys and values
 
     static let sensitiveSuffixes = ["password", "passwd", "secret", "token", "apikey", "api_key", "private_key",
-                                    "secret_key", "access_key", "auth_key", "encryption_key", "signing_key", "passphrase"]
+                                    "secret_key", "access_key", "auth_key", "encryption_key", "signing_key", "passphrase", "client_key_data"]
     /// Keys below a sensitive key that describe the secret and do not hold it.
     static let settingKeys: Set<String> = ["apiversion", "kind", "name", "namespace", "type", "immutable", "required", "external",
                                            "environment", "driver", "optional", "path", "file", "url", "description"]
@@ -90,16 +90,19 @@ public enum ConfigMasking {
         return sensitiveSuffixes.contains { k.hasSuffix($0) } || k == "auth" || k.hasSuffix("_auth") || SecretNames.isSensitiveKey(key)
     }
 
-    /// References and placeholders are shown: `${X}`, `$X`, `{{ x }}`, `<token>`, `%X%`, `ENV[...]`
-    /// lookups, YAML aliases, `changeme`, `example`, `xxxxx`, booleans and null.
+    /// References (`References.isWhole`) and placeholders are shown: `${X}`, `$X`, `{{ x }}`, `<token>`,
+    /// `%X%`, `*****`, `changeme`, `example`, `xxxxx`, booleans and null.
     static func isHarmless(_ value: Substring) -> Bool {
         var v = value.trimmingCharacters(in: .whitespaces)
         if v.count >= 2, let f = v.first, f == "\"" || f == "'", v.last == f { v = String(v.dropFirst().dropLast()) }
         if v.isEmpty { return true }
-        let first = v.first!
-        if first == "<" || first == "*" || first == "&" { return true }
-        if v.hasPrefix("${") || v.hasPrefix("$(") || v.hasPrefix("{{") || v.hasPrefix("%") { return true }
-        if first == "$", let second = v.dropFirst().first, second.isUppercase || second == "_" { return true }
+        if v.utf8.allSatisfy({ $0 == 42 }) { return true }
+        if let first = v.utf8.first, [36, 37, 60, 123].contains(first) {         // $ % < {
+            let isReference = Array(v.utf8).withUnsafeBufferPointer { v in
+                References.isWhole(0..<v.count, v.baseAddress!) { isHarmless(Substring(String(decoding: v[$0], as: UTF8.self))) }
+            }
+            if isReference { return true }
+        }
         let l = v.lowercased()
         if ["true", "false", "yes", "no", "on", "off", "null", "~", "none", "nil", "\"\"", "''", "[]", "{}"].contains(l) { return true }
         guard v.utf8.count >= 5 else { return false }
@@ -112,5 +115,6 @@ public enum ConfigMasking {
 
     /// Every trigger syllable of `SecretNames` in lower case, upper case and capitalised
     /// (`password`, `DB_PASS`, `dbPassword`, `Authorization`, `pwd`, `cookie`, `--token`).
-    static let markers = NeedleSet(SecretNames.triggerSyllables.flatMap { [$0, $0.uppercased(), $0.prefix(1).uppercased() + $0.dropFirst()] })
+    /// Also what the value rules know without a name: `redis-cli -a`, Terraform's `"sensitive"`.
+    static let markers = NeedleSet(SecretNames.triggerSyllables.flatMap { [$0, $0.uppercased(), $0.prefix(1).uppercased() + $0.dropFirst()] } + ["redis-cli", "\"sensitive\""])
 }

@@ -340,6 +340,8 @@ Shared since the merge:
   `StructuredScanner` finds them in YAML, JSON (also JSON5 and JSON Lines), TOML and INI by walking the structure, so a
   rule holds in every style, nested object, list and document. `LineBreaks` gives the masks LF text and puts the breaks
   of the file back. A new rule belongs there and gets its forms in `MaskingFormsTests` (each runs with LF, CRLF and CR).
+- `References` decides whether a value only names one kept elsewhere (`${NAME}`, `{{ .Values.x }}`): that stays readable, a
+  default written in it or text next to it is a value. `TurkishNames` lets the scanners read names with Turkish letters.
 - `RenderKit.WebPage` compiles its block list (one rule per scheme; the old pattern never compiled)
   and is the only copy. The SVG view refuses to draw when the list is missing; Markdown, MHTML and
   WebM pages then still have their CSP (`default-src 'none'`).

@@ -338,9 +338,8 @@ enum XMLMasking {
             while s < e, isSpace(b[s]) || b[s] == 10 || b[s] == 13 { s += 1 }
             while e > s, isSpace(b[e - 1]) || b[e - 1] == 10 || b[e - 1] == 13 { e -= 1 }
             guard e - s >= 2 else { return false }
-            if b[s] == 36, b[s + 1] == 123 { return b[e - 1] == 125 && !(s..<e).contains { b[$0] == 58 } }
-            if b[s] == 123, b[s + 1] == 123 { return b[e - 1] == 125 }
-            return false
+            guard b[s + 1] == 123, b[s] == 36 || b[s] == 123 else { return false }
+            return References.isWhole(s..<e, b) { r in r.count >= 2 && References.isWhole(r, b) { _ in false } }
         }
 
         func startsWith(_ text: String, _ at: Int) -> Bool {

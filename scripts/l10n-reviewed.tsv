@@ -1216,6 +1216,7 @@ Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	Identified
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	Password '
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	SharedAccessKey=
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	security add-
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sentinel auth-pass 
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sshpass -p 
 Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Basic
 Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Bearer

@@ -140,7 +140,7 @@ public enum SecretNames {
     /// (`SSH_AUTH_SOCK`, `PASSWORD_STORE_DIR`, `PRIVATE_KEY_PATH`, `TOKEN_TYPE`, `SESSION_TIMEOUT`,
     /// Docker's `credsStore`, `PRIVATE_REGISTRY`, `SESSION_MANAGER`, `PASSWORD_PROMPT`).
     static let harmlessLastWords: Set<String> = [
-        "path", "paths", "dir", "dirs", "directory", "file", "files", "sock", "socket", "home", "url", "uri", "host",
+        "path", "paths", "dir", "dirs", "directory", "file", "files", "script", "sock", "socket", "home", "url", "uri", "host",
         "hostname", "port", "timeout", "ttl", "expiry", "expires", "length", "size", "type", "mode", "method", "enabled",
         "disabled", "version", "region", "user", "username", "name", "id",
         "store", "helper", "helpers", "registry", "manager", "server", "domain", "endpoint", "provider", "ref", "env",

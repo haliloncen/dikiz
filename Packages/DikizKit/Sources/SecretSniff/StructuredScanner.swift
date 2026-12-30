@@ -42,6 +42,10 @@ struct StructuredScanner {
         static let reference = Key(rawValue: 1024)
         /// Several words: part of a sentence, not a setting (looked at in prose only).
         static let words = Key(rawValue: 2048)
+        /// Terraform state: `"sensitive": true` speaks of the `value` next to it.
+        static let mark = Key(rawValue: 4096)
+        /// Terraform state: what a `random_password` made.
+        static let result = Key(rawValue: 8192)
     }
 
     /// What values below a sensitive key are.
@@ -75,8 +79,15 @@ struct StructuredScanner {
         var sawKind = false, sawAPIVersion = false, sawData = false
         var isSecret = false
         var namesSecret = false
+        /// `"sensitive": true` and the plain `value` next to it (not a schema below `value`).
+        var isMarked = false
+        var directValue: Range<Int>?
+        /// Below an object whose type is `random_password`.
+        var isGenerated = false
         /// The item before was a flag such as `--token`.
         var afterFlag = false
+        /// The list is a command line of `redis-cli`, whose `-a` takes the password.
+        var isRedis = false
         let firstCandidate: Int
         let firstPaired: Int
     }
@@ -124,6 +135,7 @@ struct StructuredScanner {
             frame.isCandidate = parent.isCandidate || key.contains(.data)
             frame.keepsCandidates = parent.keepsCandidates || frame.isCandidate || key.contains(.items)
             frame.isPaired = parent.isPaired || key.contains(.value)
+            frame.isGenerated = parent.isGenerated
             if parent.inherited == .values, key.contains(.setting) {
                 frame.inherited = .none                                        // `password: {description: [...]}`
             } else if dialect == .json {
@@ -142,6 +154,7 @@ struct StructuredScanner {
         guard overflow == 0 else { overflow -= 1; return }
         guard let frame = frames.popLast() else { return }
         if frame.namesSecret { for r in paired[frame.firstPaired...] { hide(r) } }
+        if frame.isMarked, let r = frame.directValue { hide(r) }
         if !frame.isPaired { paired.removeSubrange(frame.firstPaired...) }
         // An API object without a kind is one whose text was cut off before it.
         if frame.isSecret || (frame.sawAPIVersion && frame.sawData && !frame.sawKind) {
@@ -193,6 +206,9 @@ struct StructuredScanner {
                 if equals(r, "Secret") || equals(r, "SecretList") { frames[last].isSecret = true }
             }
             if key.contains(.name), namesSecret(r) { frames[last].namesSecret = true }
+            if key.contains(.mark), equals(r, "true") { frames[last].isMarked = true }
+            if key.contains(.value), !isHarmless(r, style) { frames[last].directValue = r }
+            if key == .structural, equals(r, "random_password") { frames[last].isGenerated = true }
         }
         // Read again: `kind` and `name` of this very mapping may just have been set.
         let namesSecret = last.map { frames[$0].namesSecret } ?? false
@@ -209,7 +225,7 @@ struct StructuredScanner {
         } else if isProse, style == .plain, memchr(b + r.lowerBound, 32, r.count) != nil,
                   !key.contains(.strong) || key.contains(.words) || !startsOnKeyLine(r) {
             secret = false                                                     // a sentence
-        } else if key.contains(.sensitive) || (key.contains(.value) && namesSecret) {
+        } else if key.contains(.sensitive) || (key.contains(.value) && namesSecret) || (key.contains(.result) && frame?.isGenerated == true) {
             secret = !isHarmless(r, style)
         } else {
             switch frames.last?.inherited ?? .none {
@@ -227,12 +243,15 @@ struct StructuredScanner {
         }
         if frame?.isCandidate == true || key.contains(.data) { candidates.append(r) }
         if frame?.isPaired == true || key.contains(.value), !isHarmless(r, style) { paired.append(r) }
-        if let last { frames[last].afterFlag = frame?.isMapping == false && InlineSecrets.isFlag(r, b) }
+        if let last, frame?.isMapping == false {
+            if endsWith("redis-cli", r) { frames[last].isRedis = true }
+            frames[last].afterFlag = InlineSecrets.isFlag(r, b) || (frame?.isRedis == true && equals(r, "-a"))
+        } else if let last { frames[last].afterFlag = false }
         inside(r, style)
     }
 
     private mutating func hide(_ r: Range<Int>, _ style: Style = .quoted) {
-        let r = InlineSecrets.withoutScheme(r, b)
+        let r = References.valuePart(of: InlineSecrets.withoutScheme(r, b), b)
         guard !r.isEmpty, !isMask(r) else { return }
         if dialect == .json, style == .plain { quoted.insert(r.lowerBound) }
         ranges.append(r)
@@ -254,13 +273,16 @@ struct StructuredScanner {
             else if equals(r, "type", anyCase: true) { key = .structural }
         case 5:
             if equals(r, "value", anyCase: true) { key = .value } else if equals(r, "items") { key = .items }
+        case 6 where equals(r, "result"): key = .result
         case 8 where equals(r, "variable", anyCase: true): key = .name
         case 9:
             if equals(r, "namespace", anyCase: true) || equals(r, "immutable", anyCase: true) { key = .structural }
+            else if equals(r, "sensitive") { key = .mark }
         case 10:
             if equals(r, "stringData") { key = .data }
             else if equals(r, "apiVersion", anyCase: true) { key = [.apiVersion, .structural] }
             else if equals(r, "secretName") { key = .reference }
+        case 11 where equals(r, "bcrypt_hash"): key = .result
         case 12 where equals(r, "ParameterKey"): key = .name                    // CloudFormation
         case 14 where equals(r, "ParameterValue"): key = .value
         default: break
@@ -294,7 +316,9 @@ struct StructuredScanner {
     private func isHarmless(_ r: Range<Int>, _ style: Style) -> Bool {
         guard style != .block, r.count <= 8192 else { return false }
         let r = InlineSecrets.withoutScheme(r, b)
-        if memchr(b + r.lowerBound, 10, r.count) != nil { return find("{{", r) == r.lowerBound && endsWith("}}", r) }
+        if memchr(b + r.lowerBound, 10, r.count) != nil {
+            return find("{{", r) == r.lowerBound && References.isWhole(r, b) { ConfigMasking.isHarmless(Substring(text($0))) }
+        }
         return ConfigMasking.isHarmless(Substring(text(r)))
     }
 
@@ -581,7 +605,10 @@ struct StructuredScanner {
     /// A `{` or `[` of this document (or TOML file) is never closed: later ones are read on their own line only.
     private var hasOpenFlow = false
 
-    mutating func yaml() { yaml(lines: Self.lines(b, 0..<n)) }
+    mutating func yaml() {
+        let hasMark = n >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF      // UTF-8 byte order mark
+        yaml(lines: Self.lines(b, (hasMark ? 3 : 0)..<n))
+    }
 
     private static func lines(_ b: UnsafePointer<UInt8>, _ r: Range<Int>) -> [Range<Int>] {
         var out: [Range<Int>] = []
