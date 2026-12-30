@@ -8,8 +8,8 @@ final class PictureLimitTests: XCTestCase {
     /// The header of an animated PNG of 24,000 × 24,000 pixels (85 bytes, no pixel data).
     static let large = "iVBORw0KGgoAAAANSUhEUgAAXcAAAF3ACAIAAAAsluMEAAAACGFjVEwAAAABAAAAALQt6aAAAAAISURBVHicAwAAAAABSAaJ0gAAAABJRU5ErkJggg=="
 
-    /// ImageIO wants at least a thousandth of the pixel data, so there is padding.
-    private let largePicture = Data(base64Encoded: PictureLimitTests.large)! + Data(count: 1_700_000)
+    /// ImageIO wants a thousandth of the pixel data (macOS 27.0 is stricter than 27.3), so there is padding.
+    private let largePicture = Data(base64Encoded: PictureLimitTests.large)! + Data(count: 24_000 * 24_000 / 250)
 
     private func picture(_ width: Int, _ height: Int) throws -> Data {
         let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
@@ -37,6 +37,30 @@ final class PictureLimitTests: XCTestCase {
         XCTAssertNotNil(SVGSupport.image(from: drawable.data))
         let ordinary = svg(try picture(300, 200))
         XCTAssertEqual(SVGSupport.drawable(ordinary)?.data, ordinary)
+    }
+
+    /// A picture whose size cannot be read stays in the drawing. CoreSVG asks the same library, so it costs nothing;
+    /// how much data ImageIO wants differs between versions of macOS.
+    func testAPictureThatCannotBeReadTakesNoMemory() throws {
+        func peak() -> UInt64 {
+            var usage = rusage_info_v4()
+            let result = withUnsafeMutablePointer(to: &usage) {
+                $0.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { proc_pid_rusage(getpid(), RUSAGE_INFO_V4, $0) }
+            }
+            XCTAssertEqual(result, 0)
+            return usage.ri_lifetime_max_phys_footprint
+        }
+        let header = try XCTUnwrap(Data(base64Encoded: PictureLimitTests.large))
+        XCTAssertNil(SourcePicture.pixelSize(header))
+        for padding in [0, 100_000, 1_600_000, 1_700_000] {
+            let data = svg(header + Data(count: padding))
+            guard SourcePicture.pixelSize(header + Data(count: padding)) == nil else { continue }
+            XCTAssertEqual(SVGSupport.drawable(data)?.omitted, 0)
+            let before = peak()
+            var rect = CGRect(x: 0, y: 0, width: 180, height: 120)
+            XCTAssertNotNil(SVGSupport.image(from: data)?.cgImage(forProposedRect: &rect, context: nil, hints: nil))
+            XCTAssertLessThan(peak() - before, 200 << 20, "\(padding)")   // decoded, it would take 2.2 GB
+        }
     }
 
     func testPicturesInDiagrams() throws {

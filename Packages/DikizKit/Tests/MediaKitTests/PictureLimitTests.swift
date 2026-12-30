@@ -9,8 +9,8 @@ final class PictureLimitTests: XCTestCase {
     /// The header of an animated PNG of 24,000 × 24,000 pixels (85 bytes, no pixel data).
     static let large = "iVBORw0KGgoAAAANSUhEUgAAXcAAAF3ACAIAAAAsluMEAAAACGFjVEwAAAABAAAAALQt6aAAAAAISURBVHicAwAAAAABSAaJ0gAAAABJRU5ErkJggg=="
 
-    /// ImageIO wants at least a thousandth of the pixel data, so there is padding.
-    private let largePicture = Data(base64Encoded: PictureLimitTests.large)! + Data(count: 1_700_000)
+    /// ImageIO wants a thousandth of the pixel data (macOS 27.0 is stricter than 27.3), so there is padding.
+    private let largePicture = Data(base64Encoded: PictureLimitTests.large)! + Data(count: 24_000 * 24_000 / 250)
 
     private func picture(_ width: Int, _ height: Int) throws -> Data {
         let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
