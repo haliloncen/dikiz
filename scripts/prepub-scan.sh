@@ -177,7 +177,7 @@ echo "info the kept tree holds $total MB in $(wc -l < "$scratch/sizes.kept" | tr
 # 6. Workspace notes and internal references.
 report warn "workspace notes (internal decisions, the agents' folders)" < <(
   grep_tree -E -e 'halil-works' -e '\.claude/(jobs|projects)' -e '[Dd]ecisions?/[0-9]{4}' -e '(^|[^A-Za-z])[Dd]ecision [0-9]{4}' \
-    -e 'jobs/[0-9a-f]{8}' -e 'journal/20[0-9]{2}/' -e 'personal/mac-quicklook' -e 'knowledge/[a-z0-9-]+\.md' \
+    -e 'jobs/[0-9a-f]{8}' -e 'journal/20[0-9]{2}/' -e 'personal/(mac-quicklook|dikiz)' -e 'knowledge/[a-z0-9-]+\.md' \
     | grep -v -x -F -e 'scripts/prepub-scan.sh' -e 'docs/publication.md' || true)
 report warn "traces of how the work was split (lanes, the foundation, the plan's sections, the spike)" < <(
   grep_tree -E -e 'lane "[a-z0-9-]+"' -e 'lane:[a-z]' -e '[Ll]ane contract' -e '[Ff]oundation[- ](owned|owns)' -e 'plan §' \
