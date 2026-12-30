@@ -463,6 +463,7 @@
     "title": "Changelog",
     "intro": "What changed in each version of {app}.",
     "release": "Version {version}",
+    "safer": "Passwords and other secret values are now hidden in more kinds of files and layouts: YAML, JSON, TOML and INI whatever their line endings, shell scripts and Terraform files, and under Turkish names too. Previews and thumbnails of unusually large or damaged files now stay within a memory limit. If you look at configuration files with {app}, please update.",
     "folding": "Blocks of code and config now fold, as in an editor: click the arrow beside a line number, or the … of a closed block. Hold ⌥ to include the blocks inside it, or close them all with “Fold all”. When you copy across a closed block, its hidden lines come along.",
     "releaseBody": "The first public version: Quick Look previews and Finder thumbnails for the kinds of file below, a settings app with Diagnostics and Try a File, and updates that install themselves.",
     "count": "{count} kinds of file",

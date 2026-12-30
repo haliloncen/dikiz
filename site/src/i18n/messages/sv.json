@@ -467,6 +467,7 @@
     "title": "Versionshistorik",
     "intro": "Vad som ändrats i varje version av {app}.",
     "release": "Version {version}",
+    "safer": "Lösenord och andra hemliga värden döljs nu i fler typer av filer och skrivsätt: YAML, JSON, TOML och INI oavsett radslut, skalskript och Terraform-filer, och även under turkiska namn. Förhandsvisningar och miniatyrer av ovanligt stora eller skadade filer håller sig nu inom en minnesgräns. Uppdatera om du tittar på konfigurationsfiler med {app}.",
     "folding": "Block i kod och konfiguration kan nu fällas ihop, som i en kodredigerare: klicka på pilen bredvid ett radnummer, eller på … i ett ihopfällt block. Håll ned ⌥ för att ta med blocken inuti, eller fäll ihop allt med ”Fäll ihop alla”. När du kopierar en markering som sträcker sig över ett ihopfällt block följer de dolda raderna med.",
     "releaseBody": "Den första offentliga versionen: Quick Look-förhandsvisningar och Finder-miniatyrer för filsorterna nedan, en inställningsapp med Diagnostik och Testa en fil, och uppdateringar som installerar sig själva.",
     "count": "{count} sorters filer",

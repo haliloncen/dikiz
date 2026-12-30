@@ -467,6 +467,7 @@
     "title": "Historique des versions",
     "intro": "Ce qui a changé dans chaque version de {app}.",
     "release": "Version {version}",
+    "safer": "Les mots de passe et autres valeurs secrètes sont désormais masqués dans davantage de types de fichiers et de présentations : YAML, JSON, TOML et INI quelles que soient les fins de ligne, scripts shell et fichiers Terraform, et aussi sous des noms turcs. Les aperçus et les vignettes de fichiers très volumineux ou endommagés restent maintenant dans une limite de mémoire. Si vous consultez des fichiers de configuration avec {app}, faites la mise à jour.",
     "folding": "Les blocs de code et de configuration se replient désormais comme dans un éditeur : cliquez sur la flèche à côté d’un numéro de ligne, ou sur le … d’un bloc replié. Maintenez ⌥ pour inclure les blocs qu’il contient, ou repliez-les tous avec « Tout replier ». Quand vous copiez une sélection qui traverse un bloc replié, ses lignes masquées sont copiées aussi.",
     "releaseBody": "La première version publique : des aperçus Quick Look et des vignettes du Finder pour les sortes de fichiers ci-dessous, une app de réglages avec Diagnostic et Tester un fichier, et des mises à jour qui s’installent toutes seules.",
     "count": "{count} sortes de fichiers",

@@ -467,6 +467,7 @@
     "title": "Sürüm notları",
     "intro": "{app} uygulamasının her sürümünde neyin değiştiği.",
     "release": "Sürüm {version}",
+    "safer": "Parolalar ve öbür gizli değerler artık daha çok dosya türünde ve yazım biçiminde gizleniyor: satır sonu ne olursa olsun YAML, JSON, TOML ve INI dosyalarında, kabuk betiklerinde ve Terraform dosyalarında, Türkçe adlarla yazıldığında da. Çok büyük ya da bozuk dosyaların önizlemesi ve küçük resmi artık bir bellek sınırını aşmıyor. Yapılandırma dosyalarına {app}’le bakıyorsanız lütfen güncelleyin.",
     "folding": "Kod ve yapılandırma dosyalarında bloklar artık bir düzenleyicideki gibi katlanıyor: satır numarasının yanındaki oka ya da kapalı bloğun … işaretine tıklayın. İçindeki blokları da katmak için ⌥ tuşunu basılı tutun ya da “Tümünü katla” ile hepsini kapatın. Kapalı bir bloğu da içine alan bir seçimi kopyaladığınızda gizli satırlar da kopyalanır.",
     "releaseBody": "İlk herkese açık sürüm: aşağıdaki dosya çeşitleri için Quick Look önizlemeleri ve Finder küçük resimleri, Tanılama ve Dosya Dene bölümleri olan bir ayar uygulaması ve kendiliğinden kurulan güncellemeler.",
     "count": "{count} çeşit dosya",

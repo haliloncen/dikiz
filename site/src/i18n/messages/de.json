@@ -467,6 +467,7 @@
     "title": "Versionsverlauf",
     "intro": "Was sich in jeder Version von {app} geändert hat.",
     "release": "Version {version}",
+    "safer": "Passwörter und andere geheime Werte werden jetzt in mehr Dateiarten und Schreibweisen verborgen: in YAML, JSON, TOML und INI unabhängig von den Zeilenenden, in Shell-Skripten und Terraform-Dateien und auch unter türkischen Namen. Vorschauen und Miniaturen ungewöhnlich großer oder beschädigter Dateien bleiben jetzt innerhalb einer Speichergrenze. Wenn Sie Konfigurationsdateien mit {app} ansehen, aktualisieren Sie bitte.",
     "folding": "Blöcke in Code und Konfigurationsdateien lassen sich jetzt wie in einem Editor einklappen: Klicken Sie auf den Pfeil neben einer Zeilennummer oder auf das … eines eingeklappten Blocks. Halten Sie ⌥ gedrückt, um die Blöcke darin einzuschließen, oder klappen Sie mit „Alle einklappen“ alle auf einmal ein. Wenn Sie über einen eingeklappten Block hinweg kopieren, werden seine verborgenen Zeilen mitkopiert.",
     "releaseBody": "Die erste öffentliche Version: Quick-Look-Vorschauen und Finder-Miniaturen für die Dateiarten unten, eine Einstellungs-App mit Diagnose und „Datei testen“ sowie Updates, die sich selbst installieren.",
     "count": "{count} Dateiarten",
