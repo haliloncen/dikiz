@@ -45,7 +45,7 @@ public struct LineIndex: Sendable {
                     longest = max(longest, pos - lineStart)
                     lineStart = pos + 1
                     starts.append(pos + 1)
-                    if c == 13 { pendingCR = true }
+                    if c == 13 { pendingCR = true } else { p += 1 + Self.wideIndent(p + 1, stop); continue }
                 }
                 p += 1
             }
@@ -90,6 +90,19 @@ public struct LineIndex: Sendable {
         return r
     }
 
+    private static let blanks = [unichar](repeating: 32, count: 16)
+
+    /// Spaces at `p` in whole groups of 16, found without looking at each: the deep indentation of a
+    /// broken-up minified file is most of its text.
+    private static func wideIndent(_ p: UnsafePointer<unichar>, _ stop: UnsafePointer<unichar>) -> Int {
+        guard stop - p >= 16, p.pointee == 32 else { return 0 }
+        return blanks.withUnsafeBufferPointer { blanks in
+            var n = 0
+            while stop - p - n >= 16, memcmp(p + n, blanks.baseAddress!, 32) == 0 { n += 16 }
+            return n
+        }
+    }
+
     /// Widest line in display columns: tabs advance to the next multiple of `tabWidth`, wide
     /// East Asian characters and emoji count as two. Used to size a non-wrapping text view
     /// without laying out the whole document.
@@ -105,6 +118,11 @@ public struct LineIndex: Sendable {
             var p = buffer
             let stop = buffer + count
             while p < stop {
+                if column == 0 {
+                    column = wideIndent(p, stop)
+                    p += column
+                    if p == stop { break }
+                }
                 let c = p.pointee
                 p += 1
                 if c > 13 && c < 0x1100 { column += 1; continue }

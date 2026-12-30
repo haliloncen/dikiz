@@ -12,6 +12,27 @@ final class ParserTests: XCTestCase {
         return u
     }
 
+    /// Deep indentation is skipped 16 spaces at a time; lines and widths stay what a plain count says,
+    /// also where the text is read in pieces (every 65,536 characters).
+    func testWideIndentationCountsEverySpace() {
+        for spaces in [0, 1, 15, 16, 17, 31, 32, 33, 48, 200] {
+            for ending in ["\n", "\r\n", "\r"] {
+                for before in [0, 65_536 - 40, 65_536 - 16, 65_536 - 1, 65_536] {
+                    let blanks = String(repeating: " ", count: spaces)
+                    let lines = [String(repeating: "x", count: before), blanks + "{", "", blanks]
+                    let text = lines.joined(separator: ending) as NSString, index = LineIndex(text)
+                    let what = "\(spaces) spaces after \(before), \(ending.debugDescription)"
+                    var starts = [0]
+                    for line in lines.dropLast() { starts.append(starts[starts.count - 1] + line.utf16.count + ending.utf16.count) }
+                    if spaces == 0 { starts.removeLast() } // the text ends with a line break
+                    XCTAssertEqual(index.starts, starts, what)
+                    XCTAssertEqual(index.longestLine, max(before, spaces + 1), what)
+                    XCTAssertEqual(LineIndex.maxColumns(text), max(before, spaces + 1), what)
+                }
+            }
+        }
+    }
+
     func testLineIndex() {
         let s = "a\r\nbb\rccc\n\ndd"
         let i = LineIndex(s)
