@@ -58,6 +58,13 @@ final class TurkishNamesTests: XCTestCase {
         }
     }
 
+    func testEscapedNamesAndTexts() {
+        for text in [#"{"\u015fifre": "FAKE1", "kullan\u0131c\u0131_\u015fifresi": "FAKE2", "\u015E\u0130FRE": "FAKE3"}"#] {
+            XCTAssertFalse((TextMasking.mask(text, fileName: "a.json")?.text ?? text).contains("FAKE"))
+        }
+        XCTAssertNil(TextMasking.mask(#"{"\u015fehir": "Ankara", "sifre_hatali": "Şifre hatalı", "login.sifre.unuttum": "Şifremi unuttum"}"#, fileName: "tr.json"))
+    }
+
     func testProseLabels() {
         for text in ["Kullanıcı: ada\nŞifre: Fake1234!\n", "Şifreniz: Fake1234!\n", "Yönetici şifresi = Fake1234!\n", "**Parola:** Fake1234!\n"] {
             let masked = TextMasking.mask(text, fileName: "a.txt")?.text ?? text

@@ -111,7 +111,7 @@ public enum TextMasking {
         let lang = languageID ?? fallbackLanguage(fileName: fileName)
         let mode = mode(forLanguage: lang)
         func finish(_ text: String, _ format: Format, _ count: Int, keys: Int = 0) -> Result {
-            let rest = CredentialMasking.mask(text, mode: mode)
+            let rest = CredentialMasking.mask(text, mode: mode, language: lang)
             return Result(text: rest.text, format: format, maskedValues: count + rest.maskedValues, keys: keys)
         }
 
@@ -124,7 +124,7 @@ public enum TextMasking {
                 let shown = form == .thumbnail ? EnvMasking.keysOnly(text, dialect: dialect) : masked.text
                 return Result(text: shown, format: .env(dialect), maskedValues: masked.maskedValues, keys: masked.keys)
             }
-            let rest = CredentialMasking.mask(masked.text, mode: .assignments)
+            let rest = CredentialMasking.mask(masked.text, mode: .assignments, language: "shell")
             return Result(text: rest.text, format: .env(dialect), maskedValues: masked.maskedValues + rest.maskedValues, keys: masked.keys)
         }
         if vpnLanguages.contains(lang), let vpn = VPNConfig.masked(text) {
@@ -146,7 +146,7 @@ public enum TextMasking {
             let md = MarkdownMasking.mask(text)
             return md.maskedValues > 0 ? Result(text: md.text, format: .credentials, maskedValues: md.maskedValues) : nil
         }
-        let rest = CredentialMasking.mask(text, mode: mode)
+        let rest = CredentialMasking.mask(text, mode: mode, language: lang)
         return rest.maskedValues > 0 ? Result(text: rest.text, format: .credentials, maskedValues: rest.maskedValues) : nil
     }
 

@@ -59,7 +59,7 @@ final class ReferencesTests: XCTestCase {
             assertShown("db:\n  password: '\(value.replacingOccurrences(of: "'", with: "''"))'\n", "a.yaml")
         }
         assertShown("a: ${IMAGE_TAG:-latest}\nb: {{ .Values.tag | default \"1.27\" }}\nc: ${server.port:8080}\nd: ${KEY_FILE:-/etc/x.pem}\n", "a.yaml")
-        assertShown("A=${TOKEN:0:4}\nTOKEN=${TOKEN}\nTOKEN=${TOKEN:-}\nB=${#TOKEN}\nC=${TOKEN%%.*}\nPASSWORD=${PASSWORD:-$DEFAULT}\n", "a.sh")
+        assertShown("A=${TOKEN:0:4}\nTOKEN=${TOKEN}\nTOKEN=${TOKEN:-}\nB=${#TOKEN}\nD=${API_KEY: -4}\nE=${TOKEN:offset}\nC=${TOKEN%%.*}\nPASSWORD=${PASSWORD:-$DEFAULT}\n", "a.sh")
         assertShown("const a = `${token}-${tokens - 1}-${ok ? token : 'none'}`\n", "a.js", language: "javascript")
     }
 
@@ -70,6 +70,8 @@ final class ReferencesTests: XCTestCase {
         assertHidden("services:\n  redis:\n    healthcheck:\n      test: redis-cli -a FAKE2 ping\n", "docker-compose.yml")
         assertHidden("command:\n  - redis-cli\n  - -a\n  - FAKE1\n", "a.yaml")
         assertShown("port 6379\n# requirepass is the option for a password\nmasterauth ${REDIS_PASS}\nsentinel monitor mymaster 127.0.0.1 6379 2\n", "redis.conf")
+        assertHidden("requirepass\tFAKE1\nsentinel sentinel-pass FAKE2\n", "redis.conf")
+        assertShown("masterauth kullanılmaz\nrequirepass explained\n", "a.txt")
         assertShown("redis-cli -a \"$REDIS_PASSWORD\" ping\n", "a.sh")
         assertShown("test: [\"CMD\", \"ls\", \"-a\", \"/data\"]\n", "a.yaml")
     }
@@ -78,6 +80,9 @@ final class ReferencesTests: XCTestCase {
         assertHidden("variable \"db_password\" {\n  type        = string\n  description = \"The one of {x}\"\n  default     = \"FAKE1\"\n}\n", "a.tf", language: "hcl")
         assertHidden("variable \"db_password\" { default = \"FAKE1\" }\noutput \"api_token\" {\n  value = \"FAKE2\"\n}\n", "a.tf", language: "hcl")
         assertHidden("resource \"x\" \"y\" {\n  password = <<EOF\nFAKE1\n  FAKE2\nEOF\n  port = 1\n}\nvariable \"api_token\" {\n  default = <<-EOT\n    FAKE3\n  EOT\n}\n", "a.tf", language: "hcl")
+        assertHidden("environment = { PORT = \"1\", DB_PASSWORD = \"FAKE1\", \"API_TOKEN\" = \"FAKE2\" }\ntags = {\n  \"DB_PASSWORD\" = \"FAKE3\"\n}\n", "a.tf", language: "hcl")
+        assertHidden("environment = [{ name = \"DB_PASSWORD\", value = \"FAKE1\" }]\nset {\n  name  = \"auth.password\"\n  value = \"FAKE2\"\n}\n", "a.tf", language: "hcl")
+        assertShown("env = [{ name = \"PORT\", value = \"80\" }]\nset {\n  name  = \"auth.password\"\n  value = var.x\n}\nset {\n  name  = \"image.tag\"\n  value = \"1.2\"\n}\n", "a.tf", language: "hcl")
         let rest = "variable \"region\" {\n  default = \"eu-west-1\"\n}\nvariable \"db_password\" {\n  type      = string\n  sensitive = true\n  default   = null\n}\nvariable \"size\" {\n  default = \"small\"\n}\noutput \"db_password\" {\n  value = var.db_password\n}\n"
         assertShown(rest, "a.tf", language: "hcl")
         assertHidden("{\"outputs\": {\"db\": {\"value\": \"FAKE1\", \"type\": \"string\", \"sensitive\": true}}, \"resources\": [{\"type\": \"random_password\", \"name\": \"db\", \"instances\": [{\"attributes\": {\"length\": 16, \"result\": \"FAKE2\", \"bcrypt_hash\": \"FAKE3\"}}]}]}\n", "state.json")
@@ -88,11 +93,11 @@ final class ReferencesTests: XCTestCase {
 
     func testOtherForms() {
         assertHidden("CREATE LOGIN app WITH PASSWORD = N'FAKE1';\nALTER ROLE app WITH PASSWORD\n'FAKE2';\n", "a.sql", language: "sql")
-        assertHidden("ALTER USER app WITH PASSWORD\n    'FAKE1';\n", "a.sql", language: "sql")
+        assertHidden("ALTER USER app WITH PASSWORD\n    'FAKE1';\nALTER USER app PASSWORD E'FAKE2';\n", "a.sql", language: "sql")
         assertHidden("\u{FEFF}kind: Secret\ndata:\n  user: FAKE1\n", "a.yaml")
         assertHidden("users:\n- user:\n    client-key-data: FAKE1\n", "a.yaml")
         assertHidden("ds.setPassword(\"FAKE1\");\nds.setApiKey('FAKE2');\n", "A.java", language: "java")
-        assertHidden("const t = process.env.API_TOKEN || 'FAKE1'\nconst u = env.DB_PASSWORD ?? \"FAKE2\"\n", "a.js", language: "javascript")
+        assertHidden("const t = process.env.API_TOKEN || 'FAKE1'\nconst u = env.DB_PASSWORD ?? \"FAKE2\"\nconst v = process.env[\"API_TOKEN\"] || 'FAKE3'\nconst w = env.API_SECRET! || 'FAKE4'\n", "a.js", language: "javascript")
         assertShown("ui.setPasswordLabel(\"Password\");\nui.setToken(token);\nconst a = isToken || 'none'\nconst b = props.password || 'Password'\nconst c = tokens || \"a\"\n", "a.js", language: "javascript")
         assertHidden("password = (\"FAKE1\"\n            \"FAKE2\")\n", "a.py", language: "python")
         assertHidden("<?php\n$password = <<<EOT\nFAKE1\nEOT;\n$x = 1;\n", "a.php", language: "php")
@@ -102,7 +107,7 @@ final class ReferencesTests: XCTestCase {
 
     /// Long, unclosed and nested references end in time and never crash.
     func testHostileReferences() {
-        for piece in ["${", "${token:-", "{{", "{{ default \"", "$(", "${a:-${b", "variable \"db_password\" {", "password = <<A\n", "redis-cli -a ", "}}", "${token:-x}", "$$", "$",
+        for piece in ["${", "${token:-", "{{", "{{ default \"", "$(", "${a:-${b", "variable \"db_password\" {", "password = <<A\n", "redis-cli -a ", "name = \"password\", value = \"", "}}", "${token:-x}", "$$", "$",
                       "{% ", "%", "password: ${a:-{{ default \"", "{\"sensitive\":"] {
             let text = String(repeating: piece, count: 200_000 / piece.utf8.count)
             for file in ["a.yaml", "a.sh", "a.json", "a.tf"] {

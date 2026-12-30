@@ -150,6 +150,9 @@ public enum SecretNames {
         // resetting, changing, renewing, rules, description, field.
         "uzunlugu", "politikasi", "suresi", "dosyasi", "yolu", "turu", "sayisi", "adi", "etiketi", "basligi", "mesaji", "ipucu",
         "sifirlama", "degistirme", "yenileme", "kurallari", "aciklamasi", "alani",
+        // Texts of an app: wrong, invalid, required, forgot, enter, change, reset, show, hide, does not match, create.
+        "hatali", "yanlis", "gecersiz", "gerekli", "zorunlu", "unuttum", "unuttunuz", "giriniz", "girin", "degistir", "sifirla", "goster",
+        "gizle", "eslesmiyor", "olustur",
     ]
 
     /// Last words that are harmless after other words but name a credential after `secret`
@@ -164,6 +167,7 @@ public enum SecretNames {
     /// are; `PATH`, `HOME`, `PWD`, `OLDPWD`, `KEYTIMEOUT`, `TOKENIZERS_PARALLELISM`, `SSH_AUTH_SOCK`,
     /// `PASSWORD_STORE_DIR` are not.
     public static func isSensitiveVariable<S: StringProtocol>(_ name: S) -> Bool {
+        if let base = unnumbered(name) { return isSensitiveVariable(base) }
         let parts = variableParts(name)
         guard let last = parts.last else { return false }
         if parts.count == 1, harmlessVariables.contains(last) { return false }
@@ -202,6 +206,7 @@ public enum SecretNames {
     /// structure (`api_key`, `privateKey`, `OPENAI_KEY`, `x-api-key`; not `sortKey`, `cacheKey`,
     /// `key`, `apiGroups`, `sessionAffinity`).
     public static func isSensitiveKey<S: StringProtocol>(_ name: S) -> Bool {
+        if let base = unnumbered(name) { return isSensitiveKey(base) }
         let parts = variableParts(name)
         if parts == ["pwd"] { return true }                                  // a key, not the shell's working directory
         guard isSensitiveVariable(name) else { return false }
@@ -231,6 +236,15 @@ public enum SecretNames {
 
     private static func isStrongPart(_ part: String) -> Bool {
         strongWords.contains(part) || strongEndings.contains { part.hasSuffix($0) } && !passWords.contains(part)
+    }
+
+    /// `api_key` of `api_key_2`, `apiKey2`, `ACCESS_KEY1`: a name of several words without its number of one
+    /// or two digits. One word keeps it (`key1`, `pass2`, `auth0`).
+    private static func unnumbered<S: StringProtocol>(_ name: S) -> String? {
+        let digits = name.reversed().prefix { $0 >= "0" && $0 <= "9" }.count
+        guard digits == 1 || digits == 2 else { return nil }
+        let base = String(name.dropLast(digits)).trimmingCharacters(in: CharacterSet(charactersIn: "_-. "))
+        return !base.isEmpty && variableParts(base).count > 1 ? base : nil
     }
 
     /// `password2`, `dbsecret1`: the strong word without its number. Others keep it (`key1`, `s3`, `sha256`).

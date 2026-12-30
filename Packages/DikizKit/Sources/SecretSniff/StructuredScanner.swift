@@ -287,10 +287,9 @@ struct StructuredScanner {
         case 14 where equals(r, "ParameterValue"): key = .value
         default: break
         }
-        let bytes = UnsafeBufferPointer(start: b + r.lowerBound, count: r.count)
-        if SecretNames.mayBeSensitive(bytes), keys.answer(bytes, { ConfigMasking.isSensitiveKey(Substring(text(r))) }) {
+        if isSensitiveName(r) {
             key.insert(.sensitive)
-            if SecretNames.isStrongSecretName(text(r)) { key.insert(.strong) }
+            if SecretNames.isStrongSecretName(name(r)) { key.insert(.strong) }
         }
         if settings, ConfigMasking.isSetting(text(r)) { key.insert(.setting) }
         if isProse, memchr(b + r.lowerBound, 32, r.count) != nil { key.insert(.words) }
@@ -299,8 +298,19 @@ struct StructuredScanner {
 
     /// The value of `name:` names a secret (`- name: DB_PASSWORD`).
     private func namesSecret(_ r: Range<Int>) -> Bool {
+        r.count <= 256 && isSensitiveName(r)
+    }
+
+    private func isSensitiveName(_ r: Range<Int>) -> Bool {
         let bytes = UnsafeBufferPointer(start: b + r.lowerBound, count: r.count)
-        return r.count <= 256 && SecretNames.mayBeSensitive(bytes) && keys.answer(bytes) { ConfigMasking.isSensitiveKey(Substring(text(r))) }
+        guard SecretNames.mayBeSensitive(bytes) || memchr(b + r.lowerBound, 92, r.count) != nil else { return false }
+        return keys.answer(bytes) { ConfigMasking.isSensitiveKey(Substring(name(r))) }
+    }
+
+    /// A key without its escapes (`"\u015fifre"`, as many JSON writers put letters outside ASCII).
+    private func name(_ r: Range<Int>) -> String {
+        guard memchr(b + r.lowerBound, 92, r.count) != nil else { return text(r) }
+        return String(decoding: Unescaped(b, r).bytes, as: UTF8.self)
     }
 
     private func isLiteral(_ r: Range<Int>) -> Bool {
@@ -411,7 +421,7 @@ struct StructuredScanner {
                     case 117:
                         length = min(6, e - i)
                         let code = UInt32(String(decoding: UnsafeBufferPointer(start: b + i + 2, count: length - 2), as: UTF8.self), radix: 16) ?? 0xFFFD
-                        c = code < 0x80 ? UInt8(code) : 63
+                        c = code < 0x80 ? UInt8(code) : TurkishNames.plain(code) ?? 63
                     default: c = b[i + 1]
                     }
                 }

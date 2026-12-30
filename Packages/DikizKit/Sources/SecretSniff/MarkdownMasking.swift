@@ -25,7 +25,7 @@ public enum MarkdownMasking {
         func flushProse() {
             guard !prose.isEmpty else { return }
             let tables = maskTables(prose)
-            let r = CredentialMasking.mask(tables.lines.joined(separator: "\n"), mode: .text)
+            let r = CredentialMasking.mask(tables.lines.joined(separator: "\n"), mode: .text, language: "markdown")
             segments.append(r.text)
             count += tables.count + r.maskedValues
             prose = []

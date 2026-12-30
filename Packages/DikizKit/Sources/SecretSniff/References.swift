@@ -62,8 +62,9 @@ enum References {
     }
 
     /// Defaults of references whose own name `isSensitive`, anywhere in the text. `isCode`: a dash
-    /// or "=" after the name is arithmetic, no default.
-    static func defaults(_ b: UnsafePointer<UInt8>, _ n: Int, isCode: Bool, isSensitive: (Range<Int>) -> Bool, _ found: (Range<Int>) -> Void) {
+    /// or "=" after the name is arithmetic, no default. `isShell`: a colon alone takes a piece of the
+    /// value (`${NAME:offset}`).
+    static func defaults(_ b: UnsafePointer<UInt8>, _ n: Int, isCode: Bool, isShell: Bool, isSensitive: (Range<Int>) -> Bool, _ found: (Range<Int>) -> Void) {
         var from = 0
         while from + 4 < n, let hit = memmem(b + from, n - from, "${", 2) {
             let at = UnsafeRawPointer(hit) - UnsafeRawPointer(b)
@@ -71,6 +72,7 @@ enum References {
             let name = self.name(from, n, b)
             guard name.count >= 3, name.upperBound < n else { continue }
             let c = b[name.upperBound]
+            if isShell, c == 58, at + 3 < n, ![45, 61].contains(b[min(n - 1, name.upperBound + 1)]) { continue }
             guard c == 58 || (!isCode && (c == 45 || c == 61)), isSensitive(name),
                   let reference = braces(at, n, b), let value = reference.value, !value.isEmpty else { continue }
             found(value)

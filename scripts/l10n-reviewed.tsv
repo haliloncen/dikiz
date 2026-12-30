@@ -1213,10 +1213,13 @@ Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	;Password=
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	;Pwd=
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	AccountKey=
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	Identified 
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	PASSWORD E'
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	Password '
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	SharedAccessKey=
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	password E'
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	security add-
-Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sentinel auth-pass 
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sentinel auth-pass
+Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sentinel sentinel-pass
 Packages/DikizKit/Sources/SecretSniff/CredentialMasking.swift	sshpass -p 
 Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Basic
 Packages/DikizKit/Sources/SecretSniff/EnvMasking.swift	Bearer

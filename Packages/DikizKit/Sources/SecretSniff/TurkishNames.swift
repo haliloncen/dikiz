@@ -67,6 +67,11 @@ struct TurkishNames {
         }
     }
 
+    /// The ASCII letter for the code point of a Turkish one.
+    static func plain(_ code: UInt32) -> UInt8? {
+        code >= 0xC0 && code < 0x180 ? plain(UInt8(0xC0 | code >> 6), UInt8(0x80 | code & 0x3F)) : nil
+    }
+
     /// The ASCII letter for the two bytes of a Turkish one.
     static func plain(_ a: UInt8, _ b: UInt8) -> UInt8? {
         switch (a, b) {

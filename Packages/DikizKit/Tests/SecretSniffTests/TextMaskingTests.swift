@@ -601,8 +601,8 @@ final class TextMaskingTests: XCTestCase {
                      "PASSWORD2", "DB_PASSWORD_2", "dbPassword1", "secret10", "API_TOKEN2", "DB_PWD2"] {
             XCTAssertTrue(SecretNames.isSensitiveVariable(name), name)
         }
-        for name in ["password2", "db_secret1", "token2", "dbPwd2"] { XCTAssertTrue(SecretNames.isSensitiveKey(name), name) }
-        for name in ["key1", "pass2", "sha256", "s3", "v2", "password2_length", "auth0"] { XCTAssertFalse(SecretNames.isSensitiveKey(name), name) }
+        for name in ["password2", "db_secret1", "token2", "dbPwd2", "api_key_2", "apiKey2", "API_KEY1", "access_key_12"] { XCTAssertTrue(SecretNames.isSensitiveKey(name), name) }
+        for name in ["key1", "pass2", "sha256", "s3", "v2", "password2_length", "auth0", "sort_key_1", "max_tokens_2", "api_key_length_2"] { XCTAssertFalse(SecretNames.isSensitiveKey(name), name) }
         for name in ["SSH_ASKPASS", "SUDO_ASKPASS", "BYPASS", "PRIVATE_REGISTRY", "SESSION_MANAGER", "VAULT_SECRET_NAME", "USER_ID"] {
             XCTAssertFalse(SecretNames.isSensitiveVariable(name), name)
         }
