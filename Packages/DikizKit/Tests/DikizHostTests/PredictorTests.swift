@@ -610,12 +610,15 @@ final class PredictorTests: XCTestCase {
 
     func testSystemNameLookupLeavesNothingBehindAndSurvivesOddNames() throws {
         let tmp = FileManager.default.temporaryDirectory
-        func leftovers() throws -> Int { try FileManager.default.contentsOfDirectory(atPath: tmp.path).filter { $0.hasPrefix("dikiz-type-") }.count }
+        // Other test processes share the folder: only what is new and stays is ours.
+        func leftovers() throws -> Set<String> { Set(try FileManager.default.contentsOfDirectory(atPath: tmp.path).filter { $0.hasPrefix("dikiz-type-") }) }
         let before = try leftovers()
         for n in ["", ".", "..", "a/b", "../x", "a\u{0}b", String(repeating: "x", count: 300), "a:b", "çğ🙂", " "] {
             XCTAssertFalse(TypeOracle.system.resolveFileName(n).isEmpty, n)
         }
-        XCTAssertEqual(try leftovers(), before)
+        var new = try leftovers().subtracting(before)
+        for _ in 0..<20 where !new.isEmpty { usleep(100_000); new.formIntersection(try leftovers()) }
+        XCTAssertEqual(new, [])
         XCTAssertFalse(FileManager.default.fileExists(atPath: tmp.appendingPathComponent("x").path))
     }
 }
