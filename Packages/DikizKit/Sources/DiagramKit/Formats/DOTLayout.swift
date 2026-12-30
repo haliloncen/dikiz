@@ -704,10 +704,14 @@ struct NodeVisual {
         var textSize = SceneRenderer.measure(t, fontSize: fontSize, width: nil)
         if var r = record {
             let base = t, fs = fontSize
+            var sizes: [String: CGSize] = [:]     // a label can hold thousands of cells, many of them alike
             r.measure { field in
+                if let known = sizes[field.text] { return known }
                 var ft = base
                 ft.text = field.text.isEmpty ? " " : field.text
-                return SceneRenderer.measure(ft, fontSize: fs, width: nil)
+                let size = SceneRenderer.measure(ft, fontSize: fs, width: nil)
+                sizes[field.text] = size
+                return size
             }
             record = r
             textSize = CGSize(width: r.size.width - 16, height: r.size.height - 8) // margins are added below
